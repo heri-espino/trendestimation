@@ -1,0 +1,2160 @@
+{
+  "repository": "heri-espino/trendestimation",
+  "main_at_audit": "3ea5e898ef95d854c95aabd6ebd2f14910f76b50",
+  "date": "2026-11-30",
+  "policy": "Preserve every exact audited tip under an identically named lightweight tag; delete only unchanged, unprotected branches without open PR or active workflow. Never overwrite main with historical snapshots.",
+  "branches": [
+    {
+      "branch": "artifacts/manuscript-compile-ngsim-20261109",
+      "sha": "7a91f710d0511e4d381a735f7ea4a63a4bfb7c0e",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "artifacts/manuscript-compile-springer-20261109",
+      "sha": "616389aaffa45504382eb1191d9efd35c868bbb5",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "artifacts/papers-pc08-41985165397-a1",
+      "sha": "9992acd36d6424e1d298acb41d2c0cf87523eeb5",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "artifacts/papers-pc08-41991642006-a1",
+      "sha": "8f065fe3161619251ef3fb7dae2483c75f34bd16",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "artifacts/springer-awesomefigures-43629517683",
+      "sha": "29bed60245fb12edfa319a0595a620c46c6f51a2",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "artifacts/springer-awesomefigures-43629980146",
+      "sha": "0f9974ce48cd73eb1fc204e6c6d6314930b683eb",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "artifacts/springer-awesomefigures-43630631770",
+      "sha": "d8dc5c15acfff81214afdb62256c8c51254907c4",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "artifacts/springer-empirical-pc08-42638070663",
+      "sha": "4a66f79e422634d9104e87f67fb30aa10cee8430",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "artifacts/springer-empirical-pc08-42643291205",
+      "sha": "32c0378883237996b578bbbf508a68faad1b7612",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "artifacts/springer-empirical-pc08-42654369909",
+      "sha": "93dab76c713237daf2cd41d5d02a3f05197e0710",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "artifacts/springer-empirical-pc08-42720035896",
+      "sha": "ec8e9a38aa6916f56daa1e8fdea1ff23aaa4af43",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "artifacts/springer-empirical-pc08-42769267860",
+      "sha": "44f8b5dd0fde362883d62c4cfa4095a94bbbeee6",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "artifacts/springer-empirical-pc08-42769589645",
+      "sha": "5f2944693826d67aa5ae93afda48b9e48d2a1652",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "artifacts/springer-empirical-pc08-42769877846",
+      "sha": "b46df333e86a259c3e909c3c1aae808d8cd47bc4",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "backup/sncs-figures-20261028",
+      "sha": "cb0240fbc0acb42c49c13d126da5c150b27949ff",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "ci/pc08-compile-all-20261105",
+      "sha": "01fad4f200139070aefa6acc20d9f74a98ea17f5",
+      "kind": "historical or divergent development",
+      "prs": []
+    },
+    {
+      "branch": "ci/pc08-manuscripts-latex-build",
+      "sha": "218485f0040d83349b87203dad15a90cea82e246",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 114,
+          "merged": true,
+          "head_sha": "218485f0040d83349b87203dad15a90cea82e246",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "ci/pc08-springer-retry-20261105",
+      "sha": "9272af8e2ccad586a20849d2abb245f578bfd71a",
+      "kind": "historical or divergent development",
+      "prs": []
+    },
+    {
+      "branch": "docs/compiled-paper-history-20261109",
+      "sha": "88bde357f40dd7c9047655e0f004d78a9956d644",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 130,
+          "merged": true,
+          "head_sha": "88bde357f40dd7c9047655e0f004d78a9956d644",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "docs/csda-contributions-paper-index-20261123",
+      "sha": "49792bd43cb80197363e467b7ce89f4572af3986",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 159,
+          "merged": true,
+          "head_sha": "49792bd43cb80197363e467b7ce89f4572af3986",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "docs/csda-landscape-paper-history-20261118",
+      "sha": "70762c414ce83a437f0559d428a285802a40f4bd",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 139,
+          "merged": true,
+          "head_sha": "70762c414ce83a437f0559d428a285802a40f4bd",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "docs/csda-reml-citation-build-index-20261119",
+      "sha": "0ea760d2672061332d8f8d9cb073183213170c17",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 153,
+          "merged": true,
+          "head_sha": "0ea760d2672061332d8f8d9cb073183213170c17",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "docs/csda-weinert-d3-paper-history-20261118",
+      "sha": "eef7eb345e92ac8cef16916309b0934881608f68",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 145,
+          "merged": true,
+          "head_sha": "eef7eb345e92ac8cef16916309b0934881608f68",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "docs/experiment011-completion-handoff",
+      "sha": "2e24fa6b21b81ffa0830506045c136e91468fcbe",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 124,
+          "merged": true,
+          "head_sha": "2e24fa6b21b81ffa0830506045c136e91468fcbe",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "docs/explain-smoothness-coordinate-website-20261025",
+      "sha": "f6875b88d5a3e7419a57ac5ecdeb9e9c556ab802",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 49,
+          "merged": true,
+          "head_sha": "f6875b88d5a3e7419a57ac5ecdeb9e9c556ab802",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "docs/marp-smoothness-central-story-20261025",
+      "sha": "9235b1fb1c1a0c44775b77e27942cfe245b4601b",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 50,
+          "merged": true,
+          "head_sha": "9235b1fb1c1a0c44775b77e27942cfe245b4601b",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "docs/marp-windows-full-and-local-paper-build-20261027",
+      "sha": "0425560244e94018c556802be7c4c450f24ddd3e",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 67,
+          "merged": true,
+          "head_sha": "0425560244e94018c556802be7c4c450f24ddd3e",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "docs/paper-c-extrapolation-mu-handoff",
+      "sha": "b356bc53af838745390a693601172815eb8edbb5",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 119,
+          "merged": true,
+          "head_sha": "b356bc53af838745390a693601172815eb8edbb5",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "docs/paper-c-guerrero-forecast-prior-art",
+      "sha": "d6601422f6ec3dcb9c10f852254a160d3199cb72",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 120,
+          "merged": true,
+          "head_sha": "d6601422f6ec3dcb9c10f852254a160d3199cb72",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "docs/paper-c-next-agent-handoff-nov2026",
+      "sha": "dc5298a14b771bebf2bf1539c3a2b58f58d72227",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 140,
+          "merged": true,
+          "head_sha": "dc5298a14b771bebf2bf1539c3a2b58f58d72227",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "editorial/csda-authors-font-equations-20261124",
+      "sha": "037ecd814cbaa95d413ed5b48a6fa4f1df7d1b2d",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 161,
+          "merged": true,
+          "head_sha": "037ecd814cbaa95d413ed5b48a6fa4f1df7d1b2d",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "editorial/csda-narrative-architecture-20261124",
+      "sha": "2d5dfa7a013093398a6bf77860fd614675583a45",
+      "kind": "historical or divergent development",
+      "prs": [
+        {
+          "number": 162,
+          "merged": true,
+          "head_sha": "c4a386ed1fbad3220c7376b30cf1a1a8d4466d40",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "editorial/csda-state-of-art-positioning-20261123",
+      "sha": "01b972ccc3c8b5fd2802b5166b61496e0c865aca",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 160,
+          "merged": true,
+          "head_sha": "01b972ccc3c8b5fd2802b5166b61496e0c865aca",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "editorial/csda-svd-numerical-typography-20261125",
+      "sha": "46c525e46925551cca843b5d865661a7deee681f",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 163,
+          "merged": true,
+          "head_sha": "46c525e46925551cca843b5d865661a7deee681f",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "experiment003/windows-local",
+      "sha": "24980530f99e459a12454e2592585dc6cb898936",
+      "kind": "historical or divergent development",
+      "prs": []
+    },
+    {
+      "branch": "feature/cholesky-dense-banded-mu-study",
+      "sha": "bee2003c387de6063cd7d4734cc2fcf7e4ab4cc9",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 59,
+          "merged": true,
+          "head_sha": "bee2003c387de6063cd7d4734cc2fcf7e4ab4cc9",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "feature/committed-notebook-gallery-dual-coordinate",
+      "sha": "48efb7a9098df123fc8d7db2408f9b1debccc2bb",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 54,
+          "merged": true,
+          "head_sha": "48efb7a9098df123fc8d7db2408f9b1debccc2bb",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "feature/contrast-render-only-figures",
+      "sha": "b6ffbce9790bdf9ed05a25734c1c4504e28703b8",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 70,
+          "merged": true,
+          "head_sha": "b6ffbce9790bdf9ed05a25734c1c4504e28703b8",
+          "base": "research/final-vm-inversion-solver-inference-paper"
+        }
+      ]
+    },
+    {
+      "branch": "feature/direct-s-spectral-weights",
+      "sha": "79483548f496d548f4c7d551c294c2bd15a5d166",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 92,
+          "merged": true,
+          "head_sha": "79483548f496d548f4c7d551c294c2bd15a5d166",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "feature/experiment005-structured-solvers",
+      "sha": "37a0caac2344e81744179e1528e2d516f4809377",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 94,
+          "merged": true,
+          "head_sha": "37a0caac2344e81744179e1528e2d516f4809377",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "feature/grid-reuse-by-d-mu",
+      "sha": "506c7476d25b2372c6c6e3d5df7fb63c154e57af",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 61,
+          "merged": true,
+          "head_sha": "506c7476d25b2372c6c6e3d5df7fb63c154e57af",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "feature/paper-c-awesomefigures-atlas",
+      "sha": "d07d3ca5530948e5882afea606bb78e68728527b",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 136,
+          "merged": true,
+          "head_sha": "d07d3ca5530948e5882afea606bb78e68728527b",
+          "base": "paper/paper-c-scientific-editorial-review"
+        }
+      ]
+    },
+    {
+      "branch": "feature/paper-site-workload-aware-defaults",
+      "sha": "4d410d6bc2bcedee9006b497b2e25bfd20b76ce4",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 62,
+          "merged": true,
+          "head_sha": "4d410d6bc2bcedee9006b497b2e25bfd20b76ce4",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "feature/springer-100seed-amortization",
+      "sha": "07292900c6fe36689ee1f17941da5c4cc39d1aa4",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 149,
+          "merged": true,
+          "head_sha": "07292900c6fe36689ee1f17941da5c4cc39d1aa4",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "feature/springer-experiment013-full-grid",
+      "sha": "284a853932c5c19ee87adfc80dd1c33bbb4a308e",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 151,
+          "merged": true,
+          "head_sha": "284a853932c5c19ee87adfc80dd1c33bbb4a308e",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "figures/awesomefigures-local",
+      "sha": "4655ba10de3e0081e0fdd689c885a623e3ead917",
+      "kind": "historical or divergent development",
+      "prs": []
+    },
+    {
+      "branch": "fix/allow-svg-png-notebook-mime",
+      "sha": "0e56d5e9bb99803eeb70d7840910a5fef2f96d07",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 55,
+          "merged": true,
+          "head_sha": "0e56d5e9bb99803eeb70d7840910a5fef2f96d07",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "fix/experiment013-aicc-undefined-candidates",
+      "sha": "eaa46f9c5c831124e16fa12c522714a2c07643ae",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 155,
+          "merged": true,
+          "head_sha": "eaa46f9c5c831124e16fa12c522714a2c07643ae",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "fix/paper-c-workflows-publication-provenance",
+      "sha": "51f57dd55149d9f9b5c82968a665ae50f01fb6e5",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 142,
+          "merged": true,
+          "head_sha": "51f57dd55149d9f9b5c82968a665ae50f01fb6e5",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "fix/pc08-springer-generated-inputs",
+      "sha": "7047c746e98a92024846f330caec12c28933e60f",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 116,
+          "merged": true,
+          "head_sha": "7047c746e98a92024846f330caec12c28933e60f",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "fix/powershell-lecture-local-source-import",
+      "sha": "72d7b71b30078c594276c586c345274c10e9439f",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 56,
+          "merged": true,
+          "head_sha": "72d7b71b30078c594276c586c345274c10e9439f",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "fix/scikit-sparse-v05-main",
+      "sha": "b8d2b75aa2b1674bbf5089f1d2e33b102ee274c8",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 108,
+          "merged": true,
+          "head_sha": "b8d2b75aa2b1674bbf5089f1d2e33b102ee274c8",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "fix/sncs-awesomefigures-latex-typography",
+      "sha": "325e89a5a7559750e746a44bff81a6649cf68997",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 77,
+          "merged": true,
+          "head_sha": "325e89a5a7559750e746a44bff81a6649cf68997",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "fix/sncs-powershell-variable-colon",
+      "sha": "34828ffee1bc237847ad3f07a6a82f4a2f90e8d3",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 73,
+          "merged": true,
+          "head_sha": "34828ffee1bc237847ad3f07a6a82f4a2f90e8d3",
+          "base": "paper/sncs-vm-render"
+        }
+      ]
+    },
+    {
+      "branch": "fix/sncs-windows-latex-build-20261028",
+      "sha": "1a7a0521929f08e18bc5c8cd81f24195751b4b3e",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 72,
+          "merged": true,
+          "head_sha": "1a7a0521929f08e18bc5c8cd81f24195751b4b3e",
+          "base": "paper/sncs-vm-render"
+        }
+      ]
+    },
+    {
+      "branch": "paper/awesomefigures-native-rerender-20261028",
+      "sha": "21244499de075d2acd07add5d850bb3851ccf404",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 76,
+          "merged": true,
+          "head_sha": "21244499de075d2acd07add5d850bb3851ccf404",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "paper/cholesky-weinert-provenance-20261025",
+      "sha": "96a870f4a66ebb804ee3a32bb743214cb6cdfea4",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 52,
+          "merged": true,
+          "head_sha": "96a870f4a66ebb804ee3a32bb743214cb6cdfea4",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "paper/computational-statistics-final-evidence",
+      "sha": "6ca243696e14494bac799463715ce8f6337ac396",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 107,
+          "merged": true,
+          "head_sha": "6ca243696e14494bac799463715ce8f6337ac396",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "paper/csda-algorithm-provenance",
+      "sha": "e8d5eb9f35c10cc6a57e268ec295d1910f8b3a41",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 134,
+          "merged": true,
+          "head_sha": "e8d5eb9f35c10cc6a57e268ec295d1910f8b3a41",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "paper/csda-awesomefigures-gaussian-jerk-demo",
+      "sha": "0627fcc0c0058b825d73b022053a5c9b5e6c9df2",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 157,
+          "merged": true,
+          "head_sha": "0627fcc0c0058b825d73b022053a5c9b5e6c9df2",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "paper/csda-cas-dc-awesomefigures-20261029",
+      "sha": "29f5a80512a81c3a29287ccff94b710eba7782f2",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 85,
+          "merged": true,
+          "head_sha": "29f5a80512a81c3a29287ccff94b710eba7782f2",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "paper/csda-computational-costs-20261029",
+      "sha": "3aee1297585775a14bd1ce5589df42f4c1060102",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 87,
+          "merged": true,
+          "head_sha": "3aee1297585775a14bd1ce5589df42f4c1060102",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "paper/csda-contributions-precision-likelihood-20261123",
+      "sha": "e1dcbb6627244d38142646379766e79d9c7a8638",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 158,
+          "merged": true,
+          "head_sha": "e1dcbb6627244d38142646379766e79d9c7a8638",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "paper/csda-four-workload-20261102",
+      "sha": "f4c439f0699bcc2bb4d8577257d69625675032f9",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 96,
+          "merged": true,
+          "head_sha": "f4c439f0699bcc2bb4d8577257d69625675032f9",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "paper/csda-landscape-tables-svd-20261118",
+      "sha": "d2a99a062e53fea4d2143cb440bb99528c48847e",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 138,
+          "merged": true,
+          "head_sha": "d2a99a062e53fea4d2143cb440bb99528c48847e",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "paper/csda-reml-theorem-explanations-20261119",
+      "sha": "461b0404f08263f6aed5da3d0e6b6da5c8e57975",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 147,
+          "merged": true,
+          "head_sha": "461b0404f08263f6aed5da3d0e6b6da5c8e57975",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "paper/csda-results-literature-20261029",
+      "sha": "eb7947a7fe4f3622f75031ef2aa6cf664e7a476a",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 86,
+          "merged": true,
+          "head_sha": "eb7947a7fe4f3622f75031ef2aa6cf664e7a476a",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "paper/csda-s-primary-d3-mle-20261029",
+      "sha": "5a4d805468a44ac7319990f82854cc030c2efbb9",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 88,
+          "merged": true,
+          "head_sha": "5a4d805468a44ac7319990f82854cc030c2efbb9",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "paper/csda-spectral-smoothness-20261029",
+      "sha": "0ca1e7eb605c52298c790a34c500f78cc06d17b2",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 84,
+          "merged": true,
+          "head_sha": "0ca1e7eb605c52298c790a34c500f78cc06d17b2",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "paper/csda-unified-theory",
+      "sha": "c69ae8c37a3963b25a59cbcb26c1958bf3c8c25d",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 129,
+          "merged": true,
+          "head_sha": "c69ae8c37a3963b25a59cbcb26c1958bf3c8c25d",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "paper/csda-weinert-d3-svd-comparison",
+      "sha": "e4e09f22b5443c0181320b4000db7612cf536a1c",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 143,
+          "merged": true,
+          "head_sha": "e4e09f22b5443c0181320b4000db7612cf536a1c",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "paper/current-data-multiorder-extrapolation-20261026",
+      "sha": "9045b79253351bdad5aee5e9146eeb36bd0f9665",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 58,
+          "merged": true,
+          "head_sha": "9045b79253351bdad5aee5e9146eeb36bd0f9665",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "paper/direct-spectral-weights-theory-20261101",
+      "sha": "eb088af51cd3bac883a11442928dd952b79683ca",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 93,
+          "merged": true,
+          "head_sha": "eb088af51cd3bac883a11442928dd952b79683ca",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "paper/editorial-literature-audit-20261104",
+      "sha": "2c8f049b5bab74b94e444268f71a8363500c36cf",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 112,
+          "merged": true,
+          "head_sha": "2c8f049b5bab74b94e444268f71a8363500c36cf",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "paper/emphasize-normalized-smoothness-coordinate-20261025",
+      "sha": "9a3b022a335e4be1d0eb4e13ca3cf504e59a3993",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 48,
+          "merged": true,
+          "head_sha": "9a3b022a335e4be1d0eb4e13ca3cf504e59a3993",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "paper/experiment011-awesomefigures-gallery",
+      "sha": "591f2f7d898d3dd0a2abffda760f712f569a96db",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 135,
+          "merged": true,
+          "head_sha": "591f2f7d898d3dd0a2abffda760f712f569a96db",
+          "base": "paper/springer-empirical-tensor-pc08"
+        }
+      ]
+    },
+    {
+      "branch": "paper/forecast-dashboard-mle-mu-20261026",
+      "sha": "8bf476dcd836b35fa76a3b71f343d29bd52df259",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 60,
+          "merged": true,
+          "head_sha": "8bf476dcd836b35fa76a3b71f343d29bd52df259",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "paper/ngsim-annotated-literature-notes",
+      "sha": "dc5874f8c0cca71d7ded0e76206aa101ef7a3b4a",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 118,
+          "merged": true,
+          "head_sha": "dc5874f8c0cca71d7ded0e76206aa101ef7a3b4a",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "paper/ngsim-jerk-real-data-20261029",
+      "sha": "620b4ca1bab23f244fb7a350f09ddfae75889cfc",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 89,
+          "merged": true,
+          "head_sha": "620b4ca1bab23f244fb7a350f09ddfae75889cfc",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "paper/noaa-mauna-loa-2026-09",
+      "sha": "fa1c2265176c7707f4a0859c0fdbf0d360fb77d8",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 51,
+          "merged": true,
+          "head_sha": "fa1c2265176c7707f4a0859c0fdbf0d360fb77d8",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "paper/observed-computational-study",
+      "sha": "8f3e42ef9f8f0f8ebe058bcda3186bdee9494c4b",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 102,
+          "merged": true,
+          "head_sha": "8f3e42ef9f8f0f8ebe058bcda3186bdee9494c4b",
+          "base": "research/experiment010-multibackend-frontier-design"
+        }
+      ]
+    },
+    {
+      "branch": "paper/paper-c-continuity-2026-11-20",
+      "sha": "c737373cbd14ee2ef21346bb0abeb964f19f1554",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 154,
+          "merged": true,
+          "head_sha": "c737373cbd14ee2ef21346bb0abeb964f19f1554",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "paper/paper-c-dependence-literature-review",
+      "sha": "e290f5e78609704bdf1a25bb85a1cca6a0cc2f0f",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 146,
+          "merged": true,
+          "head_sha": "e290f5e78609704bdf1a25bb85a1cca6a0cc2f0f",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "paper/paper-c-jerk-noise-ngsim-literature",
+      "sha": "f4f27ac56175f158ce9929ac74081feaca2b7952",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 148,
+          "merged": true,
+          "head_sha": "f4f27ac56175f158ce9929ac74081feaca2b7952",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "paper/paper-c-methods-citations-integrated",
+      "sha": "91b644579b7404da7df4d44c7b36437b052d53de",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 144,
+          "merged": true,
+          "head_sha": "91b644579b7404da7df4d44c7b36437b052d53de",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "paper/paper-c-methods-literature-audit",
+      "sha": "ea0af1d192fda63584e8eca4b94ce4553febdb96",
+      "kind": "historical or divergent development",
+      "prs": [
+        {
+          "number": 141,
+          "merged": false,
+          "head_sha": "ea0af1d192fda63584e8eca4b94ce4553febdb96",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "paper/paper-c-methods-simulation-real-svd",
+      "sha": "d1f7cfdef83b81f6384516cd9816c3c8ad496769",
+      "kind": "historical or divergent development",
+      "prs": [
+        {
+          "number": 131,
+          "merged": false,
+          "head_sha": "d1f7cfdef83b81f6384516cd9816c3c8ad496769",
+          "base": "paper/paper-c-visual-suite-exp007"
+        }
+      ]
+    },
+    {
+      "branch": "paper/paper-c-normalized-smoothness-precision",
+      "sha": "64c10234b3ba5789cf11c9e5702bdc6706f96a29",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 152,
+          "merged": true,
+          "head_sha": "64c10234b3ba5789cf11c9e5702bdc6706f96a29",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "paper/paper-c-scientific-editorial-review",
+      "sha": "e6627c88fb91d6d7c4a3a19e69c46136e6a08617",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 133,
+          "merged": true,
+          "head_sha": "e6627c88fb91d6d7c4a3a19e69c46136e6a08617",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "paper/paper-c-soa-jerk-citations",
+      "sha": "5b82ef17d7bd7a388d647a3a6b17e857c6e6c77b",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 150,
+          "merged": true,
+          "head_sha": "5b82ef17d7bd7a388d647a3a6b17e857c6e6c77b",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "paper/paper-c-statistical-methods-simulation-real",
+      "sha": "c4a1b17b5a945bfb6913766e3e22f30fdeb8aeb1",
+      "kind": "historical or divergent development",
+      "prs": [
+        {
+          "number": 132,
+          "merged": false,
+          "head_sha": "c4a1b17b5a945bfb6913766e3e22f30fdeb8aeb1",
+          "base": "paper/paper-c-visual-suite-exp007"
+        }
+      ]
+    },
+    {
+      "branch": "paper/paper-c-visual-suite-exp007",
+      "sha": "a156492b4acde5009736523211d7a5cd3ed09cae",
+      "kind": "historical or divergent development",
+      "prs": []
+    },
+    {
+      "branch": "paper/pc08-compiled-artifacts-20261105",
+      "sha": "d8e11c393ffc25e57130f65fa28c381eaf429b53",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 117,
+          "merged": true,
+          "head_sha": "d8e11c393ffc25e57130f65fa28c381eaf429b53",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "paper/sncs-concise-cached-dashboards",
+      "sha": "605c6406f57cd74102fcb4bc23eba76e7d414020",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 71,
+          "merged": true,
+          "head_sha": "605c6406f57cd74102fcb4bc23eba76e7d414020",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "paper/sncs-expanded-methods-results",
+      "sha": "af5ba2e68f32cc86306a3050eb6d9d22f1d4b121",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 74,
+          "merged": true,
+          "head_sha": "af5ba2e68f32cc86306a3050eb6d9d22f1d4b121",
+          "base": "paper/sncs-vm-render"
+        }
+      ]
+    },
+    {
+      "branch": "paper/sncs-vm-render",
+      "sha": "e0fefae82266d14e4d5ff10a00fe28c293db1155",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 75,
+          "merged": true,
+          "head_sha": "e0fefae82266d14e4d5ff10a00fe28c293db1155",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "paper/springer-empirical-tensor-pc08",
+      "sha": "1360bddff53e55ddc24433fdef6a4074e5f24409",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 126,
+          "merged": true,
+          "head_sha": "1360bddff53e55ddc24433fdef6a4074e5f24409",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "paper/svd-versus-gram-eigen-explanation",
+      "sha": "32e7b935ac1ea481a1c34f82be1936811fe2596d",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 137,
+          "merged": true,
+          "head_sha": "32e7b935ac1ea481a1c34f82be1936811fe2596d",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "paper/three-manuscripts-precision-interpretation",
+      "sha": "cc327c04bd3d5697430415752c40f7ffcca9118c",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 156,
+          "merged": true,
+          "head_sha": "cc327c04bd3d5697430415752c40f7ffcca9118c",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "research/experiment004-s-accuracy-computation",
+      "sha": "d616bd335fa728f0e84d9366c2c0702107fb3581",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 83,
+          "merged": true,
+          "head_sha": "d616bd335fa728f0e84d9366c2c0702107fb3581",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "research/experiment006-full-computational-factorial",
+      "sha": "82c31aef80c37c307554457d9c4d1b3d33f877ca",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 95,
+          "merged": true,
+          "head_sha": "82c31aef80c37c307554457d9c4d1b3d33f877ca",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "research/experiment007-data-mu-backend-frontier",
+      "sha": "9f16228fc63baed3d41c1703a734b9106b819c65",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 97,
+          "merged": true,
+          "head_sha": "9f16228fc63baed3d41c1703a734b9106b819c65",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "research/experiment008-full-factorial-timing",
+      "sha": "d0a0c526a7c0c684517ab3a3c19bed70af8e18f6",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 98,
+          "merged": true,
+          "head_sha": "d0a0c526a7c0c684517ab3a3c19bed70af8e18f6",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "research/experiment009-cost-crossover-surface",
+      "sha": "8a17d7bac3c2c801b3d3e69c00128b782839a3c3",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 99,
+          "merged": true,
+          "head_sha": "8a17d7bac3c2c801b3d3e69c00128b782839a3c3",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "research/experiment010-cholmod-v05-compat",
+      "sha": "f16f2bab6cfa37c6423c7f2d4554208efa9f683a",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 106,
+          "merged": true,
+          "head_sha": "f16f2bab6cfa37c6423c7f2d4554208efa9f683a",
+          "base": "research/experiment010-focused-three"
+        }
+      ]
+    },
+    {
+      "branch": "research/experiment011-additional97",
+      "sha": "adb90adae83cad486508cc22c458282403c72390",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 115,
+          "merged": true,
+          "head_sha": "adb90adae83cad486508cc22c458282403c72390",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "research/final-vm-inversion-solver-inference-paper",
+      "sha": "bb8b85b1ee4ec770586e62f0e8dcfe157328f2f7",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 68,
+          "merged": true,
+          "head_sha": "bb8b85b1ee4ec770586e62f0e8dcfe157328f2f7",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "research/full-s-all-solvers-five-criteria-d0-d5",
+      "sha": "5adef9d43d6021a93076991d239a687271acb746",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 64,
+          "merged": true,
+          "head_sha": "5adef9d43d6021a93076991d239a687271acb746",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "research/full-s-one-grid-repeat-coordinate-search",
+      "sha": "2fcd1a31ee3477be6d66464ae7c47e46169d6ed2",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 65,
+          "merged": true,
+          "head_sha": "2fcd1a31ee3477be6d66464ae7c47e46169d6ed2",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "research/mle-coordinate-awesomefigures-figures",
+      "sha": "8249425154d8964c260791503cb142f714136607",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 63,
+          "merged": true,
+          "head_sha": "8249425154d8964c260791503cb142f714136607",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "research/ngsim-nonzero-mu-jerk-novelty",
+      "sha": "2996a4a73a90652cd338c7229e2429074a27206f",
+      "kind": "historical or divergent development",
+      "prs": [
+        {
+          "number": 113,
+          "merged": false,
+          "head_sha": "2996a4a73a90652cd338c7229e2429074a27206f",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "research/paper-c-experiment001-d3-recurrence",
+      "sha": "1f6473e9489a372448c8f92fa7d5401405128ebf",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 121,
+          "merged": true,
+          "head_sha": "1f6473e9489a372448c8f92fa7d5401405128ebf",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "research/paper-c-experiment004-real-ngsim-gcv-mle",
+      "sha": "2c8ea7a51de98f6bad20e2a5ef2bb38b06f8d9c3",
+      "kind": "historical or divergent development",
+      "prs": [
+        {
+          "number": 122,
+          "merged": false,
+          "head_sha": "2c8ea7a51de98f6bad20e2a5ef2bb38b06f8d9c3",
+          "base": "research/paper-c-experiment001-d3-recurrence"
+        }
+      ]
+    },
+    {
+      "branch": "research/paper-c-experiment005-known-jerk-simulations",
+      "sha": "efab06bb6dbc36af76576a9d1e518dfae2b3f3c1",
+      "kind": "historical or divergent development",
+      "prs": [
+        {
+          "number": 123,
+          "merged": false,
+          "head_sha": "efab06bb6dbc36af76576a9d1e518dfae2b3f3c1",
+          "base": "research/paper-c-experiment004-real-ngsim-gcv-mle"
+        }
+      ]
+    },
+    {
+      "branch": "research/paper-c-experiment006-joint-reml",
+      "sha": "5e9c3ec09089292c0c91cf30ec3b50f0134b74a1",
+      "kind": "historical or divergent development",
+      "prs": [
+        {
+          "number": 127,
+          "merged": false,
+          "head_sha": "5e9c3ec09089292c0c91cf30ec3b50f0134b74a1",
+          "base": "research/paper-c-guerrero-reml-identity"
+        }
+      ]
+    },
+    {
+      "branch": "research/paper-c-experiment007-smoothness-precision-calibration",
+      "sha": "46adc304fd5a9be874239dc24f979fa03a6fa420",
+      "kind": "historical or divergent development",
+      "prs": [
+        {
+          "number": 128,
+          "merged": false,
+          "head_sha": "46adc304fd5a9be874239dc24f979fa03a6fa420",
+          "base": "research/paper-c-experiment006-joint-reml"
+        }
+      ]
+    },
+    {
+      "branch": "research/paper-c-guerrero-reml-identity",
+      "sha": "41e41c6c5c59a9e4dcfb64f9e05bc150a1e82a5d",
+      "kind": "historical or divergent development",
+      "prs": [
+        {
+          "number": 125,
+          "merged": false,
+          "head_sha": "41e41c6c5c59a9e4dcfb64f9e05bc150a1e82a5d",
+          "base": "research/paper-c-experiment005-known-jerk-simulations"
+        }
+      ]
+    },
+    {
+      "branch": "research/s-full-range-grid-paper-timings",
+      "sha": "2047bb604b0aca49e5494599e3907b14d3ce942c",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 57,
+          "merged": true,
+          "head_sha": "2047bb604b0aca49e5494599e3907b14d3ce942c",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "research/solver-criterion-smoothness-matrix",
+      "sha": "24e839722c9ba18748afd78fb63c79615988ac58",
+      "kind": "historical or divergent development",
+      "prs": [
+        {
+          "number": 53,
+          "merged": false,
+          "head_sha": "24e839722c9ba18748afd78fb63c79615988ac58",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "research/windows-full-80640-paper-site",
+      "sha": "138593e3ca19ef2a45676bca45654d10a7d8037d",
+      "kind": "merged PR tip",
+      "prs": [
+        {
+          "number": 66,
+          "merged": true,
+          "head_sha": "138593e3ca19ef2a45676bca45654d10a7d8037d",
+          "base": "main"
+        }
+      ]
+    },
+    {
+      "branch": "results/csda-fonts-pc08-45397287770-a1",
+      "sha": "ed39bd9ddd44ad22d0d15a3aa193fa4cf797c6e9",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/csda-svd-pc08-45564519569-a1",
+      "sha": "cccc3fae71057ad87b74d7580026b88b5d83adac",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment006-highd-41439239921",
+      "sha": "8a537eb82660bcf136b162700c92165bbb23c754",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment006-selfhosted-41437886131",
+      "sha": "1f5c3abc027ed3f7abde311940ece02384c8f84e",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment006-selfhosted-41439589986",
+      "sha": "1af91609e4b51cd0f8fa86785ecc867c6e54e9a2",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment007-selfhosted-41509646085",
+      "sha": "560526df38a7079037a64f7693ee3ac027861a91",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment007-selfhosted-41510164055",
+      "sha": "25442e38642fa5732a419bff85a1db41544e7361",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment007-selfhosted-41510249404",
+      "sha": "24a643bdb95d4f68910aeb54a05fc4b23bdf5120",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment007-selfhosted-41510780955",
+      "sha": "9be45497a0dc3293bbada95aaa2a6a01042f156b",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment007-selfhosted-41510943429",
+      "sha": "9ff1e3d21fa7c89855ce5ee039a26d12e588d62f",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment007-selfhosted-41511603210",
+      "sha": "43208d98d225a6ce1cf70a9c528e4c5a697fadd5",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment008-41529113497-broad",
+      "sha": "5f156ac0e59cae582c875fb1cc5045ecd41f46ec",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment008-41529113497-pilot",
+      "sha": "4b623a8da7435b5798760a39cf53c2787729f453",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment008-hosted-41528426191",
+      "sha": "7e7a641116986511b8b7242bc19dab7a2aa2cfb7",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment008-hosted-41529170696",
+      "sha": "817dcca60b8f5b8434d726caff4692e70c2be995",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment008-hosted-broad-41529218986",
+      "sha": "536097648c93636001ecddd3ca38c70064ac09a4",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment008-naive-41530425009",
+      "sha": "fe4bbc5c516ceca401a6c4351ca6b05262b952fd",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment009-crossover-41537222327",
+      "sha": "65039f89edd3ef08a6e00720198a7ae7c9ba0fef",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment009-crossover-41537667782",
+      "sha": "90fc0b7db94a5eac007f6f6e18ab166425860a88",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment009-crossover-41537747991",
+      "sha": "7bc5939d6a100071d672f22be450fb648a3ab420",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment010-41586066141-a1-pilot",
+      "sha": "d23466d34ebf4bdf5e7f3ec285dc0a8d179a941d",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment010-41586066141-a1-smoke",
+      "sha": "bb6bd00d85048de646f3f9baa26f115ab92349b6",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment010-41587467639-a1-pilot",
+      "sha": "cba736d4de31f80c0289df0386d5cb59939c67df",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment010-41587467639-a1-smoke",
+      "sha": "54d3f17eef1722a11c20b4f9e0eaeafb1571ad10",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment010-41587723422-a1-pilot-offset60",
+      "sha": "43b3d0b9e3d0d12231cc6d9341b8a55068afdb88",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment010-41587723422-a1-pilot-offset120",
+      "sha": "1b7dae3a9d94ade015195b8fe424dbd15d3dc701",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment010-41587723422-a1-pilot-offset180",
+      "sha": "264219a22cd13c6869a7d794a985ca42b4b643a8",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment010-41587723422-a1-pilot-offset240",
+      "sha": "fcf7850a20efd46fe49cc8c44e533178d9cd2236",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment010-41642508020-a1-frontier-offset0",
+      "sha": "2aff701ac674b568307bc15fad1d29d2f8a185ce",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment010-41642508020-a1-frontier-offset60",
+      "sha": "434310c3c269979968d326fef51e63612eadc523",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment010-41647428485-a1-comprehensive-plan",
+      "sha": "76c21109e26fcf45b3657538eef0af15681b770f",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment010-41647428485-a1-comprehensive-shard0-offset0",
+      "sha": "180c3724145422a29896406f04d2c3200f2af714",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment010-41647428485-a1-comprehensive-shard1-offset0",
+      "sha": "7b05684f8f0f24f6233e21d22d7b67642b5da9df",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment010-41647428485-a1-comprehensive-shard2-offset0",
+      "sha": "d7957aae9f827f4dc0fc94baf0e9f495621715e9",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment010-41647428485-a1-comprehensive-shard3-offset0",
+      "sha": "86e870ecd0d5c90e7f03a3b185a76b76745e7079",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment010-uncapped-PCAG103A-08-20261103T155642367Z-shard0-offset0",
+      "sha": "6944536d9a385a80ca96596b00de90524281e66b",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment010-uncapped-PCAG103A-08-20261103T155726693Z-shard0-offset10",
+      "sha": "8a569450d8af1aff45ec1eacb00a8017ace33ba0",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment010-uncapped-PCAG103A-08-20261103T165925192Z-shard0-offset20",
+      "sha": "d25ea0c0d79c1ab6d4d82aeb193f7dec6ccfd87f",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment010-uncapped-PCAG103A-08-20261103T193236486Z-shard0-offset26",
+      "sha": "b45358f986a7a9693f9f031edc895aa3a1a9dc5c",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment010-uncapped-PCAG103A-08-20261103T222938857Z-shard0-offset20",
+      "sha": "8d8ac0aff0e585343b37865bdbb9b47bbc7d730d",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment011-PC08_add97svd_20261105_025108",
+      "sha": "9c7dded83c051d6b5b7ffe039b22ef34b55017f7",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment011-PC08_concurrent24_20261105_010330",
+      "sha": "4941bfda15a832957c286ee1a52e0f3a154c18a7",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment011-PCAG103A08_parallel_20261105_004823",
+      "sha": "f58506a61cb1c5103237a5af2634dd6173ab8740",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment011-PCAG103A08_parallel_20261105_005058",
+      "sha": "df9036009f2b9a0fdd0ce6ee5cf089e663c1dbd8",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment011-kkt001-42768723043",
+      "sha": "d525d169c56bf458e8feb100b5f387403d8d0a83",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment011-pc08-preflight-42633415411",
+      "sha": "1c8adbc4f7eab310b1af480d39ab4e2738ff71ee",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment011-publication001-42653847858",
+      "sha": "68b39522028607df9b280cb7e11bfef318881fd7",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment011-publication001-42654092416",
+      "sha": "f30d04525f94434c5125db9a4100611ca2e0a071",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment011-robustness001-pc08-42642306152",
+      "sha": "4aec5544009710d4bbdb56518e45a2e57bc00be8",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment011-robustness001-pc08-42642807292",
+      "sha": "6bc4996fbe8e9e28cb8e470bbd55c26c77d5eb22",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment011-robustness001-pc08-42654215335",
+      "sha": "3d501f59c39247494dbc586631823944af50c968",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment011-springer-derived-42634293076",
+      "sha": "1aaeaa31c7bd867f718b814c05d943bf86a726d1",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment011-springer-derived-42636962129",
+      "sha": "9d394d69ba91209aaee5871da1fe9c19378d7354",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment011-visualization001-42719614790",
+      "sha": "a3c8696e1fb88ef1ec6521f6dd8265b16a1d28d8",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment013-experiment013_small_20261120_152600_10432",
+      "sha": "c8f4b067e10b4108a6e621d72880134014d64a0f",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment013-experiment013_small_20261120_152655_6460",
+      "sha": "fcfd013c530453ea05e018520ccf5c2e0b9001b6",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment013-experiment013_small_20261122_021813_23652",
+      "sha": "cee046cfe93ff4f1e11a4e32f81880fe4341d6aa",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment013-experiment013_small_20261122_021840_3008",
+      "sha": "d4f76e7b2da08adeb3c0d447b0d89e5f3935ce69",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/experiment013-experiment013_small_20261122_023726_30444",
+      "sha": "9b3f28cc1d8ddcb56e1ac9e10e6fc49f4f5aa179",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/final-vm-20261027",
+      "sha": "396ceed4031c05c5dbb187dd0a2221a019ba2faf",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/local-research-20261027-022002",
+      "sha": "e38993a4fba987d66f15771c8773ac031127eb16",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-awesomefigures-pc08-43629936473-a1",
+      "sha": "6fee35ae0ff02761b25093962389b5a58be97177",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-awesomefigures-pc08-43630573121-a1",
+      "sha": "eca1208de481a0dba84f7b792422ebeb5b02fea0",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-awesomefigures-pc08-43631207424-a1",
+      "sha": "13585633e895e5f727d51471269d9cb517e0f8a2",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-exp002-pc08-42521326853-a1",
+      "sha": "c6c4fc11555c14d87f4c5780101dfa75cb44f7d7",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-exp002-pc08-42522187489-a1",
+      "sha": "d246764f3ccd046af974b8229f73e507e43aa8ca",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-exp003-pc08-42521725044-a1",
+      "sha": "edc7779a7c9bcfb155f3fcbe75f8ff9110722145",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-exp004-pc08-42538556206-a1",
+      "sha": "4d87407780a412a111cf5448c7a80648b3aa7d22",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-exp005-cloud-42547883064-a1",
+      "sha": "186f870038fb1c072f78a83be0a745a91a08138b",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-exp005-pc08-42547250403-a1",
+      "sha": "0b1a1ea77ddf60951cfa8b71aeb89fce432831eb",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-exp006-cloud-42637695535-a1",
+      "sha": "9c9dd89fdb0e402a0f86bf991413eab592388ede",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-exp006-cloud-42638094899-a1",
+      "sha": "1531bde924898058379b3f503f2cf29298722eeb",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-exp006-cloud-42638861119-a1",
+      "sha": "a092c599913a367738219168c9f040d53b8b0b37",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-exp006-cloud-42638930244-a1",
+      "sha": "ab0d4ebfc2c7377469f8b9c9cf77a406f23549c0",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-exp006-cloud-42639184329-a1",
+      "sha": "751dd3881fcb9b622896d842d23e07cd04dca4be",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-exp006-cloud-42639588094-a1",
+      "sha": "4cc78a8474563681bd81f9bb9a947edfd01602bc",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-exp006-pc08-42637959229-a1",
+      "sha": "2139ea4639e0acbe10333a30a87dea5cf24934a1",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-exp006-pc08-42638094948-a1",
+      "sha": "708229e11cf4ef114a764526d50bdfcec5173219",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-exp006-pc08-42638861112-a1",
+      "sha": "bffd8b93cf71ae51439616ab034b69b8d7e631ad",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-exp006-pc08-42638930310-a1",
+      "sha": "070f46df6b6ebe478421e56d9bc153bc270b18da",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-exp006-pc08-42639184183-a1",
+      "sha": "a8a6cfaa29921197f804476ae430489163fe7575",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-exp006-pc08-42639588117-a1",
+      "sha": "162f9565fce410068f64097e1c5577d2f474f0f4",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-exp007-cloud-42660028292-a1",
+      "sha": "90cd71b49d060ddcd4c7c31bb2fcfe402a675291",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-exp007-pc08-42660204414-a1",
+      "sha": "2377504e38a4a8f64ab958fe64bb4de77a00b113",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-exp008-pc08-42717662044-a1",
+      "sha": "8e8b9e14a06ef2010b1a1c0186911e16e58ae0dc",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-exp008-pc08-42720329189-a1",
+      "sha": "89cad1282652f8365d55833f309e005a087722d0",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-integrated-precision-45088143254-a1",
+      "sha": "1f84beb7dbaaff1e0f058c08a1b4766a6f5173e6",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-methods-pdf-pc08-42718953508-a1",
+      "sha": "770d026b3c2a8e5d27eb9f57ab095832ee2b6e24",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-methods-pdf-pc08-42719199986-a1",
+      "sha": "39f7a58666ba0434432b2ff0a9fb99c67d04f60f",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-methods-pdf-pc08-42719211500-a1",
+      "sha": "5bf7e80e47f617881401a2b52fff5132b5f0c762",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-methods-pdf-pc08-42719535746-a1",
+      "sha": "e8a0d084cfb5a0f0fe166d988e4e9f369e55f44f",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-methods-pdf-pc08-42744878749-a1",
+      "sha": "ee4f28ad82f68a116954ed071a9077c475cabef9",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-methods-pdf-pc08-42745055261-a1",
+      "sha": "3559c154f0b2f0d999359bd0c07728586b0ec036",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-methods-pdf-pc08-42745568622-a1",
+      "sha": "2024743b2b167da2773ad46e17a5c88cf784804f",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-methods-pdf-pc08-42745672328-a1",
+      "sha": "701a090ac6a998f4c423cd1955239e79af631ec3",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-methods-pdf-pc08-42745810173-a1",
+      "sha": "fbea65ad1a684206ef0cd3576c6c9266d537a84a",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-methods-pdf-pc08-42746042540-a1",
+      "sha": "dc91dbdc957198995aebacc062c4a0ae3675aa05",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-methods-pdf-pc08-42766656805-a1",
+      "sha": "23ec270a8312b7b5bda5340c3bd4b929beb6c66b",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-methods-pdf-pc08-42766670134-a1",
+      "sha": "9f45582db1c8d645a36f65e095798d394b4a6872",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-methods-pdf-pc08-42767162927-a1",
+      "sha": "579c5af4cc94727e935615abe9ad1f79dc134662",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-methods-pdf-pc08-42767276348-a1",
+      "sha": "aad4b97ee728d3208fd8ea5e17022a5fb3aa95d0",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-methods-pdf-pc08-42767882100-a1",
+      "sha": "19f6259ec5f0a096090c6d69e21631ad3ebcc33f",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-methods-pdf-pc08-42768833952-a1",
+      "sha": "93b12a65c2f18457a6428b62ff88c4ff04b9ee9c",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-methods-pdf-pc08-42769072781-a1",
+      "sha": "3c42293efacfc1843841d70ab548d5e412d0f23c",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-methods-pdf-pc08-43630792234-a1",
+      "sha": "a05f06bc26603491a3389408fcc18478aa55f636",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-pdf-pc08-42522124213-a1",
+      "sha": "573bd56fa1324f48a2c0da5a97798b8043c08fe1",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-pdf-pc08-42522518440-a1",
+      "sha": "1fe2369f678b99cf617426ebe4252f71f1d7afaa",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-pdf-pc08-44456072648-a1",
+      "sha": "36a5c6ddf6eba4a3086e40b8d98342ff01d62545",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-pdf-pc08-44485951302-a1",
+      "sha": "c59f1fc17ab6e20937343e0363f1dbce766eadd4",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-pdf-pc08-44490200179-a1",
+      "sha": "35547853b1d324d5bb908ba651a1209eb8d683c2",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-statistical-pc08-42718598848-a1",
+      "sha": "ddd18d9783707fc6113cad9c51b93c8d72c2e4b3",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-statistical-pc08-42719048675-a1",
+      "sha": "8e3501156921af23a360fb47578084c240c8f01e",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-visual-pc08-42696382300-a1",
+      "sha": "0780b6aeb28d7b9fb6bc5b884f09d71019c1fc47",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-visual-pc08-42696602011-a1",
+      "sha": "caaabbf743789532ea4e73a44e3b3c555fd97f12",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-visual-pc08-42696869164-a1",
+      "sha": "e6438f4feea22899bfc5781907565f5b908d04d2",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-visual-pc08-42697189744-a1",
+      "sha": "e7646e2716500cd4d86c7ab153b7db144564e62c",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-visual-pc08-42697442858-a1",
+      "sha": "b2fb58e9bb6828aa42968ef93ebbd899571f44b3",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-visual-pc08-42697677608-a1",
+      "sha": "617deb53443ef0e19066b1d8402b5e3e0f9a60a8",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-visual-pc08-42698564440-a1",
+      "sha": "4726330760a35bece2cd9e7c58a23205a2c13f9b",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/paper-c-visual-pc08-42698798884-a1",
+      "sha": "d0af66ec24314580a70df4d2942e7f02e49f24c2",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/precision-csda-20261122-45002709460-a1",
+      "sha": "47aa3ba1e7a2e26eca9b4fa0dfe2cc7f41853943",
+      "kind": "historical archive",
+      "prs": []
+    },
+    {
+      "branch": "results/precision-springer-ngsim-pc08-45002709460-a1",
+      "sha": "75bd4c7b4b7975f3c57b379c09296816a21580c1",
+      "kind": "historical archive",
+      "prs": []
+    }
+  ]
+}

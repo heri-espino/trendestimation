@@ -1,45 +1,38 @@
 name: One-time old branch cleanup
-
-# The push path filter runs this once when this maintenance workflow is
-# merged into main. Future changes can opt in using workflow_dispatch.
 on:
   push:
     branches: [main]
-    paths:
-      - .github/workflows/prune-old-branches.yml
+    paths: [notes/branch-consolidation-inventory.json]
   workflow_dispatch:
-
 permissions:
   contents: write
-
+  pull-requests: read
+  actions: read
+concurrency:
+  group: branch-consolidation
+  cancel-in-progress: false
 jobs:
   cleanup:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
-      - name: Check out current main
-        uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Audit branch eligibility (non-destructive)
+      - name: Check inventory and lease implementation
+        run: python -m unittest discover -s scripts -p test_consolidate_branch_refs.py
+      - name: Preview exact inventory
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          python scripts/cleanup_old_branches.py \
-            --output build/branch-cleanup-preview.json
-      - name: Remove obsolete branches; preserve unmerged history in tags
+        run: python scripts/consolidate_branch_refs.py --output build/branch-cleanup-preview.json
+      - name: Preserve exact original tags and retire unchanged branch refs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          python scripts/cleanup_old_branches.py \
-            --apply \
-            --output build/branch-cleanup-report.json
-      - name: Upload machine-readable audit trail
+        run: python scripts/consolidate_branch_refs.py --apply --output build/branch-cleanup-report.json
+      - uses: actions/upload-artifact@v4
         if: always()
-        uses: actions/upload-artifact@v4
         with:
           name: old-branch-cleanup-${{ github.run_id }}
           path: build/branch-cleanup-*.json
