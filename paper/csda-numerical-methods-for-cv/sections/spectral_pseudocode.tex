@@ -8,13 +8,13 @@ Let $\mathcal S$ be the declared candidate set.
 \noindent\textbf{Algorithm 1. Smoothness-indexed selection}
 \label{alg:retained-svd}
 \begin{enumerate}[leftmargin=*,itemsep=2pt,topsep=3pt]
-\item Factor $D_d=U\Sigma V^\top$ once;
+\item Form $L=D_dW^{-1/2}$; factor $L=U\Sigma V^\top$ once;
 set $\rho=\sigma\odot\sigma$ and $B=V\odot V$
 if CV is requested.
-\item Project $z=V^\top y-\mu(U^\top\mathbf1_r)\oslash\sigma$.
+\item Project $z=V^\top Py-\mu(U^\top\mathbf1_r)\oslash\sigma$.
 \item For each $s\in\mathcal S$:
 \begin{enumerate}[leftmargin=*,label=\alph*.,itemsep=1pt,topsep=2pt]
-\item Solve $\lambda=\Lambda_{n,d}(s)$ using
+\item Solve $\lambda=\Lambda_{n,d,W}(s)$ using
 \eqref{eq:bracket}; obtain $w$ and check the mapping.
 Use the analytic endpoint values at $s=0,1$.
 \item Compute $\RSS=\|w\odot z\|^2$ and $\nu=n-rS_d(\lambda)$.
@@ -27,7 +27,7 @@ retain the best admissible candidate of each criterion.
 Flag mapping and diagnostic failures.
 \end{enumerate}
 \item Return each selected $(s^\star,\lambda^\star)$
-and reconstruct $\widehat\tau=y-V(w^\star\odot z)$
+and reconstruct $\widehat\tau=y-P^{-1}V(w^\star\odot z)$
 using the actual, unrescaled weights.
 \end{enumerate}
 \hrule\smallskip

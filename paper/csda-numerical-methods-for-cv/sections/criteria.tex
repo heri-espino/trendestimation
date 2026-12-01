@@ -4,7 +4,7 @@ specifies a fit; selecting that coordinate requires an
 explicit statistical objective.  We first define the
 classical retrospective prediction and residual-based
 information scores, and derive the required spectral diagnostics.
-The cost of \emph{selecting} a smoothing level is not the cost of one fit. For fixed numeric $\mu$ and finite $\lambda>0$, write $e_\lambda=y-\widehat\tau_{\lambda,\mu}$, $\RSS_\lambda=e_\lambda^\top e_\lambda$, $h_i=(H_\lambda)_{ii}$, and $\nu=\tr H_\lambda$. The exact classical leave-one-out and generalized cross-validation scores are
+The cost of \emph{selecting} a smoothing level is not the cost of one fit. For fixed numeric $\mu$ and finite $\lambda>0$, write $e_\lambda=P(y-\widehat\tau_{\lambda,\mu})$, $\RSS_\lambda=e_\lambda^\top e_\lambda$, $h_i=(H_\lambda)_{ii}$, and $\nu=\tr H_\lambda$. The weighted leave-one-out and generalized cross-validation scores are
 \begin{equation}\label{eq:cvgcv}
 \begin{aligned}
 \CV(\lambda)&=\frac1n\sum_{i=1}^n
@@ -21,20 +21,21 @@ criterion but do not themselves prove the
 fixed-nonzero-$\mu$ formulas for our
 finite-difference operator.
 
-Here $e_{\lambda,i}$ is the residual at observation $i$;
+Here $e_{\lambda,i}$ is the residual at observation $i$ multiplied by $\sqrt{\omega_i}$;
 $h_i$ is its \emph{leverage}, measuring the sensitivity of
 the fitted value to a small change in its own observation:
 $\partial\widehat\tau_i/\partial y_i=(H_\lambda)_{ii}$,
 when $\mu$ is fixed. Because the fitted trend is affine in $y$,
-the ordinary leave-one-out residual for a fixed penalty
-is $e_{\lambda,i}/(1-h_i)$: high-leverage observations
+the weighted leave-one-out residual for a fixed penalty
+is $e_{\lambda,i}/(1-h_i)$ (the raw error divides this by $\sqrt{\omega_i}$): high-leverage observations
 receive a larger correction than low-leverage ones.
 GCV replaces the individual leverage factors by their
 mean $\nu/n=\tr(H_\lambda)/n$, making its denominator
 a global complexity adjustment. It is less expensive
 to evaluate from a retained spectrum than ordinary CV,
 but it is \emph{not} the same statistic.
-Both formulas are retrospective smooth-trend criteria,
+The loss used here is weighted squared prediction error, not unweighted RMSE.
+For raw-unit CV, divide each weighted deletion residual by $\sqrt{\omega_i}$ before squaring; raw RSS generally is not a scalar spectral sum. Both formulas are retrospective smooth-trend criteria,
 not chronological forecasting-validation scores.
 
 The fixed-$\mu$ leverage diagonal is available spectrally as
@@ -42,7 +43,7 @@ The fixed-$\mu$ leverage diagonal is available spectrally as
 h_i=1-\sum_{j=1}^r V_{ij}^2 w_j(\lambda).
 \end{equation}
 This identity follows from
-$H_\lambda=I-V\diag(w_j)V^\top$
+$K_\lambda=I-V\diag(w_j)V^\top$ and $\diag H_\lambda=\diag K_\lambda$
 in \eqref{eq:svd-generated-smoother}:
 the diagonal of $V\diag(w_j)V^\top$ is
 $\sum_jV_{ij}^2w_j$.
@@ -56,7 +57,7 @@ and $1-h_i\to0$ simultaneously; the
 literal ratio $0/0$ at interpolation
 cannot be evaluated without a limit.
 
-For comparability with the conventions in \citet{cortes2017}, we also consider the residual-based expressions
+For weighted fidelity, $\RSS=\sum_i\omega_i(y_i-\widehat\tau_i)^2$. For comparability with the conventions in \citet{cortes2017}, we also consider the residual-based expressions
 \begin{equation}\label{eq:ic}
 \begin{aligned}
 \mathrm{AICc}_{\RSS}(\lambda)
@@ -72,10 +73,10 @@ The AICc value is defined only when its denominator is admissible, and the names
 For fixed $\mu$ suppose $Q_d(y-p_\mu)\ne0$. Then the expression $\mathrm{BIC}_{\RSS}(\lambda)$ in \eqref{eq:ic} tends to $-\infty$ as $\lambda\downarrow0$, and hence as $s=S_d(\lambda)\downarrow0$.
 \end{proposition}
 \begin{proof}
-Since $H_\lambda=I-\lambda Q_d+O(\lambda^2)$,
-$e_\lambda=(I-H_\lambda)(y-p_\mu)=
-\lambda Q_d(y-p_\mu)+O(\lambda^2)$.
-Thus $\RSS_\lambda=\lambda^2\|Q_d(y-p_\mu)\|^2+O(\lambda^3)$, while $\nu\to n$. The logarithmic residual term equals $2\log\lambda+O(1)$ and dominates the finite degrees-of-freedom penalty. The smoothness limit follows from Theorem~\ref{thm:bijection}.
+Since $K_\lambda=I-\lambda L^\top L+O(\lambda^2)$,
+$e_\lambda=(I-K_\lambda)P(y-p_\mu)=
+\lambda P^{-1}Q_d(y-p_\mu)+O(\lambda^2)$.
+Thus $\RSS_\lambda=\lambda^2\|P^{-1}Q_d(y-p_\mu)\|^2+O(\lambda^3)$, while $\nu\to n$. The logarithmic residual term equals $2\log\lambda+O(1)$ and dominates the finite degrees-of-freedom penalty. The smoothness limit follows from Theorem~\ref{thm:bijection}.
 \end{proof}
 A strictly positive imposed grid minimum may be a disclosed sensitivity restriction, but is not a repaired global optimum for this expression. Likewise, CV/GCV near exact interpolation require careful limiting conventions rather than evaluating an indeterminate ratio at $s=0$.
 
@@ -90,27 +91,26 @@ at index $i$, keeping the original difference grid, $\mu$ and
 $\lambda$ fixed. The resulting minimizer $\widehat\tau^{(-i)}$
 is unique, and its held-out residual satisfies
 \begin{equation}\label{eq:deleted}
-y_i-\widehat\tau^{(-i)}_i
+\sqrt{\omega_i}(y_i-\widehat\tau^{(-i)}_i)
 =\frac{e_{\lambda,i}}{1-h_i}.
 \end{equation}
 \end{proposition}
 \begin{proof}
-Let $b_i$ denote the $i$th coordinate vector. The deleted
-normal matrix is $A_\lambda-b_i b_i^\top$. Its quadratic
-form is the sum of the squared components other than $i$
-and $\lambda\|D_dv\|^2$. If it vanishes then $v$ is supported
-on $i$ and belongs to $\ker D_d$. A polynomial of degree
-at most $d-1$ vanishing at $n-1\ge d$ distinct sample
-locations is zero, so this matrix is positive definite.
-The rank-one inverse update is therefore well defined and
-$1-b_i^\top H_\lambda b_i>0$.
+Let $b_i$ be coordinate vector $i$. Removing the fidelity
+term deletes $\omega_i b_i b_i^\top$ from $A_\lambda$.
+The remaining quadratic form is positive definite:
+a vector in its kernel would be supported only on $i$
+and lie in $\ker D_d$, and a polynomial of degree below $d$
+vanishing at $n-1\ge d$ locations is zero.
+Thus $1-\omega_i(A_\lambda^{-1})_{ii}=1-h_i>0$.
 Subtracting the full-data normal equation from the deleted
 equation and applying the rank-one inverse identity gives
 \begin{equation}
 \widehat\tau^{(-i)}-\widehat\tau
-=-\frac{H_\lambda b_i e_{\lambda,i}}{1-h_i}.
+=-\frac{\sqrt{\omega_i} A_\lambda^{-1}b_i e_{\lambda,i}}{1-h_i}.
 \end{equation}
-Taking the $i$th entry proves \eqref{eq:deleted}.
+Taking entry $i$ and multiplying by $\sqrt{\omega_i}$
+proves \eqref{eq:deleted}.
 \end{proof}
 Thus classical CV requires one fit and the diagonal of the
 smoother, not $n$ separate fits. Deleting a fidelity observation
@@ -120,7 +120,7 @@ When $\mu$ is chosen from the observations, the displayed
 identity holds only conditional on its fixed value.
 
 \subsection{Complete criterion evaluation in spectral coordinates}
-Let $z=V^\top y-\mu\Sigma^{-1}U^\top\mathbf1_r$,
+Let $z=V^\top Py-\mu\Sigma^{-1}U^\top\mathbf1_r$,
 $w=(w_1,\ldots,w_r)^\top$, and let
 $B=(V_{ij}^2)_{i,j}$ be the entrywise square of $V$,
 not a matrix product. From \eqref{eq:shiftfree},
@@ -170,14 +170,14 @@ also avoids subtracting a leverage numerically close to one.
 \label{sec:sure}
 For a complementary criterion suppose $y=\tau+\varepsilon$
 with deterministic $\tau$, $\mathbb E\varepsilon=0$ and
-$\operatorname{Cov}(\varepsilon)=\sigma^2 I$.
+$\operatorname{Cov}(\varepsilon)=\sigma^2 W^{-1}$.
 For fixed $\lambda,\mu$, the estimator is affine with
-linear part $H_\lambda$. The covariance identity
-$\mathbb E(\varepsilon^\top\widehat\tau)=
+linear part $K_\lambda$ in whitened coordinates. The covariance identity
+$\mathbb E(\varepsilon^\top W\widehat\tau)=
 \sigma^2\tr H_\lambda$ yields, by expanding
-$\|y-\widehat\tau\|^2$,
+$\|P(y-\widehat\tau)\|^2$,
 \begin{equation}
-\frac{\mathbb E\|\widehat\tau-\tau\|^2}{n}
+\frac{\mathbb E\|P(\widehat\tau-\tau)\|^2}{n}
 =\frac{\mathbb E\RSS_\lambda}{n}
 +\frac{2\sigma^2\nu}{n}-\sigma^2.
 \end{equation}
@@ -204,7 +204,7 @@ as an equally informed data-only selector.
 \subsection{Boundary conventions and local optimization}
 Both CV and GCV are homogeneous of degree zero in $w$.
 For $\lambda\downarrow0$, $w_j/\lambda\to\rho_j$.
-Since every column of $D_d$ is nonzero, $(B\rho)_i>0$.
+Since every column of $L$ is nonzero for diagonal positive $W$, $(B\rho)_i>0$.
 Consequently their right limits are obtained from
 \eqref{eq:cv-spectrum} by replacing $w$ with $\rho$.
 This does not define a unique unpenalized deletion fit.
