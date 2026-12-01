@@ -35,6 +35,7 @@ jobs:
           try {
             $conda = 'C:\Users\175199\AppData\Local\miniconda3\Scripts\conda.exe'
             if (-not (Test-Path $conda)) { throw 'Conda executable not found' }
+            $env:PYTHONDONTWRITEBYTECODE = '1'
             $env:OPENBLAS_NUM_THREADS = '1'
             $env:OMP_NUM_THREADS = '1'
             & $conda run --no-capture-output -n trendestimation python -u -c "import numpy, scipy, matplotlib; print(numpy.__version__, scipy.__version__, matplotlib.__version__)"
@@ -94,6 +95,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: csda-nonconvex-cv
+          # Retry after resolving typeset path overflow.
           path: |
             paper/csda-numerical-methods-for-cv/main.pdf
             paper/csda-numerical-methods-for-cv/main.log
