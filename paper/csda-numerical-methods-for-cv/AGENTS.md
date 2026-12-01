@@ -3,3 +3,5 @@
 Read README and root/paper AGENTS. The 20-page unified source is the historical baseline, not a companion publication. Preserve all other papers and empirical archives. Do not rerun experiments. Keep all proofs, landscape tables, author metadata and references. No Gaussian likelihood or empirical implementation/timing results in this article. Compile and verify only; authors must review novelty and declarations.
 
 CV addendum: preserve the exact rational counterexample, the certificate and code listing, all original deterministic sections/tables, the rendered CV profile, and its CSV/JSON provenance. Run only the deterministic illustrative renderer and manuscript build; no benchmarking. Do not equate nonconvexity with multimodality or a local optimizer with a global certificate.
+
+Preserve both CV examples. The noisy-sine renderer is a fixed pedagogical illustration; retain its CSV/JSON and distinguish numerical stationary-root detection from exact global certification. Only rebuild the numerical paper.
