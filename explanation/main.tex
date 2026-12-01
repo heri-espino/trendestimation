@@ -1,0 +1,190 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor,tikz,hyperref}
+\definecolor{ink}{HTML}{173B5B}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\key}[1]{\par\medskip\noindent\textcolor{ink}{\textbf{Key idea.}} #1\par\medskip}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+\begin{center}
+{\color{ink}\Large\bfseries Understanding spectral penalized least squares}\\[6pt]
+{\large A step-by-step reading companion}\\[4pt]
+\small TrendEstimation research notes \enspace--\enspace 1 December 2026
+\end{center}
+\textbf{Scope.} Companion to Espino-Montelongo and Cort\'es-Toto, \emph{Spectral and structured algorithms for smoothness-indexed penalized least-squares trend estimation}, uploaded 20-page version, pp. 2--4. Equation numbers in parentheses refer to that manuscript, not to this note. No new estimator or benchmark is claimed.
+\tableofcontents
+\newpage
+\section{What are we trying to estimate?}
+Let $y\in\R^n$ be observed data, $\tau\in\R^n$ the unknown trend, $d$ the difference order, $r=n-d$, $\mu$ a fixed numeric reference and $\lambda\geq0$ the penalty strength. Assume equally spaced observations and $1\leq d<n$. Write $D=D_d\in\R^{r\times n}$, $Q=D^\top D$, and $H=(I_n+\lambda Q)^{-1}$.
+
+For $n=4,d=2$,
+\[
+D=\begin{pmatrix}1&-2&1&0\\0&1&-2&1\end{pmatrix},\qquad
+Dx=\begin{pmatrix}x_3-2x_2+x_1\\x_4-2x_3+x_2\end{pmatrix}.
+\]
+First differences are changes; second differences are changes of changes. The objective in (2) is
+\[\min_\tau\ \underbrace{\|y-\tau\|^2}_{\text{fidelity}}+\lambda\underbrace{\|D\tau-\mu\one_r\|^2}_{\text{roughness relative to reference}}.\]
+A possible stochastic interpretation is $y=\tau+\varepsilon$ and $D\tau=\mu\one_r+u$, with zero-mean deviations $u$. The algebra itself does not require a probability model. Observation noise $\varepsilon$ and difference deviations $u$ are distinct. The reference $\mu$ is not necessarily the sample mean; it is prescribed here.
+
+Differentiate with respect to $\tau$:
+\begin{align*}
+0&=2(\tau-y)+2\lambda D^\top(D\tau-\mu\one_r),\\
+0&=\tau-y+\lambda D^\top D\tau-\lambda\mu D^\top\one_r,\\
+(I+\lambda Q)\widehat\tau&=y+\lambda\mu D^\top\one_r.\tag{4}
+\end{align*}
+The coefficient matrix is invertible: for $x\ne0$, $x^\top(I+\lambda Q)x=\|x\|^2+\lambda\|Dx\|^2>0$. Thus the unique minimizer is $\widehat\tau=Hy+\lambda\mu HD^\top\one_r$.
+\key{The penalty does not demand zero differences; it demands differences close to $\mu$. When $\lambda=0$, the fitted vector is $y$. When $\lambda\to\infty$, the differences tend to the reference.}
+\section{The reference polynomial and the binomial coefficient}
+For integers $x\ge d\ge0$, the ordinary definition is
+\[\binom{x}{d}=\frac{x!}{d!(x-d)!}.\]
+Expand the factorial in the numerator:
+\[x!=x(x-1)\cdots(x-d+1)(x-d)!.\]
+Cancel $(x-d)!$ to obtain
+\[\binom{x}{d}=\frac{x(x-1)\cdots(x-d+1)}{d!}.\]
+The right-hand side is a polynomial of degree $d$ in $x$, called a scaled falling factorial. It also defines the binomial polynomial for real $x$ and gives zero for integer $0\le x<d$. For $d=0$ the empty product equals one. Substitute $x=t-1$:
+\[\boxed{p_{\mu,t}=\mu\binom{t-1}{d}=\frac{\mu}{d!}(t-1)(t-2)\cdots(t-d).}\]
+\begin{center}\begin{tabular}{cl}\toprule $d$&$p_{\mu,t}$\\\midrule 1&$\mu(t-1)$\\2&$\mu(t-1)(t-2)/2$\\3&$\mu(t-1)(t-2)(t-3)/6$\\\bottomrule\end{tabular}\end{center}
+Define $\Delta f(t)=f(t+1)-f(t)$. A difference equation relates values at distinct time indices; $d$ counts how often we apply $\Delta$. A linear equation is homogeneous when its right-hand side is zero, and nonhomogeneous otherwise. Pascal's identity gives
+\begin{align*}
+\Delta p_{\mu,t}&=\mu\left[\binom{t}{d}-\binom{t-1}{d}\right]=\mu\binom{t-1}{d-1},\\
+\Delta^k p_{\mu,t}&=\mu\binom{t-1}{d-k},\quad 0\le k\le d,\\
+\Delta^d p_{\mu,t}&=\mu\binom{t-1}{0}=\mu.
+\end{align*}
+Hence $Dp_\mu=\mu\one_r$. For $d=2,\mu=1,n=6$:
+\begin{center}\begin{tabular}{c|rrrrrr} $t$&1&2&3&4&5&6\\\midrule $p$&0&0&1&3&6&10\\$\Delta p$&0&1&2&3&4&\\$\Delta^2 p$&1&1&1&1&&\end{tabular}\end{center}
+\begin{center}
+\begin{tikzpicture}[x=0.85cm,y=0.25cm]
+\draw[->] (0.5,0)--(6.6,0) node[right] {$t$};
+\draw[->] (0.6,0)--(0.6,11) node[above] {$p_t$};
+\draw[thick,ink] (1,0)--(2,0)--(3,1)--(4,3)--(5,6)--(6,10);
+\foreach \x/\y in {1/0,2/0,3/1,4/3,5/6,6/10}{\fill[ink] (\x,\y) circle (2pt);\node[below] at (\x,0) {\small\x};}
+\end{tikzpicture}
+\end{center}
+\key{This is one ideal zero-roughness sequence, not the unique trend and not a guarantee of zero observation noise.}
+\section{Particular solution, nullspace and shifting}
+A particular solution is any one vector satisfying $Dp=\mu\one_r$. If $D\tau=\mu\one_r$, then $D(\tau-p)=0$, so $\tau-p\in\ker D$. Conversely, $D(p+z)=\mu\one_r$ whenever $Dz=0$. Thus all solutions form the affine set $p+\ker D$.
+
+For $d=2$, $\ker D$ contains all sampled straight lines $a+bt$. For general $d$, the nullspace consists of sampled polynomials of degree at most $d-1$. Indeed repeated differences lower degree, and the recurrence $Dx=0$ determines all entries from the first $d$ entries. There are $d$ independent polynomial sequences, so $\dim\ker D=d$ and rank-nullity gives $\operatorname{rank}D=n-d=r$.
+
+For example, both $p_t=(t-1)(t-2)/2$ and $\widetilde p_t=t^2/2$ have second difference one. Their difference $(3t-2)/2$ is linear and lies in the nullspace. The highest coefficient is fixed; the other $d$ coefficients remain free.
+
+To derive (5), put $z=\tau-p$ and $\tau=z+p$. Then
+\begin{align*}
+D\tau-\mu\one_r&=Dz+Dp-\mu\one_r=Dz,\\
+y-\tau&=(y-p)-z,\\
+\min_z\{\|(y-p)-z\|^2+\lambda\|Dz\|^2\}
+&\implies (I+\lambda Q)\widehat z=y-p.
+\end{align*}
+Multiply by $H$ and restore the reference:
+\[\boxed{\widehat\tau=p+H(y-p).}\tag{5}\]
+At maximum smoothness the estimator selects the closest point to $y$ in $p+\ker D$, rather than selecting the arbitrary particular polynomial $p$ itself. If $\mu=0$ this is an ordinary linear subspace; otherwise it is affine.
+\section{Why are the two matrices orthogonal projections?}
+Start with a unit vector $v\in\R^n$ ($v^\top v=1$). A projection onto its line must have form $av$. Choose $a$ to minimize $\|y-av\|^2$. Expanding and differentiating gives $-2v^\top y+2a=0$, hence $a=v^\top y$. The closest vector is $vv^\top y$.
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+\draw[->,gray] (-0.3,0)--(6,0) node[right] {$\operatorname{span}(v)$};
+\draw[->,thick,ink] (0,0)--(4,2.5) node[above] {$y$};
+\draw[->,thick,blue] (0,0)--(4,0) node[below] {$Py$};
+\draw[->,thick,teal] (4,0)--(4,2.5) node[midway,right] {$(I-P)y$};
+\draw (3.75,0)--(3.75,0.25)--(4,0.25);
+\end{tikzpicture}
+\end{center}
+Now replace the one unit vector by $r$ orthonormal columns $V=[v_1\ \cdots\ v_r]$. Then $V^\top V=I_r$ and the closest point in the column space has form $Va$:
+\begin{align*}
+\min_a\|y-Va\|^2&\implies V^\top Va=V^\top y,\\
+a&=V^\top y,\\
+Py&=VV^\top y.
+\end{align*}
+This is the OLS projection $X(X^\top X)^{-1}X^\top$ with $X=V$. The residual is perpendicular to every column:
+\[V^\top(y-Py)=V^\top y-V^\top VV^\top y=0.\]
+The matrix is symmetric and idempotent: $P^\top=P$ and $P^2=V(V^\top V)V^\top=P$. Therefore it is an orthogonal projector. The complementary matrix $P_0=I-P$ is also symmetric and idempotent, because $(I-P)^2=I-2P+P^2=I-P$. Moreover $PP_0=P-P^2=0$. Every $y=Py+P_0y$ has perpendicular components.
+\section{Why is the complementary space the nullspace?}
+The reduced SVD (6) of the full-row-rank difference matrix is
+\[\underbrace{D}_{r\times n}=\underbrace{U}_{r\times r}\underbrace{\Sigma}_{r\times r}\underbrace{V^\top}_{r\times n},\qquad \Sigma=\diag(\sigma_j),\ \sigma_j>0.\tag{6}\]
+$U^\top U=UU^\top=I_r$ and $V^\top V=I_r$. The matrix $U\Sigma$ is invertible, so
+\[Dx=0\iff U\Sigma V^\top x=0\iff V^\top x=0.\]
+Thus $\ker D$ consists precisely of the vectors perpendicular to every column of $V$. Also $D^\top=V\Sigma U^\top$ and $\Sigma U^\top$ is invertible, so $\operatorname{range}(D^\top)=\operatorname{col}(V)$. Consequently
+\[\boxed{P=VV^\top:\ \R^n\to\operatorname{range}(D^\top),\qquad P_0=I-P:\ \R^n\to\ker D.}\]
+\textbf{Concrete example.} Let $n=3,d=1$, so $D=\left(\begin{smallmatrix}-1&1&0\\0&-1&1\end{smallmatrix}\right)$. Its nullspace consists of constant vectors, and the row space is the plane $x_1+x_2+x_3=0$. An orthonormal basis is
+\[V=\begin{pmatrix}-1/\sqrt2&1/\sqrt6\\0&-2/\sqrt6\\1/\sqrt2&1/\sqrt6\end{pmatrix},\qquad
+P=\frac13\begin{pmatrix}2&-1&-1\\-1&2&-1\\-1&-1&2\end{pmatrix},\qquad
+P_0=\frac13\begin{pmatrix}1&1&1\\1&1&1\\1&1&1\end{pmatrix}.\]
+For $y=(1,2,6)^\top$, $P_0y=(3,3,3)^\top$ and $Py=(-2,-1,3)^\top$. Their inner product is zero; their sum is $y$. Also $DP_0y=0$ and $DPy=Dy=(1,4)^\top$. The nullspace component is the mean, and the row-space component is the deviation from the mean.
+\key{The two projections are not abstract extra assumptions. They follow from orthonormality and the fact that $U\Sigma$ is invertible.}
+\section{Biessy, Demmler--Reinsch and the SVD}
+Biessy (2026, Sec. 6.4) diagonalizes $D^\top D$ and retains the eigenvectors with the smallest eigenvalues for a lower-rank approximation. With $W$ a diagonal observation-weight matrix, basis $B$ and retained eigenvalues $\Lambda$, the restricted fit is $B(B^\top WB+\lambda\Lambda)^{-1}B^\top Wy$, when invertible. Unlike this truncation, the manuscript retains every positive singular direction and handles the nullspace exactly.
+
+From (6), $D^\top D=V\Sigma U^\top U\Sigma V^\top=V\Sigma^2V^\top$, so $D^\top Dv_j=\sigma_j^2v_j$. Similarly $DD^\top u_j=\sigma_j^2u_j$. The relations $Dv_j=\sigma_j u_j$ and $D^\top u_j=\sigma_jv_j$ link the two bases. Eigenvectors of the Gram matrix suffice for $H$ together with the eigenvalues. For fixed nonzero $\mu$, cache $b=U^\top\one_r$, or recover $b=\Sigma^{-1}V^\top D^\top\one_r$ in exact arithmetic. This last division can amplify errors. Direct SVD avoids explicit Gram formation: $\kappa_+(D^\top D)=\kappa_+(D)^2$, where $\kappa_+$ is the ratio of largest to smallest positive singular value for $D$ and positive eigenvalues for its Gram matrix. This is not a universal speed claim. The repository's core currently requests a full SVD including the nullspace; the reduced notation is an exact mathematical alternative.
+
+Demmler--Reinsch (1975) is the continuous spline analogue. In a modern basis representation, $f(t)=\sum_j\beta_j B_j(t)$, $X_{ij}=B_j(t_i)$, and $\Omega_{jk}=\int B_j''(t)B_k''(t)\,dt$. The objective is $\|y-X\beta\|^2+\lambda\beta^\top\Omega\beta$. For full column rank $X$, set $G=X^\top X$ and diagonalize $G^{-1/2}\Omega G^{-1/2}=R\Gamma R^\top$. Then $Z=XG^{-1/2}R$ has orthonormal columns and the smoother is $Z(I+\lambda\Gamma)^{-1}Z^\top$. Equivalently solve $\Omega a=\gamma Ga$. Natural cubic splines in fitted-value coordinates have roughness matrix $D_2^\top R_s^{-1}D_2$ on a unit grid, where $R_s$ is tridiagonal with diagonal $4/6$ and off-diagonal $1/6$. This differs from $D_2^\top D_2$. This is a modern equivalent formulation, not a verified transcription of the 1975 article.
+\section{Deriving the smoothing matrix (7)}
+Define $\rho_j=\sigma_j^2$ and $w_j=\lambda\rho_j/(1+\lambda\rho_j)$. The key is that $V$ is rectangular: $VV^\top=P$, not $I_n$. Complete it by $V_0$, an orthonormal basis for $\ker D$. Put $T=[V_0\ V]$, so $T^\top T=TT^\top=I_n$. Then
+\begin{align*}
+Q&=T\begin{pmatrix}0&0\\0&\Sigma^2\end{pmatrix}T^\top,\\
+I+\lambda Q&=T\begin{pmatrix}I_d&0\\0&I_r+\lambda\Sigma^2\end{pmatrix}T^\top,\\
+H&=T\begin{pmatrix}I_d&0\\0&(I_r+\lambda\Sigma^2)^{-1}\end{pmatrix}T^\top\\
+&=V_0V_0^\top+V(I_r+\lambda\Sigma^2)^{-1}V^\top\\
+&=I-VV^\top+V(I_r+\lambda\Sigma^2)^{-1}V^\top\\
+&=I-V\left[I_r-(I_r+\lambda\Sigma^2)^{-1}\right]V^\top.
+\end{align*}
+Because $1-(1+\lambda\rho_j)^{-1}=\lambda\rho_j/(1+\lambda\rho_j)=w_j$, we obtain
+\[\boxed{H=I-V\diag(w)V^\top.}\tag{7}\]
+Alternatively, $H$ acts as identity on $\ker D$ and as multiplication by $h_j=1/(1+\lambda\rho_j)$ on $v_j$. Since $w_j=1-h_j$, it removes a fraction $w_j$ of each corresponding coefficient. For finite $\lambda>0$, $H$ is not a projector: $h_j^2\ne h_j$. Its limits are $H_0=I$ and $H_\infty=P_0$. For nonzero $\mu$, the complete limiting fit is an affine projection, not simply $P_0y$.
+\section{Deriving the shift-free trend (8)}
+Substitute (7) into (5):
+\begin{align*}
+\widehat\tau&=p+(I-V\diag(w)V^\top)(y-p)\\
+&=p+y-p-V\diag(w)V^\top y+V\diag(w)V^\top p\\
+&=y-V\diag(w)(V^\top y-V^\top p).
+\end{align*}
+Use the defining equation $Dp=\mu\one_r$:
+\begin{align*}
+U\Sigma V^\top p&=\mu\one_r,\\
+\Sigma V^\top p&=\mu U^\top\one_r,\\
+V^\top p&=\mu\Sigma^{-1}U^\top\one_r.
+\end{align*}
+Therefore $\widehat\tau=y-V\diag(w)[V^\top y-\mu\Sigma^{-1}U^\top\one_r]$. For vectors $a,b$, $\diag(a)b=a\odot b$, i.e., $(a_1b_1,\ldots,a_rb_r)^\top$; componentwise division is $(a\oslash b)_j=a_j/b_j$. Distribute the diagonal matrix to obtain
+\[\boxed{\widehat\tau=y-V\left[w\odot(V^\top y)-\mu(w\oslash\sigma)\odot(U^\top\one_r)\right].}\tag{8}\]
+Direct proof: from (4), $\widehat\tau=Hy+\lambda\mu HV\Sigma U^\top\one_r$. Since $HV=V(I+\lambda\Sigma^2)^{-1}$, the reference coefficient is $\lambda\sigma_j/(1+\lambda\sigma_j^2)=w_j/\sigma_j$. Substitute (7) and obtain the same result. No explicit $p$ is needed, avoiding subtraction and addition of potentially huge reference values. Other sources of cancellation and numerical error remain possible.
+
+At infinity $w_j\to1$, giving $\widehat\tau_\infty=P_0y+\mu V\Sigma^{-1}U^\top\one_r$. The second term is the minimum-norm particular solution $D^+\mu\one_r$. At zero $w_j=0$, giving $y$. For a given $D$, cache $\sigma,V,b=U^\top\one_r$; for each $y$, cache $a=V^\top y$; update $w$ for each penalty. Computing scalar scores can be cheaper than reconstructing the entire vector.
+\section{Deriving effective degrees of freedom (13)}
+Define $\nu_d=\tr(H)$, the sum of diagonal entries. Linearity and cyclic invariance of trace yield
+\begin{align*}
+\nu_d&=\tr(I)-\tr(V\diag(w)V^\top)\\
+&=n-\tr(\diag(w)V^\top V)=n-\sum_{j=1}^r w_j\\
+&=n-r+\sum_{j=1}^r(1+\lambda\rho_j)^{-1}\\
+&=\boxed{d+\sum_{j=1}^{n-d}\frac1{1+\lambda\rho_j}}.\tag{13}
+\end{align*}
+Equivalently the trace is the sum of eigenvalues: $d$ ones and $r$ shrinkage factors $h_j$. In OLS, $H$ is a projection and has only zero/one eigenvalues, so its trace equals the number of independent fitted parameters. In PLS, the contributions can be fractional, although the algebraic rank is still $n$ at finite penalty.
+
+For fixed $\lambda,\mu$, $\widehat\tau=Hy+c$. Since $\partial\widehat\tau_i/\partial y_i=H_{ii}$, the sum of own-observation sensitivities equals $\tr H$. Under fixed true signal and noise covariance $\sigma_e^2 I$, $\operatorname{Cov}(\widehat\tau,y)=\sigma_e^2 H$. The covariance definition $\mathrm{df}=\sum_i\operatorname{Cov}(\widehat\tau_i,y_i)/\sigma_e^2$ therefore equals $\tr H$. For an independent replicate $y^*$ at the same locations, expanding squared errors gives expected optimism $\mathbb E\|y^*-\widehat\tau\|^2-\mathbb E\|y-\widehat\tau\|^2=2\sigma_e^2\tr H$. This is not a future-time forecast identity. If $\lambda$ or $\mu$ depends on the data, the complete procedure may have extra sensitivity. Residual noise degrees of freedom are $n-2\tr H+\tr(H^\top H)$, not generally $n-\tr H$.
+
+The rank-normalized index in (15) is
+\[S_d=\frac{n-\nu_d}{n-d}=\frac1r\sum_j w_j,\qquad \nu_d=n-rS_d.\]
+Guerrero's original denominator is $n$, not $r$. Thus this rescaling has endpoints zero and one; it is not a new regularizer. For $n=4,d=2$, the positive eigenvalues are $2,10$. At $\lambda=1$, $\nu=2+1/3+1/11=80/33\approx2.4242$ and $S=26/33\approx0.7879$.
+\section{A worked calculation from beginning to end}
+Return to $n=3,d=1,y=(1,2,6)^\top$, now set $\lambda=1,\mu=2$. The basis in Section 5 has eigenvalues $1,3$, so $\sigma=(1,\sqrt3)^\top$, $w=(1/2,3/4)^\top$. Using $u_j=Dv_j/\sigma_j$ gives $U=\frac1{\sqrt2}\left(\begin{smallmatrix}1&-1\\1&1\end{smallmatrix}\right)$ and $b=(\sqrt2,0)^\top$. The data coordinates are $a=(5/\sqrt2,3/\sqrt6)^\top$. Then (8) gives
+\[w\odot a-\mu(w\oslash\sigma)\odot b=\begin{pmatrix}1/(2\sqrt2)\\9/(4\sqrt6)\end{pmatrix},\qquad \widehat\tau=\frac18\begin{pmatrix}7\\22\\43\end{pmatrix}.\]
+Check: $D\widehat\tau=(15/8,21/8)^\top$, not exactly $(2,2)^\top$ at finite penalty. The normal system has right-hand side $y+2D^\top\one=(-1,2,8)^\top$; direct multiplication by $I+D^\top D$ verifies the result. At infinity the fit is $(1,3,5)^\top$, the closest constant-slope-two sequence, rather than the particular polynomial $(0,2,4)^\top$. The effective degrees of freedom at $\lambda=1$ are $1+1/2+1/4=7/4$ and smoothness is $5/8$.
+\key{In sequence: the reference sets a target, the SVD splits directions, the projector extracts each subspace, and shrinkage controls how far the fit moves toward the affine target.}
+\section{Reading list and provenance}
+\small
+\begin{itemize}
+\item Guerrero, V. M. (2007). Time series smoothing by penalized least squares. \emph{Statistics \& Probability Letters}, 77, 1225--1234. \href{https://doi.org/10.1016/j.spl.2007.03.006}{DOI}. Nonzero-reference model and polynomial limit.
+\item Cort\'es-Toto, D., Guerrero, V. M., Reyes, H. J. (2017). Trend smoothness achieved by penalized least squares with the smoothing parameter chosen by optimality criteria. \emph{Communications in Statistics -- Simulation and Computation}, 46, 1492--1507. \href{https://doi.org/10.1080/03610918.2015.1005236}{DOI}.
+\item Biessy, G. (2026; online 2025). Whittaker--Henderson smoothing revisited. \emph{ASTIN Bulletin}, 56, 1--31. \href{https://doi.org/10.1017/asb.2025.10061}{DOI}, Sec. 6.4.
+\item Demmler, A., Reinsch, C. (1975). Oscillation matrices with spline smoothing. \emph{Numerische Mathematik}, 24, 375--382. \href{https://doi.org/10.1007/BF01437406}{DOI}. Modern representation above; original full text not independently inspected.
+\item Wang, Y.-X., Smola, A., Tibshirani, R. J. (2014). The falling factorial basis and its statistical applications. \emph{ICML}, 730--738. \href{https://proceedings.mlr.press/v32/wange14.html}{Paper}. Classical basis in modern discrete smoothing; not evidence for the exact PLS shift notation.
+\item Craven, P., Wahba, G. (1979). Smoothing noisy data with spline functions. \emph{Numerische Mathematik}, 31, 377--403. GCV; see also Golub, Heath and Wahba (1979) for ridge regression.
+\item Buja, A., Hastie, T., Tibshirani, R. (1989). Linear smoothers and additive models. \emph{Annals of Statistics}, 17, 453--510. \href{https://doi.org/10.1214/aos/1176347115}{DOI}. Alternative degrees of freedom and spectral smoothing.
+\item Weinert, H. L. (2007). Efficient computation for Whittaker--Henderson smoothing. \emph{Computational Statistics \& Data Analysis}, 52, 959--974. \href{https://doi.org/10.1016/j.csda.2006.11.038}{DOI}. Structured methods and GCV.
+\end{itemize}
+The falling factorial identity is classical; Guerrero explicitly gives the equivalent degree-$d$ limiting family. We have not established that earlier PLS literature uses exactly $\mu\binom{t-1}{d}$ for the same shift. The manuscript combines established ideas rather than claiming invention of spectral smoothing or effective degrees of freedom.
+\end{document}
