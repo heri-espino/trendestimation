@@ -1,0 +1,128 @@
+\subsection{Minimum-MSE selection with estimated variance components}
+\label{sec:mse-mom}
+Guerrero's minimum-MSE predictor assumes the ratio of
+the observation and innovation variances is given
+\citep[Prop.~1]{guerrero2007}; his original selection
+proposal prescribes smoothness rather than minimizing
+an estimated MSE over the penalty. To distinguish these
+tasks, set $a=\sigma_\varepsilon^2$, $b=\sigma_u^2$,
+and retain them fixed when varying $\lambda$.
+Writing $u=D\tau-\mu\mathbf1_r$, the normal equation
+implies
+\begin{equation}
+\widehat\tau_\lambda-\tau=
+H_\lambda\varepsilon-\lambda H_\lambda D^\top u.
+\end{equation}
+The second-moment assumptions alone, namely centered
+uncorrelated errors with covariances $aI_n$ and $bI_r$,
+then yield the MSE matrix
+\begin{equation}\label{eq:mse-matrix-general}
+M_\lambda=H_\lambda(aI_n+\lambda^2 bQ)H_\lambda.
+\end{equation}
+No normality assumption is required for this identity.
+At $\lambda_0=a/b$, the middle matrix is
+$a(I_n+\lambda_0Q)$, so $M_{\lambda_0}=aH_{\lambda_0}$,
+recovering Guerrero's expression. The mean squared
+error per observation is $R=\tr(M_\lambda)/n$:
+\begin{equation}\label{eq:mse-trace}
+R(\lambda;a,b)=\frac1n\left[
+da+\sum_{j=1}^r
+\frac{a+\lambda^2 b\rho_j}{(1+\lambda\rho_j)^2}
+\right].
+\end{equation}
+This is $\mathcal R/n$ in Proposition~\ref{prop:risk}.
+Differentiating each summand gives
+\begin{equation}\label{eq:mse-derivative}
+R'(\lambda;a,b)=
+\frac{2(\lambda b-a)}n
+\sum_j\frac{\rho_j}{(1+\lambda\rho_j)^3}.
+\end{equation}
+Hence the risk is strictly decreasing below $a/b$ and
+strictly increasing above it when both components are
+positive. The same unimodality holds in $S$ because
+$S'(\lambda)>0$. This does not imply global convexity.
+
+\paragraph{Why the matched-ratio covariance is not a selection score.}
+The expression $a\tr(H_\lambda)/n
+=a(1-rS/n)$ applies when $\lambda=a/b$.
+With $a$ held fixed and arbitrary $\lambda$, minimizing
+that expression would incorrectly choose the infinitely
+smooth fit by changing the assumed innovation variance.
+Moreover, Guerrero's fixed-reference observation-scale
+estimate \citep[Prop.~2, Eq.~(19)]{guerrero2007}
+is $\widetilde a_\lambda=J_\lambda/r$, by
+Proposition~\ref{prop:det}; its unbiasedness is
+conditional on the correct ratio. The product
+$\widetilde a_\lambda\tr H_\lambda/n$ tends to zero
+as $\lambda\downarrow0$ for nonzero $z$, and is positive
+at positive finite penalties. Direct minimization of
+this plug-in expression is consequently degenerate.
+Guerrero's Eq.~(20) adjusts the divisor when $\mu$
+is estimated; that case is outside our fixed-reference
+comparison.
+
+\paragraph{A feasible second-moment selector.}
+We consider a distinct way to estimate the variance
+components before minimizing risk. Put
+$v=Dy-\mu\mathbf1_r$ and $g=U^\top v=\Sigma z$.
+Under the stipulated second moments,
+\begin{equation}\label{eq:moments}
+E(g_j^2)=a\rho_j+b.
+\end{equation}
+For $r>1$ and a nonconstant positive spectrum, the
+unconstrained method-of-moments estimates are
+\begin{equation}\label{eq:mom-raw}
+\begin{aligned}
+\widetilde a&=
+\frac{\sum_j(\rho_j-\bar\rho)g_j^2}
+{\sum_j(\rho_j-\bar\rho)^2},\\
+\widetilde b&=\overline{g^2}-\widetilde a\bar\rho .
+\end{aligned}
+\end{equation}
+They are unbiased under the second-moment model
+because the design spectrum is deterministic.
+Negative estimates are possible. We therefore define
+the nonnegative least-squares moment fit
+\begin{equation}\label{eq:mom-nnls}
+(\widehat a,\widehat b)=
+\arg\min_{a,b\ge0}
+\sum_j(g_j^2-a\rho_j-b)^2.
+\end{equation}
+This is the same unconstrained moment fit when
+both raw estimates are nonnegative, and otherwise
+the constrained quadratic projection, not simply
+componentwise truncation. Nonconstant $\rho$
+ensures strict convexity and uniqueness.
+The constrained estimates need not be unbiased.
+If $g=0$, the estimate is $(0,0)$ and the ratio is
+undefined; a constant spectrum also does not identify
+both components. These cases require separate handling.
+
+Define the MSE-MoM selector by minimizing
+$R(\lambda;\widehat a,\widehat b)$.
+Its continuous solution is
+\begin{equation}\label{eq:mse-mom}
+\widehat\lambda_{\rm MSE}=
+\begin{cases}
+\widehat a/\widehat b,&\widehat a,\widehat b>0,\\
+0,&\widehat a=0,\ \widehat b>0,\\
+\infty,&\widehat b=0,\ \widehat a>0.
+\end{cases}
+\end{equation}
+The corresponding $\widehat S=S(\widehat\lambda_{\rm MSE})$.
+For a finite admissible grid, minimize the same
+plug-in risk over that grid; because of
+\eqref{eq:mse-derivative}, only the adjacent candidates
+bracketing the continuous optimum (or the appropriate
+boundary) need be compared. The estimates and spectral
+risk use $O(r)$ arithmetic after projection.
+This is a moment-based extension motivated by
+Guerrero's MSE, not a selection rule attributed to his
+2007 paper. It differs from REML in its estimation
+of the variance components, not in the fitted PLS
+model once the ratio is fixed. Under Gaussianity,
+$\operatorname{Var}(g_j^2)=2(a\rho_j+b)^2$, so the
+moment fit is generally heteroskedastic; an unweighted
+fit need not achieve the information bound of REML.
+Nor is the minimized plug-in risk an unbiased estimate
+of the risk of the data-dependent selected estimator.

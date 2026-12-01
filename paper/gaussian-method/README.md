@@ -6,3 +6,6 @@ Read experiments/experiment001/README.md before running. The experiment is local
 
 ## Completed evidence and editorial handoff
 See `provenance/EXPERIMENT001_HANDOFF.md`. The first source-matched build and experiment completed in Actions 46600545623; the later narrative revision uses the same frozen numerical evidence. Do not rerun the experiment merely to compile the paper.
+
+## Experiment002: Guerrero-inspired MSE-MoM
+Adds the arbitrary-candidate MSE matrix and derivative, the distinction between Guerrero's covariance and a selection score, and a nonnegative moment variance-component selector. Run `python experiments/experiment002/run.py` from the paper directory with one BLAS thread and NumPy/SciPy/Matplotlib. Reads frozen Experiment001, creates results/experiment002 only, no new simulation. Known-component benchmark only in Gaussian cases; no change to original results. See experiment002/README.md.

@@ -101,7 +101,7 @@
  country={Mexico}}
 \cortext[cor1]{Corresponding author}
 \begin{abstract}
-Finite-difference penalized least squares admits a variance-component interpretation under which its smoothing penalty is the ratio of observation variance to difference-innovation variance. We develop the Gaussian restricted likelihood for arbitrary positive difference order and a prescribed reference, connect its profiled scale estimates to normalized smoothness, and establish the equivalent spectral and difference-space formulations. The relative precision decomposition gives a statistical interpretation of the smoothness index. We derive the known-ratio integrated squared-error risk and the efficient Fisher information for the log variance ratio, distinguishing parameter recovery from trend recovery. A matched study of 4,200 synthetic series compares restricted likelihood, ordinary and generalized cross-validation, and residual-based corrected Akaike and Bayesian information criteria under correctly specified Gaussian innovation models and deterministic signals with independent or correlated observation errors. REML attains the lowest mean latent-trend RMSE in each of the three aggregate regimes and in 32 of 42 design cells. Residual BIC exhibits lower-bound selection throughout the common grid. The results distinguish likelihood-based variance estimation from prediction-oriented selection without claiming universal dominance.
+Finite-difference penalized least squares admits a variance-component interpretation under which its smoothing penalty is the ratio of observation variance to difference-innovation variance. We develop the Gaussian restricted likelihood for arbitrary positive difference order and a prescribed reference, connect its profiled scale estimates to normalized smoothness, and establish the equivalent spectral and difference-space formulations. The relative precision decomposition gives a statistical interpretation of the smoothness index. We derive the known-ratio integrated squared-error risk and the efficient Fisher information for the log variance ratio, distinguishing parameter recovery from trend recovery. We also develop a second-moment variance-component estimator followed by minimum-MSE selection, and compare it with likelihood selection on the same archived realizations. A matched study of 4,200 synthetic series compares restricted likelihood, ordinary and generalized cross-validation, and residual-based corrected Akaike and Bayesian information criteria under correctly specified Gaussian innovation models and deterministic signals with independent or correlated observation errors. Among the original seven primary selectors, REML attains the lowest mean latent-trend RMSE in each aggregate regime and in 32 of 42 design cells. Residual BIC exhibits lower-bound selection throughout the common grid. The results distinguish likelihood-based variance estimation from prediction-oriented selection without claiming universal dominance.
 \end{abstract}
 \begin{keywords}
 Penalized least squares \sep restricted maximum likelihood \sep variance components \sep smoothness index \sep Gaussian error contrasts \sep relative precision \sep Monte Carlo
@@ -435,14 +435,18 @@ $w=\sigma_\varepsilon^2/(\sigma_\varepsilon^2+
 All these minima are attained simultaneously at $\lambda_0$.
 The strict monotonicity of $w_j$ proves uniqueness.
 \end{proof}
-In particular the optimal integrated risk is
-$\sigma_\varepsilon^2\tr H_{\lambda_0}$.
+The optimal integrated risk is
+$\sigma_\varepsilon^2\tr H_{\lambda_0}$, as in the
+minimum-MSE linear prediction formulation of
+\citet[Prop.~1, Eq.~(13)]{guerrero2007}.
 The proposition concerns a fixed candidate before observing
 the data. It does not establish finite-sample optimality of
 a data-selected REML ratio. The per-realization oracle used
 below has access to the realized latent signal and is therefore
 not a feasible statistical selector. Under deterministic
 misspecification the integrated risk formula no longer applies.
+
+\input{sections/mse_selection}
 
 \subsection{Matched statistical objectives}
 For fixed $\mu$ let $e=y-\widehat\tau$,
@@ -488,6 +492,7 @@ declared domain choice, not a corrected likelihood.}
 Criterion & Information used\\
 \midrule
 REML & Contrast covariance and profiled variance scale\\
+MSE-MoM & Difference-contrast second moments; plug-in integrated risk\\
 CV & Individual deletion residuals and leverages\\
 GCV & Residual energy and aggregate trace\\
 AICc & Residual energy and corrected complexity term\\
@@ -784,6 +789,8 @@ runtime, quantify the coverage of uncertainty intervals, or
 assert that a particular criterion dominates all data-generating
 processes.
 
+\input{sections/mse_comparison}
+
 \section{Discussion and conclusions}
 The Gaussian variance-component construction gives the
 finite-difference penalty a probabilistic interpretation.
@@ -795,6 +802,8 @@ representation also makes the zero-observation-variance
 limit explicit. These identities are specializations of
 established REML and marginal-likelihood principles, not a
 new likelihood principle.
+
+The second-moment MSE selector provides a feasible alternative to restricted likelihood; it estimates the variance components independently of the candidate penalty and uses the known-ratio risk identity. Its nonnegative component estimates can lie on the boundary, and its unweighted moment fit does not have the Gaussian likelihood's efficiency guarantees.
 
 The integrated-risk result clarifies the statistical motivation:
 the true variance ratio minimizes the expected squared trend
@@ -898,7 +907,7 @@ and pointwise 95\% Monte Carlo intervals.}
 
 \section*{Data and code availability}
 The source, simulation protocol, realized observations, all selected parameters, code, generated tables and figures are preserved in the public repository
-\url{https://github.com/heri-espino/trendestimation}. The accompanying README specifies the immutable source revision and archival paths. Experiment001 is the matched synthetic comparison reported in Sections~\ref{sec:study}--\ref{sec:results}. No external observational data or timing benchmarks are used.
+\url{https://github.com/heri-espino/trendestimation}. The accompanying README specifies the immutable source revision and archival paths. Experiment001 is the original matched synthetic comparison reported in Sections~\ref{sec:study}--\ref{sec:results}. Experiment002 adds the moment-based selector to the same frozen observations, without new draws or modification of Experiment001. No external observational data or timing benchmarks are used.
 \section*{Funding}
 Funding information is pending confirmation by the authors.
 \section*{CRediT authorship contribution statement}
