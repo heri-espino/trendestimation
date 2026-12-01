@@ -95,7 +95,10 @@ reference levels.
 from the same spectral basis?} We derive exact deletion residuals,
 leverage complements, residual sums of squares and effective degrees
 of freedom, distinguish CV from GCV and residual information scores,
-and analyze the admissible boundaries.
+analyze the admissible boundaries, and prove that CV need not
+be convex in the normalized coordinate. A rational-polynomial
+stationarity characterization identifies a route to certified
+one-dimensional global selection.
 \item \textbf{When is the reusable spectral calculation advantageous?}
 We compare dense spectral and structured approaches, derive
 criterion-specific amortized work and memory bounds for different
@@ -115,6 +118,7 @@ coordinate; Section~\ref{sec:criteria} develops the selection scores.
 Section~\ref{sec:algorithms} compares numerical realizations and
 Section~\ref{sec:decision} examines amortized complexity, stability
 and workload-dependent choice. Section~\ref{sec:software} presents
-a fixed third-order algebraic example, and
+a fixed third-order algebraic example and a reproducible CV
+counterexample with a Python listing, and
 Section~\ref{sec:conclusion} discusses limitations.
 Appendix~\ref{app:provenance} records algorithm provenance.

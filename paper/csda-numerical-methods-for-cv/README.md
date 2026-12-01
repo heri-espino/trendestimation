@@ -10,3 +10,23 @@ Independent theoretical manuscript, not submitted. Restored from the author-supp
 
 ## Build
 From this directory: pdflatex -interaction=nonstopmode -halt-on-error main.tex; bibtex main; repeat pdflatex three times. Run python verify_layout.py main.log and python rotate_landscape_tables.py main.pdf (pypdf), then the latter with --check. ZIP includes modular sections, bibliographies, template and icons, PDF and logs. No experimental or numerical runner invoked; PC08 is used only for typesetting and packaging. Review rendered pages, source and declarations before submission.
+
+
+## CV nonconvexity and algorithm addendum
+The current revision retains all original non-Gaussian theory,
+the third-order matrix example, cost and provenance tables, and restores
+the former code-and-figure teaching format using a four-point CV
+counterexample (not a Gaussian example). It adds the complete retained-SVD
+pseudocode, exact nonconvexity of CV and CV-RMSE in S, rational
+stationarity, Sturm signs and the certified unique minimum of the
+counterexample. The general polynomial theorem is about exact arithmetic,
+not a practical universal optimizer or a proof that every series is
+nonconvex/multimodal. Brent and quasi-Newton are future refinement paths.
+
+Before compiling, run `python figures/cv_nonconvex/render.py` from this directory.
+Requires NumPy, SciPy, Matplotlib; uses Python's exact Fraction arithmetic
+for the Sturm certificate. The renderer independently checks spectral CV
+against direct deletion solves and the rational formula. The figure and
+CSV/JSON outputs are illustrative, not a new benchmark experiment.
+The build ZIP contains only this new figure directory, not legacy
+empirical graphics tracked for historical continuity.

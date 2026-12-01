@@ -1,0 +1,82 @@
+\subsubsection{Pseudocode for retained-SVD selection}
+\label{sec:spectral-pseudocode}
+Algorithm~\ref{fig:spectral-pseudocode} makes the
+preparation, smoothness mapping, candidate diagnostics
+and final reconstruction explicit. It evaluates the
+finite grid, not an unrestricted continuous optimum.
+For brevity, it specifies a single series; the
+penalty mapping and the leverage vector at each candidate
+are shared when several series have the same $(n,d)$.
+The factor $w$ used for reconstruction is never replaced
+by the rescaled endpoint-limit weights. AICc and residual
+BIC are evaluated only on their declared domains;
+the latter has no finite unrestricted global minimum
+in the generic interpolation case of
+Proposition~\ref{prop:bic}.
+
+\noindent\begin{minipage}{\columnwidth}
+\small
+\hrule\smallskip
+\textbf{Algorithm 1. Retained-SVD criterion selection}
+\label{alg:retained-svd}
+\smallskip\hrule\smallskip
+\textbf{Input:} $y,d,\mu$, grid $\mathcal S$, criteria
+$\mathcal C$, inversion tolerance $\epsilon$.\\
+\textbf{Output:} best admissible grid candidate per
+criterion, its penalty and fitted trend.
+\begin{enumerate}[leftmargin=*,itemsep=2pt,topsep=3pt]
+\item Set $r=n-d$; build $D_d$; compute reduced
+$D_d=U\Sigma V^\top$, retaining all $r$ modes.
+\item Set $\rho=\sigma\odot\sigma$,
+$z=V^\top y-\mu(U^\top\mathbf1_r)\oslash\sigma$.
+If CV is requested, prepare $B=V\odot V$.
+\item Initialize each best score to $+\infty$ and
+its best candidate to undefined.
+\item \textbf{For} each $s\in\mathcal S$:
+\begin{enumerate}[leftmargin=*,label=\alph*.,itemsep=1pt,topsep=2pt]
+\item If $s=0$, set $\lambda=0,w=0$;
+if $s=1$, set $\lambda=\infty,w=\mathbf1_r$.
+Otherwise bracket $\lambda$ by \eqref{eq:bracket},
+solve $\sum_jw_j/r=s$, check tolerance
+$\epsilon$, and compute $w$.
+\item Compute $R_0=\sum_jw_j^2z_j^2$ and
+$\nu=n-\sum_jw_j$. If $s=0$, set $v=\rho$;
+otherwise set $v=w$ (CV/GCV ratio weights).
+\item If CV is requested, compute
+$e=V(v\odot z)$, $a=Bv$; set
+$\mathrm{CV}=\|e\oslash a\|^2/n$.
+\item If GCV is requested, set
+$\mathrm{GCV}=n\sum_jv_j^2z_j^2/(\sum_jv_j)^2$.
+\item If requested and admissible, evaluate
+$\mathrm{AICc}_{\RSS}$ and $\mathrm{BIC}_{\RSS}$
+from \eqref{eq:ic}, with $\RSS=R_0$.
+Record invalid or undefined scores separately.
+\item For each admissible criterion, update its
+best score, $s$ and $\lambda$ if improved.
+\end{enumerate}
+\item \textbf{For} each criterion with a best candidate:
+recompute its actual $w^\star$ and return
+$\widehat\tau=y-V(w^\star\odot z)$,
+$s^\star,\lambda^\star$ and score.
+\end{enumerate}
+\hrule
+{\CSDAlocalcaptionstyle
+\captionof{figure}{Pseudocode for a complete finite-grid
+spectral search. Endpoint CV/GCV use their one-sided
+limits; neither the smoother matrix nor its dense
+inverse is materialized.}
+\label{fig:spectral-pseudocode}}
+\end{minipage}
+
+The one-time dense preparation costs $O(nr^2)$;
+each series projection costs $O(nr)$.
+Interior smoothness mapping takes $O(Ir)$ per
+candidate. The scalar diagnostics are $O(r)$, and
+the additional exact CV diagnostic is $O(nr)$.
+Thus the pseudocode realizes the terms of
+Theorem~\ref{thm:svdwork}. Scaling $v$ by
+a common positive constant is allowed for the
+two CV scores, but not for $R_0$, $\nu$ or
+the final trend. A candidate on which the mapping
+or diagnostic fails is flagged, not silently assigned
+a favorable score.
