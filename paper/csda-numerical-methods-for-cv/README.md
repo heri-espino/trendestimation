@@ -30,3 +30,6 @@ against direct deletion solves and the rational formula. The figure and
 CSV/JSON outputs are illustrative, not a new benchmark experiment.
 The build ZIP contains only this new figure directory, not legacy
 empirical graphics tracked for historical continuity.
+
+## Noisy-sine illustration
+Run `python figures/cv_noisy_sine/render.py` after the four-point renderer. The fixed n=64, d=3, mu=0, seed=32, noise SD=0.4 series illustrates two local minima. The analytic log-penalty derivative is scanned on [-25,35] and its three sign-changing roots refined with Brent; direct deletion verifies the stationary scores. The figure, exact generated observations, profile, stationary points and metadata are included in the ZIP. The lower detected minimum is not an exact global certificate. The seed was selected to illustrate multimodality, not to estimate its prevalence. No benchmarks rerun.

@@ -78,7 +78,10 @@ under identical candidate grids and tolerances.
 
 \paragraph{Continuous search and global certification.}
 The nonconvexity result rules out a general convex-programming
-guarantee for ordinary CV in $S$. A future optimization
+guarantee for ordinary CV in $S$. The noisy-sine example in
+Section~\ref{sec:cv-sine} further exhibits two distinct local
+minima separated by a local maximum; a local search can therefore
+select different smoothing levels depending on its initial basin. A future optimization
 layer can replace some grid evaluations by local
 refinement: Brent's derivative-free minimization combines
 parabolic interpolation and golden-section safeguards
