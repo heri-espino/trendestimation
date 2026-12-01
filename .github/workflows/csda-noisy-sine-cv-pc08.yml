@@ -1,0 +1,135 @@
+name: Verify noisy-sine CV illustration and compile numerical theory on PC08
+on:
+  push:
+    branches: [editorial/csda-noisy-sine-cv]
+    paths: [.github/workflows/csda-noisy-sine-cv-pc08.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: manuscript-compile-pc08
+  cancel-in-progress: false
+jobs:
+  compile:
+    runs-on: [self-hosted, Windows, X64]
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - name: Compile and check only the numerical theory manuscript
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:RUNNER_NAME -ne 'PCAG103A-08') { throw 'Not designated PC08' }
+          if ($env:GITHUB_REF_NAME -ne 'editorial/csda-noisy-sine-cv') { throw 'Wrong branch' }
+          $name = 'csda-numerical-methods-for-cv'
+          $root = (Get-Location).Path
+          $paper = Join-Path $root "paper/$name"
+          $python = 'C:\Users\175199\AppData\Local\miniconda3\envs\trendestimation\python.exe'
+          if (-not (Test-Path $python)) { throw 'Missing existing Python' }
+          Push-Location $paper
+          try {
+            $conda = 'C:\Users\175199\AppData\Local\miniconda3\Scripts\conda.exe'
+            if (-not (Test-Path $conda)) { throw 'Conda executable not found' }
+            $env:PYTHONDONTWRITEBYTECODE = '1'
+            $env:OPENBLAS_NUM_THREADS = '1'
+            $env:OMP_NUM_THREADS = '1'
+            & $conda run --no-capture-output -n trendestimation python -u -c "import numpy, scipy, matplotlib; print(numpy.__version__, scipy.__version__, matplotlib.__version__)"
+            if ($LASTEXITCODE -ne 0) { throw 'Activated numerical imports failed' }
+            & $conda run --no-capture-output -n trendestimation python -u -m unittest discover -s tests -p 'test_*.py' -v
+            if ($LASTEXITCODE -ne 0) { throw 'Original algebraic regression failed' }
+            & $conda run --no-capture-output -n trendestimation python -u figures/cv_nonconvex/render.py
+            if ($LASTEXITCODE -ne 0) { throw 'CV illustration or certificate failed' }
+            & $conda run --no-capture-output -n trendestimation python -u figures/cv_noisy_sine/render.py
+            if ($LASTEXITCODE -ne 0) { throw 'Noisy sine illustration failed' }
+            foreach ($ext in @('aux','bbl','blg','log','out','pdf','spl','toc','abs')) {
+              Remove-Item "main.$ext" -Force -ErrorAction SilentlyContinue
+            }
+            & pdflatex -interaction=nonstopmode -file-line-error -halt-on-error main.tex
+            if ($LASTEXITCODE -ne 0) { throw 'First pass failed' }
+            & bibtex main
+            if ($LASTEXITCODE -ne 0) { throw 'BibTeX failed' }
+            foreach ($pass in @(2,3,4)) {
+              & pdflatex -interaction=nonstopmode -file-line-error -halt-on-error main.tex
+              if ($LASTEXITCODE -ne 0) { throw "Pass $pass failed" }
+            }
+            if (Select-String -Path main.log -Pattern 'There were undefined references','There were undefined citations','Citation .* undefined','Reference .* undefined','Label\(s\) may have changed' -Quiet) { throw 'Unresolved reference' }
+            & $python verify_layout.py main.log
+            if ($LASTEXITCODE -ne 0) { throw 'Body layout check failed' }
+            & $python rotate_landscape_tables.py main.pdf
+            if ($LASTEXITCODE -ne 0) { throw 'Landscape rotation failed' }
+            & $python rotate_landscape_tables.py main.pdf --check
+            if ($LASTEXITCODE -ne 0) { throw 'Landscape verification failed' }
+            & pdfinfo main.pdf | Out-File pdfinfo.txt -Encoding utf8
+            if ($LASTEXITCODE -ne 0) { throw 'PDF inspection failed' }
+            Get-Content pdfinfo.txt
+            if (Get-Command pdffonts -ErrorAction SilentlyContinue) { & pdffonts main.pdf | Out-File fonts.txt -Encoding utf8 }
+            $stage = Join-Path $env:RUNNER_TEMP "$name-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+            New-Item -ItemType Directory -Path $stage -Force | Out-Null
+            foreach ($file in @('main.tex','main.pdf','main.bbl','main.log','references.bib','algorithmic_references.bib','cas-dc.cls','cas-common.sty','cas-model2-names.bst','README.md','AGENTS.md','SOURCE_COMMIT.txt','sections','thumbnails','provenance','tests','COMPLEXITY_REFERENCE_LEDGER.md','rotate_landscape_tables.py','verify_layout.py','pdfinfo.txt','fonts.txt')) {
+              Copy-Item -LiteralPath $file -Destination $stage -Recurse -Force
+            }
+            New-Item -ItemType Directory -Path (Join-Path $stage 'figures') -Force | Out-Null
+            Copy-Item -LiteralPath 'figures/cv_nonconvex' -Destination (Join-Path $stage 'figures') -Recurse -Force
+            Copy-Item -LiteralPath 'figures/cv_noisy_sine' -Destination (Join-Path $stage 'figures') -Recurse -Force
+            $manifest = @("source_build_sha=$env:GITHUB_SHA","runner=$env:RUNNER_NAME","run_id=$env:GITHUB_RUN_ID","Deterministic CV example and LaTeX build; no benchmarks.")
+            Get-ChildItem -LiteralPath $stage -File -Recurse | Sort-Object FullName | ForEach-Object {
+              $relative = $_.FullName.Substring($stage.Length+1).Replace('\','/')
+              $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $_.FullName).Hash.ToLowerInvariant()
+              $manifest += "$hash  $relative"
+            }
+            $manifest | Set-Content -LiteralPath build_sha256.txt -Encoding ascii
+            Copy-Item build_sha256.txt -Destination $stage
+            Compress-Archive -Path "$stage/*" -DestinationPath "$name.zip" -Force
+            Add-Type -AssemblyName System.IO.Compression.FileSystem
+            $zip = [System.IO.Compression.ZipFile]::OpenRead((Join-Path $paper "$name.zip"))
+            try {
+              foreach ($required in @('main.tex','main.pdf','sections/criteria.tex','sections/complexity.tex','sections/algorithm_provenance.tex','sections/cv_nonconvexity.tex','sections/spectral_pseudocode.tex','sections/cv_illustration.tex','sections/cv_sine_illustration.tex','figures/cv_noisy_sine/cv_noisy_sine.pdf','figures/cv_noisy_sine/cv_noisy_sine.json','figures/cv_noisy_sine/render.py','figures/cv_nonconvex/cv_nonconvex.pdf','figures/cv_nonconvex/cv_nonconvex.json','figures/cv_nonconvex/render.py','references.bib','algorithmic_references.bib','build_sha256.txt')) {
+                if (-not ($zip.Entries | Where-Object { $_.FullName.Replace('\','/') -eq $required })) { throw "Missing ZIP entry $required" }
+              }
+            } finally { $zip.Dispose() }
+          } finally { Pop-Location }
+      - name: Upload compiled paper and source
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: csda-noisy-sine-cv
+          # Retry after resolving typeset path overflow.
+          path: |
+            paper/csda-numerical-methods-for-cv/main.pdf
+            paper/csda-numerical-methods-for-cv/main.log
+            paper/csda-numerical-methods-for-cv/*.zip
+            paper/csda-numerical-methods-for-cv/build_sha256.txt
+            paper/csda-numerical-methods-for-cv/figures/cv_nonconvex/
+            paper/csda-numerical-methods-for-cv/figures/cv_noisy_sine/
+          if-no-files-found: warn
+          overwrite: true
+      - name: Publish only the verified numerical paper
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $p = 'paper/csda-numerical-methods-for-cv'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "$p/figures/cv_nonconvex" "$p/figures/cv_noisy_sine" "$p/main.pdf" "$p/main.log" "$p/csda-numerical-methods-for-cv.zip" "$p/build_sha256.txt" "$p/pdfinfo.txt" "$p/fonts.txt"
+          if ($LASTEXITCODE -ne 0) { throw 'Staging failed' }
+          git commit -m 'paper(csda): verify exact CV certificate, render example and compile'
+          if ($LASTEXITCODE -ne 0) { throw 'Build commit failed' }
+          $compiled = (git rev-parse HEAD).Trim()
+          git push origin "HEAD:refs/heads/results/csda-noisy-sine-cv-$env:GITHUB_RUN_ID-a$env:GITHUB_RUN_ATTEMPT"
+          if ($LASTEXITCODE -ne 0) { throw 'Archive push failed' }
+          git fetch origin main
+          if ($LASTEXITCODE -ne 0) { throw 'Fetch failed' }
+          git diff --quiet 520235ccf435fbca0d3bcfad2ce2fdaa91561510 origin/main -- $p
+          if ($LASTEXITCODE -ne 0) { throw 'Concurrent numerical manuscript edit: archive retained, not publishing' }
+          git switch -c "publication/csda-noisy-sine-cv-$env:GITHUB_RUN_ID-a$env:GITHUB_RUN_ATTEMPT" origin/main
+          if ($LASTEXITCODE -ne 0) { throw 'Switch failed' }
+          git checkout $compiled -- $p
+          if ($LASTEXITCODE -ne 0) { throw 'Cannot restore verified paper' }
+          git commit -m 'paper(csda): publish noisy-sine CV illustration and complete source ZIP'
+          if ($LASTEXITCODE -ne 0) { throw 'Publication commit failed' }
+          git push origin HEAD:refs/heads/main
+          if ($LASTEXITCODE -ne 0) { throw 'Main advanced or protected; archive retained' }
