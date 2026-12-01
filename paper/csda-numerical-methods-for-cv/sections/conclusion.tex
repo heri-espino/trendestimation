@@ -76,6 +76,37 @@ definitions developed here to compare realized
 runtime, numerical error and failure rates
 under identical candidate grids and tolerances.
 
+\paragraph{Continuous search and global certification.}
+The nonconvexity result rules out a general convex-programming
+guarantee for ordinary CV in $S$. A future optimization
+layer can replace some grid evaluations by local
+refinement: Brent's derivative-free minimization combines
+parabolic interpolation and golden-section safeguards
+\citep{brent1973}; it can refine a bracketed basin but
+does not certify the global minimum of an arbitrary
+nonconvex profile. A separate use of Brent's root
+solver is inversion of the monotone smoothness map.
+Analytic gradients from \eqref{eq:cv-gradient} and
+the chain rule $\mathrm{d}C/\mathrm{d}s=
+(\mathrm{d}C/\mathrm{d}\lambda)/S_d'(\lambda)$
+enable safeguarded Newton, secant or one-dimensional
+quasi-Newton refinement of stationary points.
+These methods may reduce the number of criterion
+evaluations, but require suitable brackets or starts,
+and convergence to a stationary point does not
+establish global optimality. In the generic case,
+the rational stationarity representation of
+Section~\ref{sec:cv-sturm} suggests an exact global
+alternative: Sturm isolation, sign classification
+of roots and comparison with both endpoint limits.
+Its coefficient growth and bit complexity may be
+prohibitive at large $n$; a practical hybrid
+could use numerical bracketing and spectral gradients,
+with exact certification for manageable rational
+instances. No claim of empirical acceleration,
+general unimodality, or universally efficient
+root isolation is made here.
+
 The primary contribution is therefore a coherent
 \emph{smoothness-indexed selection and computation
 framework}: it connects interpretable control,

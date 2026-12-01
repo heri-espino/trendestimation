@@ -128,7 +128,10 @@ conditions under which setup and mapping costs can be amortized.
 The analysis includes interpolation limits of the criteria,
 conditioning of Gram versus direct spectral decompositions, and
 the role of existing banded selected-inverse algorithms. A worked
-third-order example illustrates the algebra. The results concern
+third-order example illustrates the algebra. We prove by an exact
+counterexample that ordinary CV and its root are not generally
+convex in normalized smoothness, and give a rational-polynomial
+characterization of their interior stationary points. The results concern
 exact finite-sample identities and theoretical computational costs,
 not measured execution times or a new statistical selection criterion.
 \end{abstract}
@@ -150,6 +153,7 @@ Penalized least squares \sep smoothness index \sep spectral decomposition
 
 % II. Criteria to select an interpretable smoothing level.
 \input{sections/criteria}
+\input{sections/cv_nonconvexity}
 
 % III. Numerical methods realizing all requested criterion diagnostics.
 \input{sections/algorithms}
@@ -160,10 +164,12 @@ Penalized least squares \sep smoothness index \sep spectral decomposition
 \input{sections/complexity}
 \input{sections/stability}
 \input{sections/policy}
+\input{sections/spectral_pseudocode}
 
 % V. One compact, reproducible example after the theory.
 \section{Worked finite-difference example}\label{sec:software}
 \input{sections/third_difference_example}
+\input{sections/cv_illustration}
 
 % VI. Implications and open questions.
 \input{sections/conclusion}
