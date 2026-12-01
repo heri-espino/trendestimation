@@ -5,3 +5,5 @@ Read README and root/paper AGENTS. The 20-page unified source is the historical 
 CV addendum: preserve the exact rational counterexample, the certificate and code listing, all original deterministic sections/tables, the rendered CV profile, and its CSV/JSON provenance. Run only the deterministic illustrative renderer and manuscript build; no benchmarking. Do not equate nonconvexity with multimodality or a local optimizer with a global certificate.
 
 Preserve both CV examples. The noisy-sine renderer is a fixed pedagogical illustration; retain its CSV/JSON and distinguish numerical stationary-root detection from exact global certification. Only rebuild the numerical paper.
+
+Algebra-first revision: keep Section 5 as the sole main-text illustration; preserve exact witness and prior arithmetic in appendices, historical four-point listing in the source archive, and both landscape tables. Execute the actual library listing with repository src on PYTHONPATH; do not change library APIs or benchmarks. No universal nonconvexity or exact global claim for noisy sine.

@@ -127,12 +127,11 @@ storage bounds for spectral and structured alternatives, and identify
 conditions under which setup and mapping costs can be amortized.
 The analysis includes interpolation limits of the criteria,
 conditioning of Gram versus direct spectral decompositions, and
-the role of existing banded selected-inverse algorithms. A worked
-third-order example illustrates the algebra. We prove by an exact
-counterexample that ordinary CV and its root are not generally
-convex in normalized smoothness, and give a rational-polynomial
-characterization of their interior stationary points. A noisy-sine
-illustration exhibits two distinct local minima. The results concern
+the role of existing banded selected-inverse algorithms. We derive
+general curvature and stationarity formulas for ordinary CV and its
+root in normalized smoothness, establish that convexity is not
+guaranteed, and characterize stationary points algebraically.
+A reproducible noisy-sine illustration exhibits two local minima. The results concern
 exact finite-sample identities and theoretical computational costs,
 not measured execution times or a new statistical selection criterion.
 \end{abstract}
@@ -160,7 +159,6 @@ Penalized least squares \sep smoothness index \sep spectral decomposition
 \input{sections/algorithms}
 
 % IV. Complete workload, finite precision and operational selection.
-\section{Complete-workload complexity and algorithm selection}
 \label{sec:decision}
 \input{sections/complexity}
 \input{sections/stability}
@@ -168,16 +166,22 @@ Penalized least squares \sep smoothness index \sep spectral decomposition
 \input{sections/spectral_pseudocode}
 
 % V. One compact, reproducible example after the theory.
-\section{Worked finite-difference example}\label{sec:software}
-\input{sections/third_difference_example}
-\input{sections/cv_illustration}
+\section{Reproducible illustration}\label{sec:software}
 \input{sections/cv_sine_illustration}
 
 % VI. Implications and open questions.
 \input{sections/conclusion}
 
 % Supporting derivations and algorithmic history belong after the argument.
+\clearpage
 \appendix
+\section{Exact algebraic witness and stationary-root certificate}\label{app:cv-witness}
+\input{sections/appendix_cv_witness}
+\section{Supplementary matrix and workload examples}\label{app:examples}
+\input{sections/third_difference_example}
+\input{sections/appendix_workloads}
+\section{Supplementary computational methods}\label{app:methods}
+\input{sections/appendix_methods}
 \input{sections/algorithm_provenance}
 
 \input{sections/declarations}
