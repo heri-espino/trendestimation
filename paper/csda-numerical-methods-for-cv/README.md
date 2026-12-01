@@ -1,11 +1,12 @@
-# Spectral computation and numerical reliability of cross-validation and residual information criteria for finite-difference smoothing
+# Spectral and structured algorithms for smoothness-indexed PLS selection
 
-Independent working manuscript; not submitted. Numerical study only. The previous archived campaign evaluated five criteria; this paper reports only CV, GCV, AICc and residual BIC. The source paper and raw Experiment004 archives are preserved. No timing or score-accuracy study is implied by fit-accuracy validation.
+Independent theoretical manuscript, not submitted. Restored from the author-supplied 20-page unified manuscript (matching Git source at 6ec125ad955b549e135db12218ca8166d6f4b790, original main.tex blob b572204ca1f9a6388f2e281a6b81593e9d12be88). Only this numerical paper is revised. The Gaussian paper, unified paper and Springer manuscript remain unchanged.
 
-## Provenance
-Source repository revision: `5df299b8961ea3a1a8f29af2153e917b66b1a37e`. The unified manuscript and historical papers are unchanged. Frozen pilot: `paper/benchmarks/experiment004/runs/pilot-hosted-40826487736/`; precision reference: `validation-hosted-40828581992/`; nine solvers and restricted BIC: `stable-hosted-40830375100/` (same experiment004/runs prefix). Original figures: `paper/csda-spectral-smoothness/figures/`.
-
-Existing CAS v2.4 files and both original BibTeX databases copied byte-for-byte. Figure files copied from existing Git blobs; no figure regeneration or numerical experiments.
+## Scope
+- Full deterministic PLS, difference-order interpretation, polynomial nullspace, direct SVD and Gram equivalence, shift-free reconstruction, normalized S and inverse, exact CV/GCV/AICc/residual BIC.
+- Full structured algorithm comparison, selected-inverse recurrences, two landscape tables (method costs and reference provenance), amortized work and memory, stability and workload policy, fixed third-order worked example.
+- New explicit derivations: concavity and inverse brackets, deletion identity, residual/trace reductions, interior score derivatives, four workload cases. These algebraic developments require coauthor review. No experiments, timing, implementation benchmark or Gaussian likelihood/precision section. Retained historic audits in provenance/ refer to the ORIGINAL unified manuscript, not the scope of this article. Existing prior numerical manuscript and figures are preserved in Git history (publication commit 6ec125ad955b549e135db12218ca8166d6f4b790) and original archives; not evidence in this theory paper.
+- Existing bibliography files and CAS template retained verbatim.
 
 ## Build
-From this directory run `latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex` or `pdflatex -interaction=nonstopmode -halt-on-error main.tex`, `bibtex main`, then three pdflatex passes. The ZIP should contain main.tex, both bibliographies, CAS template, thumbnails, figures, main.pdf and README. Verify no unresolved references/citations and inspect PDF pages before submission. Author declarations and novelty review remain pending.
+From this directory: pdflatex -interaction=nonstopmode -halt-on-error main.tex; bibtex main; repeat pdflatex three times. Run python verify_layout.py main.log and python rotate_landscape_tables.py main.pdf (pypdf), then the latter with --check. ZIP includes modular sections, bibliographies, template and icons, PDF and logs. No experimental or numerical runner invoked; PC08 is used only for typesetting and packaging. Review rendered pages, source and declarations before submission.
