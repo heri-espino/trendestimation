@@ -1,9 +1,10 @@
 \subsection{Specializations of the workload bounds}
+All workload examples assume shared fixed positive diagonal weights.
 \paragraph{One preparation versus the next ten evaluations.}
 Consider $M=11$ \emph{distinct} requested smoothness levels,
 one observed series ($R=1$), and $c$ scalar selection
 criteria. The spectral approach pays once to decompose
-$D_d$ in $O(nr^2)$ arithmetic and once to project the series
+$L$ in $O(nr^2)$ arithmetic and once to project the series
 in $O(nr)$; it then maps 11 levels with at most
 $11I$ evaluations of an $r$-term smoothness sum and
 scores the 11 candidates in $O(11cr)$ arithmetic
