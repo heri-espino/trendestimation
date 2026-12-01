@@ -33,7 +33,15 @@ jobs:
           if (-not (Test-Path $python)) { throw 'Missing existing Python' }
           Push-Location $paper
           try {
-            & $python figures/cv_nonconvex/render.py
+            $conda = 'C:\Users\175199\AppData\Local\miniconda3\Scripts\conda.exe'
+            if (-not (Test-Path $conda)) { throw 'Conda executable not found' }
+            $env:OPENBLAS_NUM_THREADS = '1'
+            $env:OMP_NUM_THREADS = '1'
+            & $conda run --no-capture-output -n trendestimation python -u -c "import numpy, scipy, matplotlib; print(numpy.__version__, scipy.__version__, matplotlib.__version__)"
+            if ($LASTEXITCODE -ne 0) { throw 'Activated numerical imports failed' }
+            & $conda run --no-capture-output -n trendestimation python -u -m unittest discover -s tests -p 'test_*.py' -v
+            if ($LASTEXITCODE -ne 0) { throw 'Original algebraic regression failed' }
+            & $conda run --no-capture-output -n trendestimation python -u figures/cv_nonconvex/render.py
             if ($LASTEXITCODE -ne 0) { throw 'CV illustration or certificate failed' }
             foreach ($ext in @('aux','bbl','blg','log','out','pdf','spl','toc','abs')) {
               Remove-Item "main.$ext" -Force -ErrorAction SilentlyContinue
@@ -59,7 +67,7 @@ jobs:
             if (Get-Command pdffonts -ErrorAction SilentlyContinue) { & pdffonts main.pdf | Out-File fonts.txt -Encoding utf8 }
             $stage = Join-Path $env:RUNNER_TEMP "$name-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
             New-Item -ItemType Directory -Path $stage -Force | Out-Null
-            foreach ($file in @('main.tex','main.pdf','main.bbl','main.log','references.bib','algorithmic_references.bib','cas-dc.cls','cas-common.sty','cas-model2-names.bst','README.md','AGENTS.md','SOURCE_COMMIT.txt','sections','thumbnails','provenance','COMPLEXITY_REFERENCE_LEDGER.md','rotate_landscape_tables.py','verify_layout.py','pdfinfo.txt','fonts.txt')) {
+            foreach ($file in @('main.tex','main.pdf','main.bbl','main.log','references.bib','algorithmic_references.bib','cas-dc.cls','cas-common.sty','cas-model2-names.bst','README.md','AGENTS.md','SOURCE_COMMIT.txt','sections','thumbnails','provenance','tests','COMPLEXITY_REFERENCE_LEDGER.md','rotate_landscape_tables.py','verify_layout.py','pdfinfo.txt','fonts.txt')) {
               Copy-Item -LiteralPath $file -Destination $stage -Recurse -Force
             }
             New-Item -ItemType Directory -Path (Join-Path $stage 'figures') -Force | Out-Null
@@ -85,12 +93,13 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: restored-csda-numerical-theory
+          name: csda-nonconvex-cv
           path: |
             paper/csda-numerical-methods-for-cv/main.pdf
             paper/csda-numerical-methods-for-cv/main.log
             paper/csda-numerical-methods-for-cv/*.zip
             paper/csda-numerical-methods-for-cv/build_sha256.txt
+            paper/csda-numerical-methods-for-cv/figures/cv_nonconvex/
           if-no-files-found: warn
           overwrite: true
       - name: Publish only the verified numerical paper
