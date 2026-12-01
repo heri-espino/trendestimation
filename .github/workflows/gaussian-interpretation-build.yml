@@ -29,6 +29,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          git diff --exit-code 0e4e242de80d7acf1d3ead4a9e32e70ad8191852 HEAD -- paper/gaussian-method/results/experiment001
           cd paper/gaussian-method/results/experiment001
           python - <<'PY'
           import json, hashlib
@@ -36,7 +37,15 @@ jobs:
           d=json.loads(Path('summary.json').read_text())
           assert d['series']==4200
           for name,digest in d['sha256'].items():
-              assert hashlib.sha256(Path(name).read_bytes()).hexdigest()==digest,name
+              data=Path(name).read_bytes()
+              actual=hashlib.sha256(data).hexdigest()
+              if actual!=digest and name.endswith('.csv'):
+                  # Git text=auto converts the CSV writer's CRLF to LF.
+                  restored=data.replace(b'\r\n',b'\n').replace(b'\n',b'\r\n')
+                  assert hashlib.sha256(restored).hexdigest()==digest,name
+                  print('Verified original CSV bytes after line-ending restoration:',name)
+              else:
+                  assert actual==digest,name
           assert Path('library_verification.json').is_file()
           print('Verified frozen data, figures and tables; no rerun.')
           PY
