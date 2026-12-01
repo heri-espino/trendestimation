@@ -1,0 +1,32 @@
+name: Build spectral PLS explanation
+on:
+  workflow_dispatch:
+  push:
+    branches: [docs/spectral-pls-explanation]
+    paths: [explanation/main.tex]
+permissions:
+  contents: write
+jobs:
+  build:
+    if: github.ref == 'refs/heads/docs/spectral-pls-explanation'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install LaTeX
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends latexmk texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-pictures lmodern poppler-utils
+      - name: Compile and validate
+        run: |
+          cd explanation
+          latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+          pdfinfo main.pdf
+          if grep -E 'Overfull|LaTeX Warning:.*undefined' main.log; then exit 1; fi
+          sha256sum main.tex main.pdf > SHA256SUMS
+      - name: Publish only companion PDF and hashes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add explanation/main.pdf explanation/SHA256SUMS
+          if ! git diff --cached --quiet; then
+            git commit -m "docs: publish source-matched spectral PLS explanation PDF"
+            git push origin HEAD:docs/spectral-pls-explanation
+          fi
