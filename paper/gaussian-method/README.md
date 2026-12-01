@@ -1,11 +1,5 @@
-# Gaussian variance-ratio selection and relative precision for finite-difference penalized least squares with a prescribed reference
+# Gaussian variance-ratio selection and relative precision
 
-Independent working manuscript; not submitted. Statistical likelihood and precision only. The fixed-mu Gaussian contrast is REML, not full ML or joint estimated-mu REML. Prior art Patterson--Thompson, Wahba, Wood, Biessy and Guerrero retained. Boundary limits and analytic score are explicit algebraic derivations for review.
+Independent statistical manuscript. Baseline 7b0586c07f452cdf900a1fa63fb852fd7a941f96; the previous five-page draft and original unified manuscript remain in Git history. This revision retains the fixed-reference Gaussian restricted likelihood, its profile and boundaries, precision identity, and existing third-order illustration. Adds difference-space formulation, efficient Fisher information, known-ratio integrated trend risk, comparison criteria and a new matched Experiment001 (4,200 synthetic realizations), generated tables, figures and an executable public-library listing. The unknown-mu REML expression in the appendix is theoretical only. No timings, forecasts, other manuscripts, library changes or journal submission.
 
-## Provenance
-Source repository revision: `5df299b8961ea3a1a8f29af2153e917b66b1a37e`. The unified manuscript and historical papers are unchanged. Original figure, JSON, CSVs, and renderer: `paper/csda-unified-theory/figures/`; retained copies under `figures/`. The renderer is provenance only; do not run it for compilation.
-
-Existing CAS v2.4 files and both original BibTeX databases copied byte-for-byte. Figure files copied from existing Git blobs; no figure regeneration or numerical experiments.
-
-## Build
-From this directory run `latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex` or `pdflatex -interaction=nonstopmode -halt-on-error main.tex`, `bibtex main`, then three pdflatex passes. The ZIP should contain main.tex, both bibliographies, CAS template, thumbnails, figures, main.pdf and README. Verify no unresolved references/citations and inspect PDF pages before submission. Author declarations and novelty review remain pending.
+Read experiments/experiment001/README.md before running. The experiment is locally numbered within this paper. Reproduce in an empty output directory with Python, NumPy, SciPy, Matplotlib and one BLAS thread. Canonical outputs under results/experiment001; don't overwrite completed results. Run the original test_reml_contrast.py and verify_library_example.py with repository src on PYTHONPATH. Compile via latexmk or pdflatex/bibtex passes using the bundled CAS v2.4 template and original bibliography. All result-dependent table files are generated directly by the experiment. Author review of novelty and declarations remains required.
