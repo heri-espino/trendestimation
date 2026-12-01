@@ -110,15 +110,16 @@ The contribution is the combined smoothness-indexed, complete-criterion
 analysis, not the invention of PLS, CV, GCV, SVD, Gram eigenanalysis,
 selected inversion or a historical smoothness measure. Statistical
 and computational novelty must be judged against the cited antecedents.
-All results are theoretical; no machine timing, software benchmark,
-simulation-based ranking or forecasting experiment is reported.
+The results are theoretical, with one selected synthetic illustration;
+no machine timing, benchmark, simulation-based ranking or forecasting
+experiment is reported.
 
-Section~\ref{sec:foundations} defines the model and the smoothness
-coordinate; Section~\ref{sec:criteria} develops the selection scores.
-Section~\ref{sec:algorithms} compares numerical realizations and
-Section~\ref{sec:decision} examines amortized complexity, stability
-and workload-dependent choice. Section~\ref{sec:software} presents
-a fixed third-order algebraic example and a reproducible CV
-counterexample with a Python listing, and
-Section~\ref{sec:conclusion} discusses limitations.
-Appendix~\ref{app:provenance} records algorithm provenance.
+Section~\ref{sec:foundations} develops the model and smoothness
+coordinate; Section~\ref{sec:criteria} presents the selection scores
+and their curvature. Section~\ref{sec:algorithms} compares computational
+methods, amortized work and numerical stability.
+Section~\ref{sec:software} gives a reproducible noisy-sine
+illustration using the accompanying software.
+Section~\ref{sec:conclusion} concludes; the appendices
+contain the exact algebraic witness, worked matrices,
+specialized workloads and historical method tables.

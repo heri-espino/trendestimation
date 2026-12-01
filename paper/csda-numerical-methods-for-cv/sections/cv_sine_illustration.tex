@@ -1,8 +1,8 @@
 \subsection{Two local minima in a noisy sine wave}
 \label{sec:cv-sine}
-The preceding four-observation construction proves nonconvexity
-exactly, but has a unique minimum. To illustrate why this
-distinction matters for optimization, consider $n=64$ equally
+Proposition~\ref{prop:cv-nonconvex} establishes failure of convexity,
+while its exact witness has a unique minimum. To illustrate multiple
+basins, consider $n=64$ equally
 spaced points
 \begin{equation}
 x_i=\frac{2\pi(i-1)}{63},\qquad
@@ -16,7 +16,17 @@ by NumPy's \texttt{default\_rng(32)}; the seed was selected
 to exhibit multimodality, not to estimate how frequently
 it occurs.
 
-Using one reduced SVD, we evaluate the derivative
+The following executable Python listing uses the public
+\texttt{trendestimation} interface to generate the series, refine
+three sign-changing brackets identified by the derivative scan,
+compute the scores and reconstruct both local-minimum fits.
+The function \texttt{score\_lambda} returns the mean squared CV
+error, so its square root is reported. The library retains a full
+orthogonal SVD basis; the theory uses its reduced positive part.
+
+\lstinputlisting[style=vscodeLightPython]{figures/cv_noisy_sine/library_example.py}
+
+For the independent figure calculation, we evaluate the derivative
 in \eqref{eq:cv-gradient} on a fine grid in
 $t=\log\lambda$, then refine sign-changing brackets
 by Brent's root method. Table~\ref{tab:sine-stationary}
@@ -79,7 +89,7 @@ we do not claim an exact global certificate for this
 64-point realization: a finite derivative scan may
 miss additional roots. This numerical illustration
 therefore complements rather than replaces the
-exact polynomial argument in Section~\ref{sec:cv-sturm}.
+exact polynomial argument in Appendix~\ref{app:cv-witness}.
 It demonstrates the risk of relying on one local
 optimization start. The source archive includes the
 renderer, realized observations, both fitted vectors,

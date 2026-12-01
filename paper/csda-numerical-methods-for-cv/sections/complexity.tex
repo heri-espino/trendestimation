@@ -6,79 +6,15 @@ T_{\mathcal A}=T_{\rm prep}+T_{\rm map}
 \end{equation}
 where $\mathcal A$ is a particular complete algorithm and its configuration. As documented in Table~\ref{tab:provenance}, the component costs use classical dense and banded linear algebra \citep{golubvanloan2013,davis2006}, classical selected-inverse identities \citep{erisman1975}, and pre-existing structured Whittaker--Henderson/GCV algorithms \citep{weinert2007}. We derive the following \emph{combined workload-specific upper bounds}; these formulas are not directly quoted from those sources, nor do they imply asymptotic optimality among all possible algorithms.
 
-\paragraph{One preparation versus the next ten evaluations.}
-Consider $M=11$ \emph{distinct} requested smoothness levels,
-one observed series ($R=1$), and $c$ scalar selection
-criteria. The spectral approach pays once to decompose
-$D_d$ in $O(nr^2)$ arithmetic and once to project the series
-in $O(nr)$; it then maps 11 levels with at most
-$11I$ evaluations of an $r$-term smoothness sum and
-scores the 11 candidates in $O(11cr)$ arithmetic
-for criteria admitting projected scalar evaluation.
-Thus, excluding optional full curves or LOOCV,
-\begin{equation}\label{eq:eleven-svd}
-W_{\mathrm{SVD},11}
-=O(nr^2+nr+11Ir+11cr).
-\end{equation}
-Full trend reconstruction or exact conditional LOOCV
-adds up to $O(11nr)$ for this one series.
-The comparable streamed banded method does not pay
-for a dense spectral decomposition, but for
-11 distinct penalties generally performs 11 distinct
-$O(nd^2)$ factorizations, \emph{in addition to}
-the cost of converting $S$ to $\lambda$.
-If the conversion itself uses exact banded selected
-inversion, that mapping contributes up to
-$O(11I nd^2)$; one complete-score banded
-factorization/selected-inverse per accepted penalty
-adds $O(11nd^2)$.
-These descriptions do not refer to computing
-$H_\lambda^{-1}$ 11 times: an inverse is never
-required explicitly in the spectral pipeline.
-Nor do they describe 11 repeats of the
-\emph{same} $\lambda$: in that case either backend
-may cache the existing result. The initial shared
-setup is not free, and a cheaper $O(r)$ scalar
-score does not imply an $O(r)$ exact CV or
-full-curve computation.
-
-\paragraph{When can a reusable SVD actually be faster?}
-A large number of penalty values does \emph{not} by
-itself make banded Cholesky impractical.
-For a \emph{given} list of $M$ distinct penalties
-(and ignoring statistical diagnostics, smoothness mapping,
-and hardware constants), conventional dense reduced SVD
-requires $O(nr^2)$ preparation and $O(Mr)$ projected
-scalar evaluations, whereas fresh banded factorizations
-require $O(Mnd^2)$.
-When $d$ is fixed and $n\to\infty$, $r=n-d\sim n$:
-the dense SVD setup is $O(n^3)$ and a fixed-order
-banded factorization is $O(n)$ per penalty,
-so a moderate fixed $M$ favors banded algebra
-asymptotically. A crude comparison of these
-two leading work terms would require candidate
-counts on the scale of $r^2/d^2$ before the dense
-setup is even amortized; this is \emph{not} a
-runtime crossover prediction because it omits
-leading constants, criterion-specific diagnostics,
-mapping costs, reuse across $R$ series,
-and finite-precision admissibility.
-Weinert's $p=2$ banded $LDL^\top$ and exact
-GCV/inverse-trace algorithms are established
-$O(n)$-per-candidate alternatives
-\citep[Secs.~1--2]{weinert2007}.
-In a prescribed-$S$ workflow, computing
-$\lambda=\Lambda_{n,d}(S)$ adds a separate
-cost to \emph{both} algorithms. Our retained SVD
-offers a different tradeoff: once the
-basis and data projections fit in memory,
-several projected scalar criteria can be
-evaluated in $O(r)$ per candidate, whereas
-a reconstructed trend or exact LOOCV requires
-additional $O(nr)$ work. Thus the claim
-that SVD is faster is conditional on the
-complete requested workload, not a property of
-decomposing $D_d$ in isolation.
+\paragraph{Amortization versus single-penalty cost.}
+For fixed $d$ and $r\sim n$, a dense SVD has
+$O(n^3)$ setup whereas a banded factorization costs
+$O(n)$ per penalty. Comparing only these leading terms
+suggests a candidate scale $r^2/d^2$, not a wall-clock
+crossover. The complete comparison must include the
+inverse map, criterion diagnostics, storage and reuse
+across series. Appendix~\ref{app:examples} gives the
+specializations for individual and repeated workloads.
 
 \begin{theorem}[Work for a retained spectral pipeline]\label{thm:svdwork}
 Assume the full reduced SVD is retained; each interior smoothness inversion requires at most $I$ evaluations of the $r$-term spectral sum; each observed series is projected once; and projected scalar scores use $O(r)$ work. Put $\chi_{\rm CV}=1$ when ordinary conditional CV is requested and zero otherwise. An upper bound on arithmetic work is
@@ -133,55 +69,6 @@ For first differences the penalty is the finite path-graph Laplacian. Its positi
 They can be generated using $O(n)$ arithmetic and storage without full SVD. The requested $M$ smoothness levels can consequently be mapped in $O(MIn)$ arithmetic using \eqref{eq:S}. This established discrete-cosine identity should not be generalized naively to arbitrary higher-order finite-interval differences: boundary effects change the spectrum.
 
 More generally the mapping engine need not equal the fitting engine. If the spectrum (or a suitably certified approximation) is available, one may map $\mathcal S$ spectrally and then fit the resulting penalties with banded Cholesky. Such \emph{hybrid mapping} can retain the linear-memory final solve, but its own spectral preparation, error and storage must be accounted for. A dense full SVD built only to obtain one banded fitted trend may be a poor trade-off.
-
-\paragraph{Memory frontier.}
-A single float64 dense $n\times n$ array requires $8n^2$ bytes before copying or factoring, while fixed-small-$d$ banded storage grows linearly. At $n=131072$, one dense array alone occupies $128$ GiB. Therefore an inadmissible dense method must be rejected by a memory guard rather than reported as a completed comparison. When multiple series or smoothing candidates are processed, intermediate dense matrices should not be retained without an explicit justification.
-
-
-\subsubsection{Four workloads and the meaning of amortization}
-A comparison depends on whether the input is one penalty or a
-grid, and on whether the same geometry is reused for one or many
-series. Here $M=1$ is permitted, and let $I=0$ when penalties are
-already prescribed. Table~\ref{tab:four} specializes
-Theorems~\ref{thm:svdwork}--\ref{thm:bandwork} to a single criterion;
-CV costs include the observationwise products.
-For a scalar criterion, full curve reconstruction is needed only
-at the chosen value. The table reports scoring and preparation
-work; the final selected fit costs at most $O(Rnr)$ for the SVD
-or $O(Rnd)$ for banded solves if its factors are available,
-already within the stated bounds.
-
-\begin{table*}[t]
-\centering\small
-\caption{Four exact-selection workloads with prescribed penalties.
-For normalized smoothness inputs add $O(MIr)$ to the spectral
-columns and $O(MInd^2)$ to the banded column if it uses exact
-selected-inverse mapping. All entries are arithmetic upper bounds,
-not timings.}
-\label{tab:four}
-\begin{tabularx}{\textwidth}{@{}p{.20\textwidth}XXX@{}}
-\toprule
-Workload & Retained SVD, scalar score & Retained SVD, CV & Banded complete score\\
-\midrule
-One penalty, one series &
-$O(nr^2+nr+r)$ &
-$O(nr^2+nr)$ &
-$O(nd^2+nd)$\\
-One penalty, $R$ series &
-$O(nr^2+Rnr+Rr)$ &
-$O(nr^2+Rnr)$ &
-$O(nd^2+Rnd)$\\
-$M$ penalties, one series &
-$O(nr^2+nr+Mr)$ &
-$O(nr^2+Mnr)$ &
-$O(Mnd^2+Mnd)$\\
-$M$ penalties, $R$ series &
-$O(nr^2+Rnr+MRr)$ &
-$O(nr^2+Rnr+MRnr)$ &
-$O(Mnd^2+MRnd)$\\
-\bottomrule
-\end{tabularx}
-\end{table*}
 
 \paragraph{Amortization per score.}
 Dividing the retained-SVD bound by $MR$ gives
