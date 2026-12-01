@@ -1,0 +1,57 @@
+\subsection{General positive-definite fidelity matrices}
+\label{app:dense-weights}
+The gradient, normal equations, uniqueness, weighted
+projection, SVD reconstruction and trace-based smoothness
+bijection require only symmetric positive-definite $W$.
+With its symmetric square root $P$, define $L=D_dP^{-1}$.
+Equivalently, the positive generalized eigendirections
+$v_j=P^{-1}V_j$ satisfy
+\[
+Q_dv_j=\rho_j Wv_j,\qquad
+v_i^\top Wv_j=\delta_{ij}.
+\]
+Thus the weighted penalty is diagonal in an orthonormal
+basis for the $W$-inner product. The raw influence operator
+$H_\lambda$ is similar to $K_\lambda$, but its diagonal
+need not equal the diagonal of $K_\lambda$ for dense $P$.
+The weighted residual norm, trace, GCV in whitened
+coordinates, residual information scores and weighted
+SURE retain their scalar spectral formulas. They also
+retain the smoothness inverse and boundary behavior.
+
+There is an important distinction between deleting a
+whitened coordinate and withholding an original observation.
+For diagonal $W$ these coincide, but for dense $W$ the
+whitened coordinates are linear combinations of the
+observations. Consequently the ordinary CV score and
+leverage formula in Section~\ref{sec:criteria} refer to
+whitened-coordinate deletion in the general SPD case;
+they cannot be interpreted as observationwise deletion
+without a new definition of the fidelity matrix for each
+fold. In particular, if $W$ is an inverse covariance
+matrix, marginalizing a missing coordinate uses the
+Schur complement of the corresponding precision entry,
+not merely its principal submatrix. A distinct correlated
+observation validation design is outside the present
+ordinary-CV analysis.
+
+For dense $W$, obtaining its square root (or a Cholesky
+whitening factor) requires additional setup, generally
+$O(n^3)$ work and $O(n^2)$ storage. Whitening can destroy
+the difference operator's bandwidth. The $O(nd^2)$
+banded factorization and selected-inverse bounds in the
+main text are therefore specific to diagonal weights
+(or to independently verified comparable structure).
+Scalar candidate scoring in whitened coordinates still
+costs $O(r)$ after projection; transforming an original
+series or reconstructing a raw fit may require dense
+matrix-vector operations. No claim of a universal dense
+weight speedup follows. All caches must include $W$.
+
+If some weights vanish, the SPD whitening argument is
+unavailable. For $\lambda>0$, uniqueness instead requires
+$\ker W\cap\ker D_d=\{0\}$ for positive-semidefinite $W$.
+At $\lambda=0$ the fit need not be uniquely identified.
+Missing-data weights and adaptive weight estimation thus
+require separate analysis; they are not silently included
+in the bijection theorem.
