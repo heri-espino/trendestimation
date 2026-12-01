@@ -40,23 +40,80 @@ We retain these established criteria, add a known-variance risk comparison, and 
 while separating their statistical interpretation from the numerical
 work required to evaluate them.
 
-Continuous smoothing splines \citep{reinsch1967} regularize an integral
-of squared derivatives, and penalized B-splines \citep{eilersmarx1996}
-regularize coefficients of a regression basis. Their relation to
-finite-difference regularization is important, but their penalty
-matrices need not coincide. The orthogonal penalty construction of
-\citet{demmler1975} predates modern spectral smoothing; spectral
-representations of ridge-regression GCV are classical
-\citep{golub1979}. In Whittaker--Henderson smoothing,
-\citet[Sec.~6.4]{biessy2026} explicitly eigendecomposes the penalty
-matrix $D_d^\top D_d$ and uses a rank-reduced basis for approximate
-computation. In contrast, \citet{weinert2007} obtains efficient
-banded factorizations and GCV diagnostics for the exact finite-sample
-problem. These approaches are not interchangeable: a factorization
-of the normal matrix is penalty-specific, whereas the spectrum of
-the difference operator is independent of the penalty. A retained
-full spectral basis also has a different memory and accuracy profile
-from a truncated basis.
+The spectral lineage is particularly instructive.
+For continuous smoothing splines \citep{reinsch1967},
+\citet{demmler1975} constructed a basis orthogonal
+with respect to both the data and roughness inner
+products. In modern fitted-value coordinates, the
+spline roughness matrix has the representation
+\begin{equation}\label{eq:spline-lineage}
+K_{\mathrm{spline}}=Z\Gamma Z^\top,
+\qquad Z^\top Z=I,
+\end{equation}
+where $\Gamma$ is diagonal and nonnegative.
+This is the sampled-value penalty, not a general
+spline coefficient penalty before orthogonalization.
+The associated shrinkage factors are
+$(1+\lambda\gamma_j)^{-1}$. Spectral evaluation
+of GCV for ridge regression was subsequently
+developed by \citet{golub1979}. Penalized B-splines
+\citep{eilersmarx1996} instead regularize coefficients
+of a regression basis; their penalty need not coincide
+with that of a continuous smoothing spline or of a
+discrete finite-difference smoother.
+
+In the discrete Whittaker--Henderson setting,
+\citet[Sec.~6.4]{biessy2026} applies the
+Demmler--Reinsch principle directly to the
+finite-difference Gram matrix, writing, in our notation,
+\begin{equation}\label{eq:biessy-lineage}
+D_d^\top D_d=U_B\Lambda_B U_B^\top,
+\end{equation}
+where $U_B$ is orthogonal and $\Lambda_B$ includes
+the zero eigenvalues. The full transformation is exact;
+retaining only the lowest-eigenvalue components is
+a separate rank-reduction approximation proposed for
+computational efficiency. This framework also admits
+nonidentity fidelity weights and generalized
+Whittaker--Henderson models.
+
+Here the starting point is the rectangular
+difference operator itself:
+\begin{equation}\label{eq:direct-lineage}
+\begin{aligned}
+D_d&=U\Sigma V^\top,\\
+D_d^\top D_d&=V\Sigma^2V^\top.
+\end{aligned}
+\end{equation}
+The second identity follows from the first rather than
+requiring explicit formation and diagonalization of
+the Gram matrix. In the unweighted setting, the common
+spectral mechanism is
+\begin{equation}\label{eq:common-shrinkage}
+h_j^{\mathrm{spec}}(\lambda)
+=\frac{1}{1+\lambda\rho_j},
+\end{equation}
+with $\rho_j$ denoting the relevant penalty eigenvalue
+($\gamma_j$ for splines and $\sigma_j^2$ for discrete
+differences). Zero-eigenvalue directions are unchanged.
+The spline and discrete spectra need not agree;
+the two factorizations of the same discrete penalty
+do agree in exact arithmetic.
+
+The contribution is not a new shrinkage law or the
+first use of an orthogonal penalty basis. Rather, we
+use all positive singular directions and the left
+singular coordinates to formulate a shift-free
+fixed-reference estimator, a normalized smoothness
+inverse, exact observation-specific deletion
+diagnostics and scalar selection scores in one
+reusable factorization. This provides a distinct
+computational route from the penalty-specific banded
+factorizations of \citet{weinert2007}, and a different
+objective from rank truncation: exact complete
+criterion evaluation over repeated penalties.
+The numerical and workload qualifications are
+developed in Section~\ref{sec:algorithms}.
 
 \subsection{Why reconsider ordinary cross-validation?}
 Direct deletion and refitting at every observation and every candidate

@@ -39,3 +39,6 @@ Main text now has six sections: introduction, foundations, criteria and general 
 
 ## Selector comparison addendum
 Section 3 includes the exact CV–GCV gap and known-variance SURE; Section 5 compares CV, GCV, residual AICc/BIC, SURE and the realized oracle on the existing sine example. Run `python figures/selector_comparison/render.py` to verify the archived table and render the comparison. The renderer checks the same frozen realization and stores the selected fits and profile. No new benchmark or general risk ranking. BIC interpolation is a limit, not a finite optimum. SURE and oracle have additional information.
+
+## Spectral lineage clarification
+The existing introduction now gives the Demmler–Reinsch (1975) sampled-value spline penalty, Biessy (2026, Sec. 6.4) discrete Gram eigendecomposition and direct reduced SVD of D, with the common shrinkage law. It distinguishes the exact full Gram basis from optional rank truncation; no claim of first SVD, first exact CV or new shrinkage law. Model and algorithm paragraphs cross-reference this progression. No computations, figures, library changes or new benchmarks.
