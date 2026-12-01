@@ -101,20 +101,80 @@
  country={Mexico}}
 \cortext[cor1]{Corresponding author}
 \begin{abstract}
-Finite-difference penalized least squares admits a stochastic interpretation in which its penalty is a ratio of observation and difference-innovation variances. For arbitrary positive difference order and a prescribed, potentially nonzero reference, we derive the restricted Gaussian likelihood from independent error contrasts that eliminate the unpenalized polynomial fixed effects. Profiling the scale yields an explicit objective in the positive singular modes and an equivalent minimized-quadratic and log-determinant representation. We establish its variance-component boundary limits, analytic score and relation to a rank-normalized smoothness coordinate, and interpret that coordinate as the relative precision contribution of the penalty. A previously archived synthetic third-order example demonstrates grid selection. The method is a finite-difference specialization of established restricted and marginal likelihood, with explicit fixed-reference and boundary assumptions; it does not introduce a new likelihood principle.
+Finite-difference penalized least squares admits a variance-component interpretation under which its smoothing penalty is the ratio of observation variance to difference-innovation variance. We develop the Gaussian restricted likelihood for arbitrary positive difference order and a prescribed reference, connect its profiled scale estimates to normalized smoothness, and establish the equivalent spectral and difference-space formulations. The relative precision decomposition gives a statistical interpretation of the smoothness index. We derive the known-ratio integrated squared-error risk and the efficient Fisher information for the log variance ratio, distinguishing parameter recovery from trend recovery. A matched synthetic study compares restricted likelihood, ordinary and generalized cross-validation, and residual-based corrected Akaike and Bayesian information criteria on Gaussian innovation models and deterministic signals with independent or correlated observation errors. All selectors use common candidate grids, with explicit sensitivity to the ill-posed interpolation boundary of residual BIC. The analysis distinguishes likelihood-based variance estimation from prediction-oriented selection and does not presume a universally superior criterion.
 \end{abstract}
 \begin{keywords}
-Penalized least squares \sep restricted maximum likelihood \sep variance components \sep smoothness index \sep Gaussian error contrasts \sep relative precision
+Penalized least squares \sep restricted maximum likelihood \sep variance components \sep smoothness index \sep Gaussian error contrasts \sep relative precision \sep Monte Carlo
 \end{keywords}
 \maketitle
 
 \section{Introduction}
-Penalized least squares (PLS) offers a transparent construction for separating a signal from observational fluctuations, as in Whittaker--Henderson graduation and time-series trend estimation \citep{whittaker1923,guerrero2007,hodrickprescott1997}. The penalty determines the amount of smoothing; in a stochastic interpretation it is a ratio of observation-noise and difference-innovation variances. The reference level of the penalized differences need not be zero \citep{guerrero2007}. If a scientifically meaningful reference is prescribed, how can the variance ratio be selected from observations while retaining that interpretation?
+\label{sec:intro}
+Smoothing an observed time series requires separating persistent
+structure from observational fluctuations. Finite-difference penalized
+least squares (PLS) provides a particularly transparent estimator:
+its regularization acts on the successive differences of the
+latent signal rather than prescribing a parametric trend. The
+construction originated in graduation \citep{whittaker1923,bohlmann1899,henderson1925}
+and has important applications in economics, actuarial science
+and signal processing \citep{hodrickprescott1997,weinert2007,biessy2026}.
+A prescribed reference for the differences permits the fitted
+trend to retain a physically or substantively meaningful rate
+of change, even under strong regularization.
 
-Restricted maximum likelihood (REML) eliminates nuisance fixed effects through error contrasts \citep{patterson1971}. Generalized maximum likelihood for spline smoothing and stable marginal-likelihood methods are established \citep{wahba1985,wood2011}. In particular, \citet[Sec.~5.3]{biessy2026} develops Gaussian marginal likelihood for Whittaker--Henderson smoothing. We do not propose a new likelihood principle. Our objective is to derive a self-contained finite-difference specialization with arbitrary difference order and fixed reference, explicitly connect its variance estimates and precision interpretation to a rank-normalized smoothness coordinate, and give two algebraically equivalent evaluation routes. A frozen synthetic illustration demonstrates the selection procedure; it does not constitute evidence of general statistical superiority.
+\subsection{Historical and statistical context}
+\citet{guerrero2007,guerrero2008} develops the PLS
+variance-ratio interpretation under second-moment assumptions
+and the use of a trace-based index to control smoothness.
+The variance ratio, unlike the normalized index, can be difficult
+to interpret directly across sample sizes and difference orders.
+\citet{cortes2017} compares the smoothness achieved through
+classical cross-validation (CV), generalized cross-validation
+(GCV), corrected Akaike and Bayesian information criteria.
+Such scores target fit and complexity or deletion prediction;
+they need not estimate a physical variance ratio.
+The question of likelihood-based selection is consequently
+statistical rather than merely computational.
 
-The key statistical distinction is between a deterministic quadratic regularization problem and a probability model for the data. The latter requires a treatment of the nullspace and explicit variance assumptions; simply minimizing the penalized objective over its weight does not estimate the variance ratio.
+Restricted maximum likelihood (REML) eliminates nuisance fixed
+effects through error contrasts \citep{patterson1971}.
+The contrast between generalized cross-validation and generalized
+maximum likelihood for smoothing is classical
+\citep{wahba1985,craven1979,golub1979}; in particular, the
+probabilistic regularization model and its adequacy matter
+when choosing a smoothing parameter. Stable restricted and
+marginal-likelihood methods are developed in the smoothing-spline
+literature \citep{wood2011,reinsch1967,demmler1975}.
+For Whittaker--Henderson smoothing, \citet[Sec.~5.3]{biessy2026}
+derives Gaussian marginal likelihood from a penalized quadratic
+and a determinant correction; the broader treatment includes
+weighted and non-Gaussian models. We consider the unweighted
+finite-difference specialization with unknown observation scale
+and a prescribed, potentially nonzero difference reference.
 
+\subsection{Questions addressed}
+This study connects four aspects of the same estimator:
+(i) the deterministic PLS problem and its stochastic variance ratio;
+(ii) profiled restricted likelihood in both orthogonal and
+difference contrasts, including boundary behavior and identifiability;
+(iii) the relation of normalized smoothness to relative precision
+and integrated trend risk; and
+(iv) the statistical performance of competing selection criteria
+under correctly specified and misspecified models.
+The contribution is not a new likelihood principle, nor a new
+quadratic smoother. It is a self-contained fixed-reference
+specialization and a matched assessment of the variance-ratio
+and trend-recovery questions. The model-based and deterministic
+simulation regimes answer different questions. No computational
+timing or future-horizon forecasting advantage is asserted.
+
+Section~\ref{sec:model} defines the estimator and normalized
+smoothness; Section~\ref{sec:gaussian} establishes the stochastic
+interpretation and restricted likelihood. The subsequent sections
+develop its evaluation, precision, risk and comparison criteria.
+Section~\ref{sec:study} describes the simulation protocol and
+Section~\ref{sec:results} reports the results. We conclude with
+the limitations of fixed-reference inference.
 \section{Finite-difference penalized least squares}\label{sec:model}
 Let $y=(y_1,\ldots,y_n)^\top\in\R^n$ be equally spaced observations, $1\le d<n$, and $r=n-d$. The backward difference at time $i+d$ is represented by the $i$th row of $D=D_d\in\R^{r\times n}$:
 \begin{equation}
@@ -254,36 +314,543 @@ The posterior precision is $\mathcal I$ and covariance $\mathcal I^{-1}=\sigma_\
 \end{equation}
 This follows by diagonalizing $D^\top D$ or using $\lambda QH_\lambda=I-H_\lambda$. The observation and innovation precision contributions sum to $n$ after taking their traces against $\mathcal I^{-1}$. The normalized quantity is a relative information allocation over penalized directions, not absolute sensor precision. It rescales the original Guerrero index \citep{guerrero2007,guerrero2008,cortes2017}. The conditional covariance is not an uncertainty interval accounting for selection of $\lambda$, estimation of $\mu$ or model misspecification. A frequentist sampling covariance conditional on a fixed trend would be a different quantity.
 
-\section{Evaluation and synthetic illustration}
-A spectral implementation computes the SVD and $z$ once, forms the stable weights at each trial ratio, evaluates \eqref{eq:weights}, and reconstructs \eqref{eq:fit} for the selected ratio. A banded implementation uses Proposition~\ref{prop:det} or the difference-contrast covariance. The former has $O(r)$ scalar scoring per candidate after spectral setup; the latter exploits band structure and avoids retained dense bases \citep{weinert2007,biessy2026}. Neither implementation is uniformly preferable. Near singular or extreme regimes the small singular values, subtraction in $z$ and finite-precision determinant differences require checks. Computing \eqref{eq:z} avoids forming a potentially large reference polynomial but division by small singular values still deserves attention.
 
+\subsection{A stable difference-space formulation}
+Set $v=Dy-\mu\mathbf1_r$ and $B=DD^\top$.
+Then
+\begin{equation}\label{eq:diffmodel}
+v\sim N_r(0,\sigma_u^2 K_\lambda),
+\qquad K_\lambda=I_r+\lambda B.
+\end{equation}
+The profiled criterion in this parameterization is
+\begin{equation}\label{eq:diffprofile}
+\mathcal L_D(\lambda)=\log\det K_\lambda+
+r\log(v^\top K_\lambda^{-1}v/r).
+\end{equation}
+It satisfies $\mathcal L_D=\mathcal L+\log\det B$ for
+positive $\lambda$. Indeed, $v=U\Sigma z$ and
+the positive eigenvalues of $K_\lambda$ are $1+\lambda\rho_j$,
+so substitution gives the identity. The transformation is
+invertible on the contrast space, hence the likelihoods have
+identical rankings. The difference-variance profile is
+$\widehat{\sigma}_u^2=v^\top K_\lambda^{-1}v/r$ and
+$\widehat{\sigma}_\varepsilon^2=\lambda\widehat{\sigma}_u^2$.
+Unlike the observation-variance parameterization, this expression
+is directly finite at $\lambda=0$ for nonzero $v$.
+At the opposite boundary the observation-variance form is convenient.
+This avoids treating a numerically extreme finite penalty as an
+exact zero-variance model.
+
+Let $R_\lambda=K_\lambda^{-1}$.
+Since $K_\lambda'=B$,
+\begin{equation}\label{eq:diffgradient}
+\begin{aligned}
+\mathcal L_D'(\lambda)
+={}&\tr(R_\lambda B)\\
+&-r\frac{v^\top R_\lambda B R_\lambda v}
+{v^\top R_\lambda v}.
+\end{aligned}
+\end{equation}
+This is the same derivative as the spectral criterion.
+One may optimize the ratio or the normalized smoothness
+using the strictly monotone change of coordinate, but the
+likelihood need not be unimodal. A finite search grid does
+not certify global continuous optimality.
+
+\subsection{Identifiability and efficient information}
+\label{sec:information}
+For interior parameters let $a=\log\sigma_\varepsilon^2$,
+$t=\log\lambda$ and $b_j=1-w_j$.
+The variance of contrast $z_j$ is $\exp(a)c_j$,
+with log-variance derivative vector $(1,-b_j)^\top$.
+The centered Gaussian score of its log variance is
+$(z_j^2/\operatorname{Var}(z_j)-1)/2$, with variance $1/2$.
+Independence yields the Fisher information
+\begin{equation}\label{eq:fisher}
+I(a,t)=\frac12
+\begin{pmatrix}
+r & -\sum_j b_j\\
+-\sum_j b_j & \sum_j b_j^2
+\end{pmatrix}.
+\end{equation}
+Eliminating the nuisance scale by the Schur complement gives
+\begin{equation}\label{eq:efficientinfo}
+I_{t\mid a}=\frac12\sum_{j=1}^r(b_j-\bar b)^2.
+\end{equation}
+Thus information for the variance ratio is positive precisely
+when the variance multipliers have distinct log-ratio
+sensitivities, equivalently when the positive penalty spectrum
+is nonconstant at interior $\lambda$. In the two extreme limits
+all $b_j$ converge to a common value (one or zero); the
+information for $t$ vanishes. This explains why large or small
+ratios can be poorly identified even if the fitted trend
+is well behaved. For the smoothness coordinate, the
+interior information transforms to
+$I_{s\mid a}=I_{t\mid a}/(dS/dt)^2$; this transformation
+does not establish regular asymptotic inference at variance
+boundaries. Neither a large likelihood curvature nor an
+apparently precise ratio estimate guarantees low realized trend
+error. Confidence intervals based on a regular interior Fisher
+approximation require separate calibration.
+
+\section{Integrated risk and competing criteria}
+\label{sec:risk}
+The fixed-reference Gaussian model offers a reference
+population risk. Distinguish the data-generating ratio
+$\lambda_0=\sigma_\varepsilon^2/\sigma_u^2$
+from a candidate $\lambda$. Let
+$\alpha_j=1-w_j=(1+\lambda\rho_j)^{-1}$.
+In the penalized subspace the estimator is $\alpha_j z_j$,
+while the latent coordinate is $\theta_j$. The unpenalized
+coefficients are estimated by orthogonal projection.
+
+\begin{proposition}[Known-ratio integrated trend risk]
+\label{prop:risk}
+Under the model of Section~\ref{sec:gaussian}, conditional on
+the unknown fixed polynomial coefficients, the expected total
+squared error of the estimator at a deterministic candidate is
+\begin{equation}\label{eq:risk}
+\begin{aligned}
+\mathcal R(\lambda)
+={}&d\sigma_\varepsilon^2\\
+&+\sum_{j=1}^{r}\left[
+w_j^2\frac{\sigma_u^2}{\rho_j}
++(1-w_j)^2\sigma_\varepsilon^2
+\right].
+\end{aligned}
+\end{equation}
+Its unique minimizer on $[0,\infty]$ for strictly positive
+variance components is $\lambda_0$.
+\end{proposition}
+\begin{proof}
+The penalized-coordinate error equals
+$-w_j\theta_j+(1-w_j)(V^\top\varepsilon)_j$.
+The two terms are independent and centered; their variances
+add. In the nullspace, the error is $W^\top\varepsilon$
+and has expected squared norm $d\sigma_\varepsilon^2$.
+For each summand the quadratic in $w$ is strictly convex,
+with minimizer
+$w=\sigma_\varepsilon^2/(\sigma_\varepsilon^2+
+\sigma_u^2/\rho_j)=\lambda_0\rho_j/(1+\lambda_0\rho_j)$.
+All these minima are attained simultaneously at $\lambda_0$.
+The strict monotonicity of $w_j$ proves uniqueness.
+\end{proof}
+In particular the optimal integrated risk is
+$\sigma_\varepsilon^2\tr H_{\lambda_0}$.
+The proposition concerns a fixed candidate before observing
+the data. It does not establish finite-sample optimality of
+a data-selected REML ratio. The per-realization oracle used
+below has access to the realized latent signal and is therefore
+not a feasible statistical selector. Under deterministic
+misspecification the integrated risk formula no longer applies.
+
+\subsection{Matched statistical objectives}
+For fixed $\mu$ let $e=y-\widehat\tau$,
+$h_i=(H_\lambda)_{ii}$ and $\nu=\tr H_\lambda$.
+The affine smoother gives deletion residual
+$e_i/(1-h_i)$ when the fidelity observation at index $i$
+is removed without changing the difference grid.
+This follows from a rank-one inverse update of the positive
+definite normal matrix; the deleted matrix remains positive
+definite for $1\le d<n$ and positive penalty because a nullspace
+polynomial that vanishes at the remaining $n-1$ points is zero.
+Therefore
+\begin{equation}\label{eq:cv}
+\CV=\frac1n\sum_i\left(\frac{e_i}{1-h_i}\right)^2,
+\qquad
+\GCV=\frac{n\|e\|^2}{(n-\nu)^2}.
+\end{equation}
+We use the residual-based scores of the PLS comparison
+tradition \citep{cortes2017}:
+\begin{equation}\label{eq:ics}
+\begin{aligned}
+\mathrm{AICc}_{\RSS}
+&=\log(\|e\|^2/n)+\frac{2\nu+1}{n-\nu-2},\\
+\mathrm{BIC}_{\RSS}
+&=\log(\|e\|^2/n)+\frac{\nu\log n}{n}.
+\end{aligned}
+\end{equation}
+These are minimized on their admissible domains, with
+positive residual energy and $n-\nu>2$ for AICc.
+They are not marginal-likelihood AIC or BIC for a
+variance-component model. All selectors operate on the same
+fixed-reference estimator. Table~\ref{tab:criteria} summarizes
+their differences.
+
+\begin{table}[t]
+\centering\small
+\caption{Statistical selection objectives. All require fixed
+reference in this comparison. The BIC restriction is a
+declared domain choice, not a corrected likelihood.}
+\label{tab:criteria}
+\begin{tabularx}{\columnwidth}{@{}lX@{}}
+\toprule
+Criterion & Information used\\
+\midrule
+REML & Contrast covariance and profiled variance scale\\
+CV & Individual deletion residuals and leverages\\
+GCV & Residual energy and aggregate trace\\
+AICc & Residual energy and corrected complexity term\\
+BIC & Residual energy and logarithmic complexity term\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The residual BIC objective has a structural degeneracy:
+if $z\ne0$, then $\|e\|^2=\lambda^2
+\sum_j\rho_j^2z_j^2+o(\lambda^2)$ as $\lambda\downarrow0$,
+while $\nu\to n$. Hence $\mathrm{BIC}_{\RSS}\to-\infty$.
+A positive lower bound on $S$ makes grid minimization
+well defined but changes the selection problem. We report
+the unconstrained-within-grid choice separately from two
+restricted-grid choices. The REML profile instead has finite
+boundary limits as established above. CV and GCV have
+right limits at interpolation, but actual unpenalized
+deletion fits are not uniquely defined.
+\section{Simulation design and reproducible illustration}
+\label{sec:study}
+The simulation asks whether variance-ratio recovery and
+trend recovery agree when the model is correct, and how the
+selectors behave when its assumptions fail. We use $n\in\{64,128\}$
+and $d\in\{1,2,3\}$ with 100 independent replicates in each
+of 42 design cells. A known nonzero reference is fixed as
+$\mu=0.5/\binom{n-1}{d}$, giving a reference polynomial
+$p_{\mu,i}=\mu\binom{i-1}{d}$. The fixed nuisance component
+is the constant 0.2. All methods receive the same
+realized observations and known reference.
+The observation-error marginal standard deviation is 0.30.
+
+\subsection{Data-generating regimes}
+In the Gaussian regime, the centered differences are generated
+as independent $u_i\sim N(0,\sigma_u^2)$.
+For each geometry and true smoothness
+$s_0\in\{0.25,0.75,0.95\}$, set
+$\lambda_0=\Lambda_{n,d}(s_0)$ and
+$\sigma_u^2=0.30^2/\lambda_0$. The latent trend is
+\begin{equation}\label{eq:sim-truth}
+\tau=p_\mu+0.2\mathbf1_n+V\Sigma^{-1}U^\top u.
+\end{equation}
+It satisfies $D\tau-\mu\mathbf1_r=u$ exactly in real
+arithmetic, and independent Gaussian observation noise is
+added. This yields 18 cells and 1,800 realizations.
+
+In the deterministic regime, write $t_i=(i-1)/(n-1)$
+and add either of the following functions to
+$p_\mu+0.2\mathbf1_n$:
+\begin{equation}\label{eq:det-truth}
+\begin{aligned}
+f_1(t)&=0.5t+0.4\sin(2\pi t)+0.15\cos(4\pi t),\\
+f_2(t)&=0.4t+0.8(t-0.52)_+-0.2(t-0.82)_+ .
+\end{aligned}
+\end{equation}
+The errors are either independent Gaussian or stationary
+Gaussian AR(1) with coefficient 0.65 and the same marginal
+variance. Here $(a)_+=\max(a,0)$. This regime has 24 cells
+and 2,400 realizations. The deterministic functions have no
+true Gaussian innovation variance; accordingly we do not
+report variance-ratio recovery for them. The correlated-error
+regime also violates the assumed independent-error covariance
+of REML and the usual independent-noise motivation for CV.
+
+\subsection{Selection protocol and outcomes}
+Every primary selector uses the same positive smoothness grid,
+with spacing 0.005 through 0.995 and additional points
+$0.997$, $0.999$, $0.9995$, $0.9999$, $0.99999$,
+$0.999999$ and $1$. The BIC-grid selector uses this entire
+grid; BIC-05 and BIC-10 restrict it to $S\ge0.05$ and
+$S\ge0.10$, respectively. REML-closed is a separate boundary
+sensitivity analysis allowing the analytical $S=0$ limit.
+The primary comparison uses the library-compatible positive
+grid for all methods. AICc is evaluated only where $rS>2$.
+These are grid minimizers, not certified continuous optima.
+
+The primary outcome is in-sample latent-trend
+$\mathrm{RMSE}=\|\widehat\tau-\tau\|/\sqrt n$,
+averaged over realizations. It is not the CV score and not
+a measure of future forecasting. We also record the selected
+smoothness, penalty, boundary frequencies and the difference
+from the best realized latent-trend RMSE on the same positive grid.
+This oracle is available only because the simulation specifies
+$\tau$. For the Gaussian regime, we report the bias and RMSE
+of selected $S$ relative to $s_0$, median variance ratios and
+median absolute log-ratio error over finite positive estimates.
+The latter excludes infinite or zero estimates; the count
+of excluded observations is retained in the accompanying CSV.
+Profiled components computed at non-REML choices are conditional
+scale estimates, not likelihood optima.
+
+Paired comparisons use the difference of per-series RMSE
+relative to REML. With $K$ design cells, $R$ independent
+replicates per cell and paired sample variance $s_k^2$, the
+estimated Monte Carlo standard error of the equally weighted
+mean is $(K^{-2}\sum_k s_k^2/R)^{1/2}$.
+We report approximate pointwise 95\% intervals using the
+normal approximation. They quantify simulation error within
+this fixed design, not external validity or simultaneous
+hypothesis tests.
+
+\subsection{An executable example}
+The illustrative case is prespecified as the first realization
+of the smooth deterministic signal with independent noise at
+$n=64,d=2$. Its archived observations are included with the
+source. The library uses the criterion name \texttt{mle}
+for the fixed-reference profiled REML objective. The following
+code evaluates the same grid and reports selected smoothness,
+penalty and latent-trend RMSE for each of the five original criteria.
+\lstinputlisting[style=vscodeLightPython]{experiments/experiment001/library_example.py}
+\begin{table}[t]
+\centering\small
+\caption{Illustrative selection results on one matched series.
+RMSE is computed against the known latent signal; the oracle
+is not a feasible selector.}
+\label{tab:example}
+\resizebox{\columnwidth}{!}{\input{results/experiment001/example_table}}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.96\textwidth]{results/experiment001/example.pdf}
+\caption{Prespecified noisy-signal illustration. Left:
+fitted trends using the five original criteria. Right:
+criterion profiles, each shifted and rescaled to its own
+range over finite scores to visualize its minimum; the
+vertical values cannot be compared between criteria.
+See Table~\ref{tab:example} for selected $S$ and $\lambda$.}
+\label{fig:example}
+\end{figure*}
+Figure~\ref{fig:example} illustrates why agreement about
+a fitted curve need not imply agreement about variance components.
+The archived third-order nonzero-reference physical illustration
+is given in Appendix~\ref{app:jerk}. Neither single realization
+determines the comparative results.
+
+\section{Simulation results}
+\label{sec:results}
+\subsection{Latent-trend recovery}
+Table~\ref{tab:risk} reports mean latent-trend RMSE by regime.
+\input{results/experiment001/findings}
+These are descriptive rankings for the specified design,
+not claims of universal superiority. The Gaussian and
+deterministic strata have different latent-signal distributions;
+comparisons should be made within strata.
+
+\begin{table}[t]
+\centering\small
+\caption{Mean latent-trend RMSE over matched realizations.
+Gaussian: 1,800; deterministic IID and AR(1): 1,200 each.
+The oracle minimizes realized error on the common grid.}
+\label{tab:risk}
+\resizebox{\columnwidth}{!}{\input{results/experiment001/risk_table}}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.96\textwidth]{results/experiment001/paired.pdf}
+\caption{Mean paired latent-trend RMSE difference relative to REML,
+with pointwise 95\% stratified Monte Carlo intervals.
+Positive values favor REML. Negative values favor the displayed
+selector. The intervals do not account for multiple comparisons.}
+\label{fig:paired}
+\end{figure*}
+Figure~\ref{fig:paired} uses paired rather than independent
+comparisons, since each method is evaluated on the same
+noisy realization. Full cell-level summaries are retained to
+avoid treating the aggregate as evidence for every order,
+length or smoothness setting.
+
+\subsection{Selected smoothness and variance recovery}
+Table~\ref{tab:smeans} gives the mean selected normalized
+smoothness; Figure~\ref{fig:sdist} reports the distributions.
+In the correctly specified Gaussian model, the true target
+is known. Table~\ref{tab:srecovery} separates signed bias
+from root mean squared error in that target. Recovery of
+$s_0$ is distinct from obtaining small latent-trend error:
+a nonlinear transformation may compress substantial
+differences in the underlying variance ratio.
+
+\begin{table}[t]
+\centering\small
+\caption{Mean selected normalized smoothness in each regime.
+The same grid and fixed reference are used by all primary
+selectors, except for the stated BIC restrictions.}
+\label{tab:smeans}
+\resizebox{\columnwidth}{!}{\input{results/experiment001/smoothness_table}}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.96\textwidth]{results/experiment001/smoothness.pdf}
+\caption{Distributions of selected $S$ in the three regimes.
+Boxes show medians and interquartile ranges; outlying points
+are suppressed for legibility. All realizations remain in the
+summary statistics.}
+\label{fig:sdist}
+\end{figure*}
+
+\begin{table}[t]
+\centering\small
+\caption{Bias and RMSE of selected smoothness under the
+Gaussian model. Each true-$S$ group contains 600 series.
+Detailed results for BIC restrictions and boundary-sensitive
+REML are available in the variance-recovery CSV.}
+\label{tab:srecovery}
+\resizebox{\columnwidth}{!}{\input{results/experiment001/recovery_table}}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\caption{REML variance recovery under the Gaussian model:
+median ratios of estimated to true observation and innovation
+variances, and median absolute log-ratio error among finite
+positive ratio estimates. Zero variance estimates at the
+upper boundary are included in component medians.}
+\label{tab:varrecovery}
+\resizebox{\columnwidth}{!}{\input{results/experiment001/variance_table}}
+\end{table}
+The component estimates in Table~\ref{tab:varrecovery}
+are meaningful only for the correctly specified model.
+The log-ratio error is conditional on finite positive estimates;
+boundary frequencies and finite-estimate counts are archived
+alongside these summaries. This distinction is necessary
+because a ratio can be unstable near a variance boundary
+even when a fitted curve is adequately estimated, as suggested
+by the information expression \eqref{eq:efficientinfo}.
+
+\subsection{Boundary sensitivity}
+Table~\ref{tab:boundary} gives the fraction of choices exactly
+at each method's lower admissible grid point. For REML-closed
+it reports the frequency of zero observation variance in the
+closed variance-ratio domain. These are distinct phenomena:
+the residual BIC divergence is algebraic, whereas a likelihood
+boundary optimum is a possible variance-component estimate.
+A restricted BIC score must always be reported with its chosen
+lower bound; its numerical results depend on that restriction.
+
+\begin{table}[t]
+\centering\small
+\caption{Lower-bound selection frequencies. BIC-grid,
+BIC-05 and BIC-10 have lower bounds 0.005, 0.05 and 0.10.
+REML-closed allows $S=0$.}
+\label{tab:boundary}
+\resizebox{\columnwidth}{!}{\input{results/experiment001/boundary_table}}
+\end{table}
+The full matched selections, observations, verification
+records, cell-level aggregates and boundary-sensitive REML
+results are archived. The experiment does not compare actual
+runtime, quantify the coverage of uncertainty intervals, or
+assert that a particular criterion dominates all data-generating
+processes.
+
+\section{Discussion and conclusions}
+The Gaussian variance-component construction gives the
+finite-difference penalty a probabilistic interpretation.
+The same normalized smoothness index is a relative precision
+allocation and a bounded coordinate for likelihood-based
+selection. The variance-component profile can be evaluated
+in orthogonal or difference contrasts; the difference-space
+representation also makes the zero-observation-variance
+limit explicit. These identities are specializations of
+established REML and marginal-likelihood principles, not a
+new likelihood principle.
+
+The integrated-risk result clarifies the statistical motivation:
+the true variance ratio minimizes the expected squared trend
+error under the stipulated model. Estimation of that ratio
+is a different problem, with information depending on the
+dispersion of the spectral sensitivities. The matched results
+therefore report both smoothing-parameter recovery and trend
+error, rather than assuming one determines the other.
+The deterministic and correlated-error cases illustrate the
+importance of model specification; no selected simulation
+design can settle the relative merits of likelihood and
+cross-validation for all time series.
+
+An important practical distinction is the fixed reference.
+A data-derived reference mean changes the fixed-effect space,
+and neither the fixed-reference likelihood nor conditional
+deletion formula directly provides the corresponding
+unknown-reference inference. Appendix~\ref{app:unknown-mu}
+records the appropriate additional contrast in principle.
+Future work should study unknown reference levels, weighted
+or correlated errors, continuous global optimization and
+uncertainty with estimated hyperparameters. These extensions
+are not implemented or evaluated here. Computational cost
+and predictive forecasting are distinct research questions.
+
+\appendix
+\section{A nonzero-reference third-order illustration}
+\label{app:jerk}
+The archived trajectory has $n=72$ equally spaced observations
+at spacing $h=1/71$ seconds, cubic baseline jerk
+$1.8\,\mathrm{m\,s^{-3}}$, a deterministic sinusoidal deviation
+and independent Gaussian observation noise with standard
+deviation 0.08 m. For $d=3$, the fixed reference is
+$\mu=1.8h^3$ in discrete third-difference units.
+On its original 91-point grid $S\in[0.02,0.98]$, the
+selected likelihood smoothness is 0.948, giving
+$\lambda=11105.91$ and latent-trend RMSE 0.01748 m.
+The observation RMSE is 0.08147 m. This older example is
+preserved unchanged and is not counted among the new
+4,200 series. Its sinusoidal departure is deterministic,
+not independent Gaussian difference innovations.
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/gaussian_jerk_demo.pdf}
-\caption{Frozen synthetic illustration: noisy position observations, known cubic-plus-sinusoidal signal and selected trend (top), with profiled Gaussian contrast above its grid minimum versus normalized smoothness (bottom). The reference is fixed from the cubic baseline.}
-\label{fig:demo}
+\caption{Archived third-order physical illustration. Top:
+noisy positions, known signal and selected fit. Bottom:
+profiled Gaussian criterion above its grid minimum.}
+\label{fig:jerk}
 \end{figure}
-Figure~\ref{fig:demo} uses the previously archived 72-point trajectory generated with seed 20261122, interval $h=1/71$ seconds, cubic baseline jerk $1.8\,\mathrm{m\,s^{-3}}$, a sinusoidal deviation and additive Gaussian noise with standard deviation 0.08 m. With $d=3$, $\mu=1.8h^3$ m is specified from the known baseline, not inferred. On the 91-point grid $S\in[0.02,0.98]$ the selected value is 0.948, giving $\lambda=11105.91$. The archived fitted RMSE against the known signal is 0.01748 m, versus 0.08147 m for the noisy observations. The deterministic sinusoidal departure is not a random independent Gaussian difference innovation; this is a demonstration of the procedure, not a validation of the full model, interval coverage or general superiority. No experiment is newly executed.
 
-The repository implementation exposes the fixed-reference score under the criterion name \texttt{mle}; in this setting the criterion is profiled REML, not ordinary full ML. For a previously loaded series $y$ and prescribed $\mu$ the archived procedure is:
-\begin{lstlisting}[style=vscodeLightPython]
-import numpy as np
-from trendestimation import TrendSmoother, select_lambda
-solver = TrendSmoother(len(y), order=3)
-choice = select_lambda(
-    solver, y, criterion="mle", mu=mu,
-    search_space="smoothness",
-    grid=np.linspace(.02, .98, 91))
-trend = solver.fit(
-    y, lambda_=choice.lambda_, mu=mu).trend
-\end{lstlisting}
+\section{Eliminating an unknown difference reference}
+\label{app:unknown-mu}
+The extension for an unrestricted $\mu$ is not obtained
+by substituting a sample mean in the fixed-reference objective.
+In difference space, set $v=Dy$, $K_\lambda=I+\lambda B$
+and $R_\lambda=K_\lambda^{-1}$. The mean model is
+$v=\mu\mathbf1_r+\eta$, $\eta\sim N(0,\sigma_u^2K_\lambda)$.
+For fixed $\lambda$ its GLS mean is
+\begin{equation}
+\widehat\mu_\lambda=
+\frac{\mathbf1_r^\top R_\lambda v}
+{\mathbf1_r^\top R_\lambda\mathbf1_r}.
+\end{equation}
+Writing $q=v-\widehat\mu_\lambda\mathbf1_r$,
+integration over the additional fixed mean using the scalar
+Gaussian integral contributes a factor proportional to
+$(\mathbf1_r^\top R_\lambda\mathbf1_r)^{-1/2}$ and changes
+the scale exponent from $r/2$ to $(r-1)/2$. Profiling
+the remaining variance therefore gives, up to constants,
+\begin{equation}\label{eq:unknown-mu}
+\begin{aligned}
+\mathcal L_{\rm adj}={}&\log\det K_\lambda+
+\log(\mathbf1_r^\top R_\lambda\mathbf1_r)\\
+&+(r-1)\log(q^\top R_\lambda q/(r-1)).
+\end{aligned}
+\end{equation}
+This expression is valid when $r>1$ and the residual contrast
+energy is positive. It follows the classical restricted-likelihood
+construction \citep{patterson1971}; it is not the conditional
+plug-in score in the current public library.
+A comparison of this extension would need a matched
+unknown-reference fitting and validation protocol.
 
-\section{Discussion and conclusions}
-The Gaussian error-contrast construction gives the finite-difference variance ratio a statistical meaning without requiring a prior on polynomial coefficients. The minimized PLS quadratic and determinant correction characterize the established REML/GML criterion; their equivalence to the spectral formula permits reproducible selection in the rank-normalized coordinate. The precision decomposition clarifies why this coordinate measures relative penalized information rather than observational accuracy. The approach assumes isotropic independent observation errors, independent Gaussian innovations, equal spacing and a fixed numeric difference reference. Unknown-reference inference, heteroscedastic or autocorrelated errors, and coverage under estimated hyperparameters require different models or additional validation. The presented contribution is the explicit fixed-reference specialization and its smoothness/precision interpretation, not the invention of Gaussian marginal likelihood. The synthetic illustration is intentionally limited and no broad empirical comparison is claimed.
+\section{Supplementary paired results}
+\label{app:paired}
+Table~\ref{tab:paired} reports the numerical values underlying
+selected comparisons from Figure~\ref{fig:paired}. Complete
+comparisons and additional summaries are available in the archive.
+\begin{table*}[t]
+\centering\small
+\caption{Mean paired RMSE differences relative to REML
+and pointwise 95\% Monte Carlo intervals.}
+\label{tab:paired}
+\input{results/experiment001/paired_table}
+\end{table*}
 
 \section*{Data and code availability}
-The source and frozen evidence are preserved in the public repository
-\url{https://github.com/heri-espino/trendestimation}. The accompanying README specifies the immutable source revision and archival paths. No new experiment was run for this manuscript.
+The source, simulation protocol, realized observations, all selected parameters, code, generated tables and figures are preserved in the public repository
+\url{https://github.com/heri-espino/trendestimation}. The accompanying README specifies the immutable source revision and archival paths. Experiment001 is the matched synthetic comparison reported in Sections~\ref{sec:study}--\ref{sec:results}. No external observational data or timing benchmarks are used.
 \section*{Funding}
 Funding information is pending confirmation by the authors.
 \section*{CRediT authorship contribution statement}

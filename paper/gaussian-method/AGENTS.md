@@ -1,5 +1,3 @@
-# Manuscript handoff
+# Gaussian paper handoff
 
-Statistical likelihood and precision only. The fixed-mu Gaussian contrast is REML, not full ML or joint estimated-mu REML. Prior art Patterson--Thompson, Wahba, Wood, Biessy and Guerrero retained. Boundary limits and analytic score are explicit algebraic derivations for review.
-
-Read README and the existing root and paper AGENTS instructions. Preserve immutable archive `5df299b8961ea3a1a8f29af2153e917b66b1a37e` and existing experiments. This manuscript is independent, not a companion paper. Do not run benchmarks, edit other manuscripts, claim new observations, or submit to a journal. Compile only; verify source-matched PDF, citation resolution, layout, and archive hashes. Human authors must approve novelty, proofs, authorship declarations and submission.
+Read root and paper AGENTS, README and experiment001 protocol. User now authorizes the statistical comparison, not timing benchmarks. Preserve fixed-reference REML interpretation, original source/figures, primary-source audit and actual simulation outputs. Only paper/gaussian-method is in scope. Gaussian innovation model and deterministic misspecification must be separated; BIC lower bounds and REML-closed endpoint are distinct. Never imply grid minima are continuous global optima. No author declarations or journal submission without review. Reproduce and verify code and tables; preserve raw selections and observations.
