@@ -1,0 +1,120 @@
+\section{Introduction}\label{sec:introduction}
+
+A trend estimate obtained by penalized least squares is determined by the
+balance between fidelity to observations and regularity of consecutive
+differences. Although solving for a trend at one prescribed penalty is a
+structured linear-algebra problem, selecting that penalty requires evaluation
+of a statistical objective, often at many distinct values.
+Ordinary leave-one-out cross-validation (CV) requires observation-specific
+predictions or, equivalently for a fixed linear or affine smoother,
+residuals and diagonal leverages. Generalized cross-validation (GCV)
+replaces the observation-specific corrections by a single trace-based
+correction. Corrected Akaike and residual Bayesian information scores
+also use a residual norm and effective degrees of freedom. The computation
+of those diagnostics can be as important as the computation of the fit.
+
+We study equally spaced observations, difference order $1\le d<n$,
+unweighted quadratic fidelity and a prescribed, possibly nonzero,
+reference $\mu$ for order-$d$ differences. Rather than prescribe a raw
+penalty on its often highly scale-dependent numerical range, we use a
+rank-normalized version of the historical trace-based smoothness
+measure. The resulting coordinate $S_d\in[0,1]$ has exact interpolation
+and constrained-polynomial endpoints. Our numerical question is how to
+use the same finite-difference spectrum for interpreting smoothness,
+mapping target smoothness levels to penalties, and evaluating complete
+selection criteria.
+
+\subsection{Historical development and related work}
+Penalized-difference graduation originated with \citet{bohlmann1899}
+and \citet{whittaker1923}; \citet{henderson1925} developed early matrix
+methods. These quadratic methods balance a fit term and a difference
+penalty. The second-difference special case is familiar in economics
+as the Hodrick--Prescott filter \citep{hodrickprescott1997}. The approach
+also appears in actuarial graduation and analytical chemistry
+\citep{weinert2007,eilers2003,biessy2026}. The nonzero reference mean
+of the differences and a trace-based smoothness index are already
+present in \citet{guerrero2007,guerrero2008}. In particular,
+\citet{cortes2017} studies the smoothness attained by CV, GCV, corrected
+Akaike and Bayesian information criteria when applied to PLS.
+We retain these established criteria and the fixed-reference model,
+while separating their statistical interpretation from the numerical
+work required to evaluate them.
+
+Continuous smoothing splines \citep{reinsch1967} regularize an integral
+of squared derivatives, and penalized B-splines \citep{eilersmarx1996}
+regularize coefficients of a regression basis. Their relation to
+finite-difference regularization is important, but their penalty
+matrices need not coincide. The orthogonal penalty construction of
+\citet{demmler1975} predates modern spectral smoothing; spectral
+representations of ridge-regression GCV are classical
+\citep{golub1979}. In Whittaker--Henderson smoothing,
+\citet[Sec.~6.4]{biessy2026} explicitly eigendecomposes the penalty
+matrix $D_d^\top D_d$ and uses a rank-reduced basis for approximate
+computation. In contrast, \citet{weinert2007} obtains efficient
+banded factorizations and GCV diagnostics for the exact finite-sample
+problem. These approaches are not interchangeable: a factorization
+of the normal matrix is penalty-specific, whereas the spectrum of
+the difference operator is independent of the penalty. A retained
+full spectral basis also has a different memory and accuracy profile
+from a truncated basis.
+
+\subsection{Why reconsider ordinary cross-validation?}
+Direct deletion and refitting at every observation and every candidate
+would be expensive. The classical linear-smoother shortcut replaces
+these $n$ refits by one complete fit and its diagonal influence
+entries. GCV was developed in the smoothing-spline and ridge
+literature as a computationally convenient, rotation-invariant
+alternative \citep{craven1979,golub1979}. Its motivation is not merely
+speed: it replaces observation-dependent influence by an aggregate
+measure. Thus a cheaper method for calculating exact CV does not make
+GCV statistically redundant.
+
+Efficient exact inverse-diagonal computations already exist:
+\citet{weinert2007} explains how banded recurrences give an exact
+trace without forming the inverse, and the same diagonal supplies
+ordinary CV. Consequently it would be incorrect to claim that exact
+CV was previously unavailable or that GCV was necessary in every
+case. The contribution pursued here is a different reusable route:
+factor the original rectangular difference matrix once, preserve
+all its positive singular directions, and express both the residuals
+and the leverage complements at a new penalty in this common basis.
+This makes the distinction between CV and GCV explicit. The latter
+requires only scalar spectral sums; the former requires additional
+matrix-vector products but no new decomposition or $n$ refits.
+
+\subsection{Contributions and scope}\label{sec:contributions}
+We address three related questions.
+\begin{enumerate}[leftmargin=*,label=\textbf{\arabic*.},itemsep=3pt]
+\item \textbf{How should smoothness be represented and computed?}
+We develop the deterministic PLS model, its polynomial nullspace,
+the normalized trace measure, exact endpoints, monotonicity,
+concavity and an explicit bracket for its inverse. A full reduced
+SVD of $D_d$ gives a shift-free representation for fixed nonzero
+reference levels.
+\item \textbf{How can classical selection criteria be evaluated
+from the same spectral basis?} We derive exact deletion residuals,
+leverage complements, residual sums of squares and effective degrees
+of freedom, distinguish CV from GCV and residual information scores,
+and analyze the admissible boundaries.
+\item \textbf{When is the reusable spectral calculation advantageous?}
+We compare dense spectral and structured approaches, derive
+criterion-specific amortized work and memory bounds for different
+candidate and series workloads, and distinguish mathematical
+equivalence from finite-precision reliability. Historical algorithm
+and complexity sources are attributed separately.
+\end{enumerate}
+The contribution is the combined smoothness-indexed, complete-criterion
+analysis, not the invention of PLS, CV, GCV, SVD, Gram eigenanalysis,
+selected inversion or a historical smoothness measure. Statistical
+and computational novelty must be judged against the cited antecedents.
+All results are theoretical; no machine timing, software benchmark,
+simulation-based ranking or forecasting experiment is reported.
+
+Section~\ref{sec:foundations} defines the model and the smoothness
+coordinate; Section~\ref{sec:criteria} develops the selection scores.
+Section~\ref{sec:algorithms} compares numerical realizations and
+Section~\ref{sec:decision} examines amortized complexity, stability
+and workload-dependent choice. Section~\ref{sec:software} presents
+a fixed third-order algebraic example, and
+Section~\ref{sec:conclusion} discusses limitations.
+Appendix~\ref{app:provenance} records algorithm provenance.
