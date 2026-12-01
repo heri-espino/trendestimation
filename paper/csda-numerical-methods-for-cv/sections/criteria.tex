@@ -144,15 +144,62 @@ no explicit $H_\lambda$ is formed. The two CV criteria become
 \end{aligned}
 \end{equation}
 The ordinary CV denominator is a vector, not the trace.
-GCV is identical to CV if all leverage complements are
-equal; in general they differ, including near the boundary of
-the observation interval. The normalized smoothness coordinate
+Writing $\bar h=\nu/n$, their exact difference is
+\begin{equation}\label{eq:cv-gcv-gap}
+\begin{aligned}
+\CV-\GCV=\frac1n\sum_i e_i^2
+\left[\frac{1}{(1-h_i)^2}
+-\frac{1}{(1-\bar h)^2}\right].
+\end{aligned}
+\end{equation}
+Equal leverages are sufficient for equality, but
+unequal leverages do not imply a fixed sign for the
+difference: observations with $h_i>\bar h$ have positive
+contributions, whereas those with $h_i<\bar h$ have
+negative contributions. Their balance depends on the
+residuals. Hence neither equality of the scores nor
+equality of their minimizers is guaranteed. The normalized smoothness coordinate
 simplifies GCV and the residual information scores because
 $\nu=n-rs$, but it does not determine the individual leverages
 or the residual norm. The terms $Bw$ and $V(w\odot z)$ explain
 why ordinary CV still costs more than projected scalar GCV
 after the same reusable decomposition. Computing $Bw$ directly
 also avoids subtracting a leverage numerically close to one.
+
+\subsection{Known-variance risk estimation}
+\label{sec:sure}
+For a complementary criterion suppose $y=\tau+\varepsilon$
+with deterministic $\tau$, $\mathbb E\varepsilon=0$ and
+$\operatorname{Cov}(\varepsilon)=\sigma^2 I$.
+For fixed $\lambda,\mu$, the estimator is affine with
+linear part $H_\lambda$. The covariance identity
+$\mathbb E(\varepsilon^\top\widehat\tau)=
+\sigma^2\tr H_\lambda$ yields, by expanding
+$\|y-\widehat\tau\|^2$,
+\begin{equation}
+\frac{\mathbb E\|\widehat\tau-\tau\|^2}{n}
+=\frac{\mathbb E\RSS_\lambda}{n}
++\frac{2\sigma^2\nu}{n}-\sigma^2.
+\end{equation}
+Thus Stein's unbiased risk estimate (SURE)
+\citep{stein1981risk} has the spectral form
+\begin{equation}\label{eq:sure}
+\begin{aligned}
+\mathrm{SURE}(\lambda)
+&=\frac{\RSS_\lambda+2\sigma^2\nu}{n}-\sigma^2\\
+&=\frac1n\sum_j w_j^2z_j^2
++\sigma^2(1-2rs/n).
+\end{aligned}
+\end{equation}
+For this fixed affine estimator the moment assumptions
+suffice; the Gaussian case is the classical SURE setting.
+Given $\sigma^2$, the score requires $O(r)$ work after
+spectral preparation, like GCV. Unbiasedness holds for
+a fixed penalty, not automatically for the minimum of
+the estimated risk over penalties. If the noise variance
+is unknown it must be estimated; the illustration uses
+the known generating variance and does not treat SURE
+as an equally informed data-only selector.
 
 \subsection{Boundary conventions and local optimization}
 Both CV and GCV are homogeneous of degree zero in $w$.

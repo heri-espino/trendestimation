@@ -112,7 +112,7 @@ evaluation of a statistical criterion. Ordinary leave-one-out
 cross-validation (CV) requires observation-specific leverage
 corrections, whereas generalized cross-validation (GCV) uses an
 aggregate trace. We develop a theoretical framework for evaluating
-both criteria and residual-based information criteria in
+both criteria, residual-based information criteria and a known-variance risk estimate in
 arbitrary-order, unweighted finite-difference smoothing with a
 prescribed, potentially nonzero difference reference. Rank
 normalization of the established trace reduction gives a bounded
@@ -131,7 +131,7 @@ the role of existing banded selected-inverse algorithms. We derive
 general curvature and stationarity formulas for ordinary CV and its
 root in normalized smoothness, establish that convexity is not
 guaranteed, and characterize stationary points algebraically.
-A reproducible noisy-sine illustration exhibits two local minima. The results concern
+A reproducible noisy-sine illustration exhibits two local minima and compares the selected trends against a known signal. The results concern
 exact finite-sample identities and theoretical computational costs,
 not measured execution times or a new statistical selection criterion.
 \end{abstract}
@@ -168,6 +168,7 @@ Penalized least squares \sep smoothness index \sep spectral decomposition
 % V. One compact, reproducible example after the theory.
 \section{Reproducible illustration}\label{sec:software}
 \input{sections/cv_sine_illustration}
+\input{sections/selector_comparison}
 
 % VI. Implications and open questions.
 \input{sections/conclusion}

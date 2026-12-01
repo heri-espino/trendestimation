@@ -7,3 +7,5 @@ CV addendum: preserve the exact rational counterexample, the certificate and cod
 Preserve both CV examples. The noisy-sine renderer is a fixed pedagogical illustration; retain its CSV/JSON and distinguish numerical stationary-root detection from exact global certification. Only rebuild the numerical paper.
 
 Algebra-first revision: keep Section 5 as the sole main-text illustration; preserve exact witness and prior arithmetic in appendices, historical four-point listing in the source archive, and both landscape tables. Execute the actual library listing with repository src on PYTHONPATH; do not change library APIs or benchmarks. No universal nonconvexity or exact global claim for noisy sine.
+
+Selector comparison: keep this a single selected illustrative realization. Preserve the original CV example and appendix certificates, the archived comparison code and CSV, generated JSON, figure and fit/risk CSVs. Do not claim general superiority, an unrestricted residual-BIC minimizer, or a global certificate from the finite scan. SURE known variance is a distinct criterion; no changes to library API or other manuscripts.
