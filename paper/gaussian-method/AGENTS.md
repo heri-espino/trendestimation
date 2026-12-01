@@ -1,3 +1,4 @@
 # Gaussian paper handoff
 
 Read root and paper AGENTS, README and experiment001 protocol. User now authorizes the statistical comparison, not timing benchmarks. Preserve fixed-reference REML interpretation, original source/figures, primary-source audit and actual simulation outputs. Only paper/gaussian-method is in scope. Gaussian innovation model and deterministic misspecification must be separated; BIC lower bounds and REML-closed endpoint are distinct. Never imply grid minima are continuous global optima. No author declarations or journal submission without review. Reproduce and verify code and tables; preserve raw selections and observations.
+Experiment002 is a matched frozen-data extension only. Preserve Experiment001 byte-for-byte. Do not attribute the new MSE-MoM selector to Guerrero. Distinguish known-ratio risk, estimated plug-in risk, and realized oracle. No other paper or library changes.

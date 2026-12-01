@@ -1,0 +1,43 @@
+\subsection{Matched extension: minimum-MSE selection}
+\label{sec:mse-results}
+Experiment002 evaluates the MSE-MoM rule
+\eqref{eq:mse-mom} on exactly the 4,200 archived
+realizations of Experiment001. No additional noise or
+latent trends are generated. We use the same fixed
+reference and positive smoothness grid as the primary
+selectors; for each series, the estimated components
+are held fixed across grid candidates. The closed
+continuous ratio is retained separately for boundary
+diagnostics. In the correctly specified Gaussian
+regime we also report a known-component grid
+benchmark, which minimizes \eqref{eq:mse-trace}
+using the generating variances. That benchmark is
+not a feasible method when the components are unknown,
+and is not defined for the deterministic regimes.
+The realized oracle remains a different benchmark:
+it minimizes squared error against the realized truth.
+
+\begin{table}[t]
+\centering\small
+\caption{Matched comparison on the frozen study.
+Mean latent-trend RMSE; the moment method uses
+the original positive grid. Known-component MSE
+is available only under the Gaussian model.}
+\label{tab:mse-comparison}
+\resizebox{\columnwidth}{!}{\input{results/experiment002/risk_table}}
+\end{table}
+\begin{table}[t]
+\centering\small
+\caption{MSE-MoM minus REML paired mean latent-trend
+RMSE, with pointwise 95\% Monte Carlo intervals
+computed by the original stratified procedure.}
+\label{tab:mse-paired}
+\resizebox{\columnwidth}{!}{\input{results/experiment002/paired_table}}
+\end{table}
+\input{results/experiment002/findings}
+The comparisons are descriptive extensions of the
+original design, not an independently randomized
+validation study. In particular, the estimated
+moment components under deterministic or correlated
+noise need not represent the physical variances.
+All original results remain unchanged.
