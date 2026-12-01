@@ -1,0 +1,300 @@
+\documentclass[a4paper,fleqn]{cas-dc}
+\usepackage[authoryear,longnamesfirst]{natbib}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,tabularx,enumitem,url,capt-of}
+\usepackage{rotating} % full-width sideways float pages for legible algorithm tables
+\usepackage{xcolor,listings}
+% Journal-compatible, scalable caption type and double-stroke real-number symbol.
+\usepackage[scaled=0.95]{helvet}
+\usepackage{dsfont}
+\usepackage[expansion=false]{microtype}
+% Match CAS's native small, bold-label Helvetica captions also in the
+% rotating-package table floats and the in-column captionof figure.
+% A local group surrounds each use, preserving the original CAS caption
+% formatter for native figure*/table* floats.
+\makeatletter
+\newcommand{\CSDAlocalcaptionstyle}{%
+  \long\def\@makecaption##1##2{%
+    \par\smallskip\noindent
+    {\sffamily\small\bfseries ##1:}~{\sffamily\small ##2}%
+    \par\smallskip
+  }%
+}
+\makeatother
+
+% CAS v2.4 natively selects STIX for both text and mathematics when
+% stix.sty exists but its older optional Charis style is unavailable.
+% The dedicated CI requires stix.sty to prevent fallback to CMR.
+% VS Code Light+ inspired Python syntax: publication-safe, no shell-escape.
+\definecolor{codeBlue}{HTML}{0000FF}
+\definecolor{codeRed}{HTML}{A31515}
+\definecolor{codeGreen}{HTML}{008000}
+\definecolor{codePurple}{HTML}{795E26}
+\definecolor{codeInk}{HTML}{24292F}
+\definecolor{codeEdge}{HTML}{D0D7DE}
+\lstdefinestyle{vscodeLightPython}{%
+ language=Python,
+ basicstyle=\ttfamily\fontsize{8.2}{10.1}\selectfont\color{codeInk},
+ keywordstyle=\color{codeBlue}\bfseries,
+ stringstyle=\color{codeRed},
+ commentstyle=\color{codeGreen}\itshape,
+ emph={TrendSmoother,select_lambda,linspace,len,fit},
+ emphstyle=\color{codePurple},
+ backgroundcolor=\color{white},
+ frame=none,
+ framesep=0pt,
+ xleftmargin=0pt,
+ xrightmargin=0pt,
+ linewidth=\linewidth,
+ breaklines=true,
+ breakatwhitespace=false,
+ breakautoindent=true,
+ prebreak=\mbox{\textcolor{codeInk}{\tiny$\hookleftarrow$}},
+ postbreak=\mbox{},
+ columns=fullflexible,
+ keepspaces=true,
+ showstringspaces=false,
+ upquote=true,
+ tabsize=4,
+ aboveskip=8pt,
+ belowskip=8pt
+}
+% Emergency interword flexibility keeps body copy inside the two CAS columns.
+% Math and special unbreakable tokens still receive targeted local fixes.
+\setlength{\emergencystretch}{2.5em}
+\tolerance=2800
+\pretolerance=150
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue}
+\newcommand{\R}{\mathds{R}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\RSS}{\operatorname{RSS}}
+\newcommand{\edf}{\operatorname{edf}}
+\newcommand{\CV}{\operatorname{CV}}
+\newcommand{\GCV}{\operatorname{GCV}}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\1}{\mathbf 1}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+\begin{document}
+\let\WriteBookmarks\relax
+\def\floatpagepagefraction{1}
+\def\textpagefraction{.001}
+\shorttitle{Gaussian variance-ratio selection for trend smoothing}
+\shortauthors{Espino-Montelongo and Cort\'es-Toto}
+\title[mode=title]{Gaussian variance-ratio selection and relative precision for finite-difference penalized least squares with a prescribed reference}
+\author[1]{Heriberto Espino-Montelongo}[orcid=0009-0009-1230-2931]
+\cormark[1]
+\ead{heriberto.espinomo@udlap.mx}
+\author[2]{Daniela Cort\'es-Toto}[orcid=0000-0003-0893-6455]
+\ead{daniela.cortes@udlap.mx}
+\affiliation[1]{organization={Universidad de las Am\'ericas Puebla},
+ city={San Andr\'es Cholula},state={Puebla},postcode={72810},
+ country={Mexico}}
+\affiliation[2]{organization={Departamento de Actuar\'ia, F\'isica y Matem\'aticas},
+ addressline={Universidad de las Am\'ericas Puebla},
+ city={San Andr\'es Cholula},state={Puebla},postcode={72810},
+ country={Mexico}}
+\cortext[cor1]{Corresponding author}
+\begin{abstract}
+Finite-difference penalized least squares admits a stochastic interpretation in which its penalty is a ratio of observation and difference-innovation variances. For arbitrary positive difference order and a prescribed, potentially nonzero reference, we derive the restricted Gaussian likelihood from independent error contrasts that eliminate the unpenalized polynomial fixed effects. Profiling the scale yields an explicit objective in the positive singular modes and an equivalent minimized-quadratic and log-determinant representation. We establish its variance-component boundary limits, analytic score and relation to a rank-normalized smoothness coordinate, and interpret that coordinate as the relative precision contribution of the penalty. A previously archived synthetic third-order example demonstrates grid selection. The method is a finite-difference specialization of established restricted and marginal likelihood, with explicit fixed-reference and boundary assumptions; it does not introduce a new likelihood principle.
+\end{abstract}
+\begin{keywords}
+Penalized least squares \sep restricted maximum likelihood \sep variance components \sep smoothness index \sep Gaussian error contrasts \sep relative precision
+\end{keywords}
+\maketitle
+
+\section{Introduction}
+Penalized least squares (PLS) offers a transparent construction for separating a signal from observational fluctuations, as in Whittaker--Henderson graduation and time-series trend estimation \citep{whittaker1923,guerrero2007,hodrickprescott1997}. The penalty determines the amount of smoothing; in a stochastic interpretation it is a ratio of observation-noise and difference-innovation variances. The reference level of the penalized differences need not be zero \citep{guerrero2007}. If a scientifically meaningful reference is prescribed, how can the variance ratio be selected from observations while retaining that interpretation?
+
+Restricted maximum likelihood (REML) eliminates nuisance fixed effects through error contrasts \citep{patterson1971}. Generalized maximum likelihood for spline smoothing and stable marginal-likelihood methods are established \citep{wahba1985,wood2011}. In particular, \citet[Sec.~5.3]{biessy2026} develops Gaussian marginal likelihood for Whittaker--Henderson smoothing. We do not propose a new likelihood principle. Our objective is to derive a self-contained finite-difference specialization with arbitrary difference order and fixed reference, explicitly connect its variance estimates and precision interpretation to a rank-normalized smoothness coordinate, and give two algebraically equivalent evaluation routes. A frozen synthetic illustration demonstrates the selection procedure; it does not constitute evidence of general statistical superiority.
+
+The key statistical distinction is between a deterministic quadratic regularization problem and a probability model for the data. The latter requires a treatment of the nullspace and explicit variance assumptions; simply minimizing the penalized objective over its weight does not estimate the variance ratio.
+
+\section{Finite-difference penalized least squares}\label{sec:model}
+Let $y=(y_1,\ldots,y_n)^\top\in\R^n$ be equally spaced observations, $1\le d<n$, and $r=n-d$. The backward difference at time $i+d$ is represented by the $i$th row of $D=D_d\in\R^{r\times n}$:
+\begin{equation}
+(Dx)_i=\sum_{k=0}^d(-1)^{d-k}{d\choose k}x_{i+k}.
+\end{equation}
+For a prescribed numeric reference $\mu$, the estimator is
+\begin{equation}\label{eq:pls}
+\widehat\tau=\arg\min_\tau\{
+\|y-\tau\|^2+\lambda\|D\tau-\mu\1_r\|^2\}.
+\end{equation}
+This is the finite-difference estimator with nonzero reference introduced in the statistical formulation of \citet{guerrero2007}. Put $Q=D^\top D$, $A_\lambda=I+\lambda Q$ and $H_\lambda=A_\lambda^{-1}$. The normal equations are
+\begin{equation}\label{eq:normal}
+A_\lambda\widehat\tau=y+\lambda\mu D^\top\1_r.
+\end{equation}
+Since $v^\top A_\lambda v=\|v\|^2+\lambda\|Dv\|^2>0$ for $v\ne0$ and $\lambda\ge0$, the solution is unique. The $d$ sequences $\binom{i-1}{k}$ for $k=0,\ldots,d-1$ form a basis of $\ker D$: repeated differences annihilate them, and the recurrence $Dx=0$ determines every subsequent entry from the first $d$. Hence $\operatorname{rank}D=r$.
+
+Write the reduced singular value decomposition (SVD)
+\begin{equation}\label{eq:svd}
+D=U\Sigma V^\top,\quad
+\Sigma=\diag(\sigma_j),\quad \rho_j=\sigma_j^2>0,
+\end{equation}
+with $U^\top U=UU^\top=I_r$ and $V^\top V=I_r$. Define $w_j=\lambda\rho_j/(1+\lambda\rho_j)$, $W$ an orthonormal basis of $\ker D$, and $p_\mu$ any vector with $Dp_\mu=\mu\1_r$. For example $(p_\mu)_i=\mu\binom{i-1}{d}$. Then $V^\top p_\mu=\mu\Sigma^{-1}U^\top\1_r$. Let
+\begin{equation}\label{eq:z}
+z=V^\top y-\mu\Sigma^{-1}U^\top\1_r.
+\end{equation}
+Direct substitution gives
+\begin{equation}\label{eq:fit}
+\widehat\tau=y-V\diag(w_j)z,\quad
+H_\lambda=I-V\diag(w_j)V^\top.
+\end{equation}
+The latter is the derivative of the affine fit with respect to $y$ at fixed $\mu$. Neither the SVD nor the spectrum depends on $y$, $\mu$ or $\lambda$. Orthogonal penalty coordinates are classical in spline smoothing \citep{demmler1975}; the Gram decomposition for Whittaker--Henderson smoothing is discussed by \citet{biessy2026}.
+
+\subsection{A bounded smoothing coordinate}
+The trace of $H_\lambda$ is $\nu=d+\sum_j(1+\lambda\rho_j)^{-1}$. Following the trace reduction of \citet{guerrero2007,guerrero2008}, normalize by the rank of the penalty rather than by $n$:
+\begin{equation}\label{eq:s}
+S(\lambda)=\frac{n-\nu}{r}
+=\frac1r\sum_{j=1}^r w_j.
+\end{equation}
+The original $n$-normalized index equals $(r/n)S$. For every finite $\lambda\ge0$,
+\begin{equation}
+S'(\lambda)=\frac1r\sum_j
+\frac{\rho_j}{(1+\lambda\rho_j)^2}>0.
+\end{equation}
+Thus $S$ extends bijectively from $[0,\infty]$ to $[0,1]$, with inverse $\Lambda_{n,d}$. The endpoints give $y$ and the least-squares projection onto $D\tau=\mu\1_r$, respectively. A common $S$ specifies the same fraction of potentially penalizable degrees of freedom, not equal physical curvature. This is a reparameterization, not a new estimator. On corresponding admissible domains, minimizing any criterion $C(\lambda)$ is equivalent to minimizing $C(\Lambda_{n,d}(s))$; finite grids in distinct coordinates need not contain the same candidates.
+
+\section{A Gaussian variance-component model}\label{sec:gaussian}
+Let the columns of $W$ span $\ker D$ orthonormally, with $W^\top V=0$. Consider the following conditional model with an unknown fixed $\beta\in\R^d$:
+\begin{align}
+\tau&=p_\mu+W\beta+V\theta,\\
+y&=\tau+\varepsilon,\\
+\theta&\sim N_r(0,\sigma_u^2\Sigma^{-2}),\\
+\varepsilon&\sim N_n(0,\sigma_\varepsilon^2I_n),
+\qquad\theta\perp\!\!\!\perp\varepsilon .
+\end{align}
+Both variance components are positive in the interior. Since $D\tau-\mu\1_r=U\Sigma\theta$, the difference innovations are independent $N(0,\sigma_u^2)$ variables. Conversely this innovation model induces the stated law in the row-space coordinates. The polynomial coefficients are nuisance fixed effects, not random effects forced toward zero.
+
+\begin{theorem}[Restricted likelihood and variance profiling]\label{thm:reml}
+Let $\lambda=\sigma_\varepsilon^2/\sigma_u^2>0$ and $z$ be given by \eqref{eq:z}. For $z\ne0$, define
+\begin{align}
+c_j(\lambda)&=1+(\lambda\rho_j)^{-1},\\
+J_\lambda&=\sum_j z_j^2/c_j(\lambda).
+\end{align}
+Then $z_j$ are independent centered Gaussian contrasts with variances $\sigma_\varepsilon^2c_j$. The restricted negative twice log likelihood, profiled in $\sigma_\varepsilon^2$ and up to a constant independent of $\lambda$, is
+\begin{equation}\label{eq:profile}
+\mathcal L(\lambda)=r\log(J_\lambda/r)
++\sum_j\log c_j(\lambda).
+\end{equation}
+At a finite positive minimizing penalty the variance estimates are $\widehat{\sigma}_\varepsilon^2=J_{\widehat\lambda}/r$ and $\widehat{\sigma}_u^2=\widehat{\sigma}_\varepsilon^2/\widehat\lambda$.
+\end{theorem}
+\begin{proof}
+Project the observation equation onto $V$. The fixed-effect component disappears, giving $z=\theta+V^\top\varepsilon$. The latter term has covariance $\sigma_\varepsilon^2I_r$ and is independent of $\theta$. Thus $\operatorname{Var}(z)=\sigma_\varepsilon^2\diag(c_j)$. The negative twice log density is
+\begin{align}
+-2\ell_R={}&r\log(2\pi\sigma_\varepsilon^2)
++\sum_j\log c_j
++J_\lambda/\sigma_\varepsilon^2.
+\end{align}
+Write $a=\sigma_\varepsilon^2$. For fixed $\lambda$, the derivative of $r\log a+J_\lambda/a$ is $(ra-J_\lambda)/a^2$, changing sign from negative to positive at $a=J_\lambda/r$. Substitution yields \eqref{eq:profile} plus $r(1+\log2\pi)$. The $r$ orthonormal contrasts form a complete basis orthogonal to $W$; integrating the density in the omitted fixed-effect coefficients with respect to Lebesgue measure gives the same contrast likelihood, up to an irrelevant constant. This proves the REML interpretation and the profile estimates.
+\end{proof}
+The divisor is $n-d$, not $n$: these are restricted, not full maximum-likelihood estimates. The result does not require a chosen polynomial representative $p_\mu$ because any change in that representative lies in $\ker D$ and vanishes from $z$. The model uses a prescribed numeric $\mu$, not an estimated reference. If $\mu$ is an additional unrestricted fixed effect, its contrast direction is $\Sigma^{-1}U^\top\1_r$ and must be removed as well; the dimension and likelihood then change. Substituting $\overline{Dy}$ is not that derivation.
+
+\subsection{Connection to the PLS estimator}
+For known variance components, conditionally on fixed $\beta$, the penalized coordinates have Gaussian posterior mean $z_j/(1+\lambda\rho_j)$ and variance $\sigma_\varepsilon^2/(1+\lambda\rho_j)$, obtained by completing the square in their independent Gaussian likelihood and prior. The unpenalized coordinate estimate is $W^\top(y-p_\mu)$. Combining them recovers \eqref{eq:fit}. Thus the same variance ratio controls the trend estimator and the contrast likelihood. Minimizing the quadratic penalty itself as a function of $\lambda$ would not account for the likelihood normalization.
+
+\section{Equivalent likelihood representations}
+\begin{proposition}[Minimized quadratic and determinant]\label{prop:det}
+For finite $\lambda>0$ let $B=DD^\top$ and $A_\lambda=I+\lambda D^\top D$. Then
+\begin{align}
+J_\lambda&=\|y-\widehat\tau\|^2+
+ \lambda\|D\widehat\tau-\mu\1_r\|^2,\\
+\sum_j\log c_j&=\log\det A_\lambda-r\log\lambda
+-\log\det B.
+\end{align}
+\end{proposition}
+\begin{proof}
+Decompose an arbitrary trend as $p_\mu+Wb+Vt$. The objective is
+\[
+\|W^\top(y-p_\mu)-b\|^2+
+\sum_j\{(z_j-t_j)^2+\lambda\rho_j t_j^2\}.
+\]
+The first term minimizes to zero; the second has minimizers $t_j=z_j/(1+\lambda\rho_j)$ and minimized values $w_jz_j^2=z_j^2/c_j$. Summation gives the first equality. The eigenvalues of $B$ are $\rho_j$; those of $A_\lambda$ are $1+\lambda\rho_j$ and $d$ unit eigenvalues. Taking logs of their products proves the second equality.
+\end{proof}
+Thus a banded Cholesky method computes the same profiled criterion using the minimized quadratic and two log determinants (one independent of $\lambda$), without a dense inverse. This is the unweighted fixed-reference counterpart of the established Gaussian WH marginal likelihood \citep{biessy2026}. Another direct representation uses the difference contrast $q=Dy-\mu\1_r$, whose covariance is $\sigma_\varepsilon^2(B+\lambda^{-1}I_r)$. Its log density differs from the orthonormal-contrast density by a Jacobian independent of the variance ratio, since $q=U\Sigma z$. Hence the $q$ representation has the same minimizers even when the reported absolute scores differ by a constant.
+
+\subsection{Scale, score and limiting cases}
+Put $w_j=1/c_j$. The profile simplifies to
+\begin{equation}\label{eq:weights}
+\mathcal L=r\log\!\left(\frac{\sum_jw_jz_j^2}{r}\right)
+-\sum_j\log w_j.
+\end{equation}
+Multiplying every weight by the same positive scalar leaves \eqref{eq:weights} unchanged. This allows scaled computations near zero and shows that the likelihood has a finite extension to both variance-ratio boundaries when $z\ne0$:
+\begin{align}
+\mathcal L(0+)&=r\log\!\left(\frac{\sum_j\rho_jz_j^2}{r}\right)
+-\sum_j\log\rho_j,\\
+\mathcal L(\infty)&=r\log\!\left(\frac{\sum_jz_j^2}{r}\right).
+\end{align}
+These follow from $w_j/\lambda\to\rho_j$ at zero and $w_j\to1$ at infinity. At zero the profiled observation variance tends to zero and the innovation variance tends to $\sum_j\rho_jz_j^2/r$; at infinity the innovation variance tends to zero while the observation variance tends to $\|z\|^2/r$. These are boundary limits, not positive interior variance estimates. If $z=0$ the scale likelihood is degenerate, with no strictly positive profiled variance. When $r=1$ the ratio is not identifiable from the single contrast because the scale absorbs its only variance; even for $r>1$ a constant penalty spectrum would make the profile flat.
+
+For $t=\log\lambda$, $dw_j/dt=w_j(1-w_j)$. With $J=\sum_jw_jz_j^2$, differentiation gives
+\begin{equation}\label{eq:derivative}
+\frac{d\mathcal L}{dt}
+=\frac{r\sum_j w_j(1-w_j)z_j^2}{J}
+-\sum_j(1-w_j).
+\end{equation}
+The derivative enables stationary-point checks; no global unimodality is assumed. The bounded coordinate in \eqref{eq:s} can equivalently be used to search the variance ratio. Its derivative in $t$ is $r^{-1}\sum_jw_j(1-w_j)$ and is positive in the interior. A finite candidate grid establishes only a grid minimizer. Compare boundary limits explicitly if the search permits zero variance components.
+
+\section{Relative precision and uncertainty}
+The intrinsic Gaussian interpretation assigns a flat prior to polynomial coefficients and the proper Gaussian law to $\theta$. With known variances and fixed reference the observation likelihood makes the resulting conditional posterior proper. Let
+\begin{align}
+P&=\sigma_u^{-2}D^\top D,\\
+\mathcal I&=\sigma_\varepsilon^{-2}I_n+P.
+\end{align}
+The posterior precision is $\mathcal I$ and covariance $\mathcal I^{-1}=\sigma_\varepsilon^2H_\lambda$, by completing the quadratic form. Here $P$ is singular and positive semidefinite of rank $r$; $\mathcal I$ is positive definite. In particular,
+\begin{equation}\label{eq:precision}
+\frac1r\tr(P\mathcal I^{-1})
+=\frac1r\sum_j\frac{\lambda\rho_j}{1+\lambda\rho_j}
+=S(\lambda).
+\end{equation}
+This follows by diagonalizing $D^\top D$ or using $\lambda QH_\lambda=I-H_\lambda$. The observation and innovation precision contributions sum to $n$ after taking their traces against $\mathcal I^{-1}$. The normalized quantity is a relative information allocation over penalized directions, not absolute sensor precision. It rescales the original Guerrero index \citep{guerrero2007,guerrero2008,cortes2017}. The conditional covariance is not an uncertainty interval accounting for selection of $\lambda$, estimation of $\mu$ or model misspecification. A frequentist sampling covariance conditional on a fixed trend would be a different quantity.
+
+\section{Evaluation and synthetic illustration}
+A spectral implementation computes the SVD and $z$ once, forms the stable weights at each trial ratio, evaluates \eqref{eq:weights}, and reconstructs \eqref{eq:fit} for the selected ratio. A banded implementation uses Proposition~\ref{prop:det} or the difference-contrast covariance. The former has $O(r)$ scalar scoring per candidate after spectral setup; the latter exploits band structure and avoids retained dense bases \citep{weinert2007,biessy2026}. Neither implementation is uniformly preferable. Near singular or extreme regimes the small singular values, subtraction in $z$ and finite-precision determinant differences require checks. Computing \eqref{eq:z} avoids forming a potentially large reference polynomial but division by small singular values still deserves attention.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/gaussian_jerk_demo.pdf}
+\caption{Frozen synthetic illustration: noisy position observations, known cubic-plus-sinusoidal signal and selected trend (top), with profiled Gaussian contrast above its grid minimum versus normalized smoothness (bottom). The reference is fixed from the cubic baseline.}
+\label{fig:demo}
+\end{figure}
+Figure~\ref{fig:demo} uses the previously archived 72-point trajectory generated with seed 20261122, interval $h=1/71$ seconds, cubic baseline jerk $1.8\,\mathrm{m\,s^{-3}}$, a sinusoidal deviation and additive Gaussian noise with standard deviation 0.08 m. With $d=3$, $\mu=1.8h^3$ m is specified from the known baseline, not inferred. On the 91-point grid $S\in[0.02,0.98]$ the selected value is 0.948, giving $\lambda=11105.91$. The archived fitted RMSE against the known signal is 0.01748 m, versus 0.08147 m for the noisy observations. The deterministic sinusoidal departure is not a random independent Gaussian difference innovation; this is a demonstration of the procedure, not a validation of the full model, interval coverage or general superiority. No experiment is newly executed.
+
+The repository implementation exposes the fixed-reference score under the criterion name \texttt{mle}; in this setting the criterion is profiled REML, not ordinary full ML. For a previously loaded series $y$ and prescribed $\mu$ the archived procedure is:
+\begin{lstlisting}[style=vscodeLightPython]
+import numpy as np
+from trendestimation import TrendSmoother, select_lambda
+solver = TrendSmoother(len(y), order=3)
+choice = select_lambda(
+    solver, y, criterion="mle", mu=mu,
+    search_space="smoothness",
+    grid=np.linspace(.02, .98, 91))
+trend = solver.fit(
+    y, lambda_=choice.lambda_, mu=mu).trend
+\end{lstlisting}
+
+\section{Discussion and conclusions}
+The Gaussian error-contrast construction gives the finite-difference variance ratio a statistical meaning without requiring a prior on polynomial coefficients. The minimized PLS quadratic and determinant correction characterize the established REML/GML criterion; their equivalence to the spectral formula permits reproducible selection in the rank-normalized coordinate. The precision decomposition clarifies why this coordinate measures relative penalized information rather than observational accuracy. The approach assumes isotropic independent observation errors, independent Gaussian innovations, equal spacing and a fixed numeric difference reference. Unknown-reference inference, heteroscedastic or autocorrelated errors, and coverage under estimated hyperparameters require different models or additional validation. The presented contribution is the explicit fixed-reference specialization and its smoothness/precision interpretation, not the invention of Gaussian marginal likelihood. The synthetic illustration is intentionally limited and no broad empirical comparison is claimed.
+
+\section*{Data and code availability}
+The source and frozen evidence are preserved in the public repository
+\url{https://github.com/heri-espino/trendestimation}. The accompanying README specifies the immutable source revision and archival paths. No new experiment was run for this manuscript.
+\section*{Funding}
+Funding information is pending confirmation by the authors.
+\section*{CRediT authorship contribution statement}
+Individual author roles are pending confirmation by both authors.
+\section*{Declaration of competing interests}
+Individual declarations are pending confirmation by both authors.
+\section*{Ethics statement}
+This mathematical and synthetic-data study does not involve human participants or animal experiments.
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+OpenAI ChatGPT was used to assist in mathematical exposition, manuscript organization, language and \LaTeX{} preparation. The human authors must critically review and approve the content and take responsibility for the final manuscript.
+
+\bibliographystyle{cas-model2-names}
+\bibliography{references,algorithmic_references}
+\end{document}

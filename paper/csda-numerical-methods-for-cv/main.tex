@@ -1,0 +1,326 @@
+\documentclass[a4paper,fleqn]{cas-dc}
+\usepackage[authoryear,longnamesfirst]{natbib}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,tabularx,enumitem,url,capt-of}
+\usepackage{rotating} % full-width sideways float pages for legible algorithm tables
+\usepackage{xcolor,listings}
+% Journal-compatible, scalable caption type and double-stroke real-number symbol.
+\usepackage[scaled=0.95]{helvet}
+\usepackage{dsfont}
+\usepackage[expansion=false]{microtype}
+% Match CAS's native small, bold-label Helvetica captions also in the
+% rotating-package table floats and the in-column captionof figure.
+% A local group surrounds each use, preserving the original CAS caption
+% formatter for native figure*/table* floats.
+\makeatletter
+\newcommand{\CSDAlocalcaptionstyle}{%
+  \long\def\@makecaption##1##2{%
+    \par\smallskip\noindent
+    {\sffamily\small\bfseries ##1:}~{\sffamily\small ##2}%
+    \par\smallskip
+  }%
+}
+\makeatother
+
+% CAS v2.4 natively selects STIX for both text and mathematics when
+% stix.sty exists but its older optional Charis style is unavailable.
+% The dedicated CI requires stix.sty to prevent fallback to CMR.
+% VS Code Light+ inspired Python syntax: publication-safe, no shell-escape.
+\definecolor{codeBlue}{HTML}{0000FF}
+\definecolor{codeRed}{HTML}{A31515}
+\definecolor{codeGreen}{HTML}{008000}
+\definecolor{codePurple}{HTML}{795E26}
+\definecolor{codeInk}{HTML}{24292F}
+\definecolor{codeEdge}{HTML}{D0D7DE}
+\lstdefinestyle{vscodeLightPython}{%
+ language=Python,
+ basicstyle=\ttfamily\fontsize{8.2}{10.1}\selectfont\color{codeInk},
+ keywordstyle=\color{codeBlue}\bfseries,
+ stringstyle=\color{codeRed},
+ commentstyle=\color{codeGreen}\itshape,
+ emph={TrendSmoother,select_lambda,linspace,len,fit},
+ emphstyle=\color{codePurple},
+ backgroundcolor=\color{white},
+ frame=none,
+ framesep=0pt,
+ xleftmargin=0pt,
+ xrightmargin=0pt,
+ linewidth=\linewidth,
+ breaklines=true,
+ breakatwhitespace=false,
+ breakautoindent=true,
+ prebreak=\mbox{\textcolor{codeInk}{\tiny$\hookleftarrow$}},
+ postbreak=\mbox{},
+ columns=fullflexible,
+ keepspaces=true,
+ showstringspaces=false,
+ upquote=true,
+ tabsize=4,
+ aboveskip=8pt,
+ belowskip=8pt
+}
+% Emergency interword flexibility keeps body copy inside the two CAS columns.
+% Math and special unbreakable tokens still receive targeted local fixes.
+\setlength{\emergencystretch}{2.5em}
+\tolerance=2800
+\pretolerance=150
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue}
+\newcommand{\R}{\mathds{R}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\RSS}{\operatorname{RSS}}
+\newcommand{\edf}{\operatorname{edf}}
+\newcommand{\CV}{\operatorname{CV}}
+\newcommand{\GCV}{\operatorname{GCV}}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\1}{\mathbf 1}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+\begin{document}
+\let\WriteBookmarks\relax
+\def\floatpagepagefraction{1}
+\def\textpagefraction{.001}
+\shorttitle{Spectral evaluation of classical smoothing criteria}
+\shortauthors{Espino-Montelongo and Cort\'es-Toto}
+\title[mode=title]{Spectral computation and numerical reliability of cross-validation and residual information criteria for finite-difference smoothing}
+\author[1]{Heriberto Espino-Montelongo}[orcid=0009-0009-1230-2931]
+\cormark[1]
+\ead{heriberto.espinomo@udlap.mx}
+\author[2]{Daniela Cort\'es-Toto}[orcid=0000-0003-0893-6455]
+\ead{daniela.cortes@udlap.mx}
+\affiliation[1]{organization={Universidad de las Am\'ericas Puebla},
+ city={San Andr\'es Cholula},state={Puebla},postcode={72810},
+ country={Mexico}}
+\affiliation[2]{organization={Departamento de Actuar\'ia, F\'isica y Matem\'aticas},
+ addressline={Universidad de las Am\'ericas Puebla},
+ city={San Andr\'es Cholula},state={Puebla},postcode={72810},
+ country={Mexico}}
+\cortext[cor1]{Corresponding author}
+\begin{abstract}
+Selecting a penalty for finite-difference penalized least squares requires more than a single trend solve. We develop reusable spectral expressions for ordinary leave-one-out cross-validation, generalized cross-validation, corrected Akaike and residual Bayesian information criteria with a prescribed difference reference. A retained reduced singular value decomposition of the rectangular difference operator provides the residual vector, diagonal leverage complements and effective degrees of freedom without constructing a dense smoother. We distinguish criterion-specific arithmetic and memory costs, show the interpolation-boundary divergence of the residual BIC convention, and discuss stable evaluation and candidate admissibility. Archived synthetic experiments compare trend recovery across the four criteria and assess nine floating-point formulations against an independent 85-digit fit reference in 576 matched high-smoothness problems per method. Shift-free SVD has no failures and maximum relative fit error of $5.52\times10^{-9}$ in those configurations. The results support an accuracy-oriented spectral implementation for the tested cases, not unconditional runtime or statistical superiority.
+\end{abstract}
+\begin{keywords}
+Penalized least squares \sep cross-validation \sep generalized cross-validation \sep singular value decomposition \sep numerical stability \sep information criteria
+\end{keywords}
+\maketitle
+
+\section{Introduction}
+Whittaker--Henderson graduation and finite-difference trend estimation use quadratic roughness penalties to balance data fidelity and smoothness \citep{whittaker1923,guerrero2007,hodrickprescott1997}. The smoothing constant is commonly chosen by minimizing cross-validation or a related information score \citep{craven1979,golub1979,cortes2017}. A single solution of a banded normal system may be inexpensive, but a selection routine must evaluate the entire criterion, including the leverage correction or effective degrees of freedom. In addition, large difference orders and extreme penalties can make a mathematically positive definite system unreliable in finite precision.
+
+The computational literature already exploits banded factorizations and selected inverse elements for Whittaker--Henderson smoothing \citep{weinert2007,erisman1975,biessy2026}. Our question is different from inventing a new smoother: can a retained SVD of the rectangular difference operator provide a reusable, numerically reliable basis for evaluating classical selection criteria, including a fixed nonzero difference reference? We distinguish the cost of evaluating a candidate from the cost of choosing it, characterize the residual-BIC boundary, and examine archived high-precision comparisons against a common reference solution. We do not claim that dense SVD is universally faster than banded Cholesky or that finite-grid selection solves a continuous global optimization problem.
+
+The analysis is confined to unweighted, equally spaced observations. We establish the spectral formulas, describe criterion-specific workloads and numerical safeguards, and report an exploratory known-trend simulation and an independent multiprecision fit comparison. These address numerical reliability and retrospective trend selection, not forecasting performance.
+
+\section{Finite-difference penalized least squares}\label{sec:model}
+Let $y=(y_1,\ldots,y_n)^\top\in\R^n$ be equally spaced observations, $1\le d<n$, and $r=n-d$. The backward difference at time $i+d$ is represented by the $i$th row of $D=D_d\in\R^{r\times n}$:
+\begin{equation}
+(Dx)_i=\sum_{k=0}^d(-1)^{d-k}{d\choose k}x_{i+k}.
+\end{equation}
+For a prescribed numeric reference $\mu$, the estimator is
+\begin{equation}\label{eq:pls}
+\widehat\tau=\arg\min_\tau\{
+\|y-\tau\|^2+\lambda\|D\tau-\mu\1_r\|^2\}.
+\end{equation}
+This is the finite-difference estimator with nonzero reference introduced in the statistical formulation of \citet{guerrero2007}. Put $Q=D^\top D$, $A_\lambda=I+\lambda Q$ and $H_\lambda=A_\lambda^{-1}$. The normal equations are
+\begin{equation}\label{eq:normal}
+A_\lambda\widehat\tau=y+\lambda\mu D^\top\1_r.
+\end{equation}
+Since $v^\top A_\lambda v=\|v\|^2+\lambda\|Dv\|^2>0$ for $v\ne0$ and $\lambda\ge0$, the solution is unique. The $d$ sequences $\binom{i-1}{k}$ for $k=0,\ldots,d-1$ form a basis of $\ker D$: repeated differences annihilate them, and the recurrence $Dx=0$ determines every subsequent entry from the first $d$. Hence $\operatorname{rank}D=r$.
+
+Write the reduced singular value decomposition (SVD)
+\begin{equation}\label{eq:svd}
+D=U\Sigma V^\top,\quad
+\Sigma=\diag(\sigma_j),\quad \rho_j=\sigma_j^2>0,
+\end{equation}
+with $U^\top U=UU^\top=I_r$ and $V^\top V=I_r$. Define $w_j=\lambda\rho_j/(1+\lambda\rho_j)$, $W$ an orthonormal basis of $\ker D$, and $p_\mu$ any vector with $Dp_\mu=\mu\1_r$. For example $(p_\mu)_i=\mu\binom{i-1}{d}$. Then $V^\top p_\mu=\mu\Sigma^{-1}U^\top\1_r$. Let
+\begin{equation}\label{eq:z}
+z=V^\top y-\mu\Sigma^{-1}U^\top\1_r.
+\end{equation}
+Direct substitution gives
+\begin{equation}\label{eq:fit}
+\widehat\tau=y-V\diag(w_j)z,\quad
+H_\lambda=I-V\diag(w_j)V^\top.
+\end{equation}
+The latter is the derivative of the affine fit with respect to $y$ at fixed $\mu$. Neither the SVD nor the spectrum depends on $y$, $\mu$ or $\lambda$. Orthogonal penalty coordinates are classical in spline smoothing \citep{demmler1975}; the Gram decomposition for Whittaker--Henderson smoothing is discussed by \citet{biessy2026}.
+
+\subsection{A bounded smoothing coordinate}
+The trace of $H_\lambda$ is $\nu=d+\sum_j(1+\lambda\rho_j)^{-1}$. Following the trace reduction of \citet{guerrero2007,guerrero2008}, normalize by the rank of the penalty rather than by $n$:
+\begin{equation}\label{eq:s}
+S(\lambda)=\frac{n-\nu}{r}
+=\frac1r\sum_{j=1}^r w_j.
+\end{equation}
+The original $n$-normalized index equals $(r/n)S$. For every finite $\lambda\ge0$,
+\begin{equation}
+S'(\lambda)=\frac1r\sum_j
+\frac{\rho_j}{(1+\lambda\rho_j)^2}>0.
+\end{equation}
+Thus $S$ extends bijectively from $[0,\infty]$ to $[0,1]$, with inverse $\Lambda_{n,d}$. The endpoints give $y$ and the least-squares projection onto $D\tau=\mu\1_r$, respectively. A common $S$ specifies the same fraction of potentially penalizable degrees of freedom, not equal physical curvature. This is a reparameterization, not a new estimator. On corresponding admissible domains, minimizing any criterion $C(\lambda)$ is equivalent to minimizing $C(\Lambda_{n,d}(s))$; finite grids in distinct coordinates need not contain the same candidates.
+
+\section{Spectral evaluation of selection criteria}\label{sec:criteria}
+At fixed $\mu$ and finite $\lambda>0$, let $e=y-\widehat\tau$, $h_i=(H_\lambda)_{ii}$ and $\nu=\tr H_\lambda$. By \eqref{eq:fit},
+\begin{align}
+e&=V(w\odot z),\\
+R&=\RSS=\sum_{j=1}^r w_j^2z_j^2,\\
+a_i&=1-h_i=\sum_j V_{ij}^2w_j,\\
+n-\nu&=\sum_j w_j.
+\end{align}
+The identity for $R$ follows from $V^\top V=I$. The symbol $\odot$ denotes elementwise multiplication. The scalar quantities $a_i$ should be calculated directly, not by subtracting a computed leverage close to one.
+
+\begin{proposition}[Exact fixed-reference deletion score]
+For $\lambda>0$, deleting observation $i$ while keeping the difference grid, penalty and reference fixed yields a held-out residual $e_i/a_i$.
+\end{proposition}
+\begin{proof}
+Let $b_i$ be the $i$th standard basis vector. Removing its fidelity term replaces $A_\lambda$ by $A_\lambda-b_ib_i^\top$ and the right-hand side by its original value minus $y_ib_i$. This matrix is positive definite: a vector in its kernel would have $Dv=0$ and all entries except possibly $i$ zero, impossible because $n-1\ge d$ distinct polynomial samples determine a polynomial of degree at most $d-1$. Applying the rank-one inverse update yields $\widehat\tau^{(-i)}=\widehat\tau-H_\lambda b_i e_i/(1-h_i)$. Therefore $y_i-\widehat\tau_i^{(-i)}=e_i/(1-h_i)$.
+\end{proof}
+In particular each $a_i>0$. Classical leave-one-out cross-validation (CV) and generalized cross-validation (GCV) have the forms \citep{craven1979,golub1979,cortes2017}
+\begin{align}
+\CV(\lambda)&=n^{-1}\sum_i(e_i/a_i)^2,\\
+\GCV(\lambda)&=nR/(\sum_jw_j)^2.
+\end{align}
+GCV uses average rather than individual leverage. For comparison with the residual-based criteria of \citet{cortes2017}, define
+\begin{align}
+\mathrm{AICc}_{R}&=\log(R/n)+
+ \frac{2\nu+1}{n-\nu-2},\\
+\mathrm{BIC}_{R}&=\log(R/n)+\frac{\nu\log n}{n}.
+\end{align}
+AICc requires $n-\nu>2$ and $R>0$; BIC requires $R>0$. The $\log(R/n)$ rather than $\log R$ normalization changes the score by an additive constant for fixed $n$. AICc has no admissible candidate when $r\le2$. These are specified residual-based conventions, not general likelihood information criteria. In a data-dependent plug-in $\mu=\overline{Dy}$, the formulas hold conditionally on the full-data value; neither the fixed-reference deletion identity nor the fixed-reference trace represents a fully refitted adaptive criterion.
+
+\subsection{Boundary analysis}
+\begin{proposition}
+If $z\ne0$, then $\mathrm{BIC}_R(\lambda)\to-\infty$ as $\lambda\downarrow0$. Excluding $\lambda=0$ alone does not produce an unrestricted minimizer.
+\end{proposition}
+\begin{proof}
+$w_j=\lambda\rho_j+O(\lambda^2)$, so $R=\lambda^2\sum_j\rho_j^2z_j^2+O(\lambda^3)$ with a strictly positive leading coefficient. Meanwhile $\nu\to n$. The log term is $2\log\lambda+O(1)$ while the other term stays finite.
+\end{proof}
+The positive lower bound in a candidate grid is therefore a sensitivity restriction, not a theoretical repair. CV and GCV have finite right limits at zero, obtained by replacing every $w_j$ by $\rho_j$ in their homogeneous ratios. The literal formulas at interpolation are indeterminate, and a limit is not a uniquely defined unpenalized deletion fit. At $S=1$, use $w_j=1$ and the constrained polynomial fit. If $z=0$, every residual vanishes and log-residual criteria are degenerate. No numerical floor is interpreted as a mathematical optimum.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/bic_boundary.pdf}
+\caption{Archived residual-BIC profile for a seeded smooth-trend sample ($n=64$, $\mu=0$). Lower smoothness restrictions are sensitivity settings, not statistically justified optimal cutoffs.}
+\label{fig:bic}
+\end{figure}
+Figure~\ref{fig:bic} illustrates the divergence.
+
+\section{Reusable computation and numerical stability}
+For fixed $(n,d)$, compute \eqref{eq:svd} once using all $r$ positive singular directions \citep{golubkahan1965,golubreinsch1970,golubvanloan2013}. Store the squared entries $V_{ij}^2$ when repeated CV evaluations justify this memory. For each series compute $z$ once; for each requested smoothness invert \eqref{eq:s} by monotone bracketed scalar search. Use $\log\lambda+2\log\sigma_j$ and overflow-safe logistic weights in extreme regimes; the homogeneous CV and GCV ratios can use a common positive scaling of the weights to avoid underflow. Then use the preceding identities and reconstruct the full trend only for the chosen candidate. A finite grid returns the best evaluated admissible point, not a certified global optimum.
+
+\begin{table*}[t]
+\centering
+\caption{Arithmetic and storage for a retained dense SVD, with $r=n-d$. Costs exclude one-time setup and the independently charged smoothness inversion. Full trend reconstruction costs $O(nr)$ when requested.}
+\label{tab:work}
+\begin{tabular}{lll}
+\toprule
+Task & Arithmetic & Retained data\\
+\midrule
+Reduced dense SVD & $O(nr^2)$ & $O(nr+r^2)$\\
+Projection per new series & $O(nr)$ & $O(r)$ additional\\
+CV per candidate & $O(nr)$ & $O(nr)$ optional squared basis\\
+GCV, AICc, residual BIC per candidate & $O(r)$ & $O(r)$\\
+Smoothness inversion (each iteration) & $O(r)$ & $O(r)$\\
+\bottomrule
+\end{tabular}
+\end{table*}
+Table~\ref{tab:work} distinguishes setup, series projection and scoring. For $M$ candidates, $L$ independent series sharing $(n,d)$ and $k_m$ root iterations for candidate $m$, the cost of mapping is $O(r\sum_m k_m)$ shared across series. The total dense spectral work for CV is $O(nr^2+Lnr+LMnr+r\sum_m k_m)$, whereas trace-based scores replace $LMnr$ by $LMr$. A banded Cholesky factorization requires $O(nd^2)$ work and $O(nd)$ memory per penalty; selected-inverse recurrences recover diagonal leverages in $O(nd^2)$ rather than forming the full inverse \citep{weinert2007,takahashi1973,erisman1975,davis2006}. Such methods remain attractive for fixed small $d$ and large $n$. The relative arithmetic counts do not establish a hardware timing crossover; a measured comparison must include mapping, factorization, diagnostics and scoring. 
+
+\subsection{Why factor the difference operator?}
+In exact arithmetic $Q=V\diag(\rho_j)V^\top$ and $DD^\top=U\diag(\rho_j)U^\top$. Yet $\kappa_2(DD^\top)=\kappa_2(D)^2$ (where the rectangular condition number uses the positive singular values). Explicit Gram formation can lose relative accuracy in small eigenvalues. The primal system has
+\[
+\kappa_2(A_\lambda)=1+\lambda\rho_{\max}
+\le 1+\lambda 4^d.
+\]
+Indeed the row and column absolute sums of $D$ are bounded by $2^d$. Near $S=1$ the penalty grows, so factorization failure and large forward error can occur despite exact positive definiteness. Moreover explicit construction of $p_\mu$ can introduce cancellation. The shift-free formula \eqref{eq:fit} avoids that polynomial but does not remove every error associated with small singular values. Check the stationarity residual $y-\widetilde\tau-\lambda D^\top(D\widetilde\tau-\mu\1_r)$ with a scale-aware tolerance; a small backward residual alone does not certify forward accuracy. Keep undefined scores, failures and resource exclusions distinct.
+
+\section{Archived numerical experiments}\label{sec:experiments}
+No numerical experiments are newly performed for this manuscript. The following results use archived Experiment004 outputs with fixed input commits and source hashes. The original exploratory simulation comprises $n\in\{64,128\}$, $d=1,\ldots,6$, smooth nonlinear and piecewise-linear latent trends, independent Gaussian errors and Gaussian AR(1) errors with $\phi=0.65$, and 20 independent series per length, trend and error combination. There are 160 independently generated series, reused across order, reference policy and criterion. The two policies are $\mu=0$ and $\mu=\overline{Dy}$ (conditional plug-in). The original campaign also evaluated another statistical criterion not analyzed here. We retain only CV, GCV, AICc and residual BIC. The shared 110 candidates are $0,0.01,\ldots,0.99$ together with $0.995,0.999,0.9995,0.9999,0.99999,0.999999,1-10^{-8},1-10^{-10},1-10^{-12},1$; endpoint admissibility depends on the score. The loss is $\|\widehat\tau-\tau^\star\|/\sqrt n$ against known latent truth, not residual or forecast RMSE. This design relates to simulation-based calibration of trend smoothness \citep{franke2026}. 
+
+The separate precision study restricts $d$ to 5 and 6, with the same lengths, shapes, noise families, two reference policies, three seeds and six target smoothness levels $\{0.9,0.99,0.999,0.999999,1-10^{-8},1-10^{-12}\}$. Each solver receives 576 identical matched $(y,d,\mu,\lambda)$ problems. For a frozen penalty the independent 85-decimal-digit reference solves
+\begin{align}
+(DD^\top+\lambda^{-1}I)u&=Dy-\mu\1_r,\\
+\tau_{\rm ref}&=y-D^\top u.
+\end{align}
+The Gram band entries are exact integers $(-1)^k\binom{2d}{d-k}$ for offset $0\le k\le d$. Reference checks include stationarity and comparison at 55 and 110 digits. The relative fit error is
+\[
+E=\frac{\|\tau_{\rm dbl}-\tau_{\rm ref}\|}
+{\max(1,\|\tau_{\rm ref}\|)}.
+\]
+This experiment validates fits at frozen penalties, not criterion values or the accuracy of the inverse $S$ map. The archived environment is Linux, Python 3.11.17, NumPy 2.3.5, SciPy 1.17.0 and mpmath 1.3.0.
+
+\section{Results}
+\begin{table}[t]
+\centering
+\caption{Archived descriptive mean true-trend RMSE across the pilot design. BIC uses the original positive grid minimum 0.01. The columns use paired observations; plug-in scores are conditional.}
+\label{tab:rmse}
+\begin{tabular}{lrr}
+\toprule
+Criterion & $\mu=0$ & Plug-in\\
+\midrule
+CV & 0.174451 & 0.193489\\
+GCV & 0.176647 & 0.194667\\
+AICc & 0.157946 & 0.177608\\
+Residual BIC & 0.297390 & 0.297390\\
+\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:rmse} shows that AICc has the lowest descriptive mean among these four criteria in both reference-policy columns. This does not establish a statistically significant or universal ranking. The 160 independent generating series must not be confused with the repeated criterion/order/policy records. Serial correlation may also affect the interpretation of ordinary smoothing CV \citep{hart1994,burman1994}; neither it nor GCV constitutes a chronological forecast test \citep{tashman2000,bergmeir2018}.
+
+\begin{table*}[t]
+\centering
+\caption{All nine archived numerical formulations, 576 attempts each. Maximum error is over completed fits; large errors exceed $10^{-5}$. Failures are reported separately.}
+\label{tab:precision}
+\begin{tabular}{lrrr}
+\toprule
+Method & Maximum relative error & Large errors & Failures\\
+\midrule
+Shift-free SVD & $5.52\,10^{-9}$ & 0 & 0\\
+Minimum-norm reference SVD & $5.52\,10^{-9}$ & 0 & 0\\
+Polynomial-reference SVD & $3.85\,10^{-6}$ & 0 & 0\\
+Scaled augmented QR & $3.10\,10^{-9}$ & 0 & 0\\
+Scaled augmented SVD & $1.57\,10^{-5}$ & 12 & 0\\
+Dual SVD & $3.69\,10^{-8}$ & 0 & 0\\
+Dual banded Cholesky & $1.22\,10^{-1}$ & 302 & 0\\
+Primal banded Cholesky & $6.81\,10^{2}$ & 294 & 216\\
+Gram eigendecomposition & $1.45\,10^{2}$ & 484 & 0\\
+\bottomrule
+\end{tabular}
+\end{table*}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/solver_accuracy.pdf}
+\caption{Archived high-smoothness solver comparison (eight of the nine methods in Table~\ref{tab:precision}). Maximum fit error and counts of large errors and failures are distinct diagnostics.}
+\label{fig:precision}
+\end{figure*}
+Table~\ref{tab:precision} and Figure~\ref{fig:precision} support retaining the shift-free SVD for the tested difficult cases: no failures and a maximum relative fit error of $5.52\,10^{-9}$. Scaled augmented QR attained a slightly smaller maximum, $3.10\,10^{-9}$. Primal banded Cholesky failed on 216 cases and had 294 large errors among 360 completed fits. These observations motivate an accuracy-oriented spectral implementation, not a universal claim about all structured solvers or execution time.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/restricted_bic.pdf}
+\caption{Archived sensitivity of unchanged residual BIC to the minimum admissible normalized smoothness. Results are paired across reused series and orders.}
+\label{fig:restricted}
+\end{figure*}
+At $s\ge0.05$, all 1,920 restricted BIC selections lie at the lower boundary; mean RMSE is 0.290446. At $s\ge0.10$, 1,535 of 1,920 select the boundary and mean RMSE is 0.245280. Figure~\ref{fig:restricted} emphasizes that restrictions alter the result without removing the unrestricted divergence.
+
+\section{Discussion and conclusions}
+The rectangular SVD makes explicit the distinction between the residual vector required by ordinary CV and the spectral reductions sufficient for GCV and the two residual information criteria. Reusing the factorization and the smoothness map can be useful in moderate-size repeated-selection workloads; the memory and setup cost can dominate for large series. The independent precision experiment is deliberately stressful and confirms the vulnerability of some ordinary float64 formulations, but it does not validate the computed optimum in a continuous search or compare complete runtimes. The pilot is exploratory, unweighted, and limited to a few trend/noise families. Extensions to unequal weights, missing observations, adaptive reference refitting and dependent-data validation require separate derivations. A reproducible selection procedure must preserve admissibility checks and report the candidate domain, especially for residual BIC. The contribution is the explicit fixed-reference spectral evaluation and documented numerical behavior of classical criteria, rather than a new statistical criterion.
+
+\section*{Data and code availability}
+The source and frozen evidence are preserved in the public repository
+\url{https://github.com/heri-espino/trendestimation}. The accompanying README specifies the immutable source revision and archival paths. No new experiment was run for this manuscript.
+\section*{Funding}
+Funding information is pending confirmation by the authors.
+\section*{CRediT authorship contribution statement}
+Individual author roles are pending confirmation by both authors.
+\section*{Declaration of competing interests}
+Individual declarations are pending confirmation by both authors.
+\section*{Ethics statement}
+This mathematical and synthetic-data study does not involve human participants or animal experiments.
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+OpenAI ChatGPT was used to assist in mathematical exposition, manuscript organization, language and \LaTeX{} preparation. The human authors must critically review and approve the content and take responsibility for the final manuscript.
+
+\bibliographystyle{cas-model2-names}
+\bibliography{references,algorithmic_references}
+\end{document}
