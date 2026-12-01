@@ -1,26 +1,20 @@
 \paragraph{Notation and assumptions.}
-Write $n$ for the number of equally spaced observations,
-$d\in\{1,\ldots,n-1\}$ for the difference order,
-and $r=n-d$ for the penalized rank.  The observed
-series is $y$, its fitted trend is $\widehat\tau$,
-the prescribed order-$d$ reference is $\mu$,
-and $\lambda\geq0$ is the quadratic penalty
-weight.  The smoothing operator is defined directly by
-$H_\lambda=(I+\lambda D_d^\top D_d)^{-1}$.
-We subsequently denote its Gram penalty by
-$Q_d=D_d^\top D_d$ and its \emph{normal matrix}
-by $A_\lambda=I+\lambda Q_d$, so that
-$H_\lambda=A_\lambda^{-1}$.
-The normal matrix is banded, whereas its inverse
-is generally dense.
-
-For the positive singular values $\sigma_j$ of
-$D_d$, write $\rho_j=\sigma_j^2$;
-$\nu_d(\lambda)=\tr(H_\lambda)$ is the effective
-degrees of freedom and
-$S_d(\lambda)=(n-\nu_d(\lambda))/r$
-is the normalized trace reduction.  We first
-derive the deterministic estimator, then compute
-the criterion diagnostics and their amortized costs.  Unless specified otherwise,
-$\mu$ is a fixed numeric reference rather than
-an estimate computed from the observed series.
+Let $n$ be the number of equally spaced observations,
+$d\in\{1,\ldots,n-1\}$ the difference order, and $r=n-d$.
+The reference $\mu$ and the fidelity matrix
+$W=\diag(\omega_i)$, $\omega_i>0$, are fixed throughout
+the main analysis. Write $P=W^{1/2}$, $L=D_dP^{-1}$,
+$Q_d=D_d^\top D_d$, $A_\lambda=W+\lambda Q_d$ and
+$H_\lambda=A_\lambda^{-1}W$.
+The symmetric whitened influence operator is
+$K_\lambda=PH_\lambda P^{-1}$.
+The positive singular values of $L$ are $\sigma_j$,
+with $\rho_j=\sigma_j^2$.
+The effective degrees of freedom are
+$\nu_d=\tr H_\lambda=\tr K_\lambda$,
+and $S_d=(n-\nu_d)/r$.
+Dependence on fixed $W$ is suppressed except in the
+inverse $\Lambda_{n,d,W}$.
+Appendix~\ref{app:dense-weights} separates results
+for general SPD $W$ from the observationwise deletion
+and banded-computation results for diagonal weights.

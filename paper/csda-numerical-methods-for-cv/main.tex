@@ -113,12 +113,12 @@ cross-validation (CV) requires observation-specific leverage
 corrections, whereas generalized cross-validation (GCV) uses an
 aggregate trace. We develop a theoretical framework for evaluating
 both criteria, residual-based information criteria and a known-variance risk estimate in
-arbitrary-order, unweighted finite-difference smoothing with a
+arbitrary-order finite-difference smoothing with positive diagonal fidelity weights with a
 prescribed, potentially nonzero difference reference. Rank
 normalization of the established trace reduction gives a bounded
 smoothness coordinate with exact endpoints, a strictly monotone
 inverse and explicit spectral brackets. A retained reduced singular
-value decomposition of the original difference operator yields
+value decomposition of the whitened difference operator yields
 shift-free reconstruction and exact residual and leverage formulas,
 without a new factorization or dense inverse at every penalty.
 We distinguish scalar spectral computations from the additional
@@ -131,7 +131,7 @@ the role of existing banded selected-inverse algorithms. We derive
 general curvature and stationarity formulas for ordinary CV and its
 root in normalized smoothness, establish that convexity is not
 guaranteed, and characterize stationary points algebraically.
-A reproducible noisy-sine illustration exhibits two local minima and compares the selected trends against a known signal. The results concern
+A reproducible unit-weight noisy-sine illustration exhibits two local minima and compares the selected trends against a known signal. The results concern
 exact finite-sample identities and theoretical computational costs,
 not measured execution times or a new statistical selection criterion.
 \end{abstract}
@@ -183,6 +183,7 @@ Penalized least squares \sep smoothness index \sep spectral decomposition
 \input{sections/appendix_workloads}
 \section{Supplementary computational methods}\label{app:methods}
 \input{sections/appendix_methods}
+\input{sections/appendix_dense_weights}
 \input{sections/algorithm_provenance}
 
 \input{sections/declarations}

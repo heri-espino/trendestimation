@@ -14,7 +14,7 @@ also use a residual norm and effective degrees of freedom. The computation
 of those diagnostics can be as important as the computation of the fit.
 
 We study equally spaced observations, difference order $1\le d<n$,
-unweighted quadratic fidelity and a prescribed, possibly nonzero,
+fixed positive diagonal fidelity weights and a prescribed, possibly nonzero,
 reference $\mu$ for order-$d$ differences. Rather than prescribe a raw
 penalty on its often highly scale-dependent numerical range, we use a
 rank-normalized version of the historical trace-based smoothness
@@ -77,17 +77,18 @@ computational efficiency. This framework also admits
 nonidentity fidelity weights and generalized
 Whittaker--Henderson models.
 
-Here the starting point is the rectangular
-difference operator itself:
+Here the starting point is the rectangular difference
+operator in whitened coordinates. For $P=W^{1/2}$,
 \begin{equation}\label{eq:direct-lineage}
 \begin{aligned}
-D_d&=U\Sigma V^\top,\\
-D_d^\top D_d&=V\Sigma^2V^\top.
+L=D_dP^{-1}&=U\Sigma V^\top,\\
+L^\top L&=V\Sigma^2V^\top.
 \end{aligned}
 \end{equation}
 The second identity follows from the first rather than
 requiring explicit formation and diagonalization of
-the Gram matrix. In the unweighted setting, the common
+the weighted Gram matrix $P^{-1}D_d^\top D_dP^{-1}$.
+For $W=I$, $L=D_d$. In whitened coordinates, the common
 spectral mechanism is
 \begin{equation}\label{eq:common-shrinkage}
 h_j^{\mathrm{spec}}(\lambda)
@@ -97,7 +98,7 @@ with $\rho_j$ denoting the relevant penalty eigenvalue
 ($\gamma_j$ for splines and $\sigma_j^2$ for discrete
 differences). Zero-eigenvalue directions are unchanged.
 The spline and discrete spectra need not agree;
-the two factorizations of the same discrete penalty
+the two factorizations of the same weighted discrete penalty
 do agree in exact arithmetic.
 
 The contribution is not a new shrinkage law or the
@@ -132,7 +133,7 @@ trace without forming the inverse, and the same diagonal supplies
 ordinary CV. Consequently it would be incorrect to claim that exact
 CV was previously unavailable or that GCV was necessary in every
 case. The contribution pursued here is a different reusable route:
-factor the original rectangular difference matrix once, preserve
+factor the whitened rectangular difference matrix once, preserve
 all its positive singular directions, and express both the residuals
 and the leverage complements at a new penalty in this common basis.
 This makes the distinction between CV and GCV explicit. The latter
@@ -146,7 +147,7 @@ We address three related questions.
 We develop the deterministic PLS model, its polynomial nullspace,
 the normalized trace measure, exact endpoints, monotonicity,
 concavity and an explicit bracket for its inverse. A full reduced
-SVD of $D_d$ gives a shift-free representation for fixed nonzero
+SVD of $L$ gives a shift-free representation for fixed nonzero
 reference levels.
 \item \textbf{How can classical selection criteria be evaluated
 from the same spectral basis?} We derive exact deletion residuals,
@@ -167,7 +168,9 @@ The contribution is the combined smoothness-indexed, complete-criterion
 analysis, not the invention of PLS, CV, GCV, SVD, Gram eigenanalysis,
 selected inversion or a historical smoothness measure. Statistical
 and computational novelty must be judged against the cited antecedents.
-The results are theoretical, with one selected synthetic illustration;
+The main results assume positive diagonal $W$; general SPD weights
+are discussed in Appendix~\ref{app:dense-weights}. The selected
+synthetic illustration uses $W=I$;
 no machine timing, benchmark, simulation-based ranking or forecasting
 experiment is reported.
 
