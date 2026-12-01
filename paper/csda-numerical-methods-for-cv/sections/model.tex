@@ -77,17 +77,14 @@ orthonormal right singular vectors.  The factorization
 depends only on $(n,d)$: its basis is independent of
 the smoothing penalty, the observations, and any
 fixed reference $\mu$.
-The use of orthogonal penalty coordinates is analogous to
-the classical Demmler--Reinsch spline construction
-\citep{demmler1975}, but their spline penalty basis need
-not coincide with that of a discrete difference operator.
-For the same discrete $D_d$, the right singular vectors
-span the positive eigenspaces of $D_d^\top D_d$, as in
-the Whittaker--Henderson Gram decomposition described by
-\citet[Sec.~6.4]{biessy2026}.  Unlike rank-truncated
-approximations, we retain the complete positive
-spectrum; Section~\ref{sec:algorithms} examines the
-algebraic equivalence and conditioning distinction.
+Equations~\eqref{eq:spline-lineage}--\eqref{eq:common-shrinkage}
+place this factorization in the established spectral lineage.
+Here $V$ contains all $r$ positive Gram eigendirections;
+the $d$ nullspace directions are accounted for implicitly.
+The left singular basis $U$ is retained to express the
+prescribed reference without constructing a reference
+polynomial. Section~\ref{sec:algorithms} establishes the
+exact Gram equivalence and its conditioning qualification.
 
 Define $\rho_j=\sigma_j^2$ and
 $w_j(\lambda)=\lambda\rho_j/(1+\lambda\rho_j)$.
