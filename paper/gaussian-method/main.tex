@@ -101,7 +101,7 @@
  country={Mexico}}
 \cortext[cor1]{Corresponding author}
 \begin{abstract}
-Finite-difference penalized least squares admits a variance-component interpretation under which its smoothing penalty is the ratio of observation variance to difference-innovation variance. We develop the Gaussian restricted likelihood for arbitrary positive difference order and a prescribed reference, connect its profiled scale estimates to normalized smoothness, and establish the equivalent spectral and difference-space formulations. The relative precision decomposition gives a statistical interpretation of the smoothness index. We derive the known-ratio integrated squared-error risk and the efficient Fisher information for the log variance ratio, distinguishing parameter recovery from trend recovery. A matched synthetic study compares restricted likelihood, ordinary and generalized cross-validation, and residual-based corrected Akaike and Bayesian information criteria on Gaussian innovation models and deterministic signals with independent or correlated observation errors. All selectors use common candidate grids, with explicit sensitivity to the ill-posed interpolation boundary of residual BIC. The analysis distinguishes likelihood-based variance estimation from prediction-oriented selection and does not presume a universally superior criterion.
+Finite-difference penalized least squares admits a variance-component interpretation under which its smoothing penalty is the ratio of observation variance to difference-innovation variance. We develop the Gaussian restricted likelihood for arbitrary positive difference order and a prescribed reference, connect its profiled scale estimates to normalized smoothness, and establish the equivalent spectral and difference-space formulations. The relative precision decomposition gives a statistical interpretation of the smoothness index. We derive the known-ratio integrated squared-error risk and the efficient Fisher information for the log variance ratio, distinguishing parameter recovery from trend recovery. A matched study of 4,200 synthetic series compares restricted likelihood, ordinary and generalized cross-validation, and residual-based corrected Akaike and Bayesian information criteria under correctly specified Gaussian innovation models and deterministic signals with independent or correlated observation errors. REML attains the lowest mean latent-trend RMSE in each of the three aggregate regimes and in 32 of 42 design cells. Residual BIC exhibits lower-bound selection throughout the common grid. The results distinguish likelihood-based variance estimation from prediction-oriented selection without claiming universal dominance.
 \end{abstract}
 \begin{keywords}
 Penalized least squares \sep restricted maximum likelihood \sep variance components \sep smoothness index \sep Gaussian error contrasts \sep relative precision \sep Monte Carlo
@@ -628,11 +628,25 @@ determines the comparative results.
 \label{sec:results}
 \subsection{Latent-trend recovery}
 Table~\ref{tab:risk} reports mean latent-trend RMSE by regime.
-\input{results/experiment001/findings}
-These are descriptive rankings for the specified design,
-not claims of universal superiority. The Gaussian and
-deterministic strata have different latent-signal distributions;
-comparisons should be made within strata.
+REML attains the smallest aggregate mean RMSE among the
+seven primary selectors in each regime. Under the Gaussian
+model its mean RMSE is 0.1691, compared with 0.1754 for CV
+and 0.1750 for GCV. For independent-noise deterministic signals
+the difference from AICc is considerably smaller (0.0723 versus
+0.0730). In the AR(1) regime, CV and GCV have mean RMSE
+0.2663 and 0.2689, whereas REML attains 0.2133.
+The paired differences in Figure~\ref{fig:paired} quantify
+Monte Carlo uncertainty conditional on this design.
+
+Aggregate rankings do not imply dominance at every geometry.
+REML has the lowest cell mean among primary selectors in
+16 of 18 Gaussian cells and 8 of 12 cells in each deterministic
+regime. AICc is best in all eight deterministic first-difference
+cells, and in one Gaussian cell; BIC-10 is best in one
+Gaussian cell. These are descriptive cell rankings, not
+simultaneous significance claims. In particular, a fixed
+positive BIC restriction can happen to perform well despite
+the unrestricted objective's interpolation degeneracy.
 
 \begin{table}[t]
 \centering\small
@@ -715,6 +729,26 @@ alongside these summaries. This distinction is necessary
 because a ratio can be unstable near a variance boundary
 even when a fitted curve is adequately estimated, as suggested
 by the information expression \eqref{eq:efficientinfo}.
+REML attains the smallest smoothness RMSE among REML,
+CV, GCV and AICc at each of the three true smoothness values.
+The median observation-variance ratios are 0.973, 0.972
+and 0.997, respectively, while innovation-variance medians
+are 1.002, 0.980 and 0.811. These are marginal medians,
+not an assertion of unbiasedness of either component.
+For true $S=0.95$, 54 of 600 REML choices have infinite
+penalty. The finite-ratio summary therefore excludes
+those choices rather than assigning an arbitrary large
+penalty.
+
+In the deterministic AR(1) regime the mean selected
+smoothness is 0.710 for REML, compared with 0.408
+and 0.384 for CV and GCV. The oracle mean is 0.968.
+The gap is consistent with substantial retention of
+correlated errors as part of the fitted trend; the
+independent-error likelihood is itself misspecified here.
+A model that incorporates the error covariance would be
+a natural extension, not a conclusion established by
+the present experiment.
 
 \subsection{Boundary sensitivity}
 Table~\ref{tab:boundary} gives the fraction of choices exactly
@@ -725,6 +759,15 @@ the residual BIC divergence is algebraic, whereas a likelihood
 boundary optimum is a possible variance-component estimate.
 A restricted BIC score must always be reported with its chosen
 lower bound; its numerical results depend on that restriction.
+BIC-grid and BIC-05 select their respective lower bounds
+in every realization. BIC-10 selects its lower bound in
+88.1\%, 62.7\% and 100\% of the three regimes. By contrast,
+REML-closed selects zero observation variance in 1.3\% of
+Gaussian cases, no independent-noise deterministic cases,
+and 1.6\% of AR(1) cases. Its mean RMSE is nearly
+unchanged from positive-grid REML. The contrast between
+these boundary phenomena is therefore both theoretical
+and visible in this finite design.
 
 \begin{table}[t]
 \centering\small
@@ -760,6 +803,11 @@ is a different problem, with information depending on the
 dispersion of the spectral sensitivities. The matched results
 therefore report both smoothing-parameter recovery and trend
 error, rather than assuming one determines the other.
+Within the selected design REML leads in aggregate trend
+RMSE and has lower smoothness RMSE than CV, GCV and AICc
+at the three Gaussian targets. The cell-specific exceptions,
+especially the deterministic first-difference cases, preclude
+a uniform ranking across orders and signal structures.
 The deterministic and correlated-error cases illustrate the
 importance of model specification; no selected simulation
 design can settle the relative merits of likelihood and
