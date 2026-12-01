@@ -3,7 +3,7 @@ The theoretical problem is to choose a complete pipeline, not a favored numerica
 \begin{equation}\label{eq:frontier}
 \mathcal A^\star\in
 \arg\min_{\mathcal A\in\mathfrak A_{\rm valid}}
-T_\mathcal A(n,d,M,R,\mathcal C;\varepsilon,B),
+T_\mathcal A(n,d,W,M,R,\mathcal C;\varepsilon,B),
 \end{equation}
 where the constraint \eqref{eq:valid} is evaluated before comparing cost. Neither Theorem~\ref{thm:svdwork} nor Theorem~\ref{thm:bandwork} supplies measured wall-clock constants, so \eqref{eq:frontier} is a conditional decision principle, not an empirically calibrated universal dispatcher.
 
@@ -11,6 +11,6 @@ Table~\ref{tab:policy} in Appendix~\ref{app:methods}
 records the corresponding conditional choices.
 
 \subsubsection{What follows without empirical timing}
-The theory proves that structured factorization has favorable asymptotic storage and single-fit arithmetic for fixed small $d$. It also proves that once an SVD has been paid for, many scalar smoothing scores are cheap and share the same spectral basis and smoothness map. It does \emph{not} establish that SVD always beats banded Cholesky on CV grids, that a positive crossover exists in every regime, or that a faster measured fit implies faster complete criterion selection. Those are contingent questions involving operation constants and numerical admissibility.
+For diagonal weights, the theory proves that structured factorization has favorable asymptotic storage and single-fit arithmetic for fixed small $d$. It also proves that once an SVD has been paid for, many scalar smoothing scores are cheap and share the same spectral basis and smoothness map. It does \emph{not} establish that SVD always beats banded Cholesky on CV grids, that a positive crossover exists in every regime, or that a faster measured fit implies faster complete criterion selection. Those are contingent questions involving operation constants and numerical admissibility.
 
 Finally, changing $d$ is a model-design decision, not merely a computational tuning parameter. Different difference orders impose different nullspaces and different smoothing trajectories. A preference inferred from computational work must not be misreported as a guarantee of better latent-trend recovery or forecasting accuracy.

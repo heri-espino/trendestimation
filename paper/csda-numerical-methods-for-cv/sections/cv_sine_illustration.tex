@@ -10,8 +10,8 @@ y_i=\sin(x_i)+0.4\varepsilon_i,
 \end{equation}
 where $\varepsilon_i$ are one realization of independent
 standard-normal draws. We use the third difference $d=3$,
-the unscaled unit-index difference operator and the
-fixed reference $\mu=0$. The realization is generated
+the unscaled unit-index difference operator, unit fidelity
+weights $W=I$, and the fixed reference $\mu=0$. The realization is generated
 by NumPy's \texttt{default\_rng(32)}; the seed was selected
 to exhibit multimodality, not to estimate how frequently
 it occurs.

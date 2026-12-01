@@ -42,3 +42,6 @@ Section 3 includes the exact CV–GCV gap and known-variance SURE; Section 5 com
 
 ## Spectral lineage clarification
 The existing introduction now gives the Demmler–Reinsch (1975) sampled-value spline penalty, Biessy (2026, Sec. 6.4) discrete Gram eigendecomposition and direct reduced SVD of D, with the common shrinkage law. It distinguishes the exact full Gram basis from optional rank truncation; no claim of first SVD, first exact CV or new shrinkage law. Model and algorithm paragraphs cross-reference this progression. No computations, figures, library changes or new benchmarks.
+
+## Weighted formulation
+Main theory assumes fixed positive diagonal W and factors L=D W^{-1/2}. Dense SPD extension preserves the estimator and trace but not original-coordinate LOOCV or fixed bandwidth. All prior illustrative numerical values use W=I and remain unchanged. Tests/test_weighted_pls_identities.py (under tests/) checks fit, trace, RSS, weighted deletion, scale invariance and dense SPD distinction against direct systems. No library API or empirical benchmark changes.

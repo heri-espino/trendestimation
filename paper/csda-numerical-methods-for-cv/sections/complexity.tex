@@ -1,5 +1,5 @@
 \subsection{Amortized time and memory complexity}\label{sec:complexity}
-Fix a length $n$, difference order $d$, an interior smoothness grid $\mathcal S=\{s_1,\ldots,s_M\}\subset(0,1)$, $R$ independent observed series of the same length, and a criterion set $\mathcal C$ with $c=|\mathcal C|$. Let $I$ be an upper bound on the scalar function evaluations used to invert each $s_j$ to the requested tolerance. This is a \emph{workload}, not merely one linear-system solve. Its total execution time decomposes conceptually as
+Fix a length $n$, difference order $d$, a shared positive diagonal weight matrix $W$, an interior smoothness grid $\mathcal S=\{s_1,\ldots,s_M\}\subset(0,1)$, $R$ independent observed series of the same length, and a criterion set $\mathcal C$ with $c=|\mathcal C|$. Let $I$ be an upper bound on the scalar function evaluations used to invert each $s_j$ to the requested tolerance. This is a \emph{workload}, not merely one linear-system solve. Its total execution time decomposes conceptually as
 \begin{equation}\label{eq:costpartition}
 T_{\mathcal A}=T_{\rm prep}+T_{\rm map}
  +T_{\rm factor}+T_{\rm series}+T_{\rm scores}+T_{\rm overhead},
@@ -17,7 +17,7 @@ across series. Appendix~\ref{app:examples} gives the
 specializations for individual and repeated workloads.
 
 \begin{theorem}[Work for a retained spectral pipeline]\label{thm:svdwork}
-Assume the full reduced SVD is retained; each interior smoothness inversion requires at most $I$ evaluations of the $r$-term spectral sum; each observed series is projected once; and projected scalar scores use $O(r)$ work. Put $\chi_{\rm CV}=1$ when ordinary conditional CV is requested and zero otherwise. An upper bound on arithmetic work is
+Assume the full reduced SVD of $L$ is retained; each interior smoothness inversion requires at most $I$ evaluations of the $r$-term spectral sum; each observed series is projected once; and projected scalar scores use $O(r)$ work. Put $\chi_{\rm CV}=1$ when ordinary conditional CV is requested and zero otherwise. An upper bound on arithmetic work is
 \begin{equation}\label{eq:svdwork}
 W_{\rm SVD}
 =O(nr^2+MIr+Rnr+MRcr+\chi_{\rm CV}MRnr).
@@ -25,11 +25,11 @@ W_{\rm SVD}
 Working storage is $O(nr+M+Rn)$ if all $R$ input series are kept and only best-score summaries are retained.
 \end{theorem}
 \begin{proof}
-For a standard dense reduced SVD of an $r\times n$ matrix, $O(nr^2)$ arithmetic and $O(nr)$ retained storage follow from classical dense factorization bounds \citep{golubvanloan2013}. Each of the $MI$ smoothness evaluations sums $r$ positive-mode terms. One projection per observed series costs $O(nr)$. At each of $MR$ candidate-series pairs, each scalar score takes $O(r)$ work after projection. When CV is requested, the leverage diagonal and fitted residual vector can each be formed using $O(nr)$ matrix-vector work; multiplying by $MR$ bounds this additional cost. Caching leverages across series can improve constants but is not needed for the claimed bound. Candidate values and $R$ input series add $O(M+Rn)$ memory.
+Column scaling adds at most $O(nd)$ work; for a standard dense reduced SVD of an $r\times n$ matrix, $O(nr^2)$ arithmetic and $O(nr)$ retained storage follow from classical dense factorization bounds \citep{golubvanloan2013}. Each of the $MI$ smoothness evaluations sums $r$ positive-mode terms. One projection per observed series costs $O(nr)$. At each of $MR$ candidate-series pairs, each scalar score takes $O(r)$ work after projection. When CV is requested, the leverage diagonal and fitted residual vector can each be formed using $O(nr)$ matrix-vector work; multiplying by $MR$ bounds this additional cost. Caching leverages across series can improve constants but is not needed for the claimed bound. Candidate values and $R$ input series add $O(M+Rn)$ memory.
 \end{proof}
 
 \begin{theorem}[Work for a streamed banded pipeline]\label{thm:bandwork}
-Assume exact SPD banded Cholesky and selected inversion are used both for smoothness-to-penalty inversion and for complete score diagnostics, and the resulting penalty grid is shared across criteria and series. Then
+Assume diagonal positive $W$ and exact SPD banded Cholesky and selected inversion are used both for smoothness-to-penalty inversion and for complete score diagnostics, and the resulting penalty grid is shared across criteria and series. Then
 \begin{equation}\label{eq:bandwork}
 W_{\rm band}
 =O(nd^2+MInd^2+Mnd^2+MRnd+MRcn).
@@ -44,7 +44,7 @@ Assembling the banded penalty costs at most $O(nd^2)$. A banded factorization an
 The displayed $O(\cdot)$ expressions are upper bounds for specific computational families, not universal lower bounds on all possible implementations. They omit machine constants, cache contention and implementation-specific allocation; an optimistic operation count is not observed runtime. A solver can be admissible only after its accuracy and memory requirements are satisfied.
 
 \begin{proposition}[Conditional candidate-count crossover]\label{prop:crossover}
-Suppose two locally calibrated complete-pipeline times for fixed $(n,d,R,\mathcal C)$ admit
+Suppose two locally calibrated complete-pipeline times for fixed $(n,d,W,R,\mathcal C)$ admit
 \begin{equation}\label{eq:affine-workload-times}
 T_s(M)=a_s+b_sM,\qquad T_b(M)=a_b+b_bM.
 \end{equation}
@@ -61,12 +61,12 @@ Subtract the affine functions to obtain $(a_s-a_b)-M(b_b-b_s)$ and inspect its s
 This proposition does not infer a numerical $M_\star$ from the preceding big-$O$ statements. In particular the $O(nr)$ spectral CV term can reverse a scalar-GCV comparison; repeated series lower effective setup cost per series; and $S\mapsto\lambda$ inversion may dominate an otherwise inexpensive one-fit banded approach.
 
 \subsubsection{Special structure and hybrid mapping}
-For first differences the penalty is the finite path-graph Laplacian. Its positive eigenvalues have the known analytic expression
+For unit weights $W=I$ and first differences the penalty is the finite path-graph Laplacian. Its positive eigenvalues have the known analytic expression
 \begin{equation}\label{eq:d1spectrum}
 \rho_j=2-2\cos\left(\frac{\pi j}{n}\right),
 \qquad j=1,\ldots,n-1.
 \end{equation}
-They can be generated using $O(n)$ arithmetic and storage without full SVD. The requested $M$ smoothness levels can consequently be mapped in $O(MIn)$ arithmetic using \eqref{eq:S}. This established discrete-cosine identity should not be generalized naively to arbitrary higher-order finite-interval differences: boundary effects change the spectrum.
+They can be generated using $O(n)$ arithmetic and storage without full SVD. The requested $M$ smoothness levels can consequently be mapped in $O(MIn)$ arithmetic using \eqref{eq:S}. This established discrete-cosine identity should not be generalized naively to arbitrary higher-order finite-interval differences: boundary effects change the spectrum. Nonuniform weights also change it.
 
 More generally the mapping engine need not equal the fitting engine. If the spectrum (or a suitably certified approximation) is available, one may map $\mathcal S$ spectrally and then fit the resulting penalties with banded Cholesky. Such \emph{hybrid mapping} can retain the linear-memory final solve, but its own spectral preparation, error and storage must be accounted for. A dense full SVD built only to obtain one banded fitted trend may be a poor trade-off.
 
@@ -86,7 +86,7 @@ Increasing $M$ amortizes spectral preparation and series
 projection, while increasing $R$ shares mapping and
 penalty-specific diagnostics in both families. The exact CV
 leverage vector is independent of the observed series and its
-fixed reference, so it can be computed once per candidate.
+fixed reference provided $W$ is shared, so it can be computed once per candidate.
 A more explicit spectral work decomposition for CV replaces
 $MRnr$ by $Mnr+MRnr$: the first term is shared leverage work,
 the second is residual reconstruction. The two terms have the

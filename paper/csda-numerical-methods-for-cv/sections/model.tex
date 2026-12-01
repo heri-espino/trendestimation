@@ -1,148 +1,129 @@
-\subsection{Penalized least squares and a shift-free spectral solution}\label{sec:model}
-For equally spaced data $y\in\R^n$, let $1\le d<n$ and $r=n-d$. Define $D_d\in\R^{r\times n}$ by
+\subsection{Weighted penalized least squares and a shift-free spectral solution}\label{sec:model}
+Let $D_d\in\R^{r\times n}$ be defined by
 \begin{equation}\label{eq:difference}
 (D_dx)_i=\sum_{k=0}^d(-1)^{d-k}{d\choose k}x_{i+k}.
 \end{equation}
-At a fixed reference level $\mu\in\R$ of the $d$th differences, estimate
+For fixed $W=\diag(\omega_i)\succ0$ and reference $\mu$,
+define the weighted PLS estimate
 \begin{equation}\label{eq:pls}
 \begin{aligned}
 \widehat\tau_{\lambda,\mu}
-&=\operatorname{arg\,min}_{\tau\in\R^n}
-\mathcal P_{\lambda,\mu}(\tau),\\
+&=\operatorname{arg\,min}_{\tau\in\R^n}\mathcal P_{\lambda,\mu}(\tau),\\
 \mathcal P_{\lambda,\mu}(\tau)
-&=\|y-\tau\|_2^2\\
-&\quad+\lambda\|D_d\tau-\mu\mathbf1_r\|_2^2.
+&=(y-\tau)^\top W(y-\tau)\\
+&\quad+\lambda\|D_d\tau-\mu\mathbf1_r\|^2.
 \end{aligned}
 \end{equation}
-Define the linear smoothing operator
-$H_\lambda=(I+\lambda D_d^\top D_d)^{-1}$.
-For the associated normal equations, write
-$Q_d=D_d^\top D_d$ and
-$A_\lambda=I+\lambda Q_d$;
-thus $H_\lambda=A_\lambda^{-1}$.
-For fixed $\mu$, the complete estimator is affine
-in $y$, with $H_\lambda$ as its linear part.
-The normal equations are obtained by differentiating
-the two squared norms in \eqref{eq:pls}:
+Differentiating both quadratic forms gives
 \begin{equation}\label{eq:pls-objective-gradients}
 \begin{aligned}
-\nabla_\tau\|y-\tau\|^2&=2(\tau-y),\\
+\nabla_\tau[(y-\tau)^\top W(y-\tau)]
+&=-2W(y-\tau),\\
 \nabla_\tau\|D_d\tau-\mu\mathbf1_r\|^2
 &=2D_d^\top(D_d\tau-\mu\mathbf1_r).
 \end{aligned}
 \end{equation}
-Setting the sum of the first gradient and
-$\lambda$ times the second gradient to zero,
-then collecting the terms containing $\tau$,
-gives the linear system
+Equating the total gradient to zero gives
 \begin{equation}\label{eq:rhs}
-A_\lambda\widehat\tau
-=y+\lambda\mu D_d^\top\mathbf1_r.
+A_\lambda\widehat\tau=Wy+\lambda\mu D_d^\top\mathbf1_r,
+\qquad A_\lambda=W+\lambda Q_d.
 \end{equation}
-For every nonzero $v\in\R^n$ and $\lambda\ge0$,
-$v^\top A_\lambda v
-=\|v\|^2+\lambda\|D_dv\|^2>0$.
-Consequently $A_\lambda$ is symmetric
-positive definite, the minimizer is unique,
-and a banded solver can compute
-$\widehat\tau$ without forming the
-generally dense inverse $H_\lambda$.
+For nonzero $v$, $v^\top A_\lambda v=v^\top Wv+
+\lambda\|D_dv\|^2>0$, so the minimizer is unique.
+The influence operator $H_\lambda=A_\lambda^{-1}W$
+is generally nonsymmetric. The gradient and uniqueness
+hold for all SPD $W$; diagonal weights preserve bandwidth $d$.
 
 \begin{lemma}[Finite-difference nullspace]\label{lem:kernel}
-$D_d$ has rank $r$ and nullspace dimension $d$.
-Its nullspace consists of sampled polynomials of degree at most $d-1$; thus $Q_d$ has $d$ zero eigenvalues and $r$ strictly positive eigenvalues.
+$D_d$ has rank $r$ and its nullspace consists of sampled
+polynomials of degree at most $d-1$. Both $Q_d$ and
+$L^\top L$ have $d$ zero and $r$ positive eigenvalues.
 \end{lemma}
 \begin{proof}
-Repeated differences of a polynomial of degree below $d$ vanish. Conversely, if $D_dx=0$, induction on the difference order implies that $x_t$ is a polynomial in $t-1$ of degree at most $d-1$. The $d$ sequences $\binom{t-1}{k}$, $k=0,\ldots,d-1$, are independent. Rank--nullity and $x^\top Q_dx=\|D_dx\|^2$ complete the proof.
+Repeated differences annihilate polynomials of degree below $d$.
+Conversely, induction on the difference order yields a polynomial
+of degree at most $d-1$ whenever $D_dx=0$.
+The $d$ sequences $\binom{t-1}{k}$, $0\le k<d$,
+are independent. Since $P$ is invertible,
+$\ker L=P\ker D_d$ and the ranks agree.
 \end{proof}
-
-The particular polynomial $p_{\mu,t}=\mu\binom{t-1}{d}$ satisfies $D_dp_\mu=\mu\mathbf1_r$. Hence
+The polynomial $p_{\mu,t}=\mu\binom{t-1}{d}$ satisfies
+$D_dp_\mu=\mu\mathbf1_r$; hence
 \begin{equation}\label{eq:affine}
 \widehat\tau_{\lambda,\mu}=p_\mu+H_\lambda(y-p_\mu).
 \end{equation}
-For large $n,d$, explicitly forming and subtracting $p_\mu$ can
-cause severe cancellation. \emph{Our reusable spectral factorization is
-applied to the difference matrix $D_d$, not to the smoothing matrix
-$H_\lambda$.} Specifically, we compute the reduced SVD
+Explicit subtraction of this polynomial can cause cancellation.
+With $\widetilde y=Py$ and $\widetilde\tau=P\tau$ the objective is
+$\|\widetilde y-\widetilde\tau\|^2+
+\lambda\|L\widetilde\tau-\mu\mathbf1_r\|^2$.
+Compute the reduced SVD
 \begin{equation}\label{eq:svd-target}
-\underbrace{D_d}_{r\times n}
+\underbrace{L}_{r\times n}
 =\underbrace{U}_{r\times r}
 \underbrace{\Sigma}_{r\times r}
-\underbrace{V^\top}_{r\times n},
-\qquad r=n-d,
+\underbrace{V^\top}_{r\times n}.
 \end{equation}
-where $\Sigma=\diag(\sigma_1,\ldots,\sigma_r)$ has
-$\sigma_j>0$, $U$ is orthogonal, and $V$ contains $r$
-orthonormal right singular vectors.  The factorization
-depends only on $(n,d)$: its basis is independent of
-the smoothing penalty, the observations, and any
-fixed reference $\mu$.
-Equations~\eqref{eq:spline-lineage}--\eqref{eq:common-shrinkage}
-place this factorization in the established spectral lineage.
-Here $V$ contains all $r$ positive Gram eigendirections;
-the $d$ nullspace directions are accounted for implicitly.
-The left singular basis $U$ is retained to express the
-prescribed reference without constructing a reference
-polynomial. Section~\ref{sec:algorithms} establishes the
-exact Gram equivalence and its conditioning qualification.
-
+Here $\Sigma=\diag(\sigma_j)$ with $\sigma_j>0$,
+$U$ is orthogonal and $V^\top V=I_r$.
+The basis depends on $(n,d,W)$, not on $y,\mu,\lambda$.
+This is the direct rectangular analogue of the orthogonal
+penalty representation discussed in Section~\ref{sec:introduction}.
 Define $\rho_j=\sigma_j^2$ and
-$w_j(\lambda)=\lambda\rho_j/(1+\lambda\rho_j)$.
-The inverse smoother follows \emph{algebraically} from this
-single factorization:
+$w_j=\lambda\rho_j/(1+\lambda\rho_j)$. Then
 \begin{equation}\label{eq:svd-generated-smoother}
-H_\lambda=(I+\lambda D_d^\top D_d)^{-1}
-=I-V\diag(w_1(\lambda),\ldots,w_r(\lambda))V^\top.
+\begin{aligned}
+K_\lambda&=(I+\lambda L^\top L)^{-1}\\
+&=I-V\diag(w_j)V^\top,\\
+H_\lambda&=P^{-1}K_\lambda P.
+\end{aligned}
 \end{equation}
-Therefore changing $\lambda$ changes only the scalar weights,
-not the singular-vector matrices; no new SVD or explicit
-$n\times n$ inverse is needed. The same decomposition supplies
-the penalty spectrum used to convert a user-selected normalized
-smoothness value $S$ into its corresponding $\lambda$
-(Section~\ref{sec:smoothness}).
+Similarity preserves eigenvalues and trace, and
+$WH_\lambda=H_\lambda^\top W$.
+For diagonal $P$, the diagonals of $H_\lambda$ and
+$K_\lambda$ also agree. No new decomposition is needed
+when only $\lambda$ changes.
 
 \begin{proposition}[Shift-free nonzero-reference reconstruction]\label{prop:shiftfree}
-For every finite $\lambda\ge0$ and specified real $\mu$,
+For every finite $\lambda\ge0$ and fixed real $\mu$,
 \begin{equation}\label{eq:shiftfree}
 \begin{aligned}
 \widehat\tau_{\lambda,\mu}
-&=y-V\bigl[w\odot(V^\top y)\\
-&\qquad-\mu(w\oslash\sigma)\odot(U^\top\mathbf1_r)\bigr].
+&=y-P^{-1}V(w\odot z),\\
+z&=V^\top Py-\mu\Sigma^{-1}U^\top\mathbf1_r.
 \end{aligned}
 \end{equation}
-Componentwise multiplication and division are denoted
-by $\odot$ and $\oslash$.
-In particular, $(w\oslash\sigma)_j=w_j/\sigma_j$:
-these are $r$ scalar operations, not an
-additional matrix factorization.
-The first term inside the brackets removes
-the penalty-direction contribution of the
-observed vector; the second restores the
-component required by the prescribed
-nonzero difference reference. This avoids
-explicitly constructing the potentially
-large reference polynomial $p_\mu$ or
-forming the dense inverse $H_\lambda$.
+Here $\odot$ is componentwise multiplication and
+$\oslash$ denotes componentwise division.
 \end{proposition}
 \begin{proof}
-Since $H_\lambda=I-V\diag(w)V^\top$ and $D_dp_\mu=\mu\mathbf1_r$, we have $V^\top p_\mu=\mu\Sigma^{-1}U^\top\mathbf1_r$. Substitute into \eqref{eq:affine}.
+$LPp_\mu=\mu\mathbf1_r$ implies
+$V^\top Pp_\mu=\mu\Sigma^{-1}U^\top\mathbf1_r$.
+Substitute the similarity formula into \eqref{eq:affine}.
+The reference term uses scalar division by $\sigma_j$,
+without constructing $p_\mu$ or a dense inverse.
 \end{proof}
 
 \begin{corollary}[Exact limiting fits]\label{cor:endfits}
-At $\lambda=0$, $\widehat\tau=y$. As $\lambda\to\infty$,
+At $\lambda=0$ the fit is $y$. As $\lambda\to\infty$,
 \begin{equation}\label{eq:inftyfit}
 \begin{aligned}
-\widehat\tau_{\infty,\mu}
-&=y-V\bigl[V^\top y-\mu\Sigma^{-1}U^\top\mathbf1_r\bigr]\\
-&=\arg\min_{\tau:\,D_d\tau=\mu\mathbf1_r}\|y-\tau\|_2^2.
+\widehat\tau_{\infty,\mu}&=y-P^{-1}Vz\\
+&=\arg\min_{D_d\tau=\mu\mathbf1_r}
+(y-\tau)^\top W(y-\tau).
 \end{aligned}
 \end{equation}
-The limiting fit has degree at most $d-1$ for $\mu=0$, and may have degree $d$ for fixed $\mu\ne0$.
+The limit has degree at most $d-1$ for $\mu=0$,
+and degree at most $d$ for nonzero $\mu$.
 \end{corollary}
 \begin{proof}
-The weights tend to zero and one at the respective limits. The second expression satisfies the affine constraint and removes only the component in the row space of $D_d$, so it is the orthogonal constrained projection.
+The spectral weights tend to zero and one, respectively.
+In whitened coordinates the limiting fit projects onto the
+affine constraint $L\widetilde\tau=\mu\mathbf1_r$ in the
+Euclidean norm, equivalent to the stated weighted norm.
 \end{proof}
-
-Fixed nonzero $\mu$ is already part of Guerrero's model \citep{guerrero2007}; it is not an invention of this paper. A data-derived plug-in such as $\widehat\mu=\mathbf1_r^\top D_dy/r$ changes the observation-to-fit derivative and requires different treatment of exact leave-one-out refitting. Unless stated otherwise our results are conditional on a fixed numeric $\mu$.
+The nonzero reference is established in \citet{guerrero2007}.
+Estimating $\mu$ or $W$ from observations changes the derivative
+and potentially the deletion procedure; the results here
+are conditional on both being fixed.
 
 \input{sections/order_interpretation}

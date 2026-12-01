@@ -30,7 +30,7 @@ All these expressions use the retained spectrum and
 matrix-vector products, with the same $O(nr)$
 arithmetic order as the CV score.
 
-Let $F(s)=C(\Lambda_{n,d}(s))$ and
+Let $F(s)=C(\Lambda_{n,d,W}(s))$ and
 $G(s)=\sqrt{F(s)}$. The smoothness map satisfies
 $S_d'>0$ and $S_d''<0$ on the interior.
 By the inverse-function and chain rules,
@@ -43,7 +43,7 @@ G''(s)&=\frac{2FF''-(F')^2}{4F^{3/2}},
 \end{aligned}
 \end{equation}
 where the $\lambda$-dependent terms are evaluated at
-$\lambda=\Lambda_{n,d}(s)$ and the formulas for $G$
+$\lambda=\Lambda_{n,d,W}(s)$ and the formulas for $G$
 apply wherever $F>0$. In particular,
 \begin{equation}\label{eq:rmse-convexity-condition}
 \begin{aligned}
@@ -68,7 +68,7 @@ strictly negative curvature on a nonempty open interval
 of $(0,1)$.
 \end{proposition}
 \begin{proof}
-Appendix~\ref{app:cv-witness} gives an exact rational
+Appendix~\ref{app:cv-witness} gives an exact unit-weight rational
 witness with $F''(0^+)<0$ and $F(0)>0$.
 Continuity and \eqref{eq:s-cv-curvature} imply
 $F''<0$ and $G''<0$ on an interior neighborhood.
@@ -87,8 +87,8 @@ shows why local refinement may require several starts.
 The exact CV objective admits an additional algebraic
 description without numerical singular vectors. Let
 $u=Q_dy-\mu D_d^\top\mathbf1_r$ and
-$A_x=I+xQ_d$. The normal equation implies
-$e_x=xA_x^{-1}u$ and
+$A_x=W+xQ_d$. The normal equation implies
+$e_x=xP A_x^{-1}u$ and
 $I-H_x=xA_x^{-1}Q_d$.
 Writing $\operatorname{adj}$ for the classical adjugate,
 define the polynomials
@@ -98,14 +98,15 @@ p_i(x)&=[\operatorname{adj}(A_x)u]_i,\\
 b_i(x)&=[\operatorname{adj}(A_x)Q_d]_{ii}.
 \end{aligned}
 \end{equation}
-Then $q_i(x)=p_i(x)/b_i(x)$ for $x>0$.
+Then the raw deletion error is $p_i(x)/b_i(x)$ and
+$q_i(x)=\sqrt{\omega_i}p_i(x)/b_i(x)$ for $x>0$.
 By Proposition~\ref{prop:deletion},
 $b_i(x)>0$ because
 $b_i(x)=\det(A_x)(1-h_i)/x$.
 Hence
 \begin{equation}\label{eq:rational-gradient}
 C'(x)=\frac2n\sum_i
-\frac{p_i(p_i'b_i-p_ib_i')}{b_i^3}.
+\frac{\omega_i p_i(p_i'b_i-p_ib_i')}{b_i^3}.
 \end{equation}
 Multiplying by the positive polynomial
 $\prod_i b_i^3$ gives a polynomial numerator
@@ -116,7 +117,7 @@ preserved by $s=S_d(x)$. Where $C>0$ the RMSE
 derivative has the same zeros; minima of the two scores
 coincide even at $C=0$.
 
-For rational $y$ and $\mu$ the polynomial coefficients
+For rational diagonal weights, $y$ and $\mu$ the polynomial coefficients
 are rational, so exact Sturm root isolation is possible
 \citep[Ch.~10]{basupollackroy2006}. If $N\equiv0$,
 $C$ is constant; otherwise first use its square-free part
