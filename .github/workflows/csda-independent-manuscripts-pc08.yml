@@ -1,0 +1,126 @@
+name: Compile two independent CSDA manuscripts on PC08
+on:
+  push:
+    branches: [editorial/csda-independent-manuscripts-build]
+    paths: [.github/workflows/csda-independent-manuscripts-pc08.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: manuscript-compile-pc08
+  cancel-in-progress: false
+jobs:
+  compile:
+    runs-on: [self-hosted, Windows, X64]
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - name: Check designated workstation and source
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:RUNNER_NAME -ne 'PCAG103A-08') { throw 'Not authorized PC08 runner' }
+          if ($env:GITHUB_REF_NAME -ne 'editorial/csda-independent-manuscripts-build') { throw 'Incorrect build branch' }
+          foreach ($cmd in @('pdflatex','bibtex')) {
+            if (-not (Get-Command $cmd -ErrorAction SilentlyContinue)) { throw "Missing $cmd" }
+          }
+          git fetch origin main
+          if ($LASTEXITCODE -ne 0) { throw 'Fetch failed' }
+          git diff --quiet origin/main HEAD -- paper/csda-numerical-methods-for-cv paper/gaussian-method
+          if ($LASTEXITCODE -ne 0) { throw 'Manuscript source differs from main' }
+      - name: Compile and package frozen manuscripts only
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $root = (Get-Location).Path
+          $papers = @('csda-numerical-methods-for-cv','gaussian-method')
+          foreach ($name in $papers) {
+            $dir = Join-Path $root "paper/$name"
+            Push-Location $dir
+            try {
+              foreach ($ext in @('aux','bbl','blg','log','out','pdf','spl','toc','zip')) {
+                Remove-Item "main.$ext" -Force -ErrorAction SilentlyContinue
+              }
+              & pdflatex -interaction=nonstopmode -file-line-error -halt-on-error main.tex
+              if ($LASTEXITCODE -ne 0) { throw "$name first pass failed" }
+              & bibtex main
+              if ($LASTEXITCODE -ne 0) { throw "$name BibTeX failed" }
+              foreach ($pass in @(2,3,4)) {
+                & pdflatex -interaction=nonstopmode -file-line-error -halt-on-error main.tex
+                if ($LASTEXITCODE -ne 0) { throw "$name pass $pass failed" }
+              }
+              if (-not (Test-Path main.pdf)) { throw "$name PDF missing" }
+              if ((Get-Item main.pdf).Length -lt 10000) { throw "$name PDF unexpectedly small" }
+              if (Select-String -Path main.log -Pattern 'There were undefined references','There were undefined citations','Citation .* undefined','Reference .* undefined','Label\(s\) may have changed' -Quiet) { throw "$name unresolved reference or citation" }
+              if (Get-Command pdfinfo -ErrorAction SilentlyContinue) { & pdfinfo main.pdf | Out-File pdfinfo.txt -Encoding utf8 }
+              if (Get-Command pdffonts -ErrorAction SilentlyContinue) { & pdffonts main.pdf | Out-File fonts.txt -Encoding utf8 }
+              $stage = Join-Path $env:RUNNER_TEMP "$name-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+              New-Item -ItemType Directory -Path $stage -Force | Out-Null
+              foreach ($file in @('main.tex','main.pdf','main.bbl','main.log','references.bib','algorithmic_references.bib','cas-dc.cls','cas-common.sty','cas-model2-names.bst','README.md','AGENTS.md','SOURCE_COMMIT.txt','figures','thumbnails')) {
+                Copy-Item -LiteralPath $file -Destination $stage -Recurse -Force
+              }
+              $manifest = @("source_build_sha=$env:GITHUB_SHA","runner=$env:RUNNER_NAME","run_id=$env:GITHUB_RUN_ID","No experiments or renderers executed.")
+              Get-ChildItem -LiteralPath $stage -File -Recurse | Sort-Object FullName | ForEach-Object {
+                $relative = $_.FullName.Substring($stage.Length+1).Replace('\','/')
+                $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $_.FullName).Hash.ToLowerInvariant()
+                $manifest += "$hash  $relative"
+              }
+              $manifest | Set-Content -LiteralPath build_sha256.txt -Encoding ascii
+              Copy-Item build_sha256.txt -Destination $stage
+              if (Test-Path pdfinfo.txt) { Copy-Item pdfinfo.txt -Destination $stage }
+              if (Test-Path fonts.txt) { Copy-Item fonts.txt -Destination $stage }
+              Compress-Archive -Path "$stage/*" -DestinationPath "$name.zip" -Force
+              Add-Type -AssemblyName System.IO.Compression.FileSystem
+              $zip = [System.IO.Compression.ZipFile]::OpenRead((Join-Path $dir "$name.zip"))
+              try {
+                foreach ($required in @('main.tex','main.pdf','references.bib','algorithmic_references.bib','cas-dc.cls','build_sha256.txt')) {
+                  if (-not ($zip.Entries | Where-Object FullName -eq $required)) { throw "Missing ZIP entry $required" }
+                }
+              } finally { $zip.Dispose() }
+              Write-Host "$name compiled and packaged: $((Get-Item main.pdf).Length) PDF bytes"
+            } finally { Pop-Location }
+          }
+      - name: Upload independent deliverables
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: csda-independent-manuscripts
+          path: |
+            paper/csda-numerical-methods-for-cv/main.pdf
+            paper/csda-numerical-methods-for-cv/main.log
+            paper/csda-numerical-methods-for-cv/*.zip
+            paper/csda-numerical-methods-for-cv/build_sha256.txt
+            paper/gaussian-method/main.pdf
+            paper/gaussian-method/main.log
+            paper/gaussian-method/*.zip
+            paper/gaussian-method/build_sha256.txt
+          if-no-files-found: warn
+          overwrite: true
+      - name: Publish only source-matched build outputs to main
+        run: |
+          $ErrorActionPreference = 'Stop'
+          git fetch origin main
+          if ($LASTEXITCODE -ne 0) { throw 'Fetch failed' }
+          git diff --quiet origin/main HEAD -- paper/csda-numerical-methods-for-cv paper/gaussian-method
+          if ($LASTEXITCODE -ne 0) { throw 'Concurrent source changes detected; do not publish stale PDFs' }
+          git switch -c "publication/csda-independent-$env:GITHUB_RUN_ID-a$env:GITHUB_RUN_ATTEMPT" origin/main
+          if ($LASTEXITCODE -ne 0) { throw 'Cannot create publication branch' }
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          foreach ($name in @('csda-numerical-methods-for-cv','gaussian-method')) {
+            git add -f "paper/$name/main.pdf" "paper/$name/main.log" "paper/$name/$name.zip" "paper/$name/build_sha256.txt"
+            if ($LASTEXITCODE -ne 0) { throw "Cannot stage $name" }
+            foreach ($optional in @('pdfinfo.txt','fonts.txt')) {
+              if (Test-Path "paper/$name/$optional") { git add -f "paper/$name/$optional" }
+            }
+          }
+          git commit -m 'paper: publish compiled independent CSDA PDFs and self-contained source ZIPs'
+          if ($LASTEXITCODE -ne 0) { throw 'Publication commit failed' }
+          git push origin "HEAD:refs/heads/publication/csda-independent-$env:GITHUB_RUN_ID-a$env:GITHUB_RUN_ATTEMPT"
+          if ($LASTEXITCODE -ne 0) { throw 'Archive push failed' }
+          git push origin HEAD:refs/heads/main
+          if ($LASTEXITCODE -ne 0) { throw 'Main advanced or protected; archived publication branch retained' }
