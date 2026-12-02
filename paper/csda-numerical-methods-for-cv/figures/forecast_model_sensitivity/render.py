@@ -111,7 +111,7 @@ def candidate_configurations(omega):
         dict(key="d3_mu_zero_WI", label=r"$d=3,\ \mu=0,\ W=I$",
              panel_label=r"$\mu=0$", d=3, mu=0.0, omega=identity, weight_label="I"),
         dict(key="d3_mu_nonzero_Wdiag", label=r"$d=3,\ \mu=0.00125,\ W=\diag(\omega)$",
-             panel_label=r"$W=\diag(\omega)$", d=3, mu=mu[3], omega=omega, weight_label="diag(omega)"),
+             panel_label=r"$W=\mathrm{diag}(\omega)$", d=3, mu=mu[3], omega=omega, weight_label="diag(omega)"),
     ]
 
 def validate_model(model, forecast, horizon):
