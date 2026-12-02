@@ -135,7 +135,7 @@ jobs:
           compiled=$(git rev-parse HEAD)
           git push origin "HEAD:refs/heads/results/csda-forecasting-hosted-$GITHUB_RUN_ID-a$GITHUB_RUN_ATTEMPT"
           git fetch origin main
-          if ! git diff --quiet 7b8bf0b4593913935531ef93f4852b659d0aecd3 origin/main -- "$p"; then
+          if ! git diff --quiet 62276a850ab0cf17cad3f147aaa6e5dbb9bc6b6c origin/main -- "$p"; then
             echo 'Numerical manuscript changed concurrently; source-matched build archived, no overwrite.'
             exit 0
           fi
