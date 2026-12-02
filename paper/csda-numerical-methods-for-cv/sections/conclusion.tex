@@ -114,8 +114,11 @@ antecedents of this construction. Direct factorization of the
 whitened rectangular operator avoids Gram formation and exposes the
 right-only reference projection for the prescribed reference.
 For smoothness alone, the trace can be computed without
-any singular vectors. The possible reduction in setup time
-from omitting left vectors remains to be measured.
+any singular vectors. Whitening also removes the coupling of the fidelity matrix
+in the unweighted difference basis. Avoiding Gram formation
+and computing only the needed right factors are distinct
+numerical advantages. Their effects on runtime, versus
+structured Gram or generalized eigenanalysis, remain to be measured.
 The primary contribution is therefore a coherent
 \emph{smoothness-indexed selection and computation
 framework}: it connects interpretable control,

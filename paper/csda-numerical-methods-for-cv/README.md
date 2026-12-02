@@ -51,3 +51,6 @@ The estimator is defined at the requested s in [0,1], with lambda(s)=Lambda_{n,d
 
 ## Nonuniform weighted sine illustration
 Section 5 now reuses the exact frozen observations and compares unit and nonuniform positive weights (first half 1.6, second half 0.4). Run `python figures/weighted_sine/render.py` to generate the table, figure, fits, profiles and verification JSON. Direct deletion checks all finite selected fits; endpoint limits are analytic. Weights are illustrative preferences, not the true homoscedastic noise precision. No library changes or timing benchmarks.
+
+## Factorization-target rationale and figures
+The paper now explains why SVD(D) does not generally diagonalize weighted fidelity, why the right singular spectrum of L is the generalized spectrum, and why the direct rectangular SVD avoids explicit Gram formation and penalty-dependent spectral recovery. Both Gram routes and generalized eigensolvers remain exact alternatives. Conditional perturbation bounds and weight-dependent conditioning are stated without a universal speed claim. Run `python figures/spectral_targets/render.py` on the archived weighted-sine data to reproduce the three-panel figure, eigenvalue and smoothness CSVs, coupling matrix and verification record. No timing study or library changes.

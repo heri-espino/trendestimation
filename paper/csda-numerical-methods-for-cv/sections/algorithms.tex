@@ -41,6 +41,49 @@ bidiagonalization work is not eliminated. A fixed
 percentage reduction in factorization time is not
 implied by the storage reduction.
 
+\subsection{Why factor the weighted difference operator?}
+\label{sec:factorization-target}
+The choice of $L=D_dW^{-1/2}$, rather than $D_d$
+itself, is essential for nonuniform fidelity weights.
+Let $Z_D$ be a complete orthogonal right basis of $D_d$,
+so $Z_D^\top Q_d Z_D=\Gamma_D$ is diagonal.
+Transforming the original normal matrix gives
+\begin{equation}\label{eq:unweighted-basis-coupling}
+Z_D^\top A_\lambda Z_D
+= Z_D^\top WZ_D+\lambda\Gamma_D.
+\end{equation}
+The first term is generally nondiagonal, even for
+diagonal $W$. The unweighted SVD therefore does not
+decouple the weighted problem into scalar filters.
+It suffices without further diagonalization when
+$W=cI$ ($\rho_j=\sigma_j(D_d)^2/c$); more generally,
+simultaneous orthogonal diagonalization of $Q_d$ and
+$W$ is possible when they commute.
+In contrast, whitening yields the exact simultaneous
+diagonal reduction in the appropriate metric:
+\begin{equation}\label{eq:weighted-congruence}
+\begin{aligned}
+P^{-1}WP^{-1}&=I,\\
+P^{-1}A_\lambda P^{-1}&=I+\lambda L^\top L.
+\end{aligned}
+\end{equation}
+For each positive mode $v_j$ of $L^\top L$,
+$x_j=P^{-1}v_j$ satisfies
+$Q_dx_j=\rho_j W x_j$ and $x_i^\top W x_j=\delta_{ij}$.
+Thus the singular spectrum of $L$ is the positive
+generalized spectrum of the weighted problem.
+This is why its spectrum, rather than the ordinary
+spectrum of $Q_d$, determines $S_d(\lambda)$ and its inverse.
+
+For positive diagonal weights, forming $L$ by scaling
+the nonzero columns of $D_d$ preserves the stencil and
+requires only $O(nd)$ arithmetic; dense storage, if used,
+must still be charged. No dense square root or inverse
+of $W$ is needed. If $W$ varies across series, however,
+the spectral preparation generally has to be repeated;
+the unweighted difference operator alone is reusable,
+not the weighted spectral factors.
+
 The direct SVD of $L$ and the full symmetric eigenbasis
 of $L^\top L$ produce identical exact scores in the
 weighted problem. Biessy's original Gram basis of $Q_d$
@@ -106,6 +149,19 @@ spectrum, and the computational workload may change the comparison.
 The numerical reliability of competing eigensolvers would require
 a separately matched error-and-timing study.
 
+The alternative smaller Gram matrix $LL^\top$ is SPD
+of size $r\times r$, and for diagonal $W$ is banded
+with half-bandwidth at most $d$. Its eigenvalues are
+the same $r$ positive $\rho_j$, so a structured
+eigenvalues-only method may be attractive for
+smoothness inversion. If $u_j$ is its unit eigenvector,
+recovering $v_j=L^\top u_j/\sqrt{\rho_j}$ is exact,
+but divides by small singular values and requires
+additional work. Both Gram routes square the positive
+condition number; neither should be excluded from a
+matched comparison. A direct rectangular SVD avoids
+both explicit Gram formation and this back-transformation.
+
 Diagonalizing the symmetric $K_{\lambda_0}$ for any fixed $\lambda_0>0$
 would recover the common eigenbasis in exact arithmetic,
 but requires constructing a dense matrix and recovering
@@ -113,7 +169,18 @@ $\rho_j=(h_j^{-1}-1)/\lambda_0$, which is sensitive when
 $h_j\approx1$. Direct SVD avoids Gram formation and
 the penalty-dependent transformation. This is an
 accuracy-oriented choice rather than a universal runtime
-ranking.
+ranking. Similarly, a fixed whitened primal matrix
+$I+\lambda_0 L^\top L$ has the same eigenvectors, but
+recovering $\rho_j=(a_j-1)/\lambda_0$ loses relative
+accuracy when its eigenvalue $a_j$ is close to one.
+The unwhitened $A_{\lambda_0}$ generally has a
+penalty-dependent eigenbasis, and $H_{\lambda_0}$
+is generally nonsymmetric. A symmetric generalized
+eigensolver for $(Q_d,W)$ is another exact alternative.
+The comparison is therefore about the cost and
+conditioning of extracting the \emph{correct}
+penalty-independent spectral information, not about
+different exact estimators.
 
 \subsection{Banded Cholesky and selected inversion}
 For diagonal positive $W$, $A_\lambda$ is SPD and has half-bandwidth $d$. Factor $A_\lambda=L_\lambda L_\lambda^\top$ with lower triangular banded $L_\lambda$, in $O(nd^2)$ arithmetic and $O(nd)$ storage; solve \eqref{eq:rhs} using two triangular solves, $O(nd)$ per right-hand side. Cholesky's method was published posthumously in \citet{benoit1924}; the banded-direct bounds are standard \citep{golubvanloan2013,anderson1999}; efficient PLS-specific structured and GCV algorithms precede this work \citep{weinert2007}. The direct right-hand side avoids forming the high-degree polynomial $p_\mu$. For just one fit, this is asymptotically preferable to preparing a dense SVD when $d$ is fixed and $n$ grows.
