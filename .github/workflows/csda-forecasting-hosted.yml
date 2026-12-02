@@ -89,6 +89,7 @@ jobs:
         run: |
           set -euo pipefail
           cd paper/csda-numerical-methods-for-cv
+          export SOURCE_BUILD_SHA=$(git rev-parse HEAD)
           python - <<'PY'
           import hashlib, os, zipfile
           from pathlib import Path
@@ -99,7 +100,7 @@ jobs:
               assert p.exists(), name
               files.extend([p] if p.is_file() else [f for f in p.rglob('*') if f.is_file() and '__pycache__' not in f.parts])
           files=sorted(set(files))
-          lines=[f"source_build_sha={os.environ['GITHUB_SHA']}",f"runner={os.environ['RUNNER_NAME']}",f"run_id={os.environ['GITHUB_RUN_ID']}","Chronological forecasting illustration and spectral diagnostics; frozen original figures; no timing benchmark."]
+          lines=[f"source_build_sha={os.environ['SOURCE_BUILD_SHA']}",f"runner={os.environ['RUNNER_NAME']}",f"run_id={os.environ['GITHUB_RUN_ID']}","Chronological forecasting illustration and spectral diagnostics; frozen original figures; no timing benchmark."]
           lines += [f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.as_posix()}" for p in files]
           Path('build_sha256.txt').write_text('\n'.join(lines)+'\n', encoding='ascii')
           with zipfile.ZipFile('csda-numerical-methods-for-cv.zip','w',zipfile.ZIP_DEFLATED) as z:
