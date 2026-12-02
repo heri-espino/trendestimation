@@ -20,7 +20,7 @@ np.testing.assert_allclose(y, np.sin(x)+.4*np.random.default_rng(32).normal(size
 D = np.diff(np.eye(n), n=d, axis=0)
 Q = D.T@D
 weights = {"unit":np.ones(n), "weighted":np.where(x<np.pi,1.6,.4)}
-assert np.mean(weights["weighted"]) == 1.
+np.testing.assert_allclose(np.mean(weights["weighted"]),1.,atol=1e-14)
 T = np.linspace(-25,35,6001)
 S = np.linspace(0,1,1201)
 rows, roots, profiles, fits = [], {}, {}, {}
@@ -149,7 +149,7 @@ ax.plot(x,fits[("unit","CV")],color=blue,lw=1.5,label="Unit CV")
 ax.plot(x,fits[("weighted","CV")],color=orange,lw=1.6,label="Weighted CV")
 for pos,weight in [(np.pi/2,1.6),(3*np.pi/2,.4)]:
     ax.text(pos,.96,rf"$\omega={weight}$",transform=ax.get_xaxis_transform(),ha="center",va="top")
-ax.set(xlabel="$x$",ylabel="Value",title="(a) Fidelity weights and fitted trends",ylim=(-1.9,1.9))
+ax.set(xlabel="$x$",ylabel="Value",title="(a) Fidelity weights and fitted trends",ylim=(min(-1.9,y.min()-.15),max(1.9,y.max()+.15)))
 ax.legend(frameon=False,ncol=2,loc="lower left")
 P=profiles["weighted"]
 bx.plot(P[:,0],P[:,1],color=blue,lw=1.5,label="Weighted CV")
