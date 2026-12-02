@@ -45,3 +45,6 @@ The existing introduction now gives the Demmler–Reinsch (1975) sampled-value s
 
 ## Weighted formulation
 Main theory assumes fixed positive diagonal W and factors L=D W^{-1/2}. Dense SPD extension preserves the estimator and trace but not original-coordinate LOOCV or fixed bandwidth. All prior illustrative numerical values use W=I and remain unchanged. Tests/test_weighted_pls_identities.py (under tests/) checks fit, trace, RSS, weighted deletion, scale invariance and dense SPD distinction against direct systems. No library API or empirical benchmark changes.
+
+## Smoothness-first and right-sided spectral revision
+The estimator is defined at the requested s in [0,1], with lambda(s)=Lambda_{n,d,W}(s), including the constrained s=1 endpoint. All positive right singular vectors and values suffice, with b=(V^T L^T 1)/rho. The reference projection may be numerically sensitive; two-sided fallback remains admissible. DGESVD JOBU=N JOBVT=S is the right-only option; the existing library listing is not a right-only backend benchmark. Retained factor storage savings are not a measured setup-time speedup. New deterministic algebra tests verify weighted fits and endpoints. Prior figures, results and other manuscripts remain frozen.

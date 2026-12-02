@@ -58,6 +58,18 @@ g_\lambda=W(y-\widetilde\tau)
 \end{equation}
 Its appropriately scaled norm measures a backward or stationarity residual. A small residual is necessary for trusting a fit, but can coexist with substantial forward error when $\kappa_2(A_\lambda)$ is large. Independent higher-precision reference solutions and objective comparisons are therefore useful for hard cases. Such comparisons belong to empirical numerical validation, not to the present theoretical work bounds.
 
+\paragraph{Right-only reference projection.}
+The formula for $b$ divides by $\rho_j=\sigma_j^2$.
+Although algebraically identical to the two-sided
+expression, it may be more sensitive to cancellation
+in $V^\top L^\top\mathbf1_r$ for small singular values.
+A two-sided computation of $\Sigma^{-1}U^\top\mathbf1_r$
+remains a legitimate reference or fallback when the
+right-only projection fails numerical checks. The
+minimum required spectral information should not be
+confused with a universally superior floating-point
+implementation. For $\mu=0$ no reference division is needed.
+
 \paragraph{Stable evaluation of spectral weights.}
 For interior penalties, form $w_j$ from $\log\lambda+2\log\sigma_j$ with overflow-safe logistic arithmetic rather than directly forming $\lambda\sigma_j^2$ when it may overflow. The exact $s=0,1$ trends use Corollary~\ref{cor:endfits}. Likewise $S\mapsto\lambda$ should be inverted with bracketed monotone root finding, explicit convergence checks and suitable endpoint guards; a continuous inverse exists mathematically but its floating-point realization is not automatic.
 
