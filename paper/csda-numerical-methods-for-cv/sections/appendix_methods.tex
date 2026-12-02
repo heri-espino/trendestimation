@@ -61,12 +61,18 @@ $O(n^3)$ dense factorization or inversion &
 Complete score up to $O(n^3)$ if the full inverse is explicitly formed &
 $O(n^2)$\\
 \addlinespace
-Full reduced SVD of $L$ &
+Right-sided reduced SVD of $L$ &
 $O(nr^2)$ once; project each data series in $O(nr)$ &
 $O(r)$ spectral weights &
 $O(r)$ projected scalar GCV/IC score;
 $O(nr)$ full fit or exact LOOCV &
 $O(nr)$\\
+\addlinespace
+Singular values only (of $L$) &
+$O(nr^2)$ standard dense setup &
+$O(r)$ trace and smoothness sum &
+Exact trace and inverse map; not full fit or CV &
+$O(r)$ retained spectrum; workspace additional\\
 \addlinespace
 Dense Gram eigenanalysis of $L^\top L$ &
 $O(n^3)$ once &

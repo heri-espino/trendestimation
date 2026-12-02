@@ -22,7 +22,9 @@ three sign-changing brackets identified by the derivative scan,
 compute the scores and reconstruct both local-minimum fits.
 The function \texttt{score\_lambda} returns the mean squared CV
 error, so its square root is reported. The library retains a full
-orthogonal SVD basis; the theory uses its reduced positive part.
+orthogonal SVD basis; the theory requires only its reduced
+positive right part. This listing illustrates the statistical
+selection, not a measured right-sided implementation.
 
 \lstinputlisting[style=vscodeLightPython]{figures/cv_noisy_sine/library_example.py}
 

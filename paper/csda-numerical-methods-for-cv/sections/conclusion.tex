@@ -23,7 +23,7 @@ Conditional CV, GCV and residual information criteria are deliberately kept dist
 
 \paragraph{Implications for numerical algorithms.}
 The resulting workload comparison depends on what is
-requested and what may be reused.  A retained full SVD
+requested and what may be reused.  A retained right-sided SVD
 pays a substantial one-time preparation and storage cost
 but reduces many subsequent projected scalar scores to
 inexpensive spectral sums.  Banded Cholesky and
@@ -110,7 +110,10 @@ The classical Demmler--Reinsch shrinkage law and the full
 Whittaker--Henderson Gram basis remain the mathematical
 antecedents of this construction. Direct factorization of the
 whitened rectangular operator avoids Gram formation and exposes the
-left singular coordinates for the prescribed reference.
+right-only reference projection for the prescribed reference.
+For smoothness alone, the trace can be computed without
+any singular vectors. The possible reduction in setup time
+from omitting left vectors remains to be measured.
 The primary contribution is therefore a coherent
 \emph{smoothness-indexed selection and computation
 framework}: it connects interpretable control,
