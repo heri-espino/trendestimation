@@ -48,3 +48,6 @@ Main theory assumes fixed positive diagonal W and factors L=D W^{-1/2}. Dense SP
 
 ## Smoothness-first and right-sided spectral revision
 The estimator is defined at the requested s in [0,1], with lambda(s)=Lambda_{n,d,W}(s), including the constrained s=1 endpoint. All positive right singular vectors and values suffice, with b=(V^T L^T 1)/rho. The reference projection may be numerically sensitive; two-sided fallback remains admissible. DGESVD JOBU=N JOBVT=S is the right-only option; the existing library listing is not a right-only backend benchmark. Retained factor storage savings are not a measured setup-time speedup. New deterministic algebra tests verify weighted fits and endpoints. Prior figures, results and other manuscripts remain frozen.
+
+## Nonuniform weighted sine illustration
+Section 5 now reuses the exact frozen observations and compares unit and nonuniform positive weights (first half 1.6, second half 0.4). Run `python figures/weighted_sine/render.py` to generate the table, figure, fits, profiles and verification JSON. Direct deletion checks all finite selected fits; endpoint limits are analytic. Weights are illustrative preferences, not the true homoscedastic noise precision. No library changes or timing benchmarks.

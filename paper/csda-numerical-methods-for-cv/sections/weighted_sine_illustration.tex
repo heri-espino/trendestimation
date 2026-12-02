@@ -1,0 +1,103 @@
+\subsection{Effect of nonuniform fidelity weights}
+\label{sec:weighted-sine}
+To isolate the role of the fidelity matrix, retain exactly
+the observations, order $d=3$ and reference $\mu=0$ from
+Section~\ref{sec:cv-sine}. Assign fixed weights
+\begin{equation}\label{eq:sine-weight}
+W=\diag(\omega_i),\qquad
+\omega_i=\begin{cases}
+1.6,&1\le i\le32,\\
+0.4,&33\le i\le64.
+\end{cases}
+\end{equation}
+The first half of the series receives four times the
+fidelity weight of the second, and the mean weight is
+one. These weights express an illustrative preference,
+not the actual precision of the homoscedastic generating
+noise; the observations are not regenerated or changed.
+The spectrum is now that of $L=D_3W^{-1/2}$, and
+the smoothness map is recomputed for this $W$.
+
+The key steps of the spectral calculation are
+\begin{lstlisting}[style=vscodeLightPython]
+omega = np.where(x < np.pi, 1.6, 0.4)
+p = np.sqrt(omega)
+D = np.diff(np.eye(len(y)), n=3, axis=0)
+L = D / p
+_, sigma, Vt = np.linalg.svd(
+    L, full_matrices=False)
+rho = sigma**2
+z = Vt @ (p*y)
+B = Vt.T**2
+
+# For a finite penalty lam = lambda(s):
+w = lam*rho / (1 + lam*rho)
+s = w.mean()
+e = Vt.T @ (w*z)
+trend = y - e/p
+cv_rmse = np.sqrt(np.mean((e/(B@w))**2))
+\end{lstlisting}
+Here NumPy returns both bases, but the calculation uses
+only the right basis and singular values; it is not
+a timing test of a right-sided backend. The complete
+renderer in the source archive evaluates both CV and GCV,
+uses the inverse smoothness map for plotting, and checks
+the weighted CV residuals against independent direct
+deletion refits.
+
+\begin{table*}[t]
+\centering\small
+\caption{Effect of weighting on the same observations.
+The native score is the square root of the criterion
+minimized (weighted or unweighted CV/GCV as applicable);
+these scores are not directly comparable across weight
+matrices. Raw CV RMSE uses unweighted deletion errors
+for every fit. Trend RMSE uses the same known sine
+signal. The weighted GCV endpoint is a one-sided
+criterion limit, not an unpenalized deletion fit.}
+\label{tab:weighted-sine}
+\input{figures/weighted_sine/table.tex}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/weighted_sine/weighted_sine.pdf}
+\caption{Effect of nonuniform weights on the original
+noisy sine realization. (a) Unit-weight and nonuniform
+weighted CV fits with the same observations and known
+signal; shading identifies the two fidelity regions.
+The weighted GCV limiting fit is the observed series.
+(b) Weighted CV and GCV RMSE as functions of the
+weight-dependent normalized smoothness, with the
+selected points and GCV interior local minimum marked.
+Endpoint scores use the analytic one-sided limits.}
+\label{fig:weighted-sine}
+\end{figure*}
+
+The stationary-point search uses the same log-penalty
+range and resolution as the preceding illustration,
+and refines sign-changing derivative brackets with
+Brent's root method. It includes both endpoint limits.
+Table~\ref{tab:weighted-sine} reports the lowest detected
+candidates. Under nonuniform weights, CV has one
+detected interior local minimum, at $s\simeq0.965040$,
+whereas the unit-weight CV profile had two. Weighted
+GCV has a similar interior local minimum but a lower
+score at its interpolation limit $s=0$.
+This is an example of different criterion behavior,
+not a certified global root count.
+
+Figure~\ref{fig:weighted-sine} also shows why lower
+native weighted CV scores cannot be interpreted as
+improved accuracy relative to unit-weight CV:
+the weighted criterion measures a different loss.
+In this homoscedastic realization the nonuniform CV
+fit has larger raw deletion and trend RMSE than the
+unit-weight CV fit. The comparison deliberately
+does not claim a benefit from misspecifying noise
+precision. When weights represent valid relative
+measurement precision, the weighted fidelity and
+weighted validation loss have a different statistical
+justification. The example demonstrates the flexibility
+of the weighted formulation without asserting that
+nonuniform weights are universally preferable.
