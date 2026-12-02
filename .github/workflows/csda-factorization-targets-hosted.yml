@@ -52,6 +52,9 @@ jobs:
           python verify_layout.py main.log
           python rotate_landscape_tables.py main.pdf
           python rotate_landscape_tables.py main.pdf --check
+          pdftotext main.pdf "$RUNNER_TEMP/csda-manuscript.txt"
+          grep -F 'Fidelity coupling' "$RUNNER_TEMP/csda-manuscript.txt"
+          grep -F 'Positive spectra' "$RUNNER_TEMP/csda-manuscript.txt"
           pdfinfo main.pdf | tee pdfinfo.txt
           pdffonts main.pdf > fonts.txt
           grep -iq STIX fonts.txt
