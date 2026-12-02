@@ -256,7 +256,7 @@ def main():
           {"d3_mu_zero_WI":r"$\mu=0$", "d3_mu_nonzero_WI":r"$\mu=\mu_3$"},
           241, "(b) Reference mean", (-1.8, 1.9))
     panel(axes[2], ["d3_mu_nonzero_WI","d3_mu_nonzero_Wdiag"],
-          {"d3_mu_nonzero_WI":r"$W=I$", "d3_mu_nonzero_Wdiag":r"$W=\diag(\omega)$"},
+          {"d3_mu_nonzero_WI":r"$W=I$", "d3_mu_nonzero_Wdiag":r"$W=\mathrm{diag}(\omega)$"},
           241, "(c) Fidelity weights", (-1.8, 2.8))
     fig.suptitle("Historical LOOCV selection; forecast continuation uses the same selected fit",
                  fontsize=8.2)
