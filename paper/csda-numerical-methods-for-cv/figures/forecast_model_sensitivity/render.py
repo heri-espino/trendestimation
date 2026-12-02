@@ -228,7 +228,7 @@ def main():
     })
     fig, axes = plt.subplots(1, 3, figsize=(7.15, 3.65), layout="constrained")
     horizon_times = np.arange(N, N+HORIZON+1)
-    def panel(ax, keys, start, title, ylim=None):
+    def panel(ax, keys, labels, start, title, ylim=None):
         mask = t >= start
         ax.axvspan(N, N+HORIZON+0.5, color="#D55E00", alpha=0.07, zorder=0)
         ax.scatter(t[mask], y[mask], s=5, color="#A3A9B3", alpha=0.65,
@@ -239,7 +239,7 @@ def main():
             model = models[key]
             color = palette[key]
             ax.plot(t[mask], model["tau"][mask], color=color, lw=1.35,
-                    label=next(c["panel_label"] for c in configs if c["key"]==key))
+                    label=labels[key])
             ax.plot(horizon_times, np.r_[model["tau"][-1], forecasts[key]],
                     color=color, lw=1.45, ls="--")
         ax.axvline(N, color="#64748b", lw=0.75, ls=":")
@@ -250,10 +250,13 @@ def main():
         ax.legend(frameon=False, loc="best", handlelength=1.7, borderpad=0.2,
                   labelspacing=0.25)
     panel(axes[0], ["d1_mu_nonzero_WI","d2_mu_nonzero_WI","d3_mu_nonzero_WI"],
+          {"d1_mu_nonzero_WI":r"$d=1$", "d2_mu_nonzero_WI":r"$d=2$", "d3_mu_nonzero_WI":r"$d=3$"},
           1, "(a) Difference order", (-1.8, 1.9))
     panel(axes[1], ["d3_mu_zero_WI","d3_mu_nonzero_WI"],
+          {"d3_mu_zero_WI":r"$\mu=0$", "d3_mu_nonzero_WI":r"$\mu=\mu_3$"},
           241, "(b) Reference mean", (-1.8, 1.9))
     panel(axes[2], ["d3_mu_nonzero_WI","d3_mu_nonzero_Wdiag"],
+          {"d3_mu_nonzero_WI":r"$W=I$", "d3_mu_nonzero_Wdiag":r"$W=\diag(\omega)$"},
           241, "(c) Fidelity weights", (-1.8, 2.8))
     fig.suptitle("Historical LOOCV selection; forecast continuation uses the same selected fit",
                  fontsize=8.2)
