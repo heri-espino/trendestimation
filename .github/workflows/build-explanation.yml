@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [docs/spectral-pls-explanation]
-    paths: [explanation/main.tex]
+    paths: [explanation/main.tex, explanation/weighted.tex, explanation/weighted_pls.py, explanation/test_weighted_pls.py]
 permissions:
   contents: write
 jobs:
@@ -13,14 +13,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install LaTeX
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends latexmk texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-pictures lmodern poppler-utils
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends latexmk texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-pictures lmodern poppler-utils python3-numpy python3-scipy
+      - name: Check weighted identities
+        run: |
+          cd explanation
+          /usr/bin/python3 -m unittest -v test_weighted_pls
       - name: Compile and validate
         run: |
           cd explanation
           latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
           pdfinfo main.pdf
           if grep -E 'Overfull|LaTeX Warning:.*undefined' main.log; then exit 1; fi
-          sha256sum main.tex main.pdf > SHA256SUMS
+          sha256sum main.tex weighted.tex weighted_pls.py test_weighted_pls.py main.pdf > SHA256SUMS
       - name: Publish only companion PDF and hashes
         run: |
           git config user.name "github-actions[bot]"
