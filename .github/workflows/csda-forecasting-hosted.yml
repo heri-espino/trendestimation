@@ -1,0 +1,164 @@
+name: Verify forecast model configurations and compile CSDA
+on:
+  push:
+    branches: [editorial/csda-forecasting]
+    paths:
+      - .github/workflows/csda-forecasting-hosted.yml
+      - paper/csda-numerical-methods-for-cv/main.tex
+      - paper/csda-numerical-methods-for-cv/sections/**
+      - paper/csda-numerical-methods-for-cv/figures/forecast_model_sensitivity/**
+      - paper/csda-numerical-methods-for-cv/tests/test_forecast_model_configurations.py
+  pull_request:
+    branches: [main]
+    paths:
+      - paper/csda-numerical-methods-for-cv/main.tex
+      - paper/csda-numerical-methods-for-cv/sections/**
+      - paper/csda-numerical-methods-for-cv/figures/forecast_model_sensitivity/**
+      - paper/csda-numerical-methods-for-cv/tests/test_forecast_model_configurations.py
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: csda-forecasting-hosted
+  cancel-in-progress: true
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate example and original algebraic tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install numpy scipy matplotlib pypdf==5.9.0
+          export PYTHONPATH="$PWD/src"
+          cd paper/csda-numerical-methods-for-cv
+          python -m unittest discover -s tests -p 'test_*.py' -v
+          python figures/spectral_targets/render.py
+          python figures/fixed_forecast/render.py
+          python figures/forecast_model_sensitivity/render.py
+      - name: Install the established CAS TeX toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra texlive-pictures lmodern latexmk poppler-utils
+          for x in stix.sty inconsolata.sty helvet.sty dsfont.sty; do kpsewhich "$x"; done
+      - name: Compile and validate
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd paper/csda-numerical-methods-for-cv
+          rm -f main.aux main.bbl main.blg main.log main.out main.pdf main.spl main.toc main.abs
+          latexmk -pdf -interaction=nonstopmode -file-line-error -halt-on-error main.tex
+          if grep -Eq 'There were undefined references|There were undefined citations|Citation .* undefined|Reference .* undefined|Label\(s\) may have changed' main.log; then exit 1; fi
+          python verify_layout.py main.log
+          python rotate_landscape_tables.py main.pdf
+          python rotate_landscape_tables.py main.pdf --check
+          pdftotext main.pdf "$RUNNER_TEMP/csda-manuscript.txt"
+          grep -F 'Fidelity coupling' "$RUNNER_TEMP/csda-manuscript.txt"
+          grep -F 'Positive spectra' "$RUNNER_TEMP/csda-manuscript.txt"
+          grep -F 'Final cycle and continuation' "$RUNNER_TEMP/csda-manuscript.txt"
+          grep -F 'Difference order' "$RUNNER_TEMP/csda-manuscript.txt"
+          pdfinfo main.pdf | tee pdfinfo.txt
+          pdffonts main.pdf > fonts.txt
+          grep -iq STIX fonts.txt
+          # Render a contact sheet for independent editorial inspection.
+          mkdir -p "$RUNNER_TEMP/csda-render"
+          pdftoppm -r 90 -png main.pdf "$RUNNER_TEMP/csda-render/page"
+          python - <<'PY'
+          from PIL import Image, ImageOps, ImageDraw
+          from pathlib import Path
+          import os
+          root = Path(os.environ['RUNNER_TEMP'])/'csda-render'
+          pages = sorted(root.glob('page-*.png'), key=lambda p:int(p.stem.split('-')[-1]))
+          thumb_w,thumb_h=285,365
+          sheet=Image.new('RGB',(thumb_w*4,thumb_h*((len(pages)+3)//4)), '#e8e8e8')
+          draw=ImageDraw.Draw(sheet)
+          for i,p in enumerate(pages):
+              im=Image.open(p).convert('RGB')
+              im.thumbnail((thumb_w-12,thumb_h-24))
+              x,y=i%4*thumb_w,i//4*thumb_h
+              sheet.paste(im,(x+(thumb_w-im.width)//2,y+18))
+              draw.text((x+8,y+3),str(i+1),fill='black')
+          sheet.save(root/'contact-sheet.png')
+          PY
+      - name: Package source and verified outputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd paper/csda-numerical-methods-for-cv
+          export SOURCE_BUILD_SHA=$(git rev-parse HEAD)
+          python - <<'PY'
+          import hashlib, os, zipfile
+          from pathlib import Path
+          paths=['main.tex','main.pdf','main.bbl','main.log','references.bib','algorithmic_references.bib','cas-dc.cls','cas-common.sty','cas-model2-names.bst','README.md','AGENTS.md','SOURCE_COMMIT.txt','sections','thumbnails','provenance','tests','COMPLEXITY_REFERENCE_LEDGER.md','rotate_landscape_tables.py','verify_layout.py','pdfinfo.txt','fonts.txt','figures/cv_noisy_sine','figures/cv_nonconvex','figures/selector_comparison','figures/weighted_sine','figures/spectral_targets','figures/forecasting','figures/fixed_forecast','figures/forecast_model_sensitivity']
+          files=[]
+          for name in paths:
+              p=Path(name)
+              assert p.exists(), name
+              files.extend([p] if p.is_file() else [f for f in p.rglob('*') if f.is_file() and '__pycache__' not in f.parts])
+          files=sorted(set(files))
+          lines=[f"source_build_sha={os.environ['SOURCE_BUILD_SHA']}",f"runner={os.environ['RUNNER_NAME']}",f"run_id={os.environ['GITHUB_RUN_ID']}","Fixed-smoothness continuation and spectral diagnostics; no forecast-validation or timing benchmark."]
+          lines += [f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.as_posix()}" for p in files]
+          Path('build_sha256.txt').write_text('\n'.join(lines)+'\n', encoding='ascii')
+          with zipfile.ZipFile('csda-numerical-methods-for-cv.zip','w',zipfile.ZIP_DEFLATED) as z:
+              for p in files+[Path('build_sha256.txt')]: z.write(p,p.as_posix())
+          with zipfile.ZipFile('csda-numerical-methods-for-cv.zip') as z:
+              assert z.testzip() is None
+              for f in ['main.pdf','main.tex','sections/forecast_model_sensitivity.tex','figures/forecast_model_sensitivity/model_sensitivity.pdf','figures/forecast_model_sensitivity/results.csv','figures/forecast_model_sensitivity/verification.json','sections/appendix_cv_witness.tex','figures/cv_noisy_sine/library_example.py','figures/cv_noisy_sine/library_example_verification.json','sections/selector_comparison.tex','sections/appendix_dense_weights.tex','tests/test_weighted_pls_identities.py','tests/test_right_spectral_smoothness.py','tests/test_forecast_continuation.py','tests/test_forecast_model_configurations.py','sections/weighted_sine_illustration.tex','figures/weighted_sine/weighted_sine.pdf','figures/weighted_sine/verification.json','figures/weighted_sine/table.tex','figures/spectral_targets/spectral_targets.pdf','figures/spectral_targets/verification.json','figures/spectral_targets/spectra.csv','sections/forecasting_illustration.tex','figures/fixed_forecast/fixed_forecast.pdf','figures/fixed_forecast/forecast.csv','figures/fixed_forecast/historical_fit.csv','figures/fixed_forecast/cv_profile.csv','figures/fixed_forecast/verification.json','figures/selector_comparison/selector_comparison.pdf','provenance/selector-comparison/selector_comparison.json']: assert f in z.namelist(),f
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: forecasting-build
+          path: |
+            paper/csda-numerical-methods-for-cv/main.pdf
+            paper/csda-numerical-methods-for-cv/main.log
+            paper/csda-numerical-methods-for-cv/*.zip
+            paper/csda-numerical-methods-for-cv/build_sha256.txt
+            paper/csda-numerical-methods-for-cv/figures/cv_noisy_sine/library_example_verification.json
+            paper/csda-numerical-methods-for-cv/figures/forecast_model_sensitivity/model_sensitivity.pdf
+            paper/csda-numerical-methods-for-cv/figures/forecast_model_sensitivity/results.csv
+            paper/csda-numerical-methods-for-cv/figures/forecast_model_sensitivity/verification.json
+      - name: Upload page renders
+        uses: actions/upload-artifact@v4
+        with:
+          name: forecasting-page-render
+          path: ${{ runner.temp }}/csda-render/
+      - name: Publish only the numerical paper
+        shell: bash
+        run: |
+          set -euo pipefail
+          p=paper/csda-numerical-methods-for-cv
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "$p/main.pdf" "$p/main.log" "$p/csda-numerical-methods-for-cv.zip" "$p/build_sha256.txt" "$p/pdfinfo.txt" "$p/fonts.txt" "$p/figures/cv_noisy_sine/library_example_verification.json"
+          git add -f "$p/figures/spectral_targets" "$p/figures/fixed_forecast" "$p/figures/forecast_model_sensitivity"
+          git commit -m 'paper(csda): verify forecasting and spectral figures and compile manuscript'
+          compiled=$(git rev-parse HEAD)
+          git push origin "HEAD:refs/heads/results/csda-forecasting-hosted-$GITHUB_RUN_ID-a$GITHUB_RUN_ATTEMPT"
+          git fetch origin main editorial/csda-forecasting
+          if [ "$(git rev-parse origin/editorial/csda-forecasting)" != "$(git rev-parse "$compiled^1")" ]; then
+            echo 'Superseded source revision; archived build only.'
+            exit 0
+          fi
+          if ! git diff --quiet 41bff1a52507724db1c948930dab95c1d9acd1d2 origin/main -- "$p"; then
+            echo 'Numerical manuscript changed concurrently; source-matched build archived, no overwrite.'
+            exit 0
+          fi
+          git switch -c "publication/csda-forecasting-hosted-$GITHUB_RUN_ID-a$GITHUB_RUN_ATTEMPT" origin/main
+          git checkout "$compiled" -- "$p"
+          git commit -m 'paper(csda): publish model-configuration sensitivity and complete source ZIP'
+          git push origin HEAD:refs/heads/main
