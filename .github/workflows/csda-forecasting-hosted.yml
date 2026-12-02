@@ -5,7 +5,7 @@ on:
     paths: [.github/workflows/csda-forecasting-hosted.yml]
   pull_request:
     branches: [main]
-    paths: [paper/csda-numerical-methods-for-cv/sections/forecasting_illustration.tex]
+    paths: [paper/csda-numerical-methods-for-cv/sections/forecasting_illustration.tex, paper/csda-numerical-methods-for-cv/sections/forecast_model_sensitivity.tex, paper/csda-numerical-methods-for-cv/main.tex]
   workflow_dispatch:
 permissions:
   contents: write
@@ -39,6 +39,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_*.py' -v
           python figures/spectral_targets/render.py
           python figures/fixed_forecast/render.py
+          python figures/forecast_model_sensitivity/render.py
       - name: Install the established CAS TeX toolchain
         shell: bash
         run: |
@@ -61,6 +62,7 @@ jobs:
           grep -F 'Fidelity coupling' "$RUNNER_TEMP/csda-manuscript.txt"
           grep -F 'Positive spectra' "$RUNNER_TEMP/csda-manuscript.txt"
           grep -F 'Final cycle and continuation' "$RUNNER_TEMP/csda-manuscript.txt"
+          grep -F 'Difference order' "$RUNNER_TEMP/csda-manuscript.txt"
           pdfinfo main.pdf | tee pdfinfo.txt
           pdffonts main.pdf > fonts.txt
           grep -iq STIX fonts.txt
@@ -93,7 +95,7 @@ jobs:
           python - <<'PY'
           import hashlib, os, zipfile
           from pathlib import Path
-          paths=['main.tex','main.pdf','main.bbl','main.log','references.bib','algorithmic_references.bib','cas-dc.cls','cas-common.sty','cas-model2-names.bst','README.md','AGENTS.md','SOURCE_COMMIT.txt','sections','thumbnails','provenance','tests','COMPLEXITY_REFERENCE_LEDGER.md','rotate_landscape_tables.py','verify_layout.py','pdfinfo.txt','fonts.txt','figures/cv_noisy_sine','figures/cv_nonconvex','figures/selector_comparison','figures/weighted_sine','figures/spectral_targets','figures/forecasting','figures/fixed_forecast']
+          paths=['main.tex','main.pdf','main.bbl','main.log','references.bib','algorithmic_references.bib','cas-dc.cls','cas-common.sty','cas-model2-names.bst','README.md','AGENTS.md','SOURCE_COMMIT.txt','sections','thumbnails','provenance','tests','COMPLEXITY_REFERENCE_LEDGER.md','rotate_landscape_tables.py','verify_layout.py','pdfinfo.txt','fonts.txt','figures/cv_noisy_sine','figures/cv_nonconvex','figures/selector_comparison','figures/weighted_sine','figures/spectral_targets','figures/forecasting','figures/fixed_forecast','figures/forecast_model_sensitivity']
           files=[]
           for name in paths:
               p=Path(name)
@@ -107,7 +109,7 @@ jobs:
               for p in files+[Path('build_sha256.txt')]: z.write(p,p.as_posix())
           with zipfile.ZipFile('csda-numerical-methods-for-cv.zip') as z:
               assert z.testzip() is None
-              for f in ['main.pdf','main.tex','sections/appendix_cv_witness.tex','figures/cv_noisy_sine/library_example.py','figures/cv_noisy_sine/library_example_verification.json','sections/selector_comparison.tex','sections/appendix_dense_weights.tex','tests/test_weighted_pls_identities.py','tests/test_right_spectral_smoothness.py','tests/test_forecast_continuation.py','sections/weighted_sine_illustration.tex','figures/weighted_sine/weighted_sine.pdf','figures/weighted_sine/verification.json','figures/weighted_sine/table.tex','figures/spectral_targets/spectral_targets.pdf','figures/spectral_targets/verification.json','figures/spectral_targets/spectra.csv','sections/forecasting_illustration.tex','figures/fixed_forecast/fixed_forecast.pdf','figures/fixed_forecast/forecast.csv','figures/fixed_forecast/historical_fit.csv','figures/fixed_forecast/cv_profile.csv','figures/fixed_forecast/verification.json','figures/selector_comparison/selector_comparison.pdf','provenance/selector-comparison/selector_comparison.json']: assert f in z.namelist(),f
+              for f in ['main.pdf','main.tex','sections/appendix_cv_witness.tex','figures/cv_noisy_sine/library_example.py','figures/cv_noisy_sine/library_example_verification.json','sections/selector_comparison.tex','sections/appendix_dense_weights.tex','tests/test_weighted_pls_identities.py','tests/test_right_spectral_smoothness.py','tests/test_forecast_continuation.py','tests/test_forecast_model_configurations.py','sections/weighted_sine_illustration.tex','figures/weighted_sine/weighted_sine.pdf','figures/weighted_sine/verification.json','figures/weighted_sine/table.tex','figures/spectral_targets/spectral_targets.pdf','figures/spectral_targets/verification.json','figures/spectral_targets/spectra.csv','sections/forecasting_illustration.tex','figures/fixed_forecast/fixed_forecast.pdf','figures/fixed_forecast/forecast.csv','figures/fixed_forecast/historical_fit.csv','figures/fixed_forecast/cv_profile.csv','figures/fixed_forecast/verification.json','figures/selector_comparison/selector_comparison.pdf','provenance/selector-comparison/selector_comparison.json']: assert f in z.namelist(),f
           PY
       - uses: actions/upload-artifact@v4
         with:
@@ -131,7 +133,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -f "$p/main.pdf" "$p/main.log" "$p/csda-numerical-methods-for-cv.zip" "$p/build_sha256.txt" "$p/pdfinfo.txt" "$p/fonts.txt" "$p/figures/cv_noisy_sine/library_example_verification.json"
-          git add -f "$p/figures/spectral_targets" "$p/figures/fixed_forecast"
+          git add -f "$p/figures/spectral_targets" "$p/figures/fixed_forecast" "$p/figures/forecast_model_sensitivity"
           git commit -m 'paper(csda): verify forecasting and spectral figures and compile manuscript'
           compiled=$(git rev-parse HEAD)
           git push origin "HEAD:refs/heads/results/csda-forecasting-hosted-$GITHUB_RUN_ID-a$GITHUB_RUN_ATTEMPT"
@@ -140,7 +142,7 @@ jobs:
             echo 'Superseded source revision; archived build only.'
             exit 0
           fi
-          if ! git diff --quiet 62276a850ab0cf17cad3f147aaa6e5dbb9bc6b6c origin/main -- "$p"; then
+          if ! git diff --quiet 41bff1a52507724db1c948930dab95c1d9acd1d2 origin/main -- "$p"; then
             echo 'Numerical manuscript changed concurrently; source-matched build archived, no overwrite.'
             exit 0
           fi

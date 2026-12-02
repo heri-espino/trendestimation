@@ -60,3 +60,7 @@ The previous draft considered a fixed rolling-window example: 288 observations, 
 
 ## Fixed-smoothness forecast continuation
 The manuscript now uses all 288 observed sine-wave values (six cycles, seed 32) to select ordinary LOOCV smoothness once on a 201-point grid, then extrapolates eight points with the same selected parameter. Run `python figures/fixed_forecast/render.py`. No test forecast or horizon-specific tuning. The previous rolling-origin files are archived unchanged.
+
+
+## Forecast model-configuration sensitivity
+The final illustration treats normalized smoothness s as a continuous regularization hyperparameter selected by historical LOOCV within each fixed (d, mu, W) configuration. It compares d=1,2,3; nonzero reference means scaled to a common 0.15 direct contribution at horizon 8; a zero-reference third-order baseline; and identity versus known heteroskedastic inverse-variance weights. The same 288 observations are used throughout; no future values or forecast-error scores are generated. Reproduce with `python figures/forecast_model_sensitivity/render.py`. The renderer verifies the spectral fit against direct normal equations, selected deletion identities and the extended zero-fidelity normal system. Raw-unit CV is shown separately from the weighted criterion.
