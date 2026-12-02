@@ -19,7 +19,9 @@ reference $\mu$ for order-$d$ differences. Rather than prescribe a raw
 penalty on its often highly scale-dependent numerical range, we use a
 rank-normalized version of the historical trace-based smoothness
 measure. The resulting coordinate $S_d\in[0,1]$ has exact interpolation
-and constrained-polynomial endpoints. Our numerical question is how to
+and constrained-polynomial endpoints. We define the estimator
+by the chosen $s\in[0,1]$, with the penalty obtained by inversion.
+Our numerical question is how to
 use the same finite-difference spectrum for interpreting smoothness,
 mapping target smoothness levels to penalties, and evaluating complete
 selection criteria.
@@ -103,8 +105,8 @@ do agree in exact arithmetic.
 
 The contribution is not a new shrinkage law or the
 first use of an orthogonal penalty basis. Rather, we
-use all positive singular directions and the left
-singular coordinates to formulate a shift-free
+use all positive right singular directions and a
+right-only reference projection to formulate a shift-free
 fixed-reference estimator, a normalized smoothness
 inverse, exact observation-specific deletion
 diagnostics and scalar selection scores in one
@@ -146,7 +148,7 @@ We address three related questions.
 \item \textbf{How should smoothness be represented and computed?}
 We develop the deterministic PLS model, its polynomial nullspace,
 the normalized trace measure, exact endpoints, monotonicity,
-concavity and an explicit bracket for its inverse. A full reduced
+concavity and an explicit bracket for its inverse. A right-sided reduced
 SVD of $L$ gives a shift-free representation for fixed nonzero
 reference levels.
 \item \textbf{How can classical selection criteria be evaluated

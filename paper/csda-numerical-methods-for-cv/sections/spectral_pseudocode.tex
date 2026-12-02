@@ -8,10 +8,11 @@ Let $\mathcal S$ be the declared candidate set.
 \noindent\textbf{Algorithm 1. Smoothness-indexed selection}
 \label{alg:retained-svd}
 \begin{enumerate}[leftmargin=*,itemsep=2pt,topsep=3pt]
-\item Form $L=D_dW^{-1/2}$; factor $L=U\Sigma V^\top$ once;
-set $\rho=\sigma\odot\sigma$ and $B=V\odot V$
-if CV is requested.
-\item Project $z=V^\top Py-\mu(U^\top\mathbf1_r)\oslash\sigma$.
+\item Form $L=D_dW^{-1/2}$; compute only its positive
+singular values and reduced right singular vectors $V$.
+Set $\rho=\sigma\odot\sigma$ and $B=V\odot V$ if CV is requested.
+\item If $\mu\ne0$, prepare $b=(V^\top L^\top\mathbf1_r)\oslash\rho$.
+Project each series as $z=V^\top Py-\mu b$ (omit the reference term for $\mu=0$).
 \item For each $s\in\mathcal S$:
 \begin{enumerate}[leftmargin=*,label=\alph*.,itemsep=1pt,topsep=2pt]
 \item Solve $\lambda=\Lambda_{n,d,W}(s)$ using
@@ -21,7 +22,7 @@ Use the analytic endpoint values at $s=0,1$.
 For CV/GCV use $v=w$ if $s>0$ and $v=\rho$ at $s=0$ (right limit).
 \item Evaluate the requested criteria via
 \eqref{eq:cv-spectrum} with $v$ in place of $w$ for CV/GCV,
-and \eqref{eq:ic} with the actual $\RSS,\nu$;
+\eqref{eq:ic} with the actual $\RSS,\nu$;
 and, if the noise variance is supplied, \eqref{eq:sure};
 retain the best admissible candidate of each criterion.
 Flag mapping and diagnostic failures.

@@ -20,6 +20,8 @@ Its Gram matrix $Q_3=D_3^\top D_3$ has rank three
 and a three-dimensional quadratic-polynomial nullspace,
 but neither Gram construction nor an inverse is needed
 to compute the reduced SVD $D_3=U\Sigma V^\top$.
+Both factors are shown solely to illustrate the identity;
+Algorithm~1 does not require the left basis.
 Figure~\ref{fig:d3-matrices} gives a concrete
 numerical factorization and the exact smoothing operator
 at $\lambda=1$.
@@ -92,7 +94,7 @@ or using the shift-free SVD formula
 \eqref{eq:shiftfree}, gives the same result:
 \begin{equation}\label{eq:d3-nonzero-affine-check}
 \begin{aligned}
-\widehat\tau_{1,1}
+\widehat\tau_{\lambda=1,\mu=1}
 &=H_1(y+D_3^\top\mathbf1_3)\\
 &=y-V\!\left[
 w\odot(V^\top y)-(w\oslash\sigma)

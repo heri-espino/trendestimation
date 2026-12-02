@@ -10,7 +10,36 @@ in Appendix~\ref{app:provenance}
 (Table~\ref{tab:provenance}).
 
 \subsection{Spectral preparation and candidate scoring}
-For positive diagonal $W$, scaling the columns of $D_d$ constructs $L$ in $O(nd)$ work. A full retained reduced SVD of $L$ requires $O(nr^2)$ arithmetic and $O(nr)$ memory for $r=n-d$ (near-square: cubic time and quadratic storage) under a standard dense bidiagonalization-based SVD computation \citep{golubkahan1965,golubreinsch1970,golubvanloan2013}. The stated count is for a general dense rectangular factorization, not a lower bound on all algorithms exploiting the special banded structure of $D_d$. Preparation produces both the positive singular spectrum and the right singular vectors. For one observed series, projections $V^\top Py$ and $U^\top\mathbf1_r$ permit scalar evaluations of $S$, $\nu$, $\RSS$, GCV and residual AICc/BIC using $O(r)$ arithmetic per candidate after an $O(nr)$ projection. A full curve reconstructs via \eqref{eq:shiftfree} in $O(nr)$. Ordinary CV additionally computes the leverage vector \eqref{eq:leverage} and reconstructed residuals, each up to $O(nr)$ per new penalty. Leverages can be shared across series having the same $(n,d,W,\lambda)$.
+For positive diagonal $W$, scaling the columns of $D_d$ constructs $L$ in $O(nd)$ work. A right-sided reduced SVD of $L$ has the standard dense upper bound $O(nr^2)$ in arithmetic and $O(nr)$ retained storage for $r=n-d$ (near-square: cubic time and quadratic storage) under a standard dense bidiagonalization-based SVD computation \citep{golubkahan1965,golubreinsch1970,golubvanloan2013}. The stated count is for a general dense rectangular factorization, not a lower bound on all algorithms exploiting the special banded structure of $D_d$. Preparation returns only the positive singular spectrum and the right singular vectors. The shared reference projection $b$ in \eqref{eq:shiftfree} takes $O(nr)$ work, and is omitted for $\mu=0$. For one observed series, the projection $V^\top Py$ permits scalar evaluations of $S$, $\nu$, $\RSS$, GCV and residual AICc/BIC using $O(r)$ arithmetic per candidate after an $O(nr)$ projection. A full curve reconstructs via \eqref{eq:shiftfree} in $O(nr)$. Ordinary CV additionally computes the leverage vector \eqref{eq:leverage} and reconstructed residuals, each up to $O(nr)$ per new penalty. Leverages can be shared across series having the same $(n,d,W,\lambda)$.
+
+\paragraph{Requested spectral information.}
+The mathematical requirements of the criteria are traces,
+residual norms or individual deletion diagnostics, not
+an SVD itself. For smoothness inversion alone, the $r$
+positive singular values suffice, with $O(r)$ retained
+storage. For complete spectral criteria, the pair
+$(\sigma,V)$ suffices by Proposition~\ref{prop:shiftfree}.
+The LAPACK routine \texttt{DGESVD} provides independent
+left and right vector options
+\citep{lapack_dgesvd_docs}: \texttt{JOBU=N},
+\texttt{JOBVT=S} requests the right-sided reduced
+decomposition; setting both to \texttt{N} requests
+values only. A two-sided SVD followed by discarding
+$U$ is not the same computational operation.
+All positive modes are preserved in either route.
+
+Retaining both reduced factors requires $r^2+nr+r$
+scalars (storing the singular values as a vector).
+Retaining only the right factor and spectrum requires
+$nr+r$ scalars. The fractional reduction in factor
+storage is $r/(n+r+1)$, approaching one half when
+$d$ is fixed and $n$ grows. Workspace, input arrays,
+reference projections and optional leverage caches
+are additional; this is not a bound on peak memory.
+The dense asymptotic order is unchanged, and shared
+bidiagonalization work is not eliminated. A fixed
+percentage reduction in factorization time is not
+implied by the storage reduction.
 
 The direct SVD of $L$ and the full symmetric eigenbasis
 of $L^\top L$ produce identical exact scores in the
@@ -44,20 +73,18 @@ Moreover, the SVD and symmetric eigendecomposition give the identical
 exact smoothing operator
 \begin{equation}\label{eq:svd-eigh-smoother}
 \begin{aligned}
-K_\lambda &=V B_\lambda V^\top,\\
+K_\lambda &=I-V\diag(1-h_j)V^\top,\\
 H_\lambda&=P^{-1}K_\lambda P,\\
-B_\lambda&=\operatorname{diag}(h_1,\ldots,h_r,1,\ldots,1),\\
 h_j&=(1+\lambda\rho_j)^{-1},
 \quad \lambda\geq0.
 \end{aligned}
 \end{equation}
-Here the final $d$ diagonal entries of $B_\lambda$ equal one, and
-$V=[V_+,V_0]$ is an orthogonal completion of the right singular
-vectors.
+Here $V$ denotes the reduced right basis; the $d$ unit
+influence eigenvalues are included implicitly by $I$.
 \end{proposition}
 \begin{proof}
-From $L=U\Sigma V_+^\top$,
-$Q_W=V_+\Sigma^2V_+^\top$, so the positive eigenvalues
+From $L=U\Sigma V^\top$,
+$Q_W=V\Sigma^2V^\top$, so the positive eigenvalues
 are the squared singular values and the orthogonal complement
 $\ker L$ contributes $d$ zeros. Taking the ratio of the extremal
 positive eigenvalues gives \eqref{eq:gram-conditioning}.
@@ -125,7 +152,7 @@ when $n$ is large or the candidate count is moderate.
 Neither the two approaches nor the sign of a runtime
 crossover can be ranked from setup costs alone.
 
-However, exact CV requires diagonal entries of $Z=A_\lambda^{-1}$. Let $L=L_\lambda$ and denote the selected band of $Z$ by $Z_{ij}$ for $|i-j|\le d$. For $j>i$, backward selected-inverse recurrences are
+However, exact CV requires diagonal entries of $Z=A_\lambda^{-1}$. Within the following recurrences only, write $L=L_\lambda$ for the Cholesky factor and denote the selected band of $Z$ by $Z_{ij}$ for $|i-j|\le d$. For $j>i$, backward selected-inverse recurrences are
 \begin{equation}\label{eq:seloff}
 Z_{ij}=-\frac1{L_{ii}}\sum_{k=i+1}^{\min(n,i+d)}
  L_{ki}Z_{kj},
