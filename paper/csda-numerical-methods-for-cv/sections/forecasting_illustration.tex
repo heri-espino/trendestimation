@@ -23,9 +23,11 @@ Repeated summation gives
 &\quad+\mu{h+d-1\choose d}.
 \end{aligned}
 \end{equation}
-This follows by induction from Pascal's identity and
-the specified constant future difference, assuming
-zero-mean future observation noise. For $\lambda>0$
+The trend identity follows by induction from Pascal's
+identity and the specified future difference. We use the
+continued trend as a point forecast, with zero conditional
+mean assumed for future observation noise. This rule need
+not be the true conditional mean of the series. For $\lambda>0$
 it also minimizes the extended PLS objective with
 zero fidelity on future points: conditional on any
 historical trend, the continuation makes every new
@@ -49,8 +51,8 @@ c_h^\top={}&a_h^\top P^{-1}V .
 \end{equation}
 With a fixed window length and weight pattern, the
 spectrum, inverse penalty grid and $c_h$ are reusable
-across origins. After a history projection, the
-forecast costs $O(r)$ per candidate and horizon;
+across origins. After a history projection and preparation of
+$a_h^\top y^{(t)}$, the forecast costs $O(r)$ per candidate and horizon;
 one need not reconstruct the entire trend for each
 forecast. For a validation-origin set $\mathcal V$,
 choose a horizon-specific smoothness by
