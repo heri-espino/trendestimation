@@ -19,7 +19,9 @@ of the whitened rectangular difference operator supports
 shift-free fitted-trend reconstruction, leverage and
 degrees-of-freedom diagnostics, and the scalar terms
 needed for established selection criteria.
-Conditional CV, GCV and residual information criteria are deliberately kept distinct: they need different diagnostics and need not select the same trend. Exact CV can use the common spectral basis without repeating deletion refits; GCV still has the distinct advantage of scalar spectral scoring. Existing banded inverse-diagonal recurrences are another exact route to ordinary CV. The noisy-sine comparison illustrates that CV and GCV may choose appreciably different penalties but similar normalized smoothness. Known-variance SURE and the residual information scores offer different selection principles. A single selected realization cannot establish a risk ranking; the residual-BIC boundary pathology must be distinguished from its interior stationary behavior.
+Conditional CV, GCV and residual information criteria are deliberately kept distinct: they need different diagnostics and need not select the same trend. Exact CV can use the common spectral basis without repeating deletion refits; GCV still has the distinct advantage of scalar spectral scoring. Existing banded inverse-diagonal recurrences are another exact route to ordinary CV. The noisy-sine comparison illustrates that CV and GCV may choose appreciably different penalties but similar normalized smoothness. Known-variance SURE and the residual information scores offer different selection principles. The weighted illustration further shows that a change of fidelity
+weights can alter the number of detected CV minima and the selected
+boundary behavior of GCV. A single selected realization cannot establish a risk ranking; the residual-BIC boundary pathology must be distinguished from its interior stationary behavior.
 
 \paragraph{Implications for numerical algorithms.}
 The resulting workload comparison depends on what is
