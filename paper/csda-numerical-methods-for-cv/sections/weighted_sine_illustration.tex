@@ -17,6 +17,28 @@ not the actual precision of the homoscedastic generating
 noise; the observations are not regenerated or changed.
 The spectrum is now that of $L=D_3W^{-1/2}$, and
 the smoothness map is recomputed for this $W$.
+Figure~\ref{fig:weighted-spectral-targets} visualizes the
+coupling left by the unweighted basis, the positive spectra,
+and the resulting difference in the two smoothness maps.
+The off-diagonal entries are not an error in the SVD of
+$D_3$; they demonstrate that it does not diagonalize the
+weighted fidelity term. The curves are deterministic
+spectral diagnostics, not timing or accuracy benchmarks.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/spectral_targets/spectral_targets.pdf}
+\caption{Spectral effect of the same fidelity weights as
+\eqref{eq:sine-weight}. (a) Absolute off-diagonal entries
+of $V_D^\top WV_D$ in the positive right basis of $D_3$.
+(b) Ordered positive penalty eigenvalues from $D_3$
+and $L=D_3W^{-1/2}$.
+(c) Their normalized smoothness maps on the same
+logarithmic penalty axis. The weighted spectrum,
+rather than the unweighted spectrum, determines the
+correct inverse map.}
+\label{fig:weighted-spectral-targets}
+\end{figure*}
 
 The key steps of the spectral calculation are
 \begin{lstlisting}[style=vscodeLightPython]
