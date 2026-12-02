@@ -134,9 +134,10 @@ root in normalized smoothness, establish that convexity is not
 guaranteed, and characterize stationary points algebraically.
 A reproducible noisy-sine illustration exhibits two local minima,
 compares selectors against a known signal, and examines the effect
-of nonuniform fidelity weights on the same observations. A brief
-forecast illustration extends a historically selected trend
-without additional smoothing-parameter selection. The results concern
+of nonuniform fidelity weights on the same observations. A final controlled sensitivity illustration treats normalized
+smoothness as a continuous regularization hyperparameter and
+compares forecast continuations across difference orders, reference
+means and fidelity weights, without using future observations. The results concern
 exact finite-sample identities and theoretical computational costs,
 not measured execution times or a new statistical selection criterion.
 \end{abstract}
@@ -176,6 +177,7 @@ Penalized least squares \sep smoothness index \sep spectral decomposition
 \input{sections/selector_comparison}
 \input{sections/weighted_sine_illustration}
 \input{sections/forecasting_illustration}
+\input{sections/forecast_model_sensitivity}
 
 % VI. Implications and open questions.
 \input{sections/conclusion}

@@ -176,9 +176,11 @@ and computational novelty must be judged against the cited antecedents.
 The main results assume positive diagonal $W$; general SPD weights
 are discussed in Appendix~\ref{app:dense-weights}. The selected synthetic illustration compares unit and nonuniform
 positive diagonal weights on the same realization;
-a longer sine illustration demonstrates forecast continuation
-at a historically selected smoothing level, without a
-forecasting performance claim. No machine
+a final controlled sensitivity illustration treats $s$ as a
+continuous regularization hyperparameter and compares pre-specified
+configurations with different $d$, nonzero $\mu$, and nonidentity
+$W$. The forecast continuations use only the observed realization;
+no future forecast accuracy is assessed. No machine
 timing or simulation-based ranking is reported.
 
 Section~\ref{sec:foundations} develops the model and smoothness
@@ -186,8 +188,8 @@ coordinate; Section~\ref{sec:criteria} presents the selection scores
 and their curvature. Section~\ref{sec:algorithms} compares computational
 methods, amortized work and numerical stability.
 Section~\ref{sec:software} gives a reproducible noisy-sine
-illustration using the accompanying software and a short fixed-smoothness
-forecast extension.
+illustration using the accompanying software and a fixed-smoothness
+forecast sensitivity comparison.
 Section~\ref{sec:conclusion} concludes; the appendices
 contain the exact algebraic witness, worked matrices,
 specialized workloads and historical method tables.
