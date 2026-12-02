@@ -1,0 +1,113 @@
+{
+  "n": 288,
+  "period": 48,
+  "seed": 32,
+  "noise_sd": 0.4,
+  "heteroskedastic": true,
+  "weight_pattern": {
+    "first_96": 1.5,
+    "second_96": 1.0,
+    "last_96": 0.5
+  },
+  "variance": "0.16 / omega_t",
+  "smoothness_grid_size": 2001,
+  "reference_displacement": 0.15,
+  "reference_values": {
+    "1": 0.01875,
+    "2": 0.004166666666666667,
+    "3": 0.00125
+  },
+  "forecast_horizon": 8,
+  "configurations": [
+    {
+      "key": "d1_mu_nonzero_WI",
+      "configuration": "$d=1,\\ \\mu=0.01875,\\ W=I$",
+      "d": 1,
+      "mu": 0.01875,
+      "W": "I",
+      "selected_s": 0.767,
+      "lambda_star": 4.314844913621549,
+      "weighted_cv_rmse": 0.4539344481834736,
+      "raw_cv_rmse": 0.4539344481834736,
+      "forecast_h8": 0.012677219749644336
+    },
+    {
+      "key": "d2_mu_nonzero_WI",
+      "configuration": "$d=2,\\ \\mu=0.004167,\\ W=I$",
+      "d": 2,
+      "mu": 0.004166666666666667,
+      "W": "I",
+      "selected_s": 0.9025,
+      "lambda_star": 160.29018490906984,
+      "weighted_cv_rmse": 0.4481375835701917,
+      "raw_cv_rmse": 0.4481375835701917,
+      "forecast_h8": 1.0368522228001358
+    },
+    {
+      "key": "d3_mu_nonzero_WI",
+      "configuration": "$d=3,\\ \\mu=0.00125,\\ W=I$",
+      "d": 3,
+      "mu": 0.00125,
+      "W": "I",
+      "selected_s": 0.915,
+      "lambda_star": 2767.9565453513433,
+      "weighted_cv_rmse": 0.4486956720278198,
+      "raw_cv_rmse": 0.4486956720278198,
+      "forecast_h8": 1.5238874205838888
+    },
+    {
+      "key": "d3_mu_zero_WI",
+      "configuration": "$d=3,\\ \\mu=0,\\ W=I$",
+      "d": 3,
+      "mu": 0.0,
+      "W": "I",
+      "selected_s": 0.9195,
+      "lambda_star": 3752.398598511669,
+      "weighted_cv_rmse": 0.4480377521237037,
+      "raw_cv_rmse": 0.4480377521237037,
+      "forecast_h8": 1.0621456961845195
+    },
+    {
+      "key": "d3_mu_nonzero_Wdiag",
+      "configuration": "$d=3,\\ \\mu=0.00125,\\ W=\\diag(\\omega)$",
+      "d": 3,
+      "mu": 0.00125,
+      "W": "diag(omega)",
+      "selected_s": 0.9205,
+      "lambda_star": 3720.030670846999,
+      "weighted_cv_rmse": 0.41452796255601754,
+      "raw_cv_rmse": 0.4507758841011368,
+      "forecast_h8": 2.4749872201392282
+    }
+  ],
+  "verification": {
+    "d1_mu_nonzero_WI": {
+      "fit_max_abs_error": 3.3861802251067274e-15,
+      "sampled_deletion_max_abs_error": 2.130240428499519e-15,
+      "extended_system_max_abs_error": 3.3861802251067274e-15
+    },
+    "d2_mu_nonzero_WI": {
+      "fit_max_abs_error": 7.360778653264788e-14,
+      "sampled_deletion_max_abs_error": 3.615857613326057e-14,
+      "extended_system_max_abs_error": 4.68292071786891e-13
+    },
+    "d3_mu_nonzero_WI": {
+      "fit_max_abs_error": 4.07651690181865e-12,
+      "sampled_deletion_max_abs_error": 1.496358592589786e-12,
+      "extended_system_max_abs_error": 1.0883183243493022e-10
+    },
+    "d3_mu_zero_WI": {
+      "fit_max_abs_error": 5.944356118448013e-12,
+      "sampled_deletion_max_abs_error": 3.816419402724591e-12,
+      "extended_system_max_abs_error": 5.278999459790157e-11
+    },
+    "d3_mu_nonzero_Wdiag": {
+      "fit_max_abs_error": 1.6072032593683616e-11,
+      "sampled_deletion_max_abs_error": 2.2813834155144264e-12,
+      "extended_system_max_abs_error": 1.2303491558895985e-11
+    }
+  },
+  "no_future_observations": true,
+  "no_forecast_error_or_test_score": true,
+  "interpretation": "s is selected by historical weighted LOOCV within each fixed (d,mu,W) configuration; d, mu and W are compared as pre-specified model specifications, not jointly optimized."
+}
