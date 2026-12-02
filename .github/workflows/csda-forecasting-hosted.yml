@@ -3,6 +3,9 @@ on:
   push:
     branches: [editorial/csda-forecasting]
     paths: [.github/workflows/csda-forecasting-hosted.yml]
+  pull_request:
+    branches: [main]
+    paths: [paper/csda-numerical-methods-for-cv/sections/forecasting_illustration.tex]
   workflow_dispatch:
 permissions:
   contents: write
@@ -20,6 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
           persist-credentials: true
       - uses: actions/setup-python@v5
