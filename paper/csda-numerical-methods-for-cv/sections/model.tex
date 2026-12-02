@@ -4,17 +4,38 @@ Let $D_d\in\R^{r\times n}$ be defined by
 (D_dx)_i=\sum_{k=0}^d(-1)^{d-k}{d\choose k}x_{i+k}.
 \end{equation}
 For fixed $W=\diag(\omega_i)\succ0$ and reference $\mu$,
-define the weighted PLS estimate
+let $s\in[0,1]$ be the prescribed normalized smoothness.
+Define the trace-based map
+$S_d(\lambda)=(n-\tr H_\lambda)/r$ and its inverse
+$\lambda(s)=\Lambda_{n,d,W}(s)=S_d^{-1}(s)$, whose
+existence and properties are established in
+Section~\ref{sec:smoothness}. For $0\le s<1$ define
+the smoothness-indexed weighted PLS estimate
 \begin{equation}\label{eq:pls}
 \begin{aligned}
-\widehat\tau_{\lambda,\mu}
-&=\operatorname{arg\,min}_{\tau\in\R^n}\mathcal P_{\lambda,\mu}(\tau),\\
-\mathcal P_{\lambda,\mu}(\tau)
+\widehat\tau_{s,\mu}
+&=\operatorname{arg\,min}_{\tau\in\R^n}\mathcal P_{s,\mu}(\tau),\\
+\mathcal P_{s,\mu}(\tau)
 &=(y-\tau)^\top W(y-\tau)\\
-&\quad+\lambda\|D_d\tau-\mu\mathbf1_r\|^2.
+&\quad+\lambda(s)\|D_d\tau-\mu\mathbf1_r\|^2.
 \end{aligned}
 \end{equation}
-Differentiating both quadratic forms gives
+At $s=1$, set $\lambda(1)=+\infty$ in the extended
+inverse and define the estimate by the constrained problem
+\begin{equation}\label{eq:pls-s-one}
+\widehat\tau_{1,\mu}=
+\arg\min_{D_d\tau=\mu\mathbf1_r}
+(y-\tau)^\top W(y-\tau).
+\end{equation}
+At $s=0$, $\lambda(0)=0$ and $\widehat\tau_{0,\mu}=y$.
+Thus the estimator is defined on the entire closed
+unit interval, without multiplying an infinite penalty
+by a zero residual. Dependence on $n,d,W$ is implicit.
+For algebraic derivations we use the penalty-indexed
+notation $\widehat\tau_{\lambda,\mu}$ for the same
+estimator at $\lambda=\lambda(s)$; the two subscripts
+refer to distinct parameterizations, not separate fits.
+Differentiating both quadratic forms at fixed $s<1$ gives
 \begin{equation}\label{eq:pls-objective-gradients}
 \begin{aligned}
 \nabla_\tau[(y-\tau)^\top W(y-\tau)]
@@ -56,7 +77,7 @@ Explicit subtraction of this polynomial can cause cancellation.
 With $\widetilde y=Py$ and $\widetilde\tau=P\tau$ the objective is
 $\|\widetilde y-\widetilde\tau\|^2+
 \lambda\|L\widetilde\tau-\mu\mathbf1_r\|^2$.
-Compute the reduced SVD
+The reduced SVD identity is
 \begin{equation}\label{eq:svd-target}
 \underbrace{L}_{r\times n}
 =\underbrace{U}_{r\times r}
@@ -65,6 +86,10 @@ Compute the reduced SVD
 \end{equation}
 Here $\Sigma=\diag(\sigma_j)$ with $\sigma_j>0$,
 $U$ is orthogonal and $V^\top V=I_r$.
+Only the positive singular values and right singular vectors
+are required as computational outputs; $U$ is used here
+for the algebraic identity only. Neither the explicit left
+basis nor the right nullspace basis is needed.
 The basis depends on $(n,d,W)$, not on $y,\mu,\lambda$.
 This is the direct rectangular analogue of the orthogonal
 penalty representation discussed in Section~\ref{sec:introduction}.
@@ -89,18 +114,24 @@ For every finite $\lambda\ge0$ and fixed real $\mu$,
 \begin{aligned}
 \widehat\tau_{\lambda,\mu}
 &=y-P^{-1}V(w\odot z),\\
-z&=V^\top Py-\mu\Sigma^{-1}U^\top\mathbf1_r.
+z&=V^\top Py-\mu b,\\
+b&=(V^\top L^\top\mathbf1_r)\oslash\rho.
 \end{aligned}
 \end{equation}
 Here $\odot$ is componentwise multiplication and
 $\oslash$ denotes componentwise division.
 \end{proposition}
 \begin{proof}
-$LPp_\mu=\mu\mathbf1_r$ implies
-$V^\top Pp_\mu=\mu\Sigma^{-1}U^\top\mathbf1_r$.
+Since $L^\top LPp_\mu=\mu L^\top\mathbf1_r$
+and $V^\top L^\top L=\diag(\rho)V^\top$, we obtain
+$V^\top Pp_\mu=\mu b$.
 Substitute the similarity formula into \eqref{eq:affine}.
-The reference term uses scalar division by $\sigma_j$,
-without constructing $p_\mu$ or a dense inverse.
+Equivalently $b=\Sigma^{-1}U^\top\mathbf1_r$,
+but the displayed expression uses only $(\rho,V)$
+and the original operator. No reference polynomial,
+left singular-vector matrix or dense inverse need be
+constructed. When $\mu=0$, the reference projection
+can be omitted altogether.
 \end{proof}
 
 \begin{corollary}[Exact limiting fits]\label{cor:endfits}
@@ -112,6 +143,7 @@ At $\lambda=0$ the fit is $y$. As $\lambda\to\infty$,
 (y-\tau)^\top W(y-\tau).
 \end{aligned}
 \end{equation}
+The constrained endpoint is precisely \eqref{eq:pls-s-one}.
 The limit has degree at most $d-1$ for $\mu=0$,
 and degree at most $d$ for nonzero $\mu$.
 \end{corollary}

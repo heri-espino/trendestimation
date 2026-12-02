@@ -4,7 +4,9 @@ specifies a fit; selecting that coordinate requires an
 explicit statistical objective.  We first define the
 classical retrospective prediction and residual-based
 information scores, and derive the required spectral diagnostics.
-The cost of \emph{selecting} a smoothing level is not the cost of one fit. For fixed numeric $\mu$ and finite $\lambda>0$, write $e_\lambda=P(y-\widehat\tau_{\lambda,\mu})$, $\RSS_\lambda=e_\lambda^\top e_\lambda$, $h_i=(H_\lambda)_{ii}$, and $\nu=\tr H_\lambda$. The weighted leave-one-out and generalized cross-validation scores are
+The cost of \emph{selecting} a smoothing level is not the cost of one fit. For fixed numeric $\mu$ and finite $\lambda>0$, write $e_\lambda=P(y-\widehat\tau_{\lambda,\mu})$, $\RSS_\lambda=e_\lambda^\top e_\lambda$, $h_i=(H_\lambda)_{ii}$, and $\nu=\tr H_\lambda$. For a criterion $C$ in penalty coordinates, the smoothness-indexed
+score is $C_s(s)=C(\lambda(s))$ on its admissible domain.
+The weighted leave-one-out and generalized cross-validation scores are
 \begin{equation}\label{eq:cvgcv}
 \begin{aligned}
 \CV(\lambda)&=\frac1n\sum_{i=1}^n
@@ -120,7 +122,7 @@ When $\mu$ is chosen from the observations, the displayed
 identity holds only conditional on its fixed value.
 
 \subsection{Complete criterion evaluation in spectral coordinates}
-Let $z=V^\top Py-\mu\Sigma^{-1}U^\top\mathbf1_r$,
+Let $z=V^\top Py-\mu b$ as in \eqref{eq:shiftfree},
 $w=(w_1,\ldots,w_r)^\top$, and let
 $B=(V_{ij}^2)_{i,j}$ be the entrywise square of $V$,
 not a matrix product. From \eqref{eq:shiftfree},

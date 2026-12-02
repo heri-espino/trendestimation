@@ -26,6 +26,11 @@ The normalized coordinate used here divides by the number of \emph{penalized} di
 S_d(\lambda)=\frac{n-\nu_d(\lambda)}{n-d}
 =\frac{1}{r}\sum_{j=1}^r\frac{\lambda\rho_j}{1+\lambda\rho_j}.
 \end{equation}
+The index is defined by a trace, not by an SVD.
+Any exact trace computation gives the same $S_d$.
+The spectral sum is a reusable numerical route:
+only the positive singular values, not either singular-vector
+basis, are needed for the map and its inversion.
 The numerator $n-\nu_d$ counts the
 \emph{effective reduction} in degrees of freedom.
 Dividing by $n-d$, rather than $n$, makes the
@@ -59,7 +64,7 @@ quantity, not a new statistical estimator.
 
 
 \begin{theorem}[Smoothness bijection]\label{thm:bijection}
-For every fixed $W\succ0$ and integer $1\le d<n$, $S_d$ is continuous and strictly increasing on the nonnegative finite real line, with $S_d(0)=0$ and $\lim_{\lambda\to\infty}S_d(\lambda)=1$. It extends to a bijection between $[0,\infty]$ and $[0,1]$. Each $s\in(0,1)$ has a unique inverse $\lambda=\Lambda_{n,d,W}(s)$ independent of $y$ and any fixed numeric $\mu$.
+For every fixed $W\succ0$ and integer $1\le d<n$, $S_d$ is continuous and strictly increasing on the nonnegative finite real line, with $S_d(0)=0$ and $\lim_{\lambda\to\infty}S_d(\lambda)=1$. It extends to a bijection between $[0,\infty]$ and $[0,1]$. Each $s\in[0,1]$ has a unique extended inverse $\lambda(s)=\Lambda_{n,d,W}(s)$ independent of $y$ and fixed $\mu$, with $\lambda(0)=0$ and $\lambda(1)=+\infty$. This justifies the parameterization in \eqref{eq:pls}--\eqref{eq:pls-s-one}.
 \end{theorem}
 \begin{proof}
 All $\rho_j$ are strictly positive by Lemma~\ref{lem:kernel}, so
