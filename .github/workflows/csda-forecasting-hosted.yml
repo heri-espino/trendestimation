@@ -2,10 +2,19 @@ name: Verify forecast model configurations and compile CSDA
 on:
   push:
     branches: [editorial/csda-forecasting]
-    paths: [.github/workflows/csda-forecasting-hosted.yml]
+    paths:
+      - .github/workflows/csda-forecasting-hosted.yml
+      - paper/csda-numerical-methods-for-cv/main.tex
+      - paper/csda-numerical-methods-for-cv/sections/**
+      - paper/csda-numerical-methods-for-cv/figures/forecast_model_sensitivity/**
+      - paper/csda-numerical-methods-for-cv/tests/test_forecast_model_configurations.py
   pull_request:
     branches: [main]
-    paths: [paper/csda-numerical-methods-for-cv/sections/forecasting_illustration.tex, paper/csda-numerical-methods-for-cv/sections/forecast_model_sensitivity.tex, paper/csda-numerical-methods-for-cv/main.tex]
+    paths:
+      - paper/csda-numerical-methods-for-cv/main.tex
+      - paper/csda-numerical-methods-for-cv/sections/**
+      - paper/csda-numerical-methods-for-cv/figures/forecast_model_sensitivity/**
+      - paper/csda-numerical-methods-for-cv/tests/test_forecast_model_configurations.py
   workflow_dispatch:
 permissions:
   contents: write
