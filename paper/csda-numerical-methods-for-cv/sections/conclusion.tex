@@ -67,9 +67,13 @@ Joint estimation of $\mu$ changes the effective
 fixed-effect space and the appropriate
 leave-one-out calculations;
 joint order selection changes the model
-family.  Neither these extensions nor
-future-horizon forecasting accuracy follow
-from the present retrospective scores.
+family.  Neither these extensions nor future-horizon forecasting accuracy
+follow from the retrospective scores. Section~\ref{sec:forecasting}
+illustrates a separate chronological objective: polynomial
+continuation permits spectral reuse, but does not model periodicity.
+The observed advantage of period-informed baselines at longer horizons
+is a limitation of that continuation model, not a failure of the
+underlying smoothing identities.
 The noisy-sine illustration and supplementary matrix example
 are not measured spectral-versus-banded benchmarks.
 Empirical comparisons require matched candidate grids and tolerances.

@@ -1,0 +1,123 @@
+\subsection{A chronological forecasting extension}
+\label{sec:forecasting}
+Retrospective CV predicts a deleted observation using
+observations on both sides of it; this is not a
+forecast from information available at a time origin.
+Following the established trend-forecasting motivation
+of \citet{guerrero2007} and rolling-origin evaluation
+\citep{tashman2000}, we distinguish the fitted trend
+from an explicitly chosen continuation rule.
+
+At origin $t$, fit the last $n$ observations with fixed
+$W,d,\mu$ and requested smoothness $s$.
+Extend the fitted sequence by imposing the reference
+difference on each future point,
+$\nabla^d\widehat\tau_{t+j|t}=\mu$, $j\ge1$,
+where $\nabla$ denotes the backward difference.
+Repeated summation gives
+\begin{equation}\label{eq:forecast-continuation}
+\begin{aligned}
+\widehat y_{t+h|t}(s)
+&=\sum_{k=0}^{d-1}{h+k-1\choose k}
+\nabla^k\widehat\tau_{t|t}(s)\\
+&\quad+\mu{h+d-1\choose d}.
+\end{aligned}
+\end{equation}
+This follows by induction from Pascal's identity and
+the specified constant future difference, assuming
+zero-mean future observation noise. For $\lambda>0$
+it also minimizes the extended PLS objective with
+zero fidelity on future points: conditional on any
+historical trend, the continuation makes every new
+penalty residual zero. At $s=0$ the continuation is
+a specified rule, not a unique consequence of the
+unpenalized objective. At $s=1$ it extends the
+constrained polynomial. This is not a new
+forecasting law or a claim of seasonal modeling.
+
+Writing $a_h^\top$ for the linear functional on
+the historical fitted values in
+\eqref{eq:forecast-continuation}, the spectral form is
+\begin{equation}\label{eq:forecast-spectral}
+\begin{aligned}
+\widehat y_{t+h|t}(s)
+={}&a_h^\top y^{(t)}
+-c_h^\top(w(s)\odot z^{(t)})\\
+&+\mu{h+d-1\choose d},\\
+c_h^\top={}&a_h^\top P^{-1}V .
+\end{aligned}
+\end{equation}
+With a fixed window length and weight pattern, the
+spectrum, inverse penalty grid and $c_h$ are reusable
+across origins. After a history projection, the
+forecast costs $O(r)$ per candidate and horizon;
+one need not reconstruct the entire trend for each
+forecast. For a validation-origin set $\mathcal V$,
+choose a horizon-specific smoothness by
+\begin{equation}\label{eq:rolling-criterion}
+\widehat s_h=\arg\min_{s\in\mathcal S}
+\frac{1}{|\mathcal V|}\sum_{t\in\mathcal V}
+(y_{t+h}-\widehat y_{t+h|t}(s))^2.
+\end{equation}
+Evaluate the frozen selection on later origins.
+
+\paragraph{Longer noisy sine wave.}
+We generate 288 observations
+$y_t=\sin(2\pi t/48)+0.4\varepsilon_t$,
+$t=1,\ldots,288$, using independent standard-normal
+draws (NumPy seed 32). This gives six oscillations.
+Set $n=96$, $d=3$, $\mu=0$, $W=I$, and use 201
+equally spaced smoothness candidates including both
+endpoints. Validation origins are $96,\ldots,184$;
+test origins are $192,\ldots,280$. For horizons
+$h=1,4,8$, no validation target occurs after the
+first test origin. Each fit uses only its historical
+window. Rolling CV freezes the selected $s$ for each
+horizon; LOOCV, GCV and residual AICc instead select
+on each historical window, using the same grid and
+admissible criterion limits. All four use the same
+polynomial continuation. Persistence and seasonal
+naive provide baselines; harmonic least squares fits
+an intercept, sine and cosine to each historical
+window. The last two baselines are given the true
+period of 48, unlike PLS.
+
+\begin{table}[t]
+\centering\small
+\caption{Held-out observation RMSE over 89 test
+origins at each horizon. Rolling CV selects
+$s=0.935,0.935,1$ for $h=1,4,8$, respectively.
+Seasonal naive and harmonic OLS use the known period.}
+\label{tab:forecast-rmse}
+\input{figures/forecasting/table.tex}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/forecasting/forecasting.pdf}
+\caption{Chronological forecasting illustration.
+(a) Horizon-specific rolling validation profiles
+(logarithmic RMSE axis) and selected grid candidates.
+(b) Four-step forecasts evaluated at the later test
+targets, with the noisy observations and underlying
+signal. Harmonic OLS uses the known period.}
+\label{fig:forecasting}
+\end{figure*}
+
+Table~\ref{tab:forecast-rmse} and
+Figure~\ref{fig:forecasting} show why the selection
+objective matters. The horizon-specific rule reduces
+eight-step error relative to retrospective selection,
+but persistence is better at four and eight steps.
+Harmonic OLS is best at all three horizons because
+the periodic structure is correctly specified.
+Third-order polynomial continuation cannot maintain
+a sinusoidal cycle at arbitrary horizons, even
+with a smooth historical fit. This single fixed
+realization demonstrates the distinction between
+smoothing and forecasting, not a general risk ranking.
+Overlapping forecast errors are dependent; no
+independent-error significance claim is made.
+The source archive records all forecasts, validation
+profiles and selected levels, including latent-signal
+errors as a supplementary diagnostic.
