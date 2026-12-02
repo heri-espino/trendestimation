@@ -1,0 +1,107 @@
+\subsection{Forecast continuation at selected smoothness}
+\label{sec:forecasting}
+Retrospective CV predicts a deleted observation using
+observations on both sides of it; it is not a chronological
+forecast assessment. Following the trend-forecasting motivation
+of \citet{guerrero2007}, we select the smoothing level on the
+observed realization and then extend its fitted trend without
+re-estimation or horizon-specific tuning.
+
+At the final observation $t$, fit the observed history with fixed
+$W,d,\mu$ and requested smoothness $s$.
+Extend the fitted sequence by imposing the reference
+difference on each future point,
+$\nabla^d\widehat\tau_{t+j|t}=\mu$, $j\ge1$,
+where $\nabla$ denotes the backward difference.
+Repeated summation gives
+\begin{equation}\label{eq:forecast-continuation}
+\begin{aligned}
+\widehat y_{t+h|t}(s)
+&=\sum_{k=0}^{d-1}{h+k-1\choose k}
+\nabla^k\widehat\tau_{t|t}(s)\\
+&\quad+\mu{h+d-1\choose d}.
+\end{aligned}
+\end{equation}
+The trend identity follows by induction from Pascal's
+identity and the specified future difference. We use the
+continued trend as a point forecast, with zero conditional
+mean assumed for future observation noise. This rule need
+not be the true conditional mean of the series. For $\lambda>0$
+it also minimizes the extended PLS objective with
+zero fidelity on future points: conditional on any
+historical trend, the continuation makes every new
+penalty residual zero. At $s=0$ the continuation is
+a specified rule, not a unique consequence of the
+unpenalized objective. At $s=1$ it extends the
+constrained polynomial. This is not a new
+forecasting law or a claim of seasonal modeling.
+
+Writing $a_h^\top$ for the linear functional on
+the historical fitted values in
+\eqref{eq:forecast-continuation}, the spectral form is
+\begin{equation}\label{eq:forecast-spectral}
+\begin{aligned}
+\widehat y_{t+h|t}(s)
+={}&a_h^\top y^{(t)}
+-c_h^\top(w(s)\odot z^{(t)})\\
+&+\mu{h+d-1\choose d},\\
+c_h^\top={}&a_h^\top P^{-1}V .
+\end{aligned}
+\end{equation}
+For a given fit, the spectral residual coefficients
+$w(s)\odot z^{(t)}$ remain fixed for all horizons. Once the
+historical trend has been reconstructed, continuation needs
+only its final $d$ fitted values and the reference $\mu$.
+The smoothing criterion is optimized on the observed series,
+not on a forecast target. In particular, let
+\[
+ s^\star=\arg\min_{s\in\mathcal S}\CV(s).
+\]
+The historical fit and every forecast use this same
+$s^\star$ and $\lambda(s^\star)$.
+
+\paragraph{Longer noisy sine wave.}
+We generate 288 observations
+$y_t=\sin(2\pi t/48)+0.4\varepsilon_t$,
+$t=1,\ldots,288$, with independent standard-normal draws
+(NumPy seed 32), giving six oscillations. Set $d=3$,
+$\mu=0$, $W=I$ and use the 201 equally spaced smoothness
+candidates on $[0,1]$, with the one-sided criterion limit
+at zero. Ordinary LOOCV on the complete observed
+realization selects $s^\star=0.925$, corresponding to
+$\lambda(s^\star)\simeq5568.60$ and CV RMSE $0.4123$.
+We fit the historical trend once at this selection and
+extend it eight steps beyond the final observation,
+$t=288$. No future observations are generated or used,
+and no forecast RMSE is computed. For this choice of
+$d$ and $\mu$, the extension is quadratic:
+\begin{equation}
+\widehat y_{288+h|288}
+=\widehat\tau_{288}+h\nabla\widehat\tau_{288}
++\frac{h(h+1)}{2}\nabla^2\widehat\tau_{288}.
+\end{equation}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fixed_forecast/fixed_forecast.pdf}
+\caption{Forecast continuation using the smoothness selected on
+all 288 observed points. (a) Six noisy cycles and their PLS
+trend (solid blue), with an eight-step forecast (dashed orange).
+(b) Close-up of the final cycle and forecast origin. The dotted
+black curve denotes the generating signal on the observed
+interval only. The shaded region contains the forecast, with
+no additional observations or smoothing-parameter selection.}
+\label{fig:forecasting}
+\end{figure*}
+
+Figure~\ref{fig:forecasting} distinguishes the historical fit
+from its continuation. The forecast retains the same
+smoothing level throughout; in this example the fitted
+terminal differences produce an increasing quadratic
+extension. A finite-difference polynomial does not enforce
+periodicity, so the continuation should not be interpreted as
+a seasonal forecasting model or evidence of predictive
+accuracy. The example is a reproducible visualization of
+how a selected trend can be extrapolated, rather than a
+forecast-validation experiment. The source archive records
+the historical CV profile, fitted trend and forecast values.

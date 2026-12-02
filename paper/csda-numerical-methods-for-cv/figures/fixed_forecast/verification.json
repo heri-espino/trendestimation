@@ -1,0 +1,27 @@
+{
+  "n": 288,
+  "d": 3,
+  "mu": 0.0,
+  "period": 48,
+  "seed": 32,
+  "noise_sd": 0.4,
+  "weight_matrix": "identity",
+  "grid_size": 201,
+  "selection": "historical LOOCV RMSE, minimum on declared grid",
+  "selected_s": 0.925,
+  "selected_lambda": 5568.595492556097,
+  "cv_rmse": 0.4122896350557213,
+  "forecast_horizon": 8,
+  "forecast": [
+    0.25110991136100697,
+    0.41298919143696705,
+    0.5824598098038106,
+    0.7595217664615377,
+    0.9441750614101483,
+    1.1364196946496423,
+    1.3362556661800196,
+    1.5436829760012807
+  ],
+  "max_extended_solve_difference": 4.317357582550585e-10,
+  "no_future_observations": true
+}

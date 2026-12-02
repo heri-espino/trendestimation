@@ -54,3 +54,9 @@ Section 5 now reuses the exact frozen observations and compares unit and nonunif
 
 ## Factorization-target rationale and figures
 The paper now explains why SVD(D) does not generally diagonalize weighted fidelity, why the right singular spectrum of L is the generalized spectrum, and why the direct rectangular SVD avoids explicit Gram formation and penalty-dependent spectral recovery. Both Gram routes and generalized eigensolvers remain exact alternatives. Conditional perturbation bounds and weight-dependent conditioning are stated without a universal speed claim. Run `python figures/spectral_targets/render.py` on the archived weighted-sine data to reproduce the three-panel figure, eigenvalue and smoothness CSVs, coupling matrix and verification record. No timing study or library changes.
+
+## Archived rolling-origin illustration (superseded in the manuscript)
+The previous draft considered a fixed rolling-window example: 288 observations, six cycles of period 48, seed 32, window 96, d=3, unit weights, mu=0, horizons 1/4/8. Run `python figures/forecasting/render.py`. Validation origins 96..184 and test origins 192..280; 201 smoothness levels; no future observation in a fit. Compare horizon-specific rolling CV, per-window LOOCV/GCV/AICc, persistence, known-period seasonal naive and harmonic OLS. Preserve predictions, profiles, metrics and figure. The period-informed baselines are deliberately strong. No timing study or general forecast superiority claim.
+
+## Fixed-smoothness forecast continuation
+The manuscript now uses all 288 observed sine-wave values (six cycles, seed 32) to select ordinary LOOCV smoothness once on a 201-point grid, then extrapolates eight points with the same selected parameter. Run `python figures/fixed_forecast/render.py`. No test forecast or horizon-specific tuning. The previous rolling-origin files are archived unchanged.
