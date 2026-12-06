@@ -1,0 +1,95 @@
+\documentclass[12pt,a4paper,oneside,onecolumn]{report}
+\usepackage[a4paper,left=32mm,right=32mm,top=32mm,bottom=32mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amsthm,mathtools,booktabs,array,tabularx}
+\usepackage[T1]{fontenc}
+\usepackage{stix2}
+\usepackage[protrusion=false,expansion=true]{microtype}
+\usepackage{xcolor,ragged2e}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black,pdftitle={Detailed mathematical derivations for smoothness-indexed PLS}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Smoothness-indexed PLS: derivations}\fancyhead[R]{\small\thepage}\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\allowdisplaybreaks[2]
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\AtBeginDocument{\justifying}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}\newcommand{\Cov}{\operatorname{Cov}}\newcommand{\tr}{\operatorname{tr}}\newcommand{\diag}{\operatorname{diag}}\newcommand{\rank}{\operatorname{rank}}\newcommand{\adj}{\operatorname{adj}}\newcommand{\Var}{\operatorname{Var}}\newcommand{\one}{\mathbf 1}\newcommand{\D}{D_d}\newcommand{\Q}{Q_d}\newcommand{\Smap}{S_d}\newcommand{\fit}{\widehat\tau}\newcommand{\norm}[1]{\left\lVert #1\right\rVert}\newcommand{\src}[1]{\par\smallskip\noindent\textit{Manuscript correspondence: #1.}\par\smallskip}
+\newcommand{\step}[1]{\subsection*{#1}}
+\newcommand{\result}[1]{\par\textbf{Conclusion.} #1\par}
+\begin{document}
+\begin{titlepage}\centering\vspace*{1.1in}
+{\Large Mathematical study companion\par}\vspace{0.5in}
+{\huge\bfseries Spectral and structured algorithms for smoothness-indexed penalized least-squares selection\par}\vspace{0.35in}
+{\Large Step-by-step derivations and proofs\par}\vspace{0.6in}
+{\large Companion to the 31-page manuscript by\\ Heriberto Espino-Montelongo and Daniela Cortés-Toto\par}\vfill
+{\large Single-column mathematical notes\\ Expanded revision -- December 2026\par}
+\end{titlepage}
+\chapter*{How to use these notes}\addcontentsline{toc}{chapter}{How to use these notes}
+These notes expand the mathematical arguments in the supplied manuscript, \emph{Spectral and structured algorithms for smoothness-indexed penalized least-squares selection} (\texttt{main 4.pdf}, 31 pages). They follow the manuscript's notation and retain its fixed-reference, positive-diagonal-weight assumptions unless stated otherwise. Equation numbers in parentheses after ``Manuscript correspondence'' refer to the original article, not the numbering in this companion. Each proof or derivation has its own \texttt{.tex} file. The derivations are pedagogical expansions; the numerical illustrations in the paper are discussed as examples, not reproduced as new experiments. Standard linear algebra, calculus and numerical-analysis theorems are invoked with explanations rather than re-proving the entire external literature.
+\tableofcontents
+\chapter{Foundations: differences and weighted least squares}
+\input{proofs/01_notation}
+\input{proofs/01a_algebra_toolkit}
+\input{proofs/02_difference_operator}
+\input{proofs/03_nullspace}
+\input{proofs/04_normal_equations}
+\input{proofs/05_reference_polynomial}
+\chapter{Whitening, spectral geometry, and smoothness}
+\input{proofs/06_whitening}
+\input{proofs/07_shift_free}
+\input{proofs/08_endpoints}
+\input{proofs/09_physical_differences}
+\input{proofs/10_effective_df}
+\input{proofs/11_bijection}
+\input{proofs/12_coordinates}
+\input{proofs/13_bracket}
+\chapter{Statistical criteria: exact residual and deletion formulas}
+\input{proofs/14_residual_leverage}
+\input{proofs/15_deletion}
+\input{proofs/16_cv_gcv}
+\input{proofs/17_information_scores}
+\input{proofs/18_sure}
+\input{proofs/19_boundaries}
+\chapter{Optimization, curvature, and exact global certification}
+\input{proofs/20_derivatives}
+\input{proofs/21_curvature}
+\input{proofs/22_counterexample}
+\input{proofs/23_rational_stationarity}
+\chapter{Numerical linear algebra and complete-workload bounds}
+\input{proofs/24_gram}
+\input{proofs/25_banded}
+\input{proofs/26_spectral_work}
+\input{proofs/27_banded_work}
+\input{proofs/28_crossover}
+\input{proofs/29_path_spectrum}
+\input{proofs/30_conditioning}
+\input{proofs/31_algorithm}
+\chapter{Forecast continuation and worked examples}
+\input{proofs/32_forecast}
+\input{proofs/33_worked_matrix}
+\input{proofs/34_illustrations}
+\chapter{Extensions, assumptions, and reference map}
+\input{proofs/35_spd}
+\input{proofs/36_other_methods}
+\input{proofs/37_recap}
+
+\section*{References and source attribution}\addcontentsline{toc}{chapter}{References and source attribution}
+Primary source: Espino-Montelongo, H. and Cortés-Toto, D., \emph{Spectral and structured algorithms for smoothness-indexed penalized least-squares selection}, supplied 31-page manuscript, \texttt{main 4.pdf}.
+
+Selected antecedents from the manuscript bibliography (not independent novelty claims):
+\begin{itemize}
+\item Guerrero, V. M. (2007), \emph{Time series smoothing by penalized least squares}, Statistics \& Probability Letters 77, 1225--1234.
+\item Cortés-Toto, D., Guerrero, V. M., and Reyes, H. J. (2017), \emph{Trend smoothness achieved by penalized least squares with the smoothing parameter chosen by optimality criteria}, Communications in Statistics--Simulation and Computation 46, 1492--1507.
+\item Demmler, A. and Reinsch, C. (1975), \emph{Oscillation matrices with spline smoothing}, Numerische Mathematik 24, 375--382.
+\item Craven, P. and Wahba, G. (1979), \emph{Smoothing noisy data with spline functions}, Numerische Mathematik 31, 377--403.
+\item Golub, G. H., Heath, M., and Wahba, G. (1979), \emph{Generalized cross-validation as a method for choosing a good ridge parameter}, Technometrics 21, 215--223.
+\item Biessy, G. (2026), \emph{Whittaker--Henderson smoothing revisited: A modern statistical framework for practical use}, ASTIN Bulletin 56, 1--31.
+\item Weinert, H. L. (2007), \emph{Efficient computation for Whittaker--Henderson smoothing}, Computational Statistics \& Data Analysis 52, 959--974.
+\item Golub, G. H. and Reinsch, C. (1970), \emph{Singular value decomposition and least squares solutions}, Numerische Mathematik 14, 403--420.
+\item Golub, G. H. and Van Loan, C. F. (2013), \emph{Matrix Computations}, fourth edition.
+\item Erisman, A. M. and Tinney, W. F. (1975), \emph{On computing certain elements of the inverse of a sparse matrix}, Communications of the ACM 18, 177--179.
+\item Stein, C. M. (1981), \emph{Estimation of the mean of a multivariate normal distribution}, Annals of Statistics 9, 1135--1151.
+\end{itemize}
+\end{document}

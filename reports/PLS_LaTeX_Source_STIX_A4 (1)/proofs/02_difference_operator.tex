@@ -1,0 +1,40 @@
+\section{Construction of the difference operator}
+\src{(5), Lemma 1}
+Define the forward difference $\Delta x_t=x_{t+1}-x_t$. Applying it twice gives $\Delta^2x_t=x_{t+2}-2x_{t+1}+x_t$. Let $E$ denote the shift, $Ex_t=x_{t+1}$. Since $\Delta=E-I$ and $E$ commutes with $I$, the binomial theorem gives
+\begin{align*}
+\Delta^d&=(E-I)^d=\sum_{k=0}^d\binom dk E^k(-I)^{d-k},\\
+\Delta^dx_i&=\sum_{k=0}^d(-1)^{d-k}\binom dk x_{i+k}.
+\end{align*}
+Only $i=1,\ldots,n-d$ has all required entries. Each row of $D_d$ is this stencil shifted one column to the right. For $n=5,d=2$,
+\[
+D_2=\begin{pmatrix}1&-2&1&0&0\\0&1&-2&1&0\\0&0&1&-2&1\end{pmatrix},\quad
+Q_2=\begin{pmatrix}1&-2&1&0&0\\-2&5&-4&1&0\\1&-4&6&-4&1\\0&1&-4&5&-2\\0&0&1&-2&1\end{pmatrix}.
+\]
+For example $(Q_2)_{22}=(-2)^2+1^2=5$, and $(Q_2)_{23}=(-2)(1)+(1)(-2)=-4$. Two columns at distance greater than $d$ do not overlap in a nonzero row, so $(Q_d)_{ij}=0$ if $|i-j|>d$. This is half-bandwidth $d$.
+\step{Why the Gram matrix is symmetric and positive semidefinite}
+\begin{align*}
+Q_d^\top&=(D_d^\top D_d)^\top\\
+&=D_d^\top(D_d^\top)^\top\\
+&=D_d^\top D_d=Q_d.
+\end{align*}
+Now let $x\in\R^n$. The product $D_dx$ is a vector of length $r$, so the preceding algebra toolkit applies:
+\begin{align*}
+x^\top Q_dx&=x^\top(D_d^\top D_d)x\\
+&=(x^\top D_d^\top)(D_dx)\\
+&=(D_dx)^\top(D_dx)\\
+&=\sum_{i=1}^{r}((D_dx)_i)^2\\
+&=\norm{D_dx}^2\ge0.
+\end{align*}
+For example, when $x=(1,2,4,7,11)^\top$, the displayed $D_2$ gives $D_2x=(1,1,1)^\top$. For an independent check, multiply the displayed Gram matrix by $x$:
+\begin{align*}
+Q_2x&=\begin{pmatrix}1-4+4\\-2+10-16+7\\1-8+24-28+11\\2-16+35-22\\4-14+11\end{pmatrix}\\
+&=\begin{pmatrix}1\\-1\\0\\-1\\1\end{pmatrix}.
+\end{align*}
+Consequently
+\begin{align*}
+x^\top Q_2x&=1(1)+2(-1)+4(0)+7(-1)+11(1)\\
+&=1-2+0-7+11=3,\\
+\norm{D_2x}^2&=1^2+1^2+1^2=3.
+\end{align*}
+Both routes give precisely the same scalar. The Gram matrix need not be positive definite, since nonzero polynomial vectors can have zero differences.
+\result{$D_d$ maps $n$ samples to $r$ local differences; $D_d^\top D_d$ is symmetric, banded, and positive semidefinite because $x^\top Q_dx=\norm{D_dx}^2$.}

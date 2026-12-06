@@ -1,0 +1,27 @@
+\section{Known-variance risk: SURE derivation}
+\src{(34)--(35)}
+Assume $y=\tau+\varepsilon$, deterministic $\tau$, $\E\varepsilon=0$, $\Cov(\varepsilon)=\sigma^2W^{-1}$, and fixed $W,\lambda,\mu$. Write $\eta=P\varepsilon$, so $\E\eta=0$ and $\Cov(\eta)=\sigma^2I$. The whitened estimate $P\fit$ is affine in $Py$ with linear part $K_\lambda$. Then
+\begin{align*}
+\E[\eta^\top P\fit]&=\E[\eta^\top(K_\lambda P\tau+K_\lambda\eta+c)]\\
+&=\E[\eta^\top K_\lambda\eta]=\tr(K_\lambda\E[\eta\eta^\top])=\sigma^2\nu.
+\end{align*}
+The trace step follows by expanding the quadratic form into coordinates:
+\begin{align*}
+\E[\eta^\top K_\lambda\eta]&=\sum_{i,j}K_{ij}\E[\eta_i\eta_j]\\
+&=\sum_{i,j}K_{ij}\sigma^2\delta_{ij}\\
+&=\sigma^2\sum_iK_{ii}=\sigma^2\nu.
+\end{align*}
+Here $\delta_{ij}$ equals one when $i=j$ and zero otherwise; the two terms involving fixed vectors vanish by $\E\eta=0$. Also $\E\norm\eta^2=\sum_i\E\eta_i^2=n\sigma^2$. Expand the residual norm using $Py-P\fit=\eta-P(\fit-\tau)$:
+\begin{align*}
+RSS&=\norm{\eta}^2+\norm{P(\fit-\tau)}^2-2\eta^\top P(\fit-\tau),\\
+\E RSS&=n\sigma^2+\E\norm{P(\fit-\tau)}^2-2\sigma^2\nu.
+\end{align*}
+Define the target risk $\mathcal R=n^{-1}\E\norm{P(\fit-\tau)}^2$. The last equation gives
+\begin{align*}
+\E RSS&=n\sigma^2+n\mathcal R-2\sigma^2\nu,\\
+n\mathcal R&=\E RSS+2\sigma^2\nu-n\sigma^2,\\
+\mathcal R&=\E\left[\frac{RSS+2\sigma^2\nu}{n}-\sigma^2\right].
+\end{align*}
+Thus the random quantity inside the expectation is an unbiased estimate at fixed penalty. Rearrange, divide by $n$, and replace the expected RSS with its observed unbiased counterpart:
+\[\boxed{SURE=\frac{RSS+2\sigma^2\nu}{n}-\sigma^2=\frac{\sum_jw_j^2z_j^2}{n}+\sigma^2(1-2rs/n).}\]
+This is unbiased for the expected weighted squared estimation error at a fixed penalty. The affine moment calculation needs only the given moments, not Gaussianity, though Stein's classical setting is Gaussian. Minimizing an unbiased estimate over many penalties does not make the selected minimum an unbiased estimate of risk. Known $\sigma^2$ is extra information compared with CV/GCV.

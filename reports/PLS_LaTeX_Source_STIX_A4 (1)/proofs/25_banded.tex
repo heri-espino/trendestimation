@@ -1,0 +1,15 @@
+\section{Banded Cholesky and selected inversion}
+\src{(49)--(51), Section 4.3}
+For diagonal $W$, $A_\lambda$ is SPD with half-bandwidth $d$. Its Cholesky factor $C$ in $A_\lambda=CC^\top$ is lower triangular with the same half-bandwidth (we use $C$ to avoid confusing the manuscript's local Cholesky symbol with the whitened difference operator). The recurrence for $i>j$ is
+\[C_{jj}=\sqrt{A_{jj}-\sum_{k<j}C_{jk}^2},\quad C_{ij}=\frac{A_{ij}-\sum_{k<j}C_{ik}C_{jk}}{C_{jj}}.\]
+The recurrences follow from the matrix product itself. Since $C$ is lower triangular, $A_{ij}=(CC^\top)_{ij}=\sum_{k=1}^{\min(i,j)}C_{ik}C_{jk}$. At $i=j$ this equals $\sum_{k<j}C_{jk}^2+C_{jj}^2$, so isolate $C_{jj}^2$ and take its positive square root. At $i>j$, the last summand is $C_{ij}C_{jj}$; subtract the other summands and divide by $C_{jj}>0$. If $i-j>d$, then $A_{ij}=0$ and the previous terms vanish by induction since $i-k>d$ for $k<j$. Each stored entry needs at most $d$ products and there are $O(nd)$ entries, so the factorization costs $O(nd^2)$ and storage $O(nd)$. Forward solve $Cv=c$, backward solve $C^\top\fit=v$; each costs $O(nd)$.
+
+Weinert's convention is $(\alpha I+D_d^\top D_d)\fit=\alpha y$ for unit weights and zero reference. Divide by $\alpha$ to see $\lambda=1/\alpha$. The historical approach uses banded factorizations and exact trace recurrences, not a necessary dense inverse.
+\step{Derive the selected inverse}
+Let $Z=A_\lambda^{-1}$. Then $CC^\top Z=I$, so $C^\top Z=C^{-1}$. Since $C^{-1}$ is lower triangular, its entry $(i,j)$ vanishes if $i<j$; its diagonal is $1/C_{ii}$. Multiplying $CC^\top Z=I$ on the left by $C^{-1}$ gives $C^{-1}CC^\top Z=C^{-1}I$, and since $C^{-1}C=I$, this simplifies to $C^\top Z=C^{-1}$. In the product $(C^\top Z)_{ij}=\sum_k C_{ki}Z_{kj}$, only indices $i\le k\le\min(n,i+d)$ can be nonzero. Separating $k=i$ gives the next expression. Expand the $(i,j)$ entry:
+\[C_{ii}Z_{ij}+\sum_{k=i+1}^{\min(n,i+d)} C_{ki}Z_{kj}=(C^{-1})_{ij}.\]
+For $i<j\le\min(n,i+d)$ the right side is zero, hence
+\[Z_{ij}=-\frac1{C_{ii}}\sum_{k=i+1}^{\min(n,i+d)}C_{ki}Z_{kj}.\]
+For $i=j$, the right side is $1/C_{ii}$, hence
+\[Z_{ii}=\frac1{C_{ii}^2}-\frac1{C_{ii}}\sum_{k=i+1}^{\min(n,i+d)}C_{ki}Z_{ki}.\]
+Process rows $i=n,n-1,\ldots,1$, computing off-diagonals first, then the diagonal. In the first recurrence, $k,j>i$ and both at most $i+d$, so $|k-j|\le d$ and the needed entries are already in the stored selected band. In the diagonal recurrence $Z_{ki}=Z_{ik}$ is just computed. The base case is $Z_{nn}=1/C_{nn}^2$. The recurrence computes the exact inverse entries in this band in exact arithmetic, even though the full inverse is generally dense. Cost: $O(nd)$ entries times $O(d)$ work, hence $O(nd^2)$ and $O(nd)$ storage. Finally $h_i=\omega_i Z_{ii}$ and $\nu=\sum_i\omega_iZ_{ii}$. This supplies all exact conditional CV and GCV leverage diagnostics without $n$ separate solves.

@@ -1,0 +1,11 @@
+\section{Proposition 13: conditional candidate-count crossover}
+\src{(55)--(57)}
+Assume measured or otherwise calibrated complete-pipeline models $T_s(M)=a_s+b_sM$ and $T_b(M)=a_b+b_bM$ hold over a specified local workload regime, with $a_s>a_b$ and $b_b>b_s$. Equate them:
+\begin{align*}
+a_s+b_sM&=a_b+b_bM,\\
+a_s-a_b&=(b_b-b_s)M,\\
+M_*&=\frac{a_s-a_b}{b_b-b_s}>0.
+\end{align*}
+Subtracting the two cost models gives $(a_s-a_b)+(b_s-b_b)M$. From the crossover equation, $a_s-a_b=(b_b-b_s)M_*$. Substitute this and factor out the positive difference of slopes. The difference $T_s-T_b=(b_b-b_s)(M_*-M)$ is positive below $M_*$ and negative above it. Thus the spectral route is slower below and faster above the threshold only under these assumptions. If slopes are equal, there is no isolated crossover unless the model is identical for all $M$.
+
+If a right-only calculation reduces the entire spectral setup to $\alpha a_s$, $0<\alpha<1$, with unchanged slopes, then $M_{*,right}=(\alpha a_s-a_b)/(b_b-b_s)$ if positive. It equals approximately $\alpha M_*$ only when $a_b$ is negligible, not automatically. A 50\% storage saving does not imply a 50\% setup-time saving. Comparing leading symbolic setup terms $nr^2$ and $Mnd^2$ suggests $M\sim r^2/d^2$, but omits all other terms and unknown constants. No universal numerical threshold follows.

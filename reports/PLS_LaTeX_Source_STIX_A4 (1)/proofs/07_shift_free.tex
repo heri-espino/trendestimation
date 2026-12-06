@@ -1,0 +1,25 @@
+\section{Proposition 2: shift-free nonzero-reference reconstruction}
+\src{(13)}
+\step{Step 1. Express the residual with the shifted formula}
+Starting from $\fit=p_\mu+H_\lambda(y-p_\mu)$,
+\begin{align*}
+y-\fit&=(I-H_\lambda)(y-p_\mu)\\
+&=P^{-1}(I-K_\lambda)P(y-p_\mu)\\
+&=P^{-1}V\diag(w)V^\top P(y-p_\mu).
+\end{align*}
+The first line follows by expanding $y-p_\mu-H_\lambda(y-p_\mu)$ and factoring on the right. The second follows from $I-H_\lambda=P^{-1}IP-P^{-1}K_\lambda P=P^{-1}(I-K_\lambda)P$. For the third, substitute $I-K_\lambda=V\diag(w)V^\top$. The diagonal multiplication has entry $(\diag(w)a)_j=w_ja_j$ for any vector $a$. The last multiplication equals $P^{-1}V[w\odot(V^\top Py-V^\top Pp_\mu)]$. The only appearance of the polynomial is its projected coordinates.
+\step{Step 2. Eliminate the polynomial}
+Because $LPp_\mu=D_dp_\mu=\mu\one_r$, multiply by $L^\top$ and then $V^\top$:
+\begin{align*}
+L^\top LPp_\mu&=\mu L^\top\one_r,\\
+V^\top L^\top LPp_\mu&=\mu V^\top L^\top\one_r,\\
+\diag(\rho)V^\top Pp_\mu&=\mu V^\top L^\top\one_r.
+\end{align*}
+Here $V^\top L^\top L=V^\top V\diag(\rho)V^\top=\diag(\rho)V^\top$. All $\rho_j>0$, so entrywise division is legal. Define
+\[b=(V^\top L^\top\one_r)\oslash\rho,\qquad z=V^\top Py-\mu b.\]
+More explicitly, the $j$th coordinate of the last linear system is
+\[\rho_j(V^\top Pp_\mu)_j=\mu(V^\top L^\top\one_r)_j.\]
+Dividing each side by $\rho_j$ gives $(V^\top Pp_\mu)_j=\mu b_j$. Thus $V^\top Pp_\mu=\mu b$. Substitution gives
+\[\boxed{\fit_{\lambda,\mu}=y-P^{-1}V(w\odot z).}\]
+\step{Step 3. Check the equivalent left-sided formula}
+From $L^\top=V\Sigma U^\top$, $V^\top L^\top\one_r=\Sigma U^\top\one_r$. Dividing by $\rho=\sigma^2$ gives $b=\Sigma^{-1}U^\top\one_r$. No explicit left singular vectors are required in the right-only version. In finite precision the division by small $\rho_j$ can be sensitive; the left-sided expression is a legitimate fallback. When $\mu=0$, no reference projection is needed. Changing $y$ changes $z$; changing $\lambda$ changes $w$; neither changes the basis.

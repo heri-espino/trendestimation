@@ -1,0 +1,18 @@
+\section{Endpoint extensions of CV and GCV}
+\src{Sections 3.4 and 4.7; Algorithm 1}
+At $\lambda=0$, $w=0$, hence both $e$ and $a$ vanish. Direct division is $0/0$. But the ratio is homogeneous of degree zero in $w$: if $v=cw$ with $c>0$, both $V(v\odot z)$ and $Bv$ are multiplied by $c$. The same cancellation holds in GCV. For $\lambda>0$ choose $v=w/\lambda$; then
+\[v_j=\frac{\rho_j}{1+\lambda\rho_j}\longrightarrow\rho_j.\]
+To see the cancellation at small $\lambda$, write $w=\lambda v$. Then $V(w\odot z)=\lambda V(v\odot z)$ by linearity, and $Bw=\lambda Bv$. The scalar factor cancels coordinatewise before taking the norm. For GCV the numerator contains $\lambda^2$ and the squared denominator also contains $\lambda^2$; they cancel. Every $(B\rho)_i>0$ because it is the $i$th diagonal of $L^\top L$ and every column of $D_d$ is nonzero. More explicitly,
+\begin{align*}
+(B\rho)_i&=\sum_j V_{ij}^2\rho_j\\
+&=(V\diag(\rho)V^\top)_{ii}\\
+&=(L^\top L)_{ii}=\sum_{k=1}^r L_{ki}^2.
+\end{align*}
+Since column $i$ contains at least one nonzero stencil coefficient scaled by a positive number, the last sum is positive. Therefore no denominator becomes zero in the rescaled formula. Thus the finite limits are
+\begin{align*}
+CV(0+)&=n^{-1}\norm{V(\rho\odot z)\oslash(B\rho)}^2,\\
+GCV(0+)&=n\frac{\sum_j\rho_j^2z_j^2}{(\sum_j\rho_j)^2}.
+\end{align*}
+At the other endpoint $w\to\one_r$; since every row of $V$ has a nonzero entry (otherwise the corresponding column of $L$ would be zero), every $(B\one_r)_i>0$. Hence
+\[CV(\infty)=n^{-1}\norm{Vz\oslash(B\one_r)}^2,\qquad GCV(\infty)=n\norm{z}^2/r^2.\]
+RSS and $\nu$ use actual weights, never the rescaled weights used to take the CV/GCV ratio limit. At interpolation $RSS=0,\nu=n$, and SURE equals $\sigma^2$. At full smoothing $RSS=\norm z^2,\nu=d$. AICc is finite there only if $r>2$ and RSS is positive. The zero-penalty limit is a continuous extension of the score, not a unique deletion fit at $\lambda=0$.

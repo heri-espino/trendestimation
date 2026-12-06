@@ -1,0 +1,18 @@
+\section{Ordinary CV versus generalized CV}
+\src{(26), (32)--(33)}
+By the deletion identity and the spectral diagnostics,
+\begin{align*}
+CV(\lambda)&=\frac1n\sum_i\left(\frac{e_i}{a_i}\right)^2=\frac1n\norm{V(w\odot z)\oslash(Bw)}^2,\\
+GCV(\lambda)&=\frac{RSS/n}{(1-\nu/n)^2}=\frac{n\sum_jw_j^2z_j^2}{(\sum_jw_j)^2}.
+\end{align*}
+For CV, the held-out whitened error is $q_i=e_i/a_i$. Therefore
+\begin{align*}
+CV&=\frac1n\sum_i q_i^2=\frac1nq^\top q\\
+&=\frac1n\norm{e\oslash a}^2\\
+&=\frac1n\norm{V(w\odot z)\oslash(Bw)}^2.
+\end{align*}
+For GCV, the algebra is $1-\nu/n=(n-\nu)/n=(\sum_jw_j)/n$. Dividing by its square multiplies $RSS/n$ by $n^2/(\sum_jw_j)^2$. Thus GCV replaces the observation-specific denominator with its mean, $\overline a=1-\nu/n$. This is a different criterion, not merely an approximate numerical evaluation of ordinary CV.
+\begin{align*}
+CV-GCV&=\frac1n\sum_i e_i^2\left[a_i^{-2}-\overline a^{-2}\right].
+\end{align*}
+Equal leverages imply equality. If $h_i>\nu/n$, then $a_i<\overline a$ and that contribution is nonnegative; below-average leverages give nonpositive contributions. The signs of the total depend on the data, not merely on the leverages. In particular no general ordering of their selected penalties follows. Both are squared losses in whitened units; taking the square root gives a weighted RMSE and preserves minimizers. Neither tests chronological forecasts automatically.

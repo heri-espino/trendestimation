@@ -1,0 +1,10 @@
+\section{Other numerical routes and approximate trace estimators}
+\src{Appendix C.1--C.2, (90)}
+An alternative dual system can be obtained from the normal equation: define $u=D_d\fit-\mu\one_r$. Then $\fit=y-\lambda W^{-1}D_d^\top u$, and applying $D_d$ yields $(I_r+\lambda D_dW^{-1}D_d^\top)u=D_dy-\mu\one_r$. Here are the algebraic steps: the normal equation is $W\fit+\lambda D_d^\top D_d\fit=Wy+\lambda\mu D_d^\top\one_r$. Move the penalty to the right and combine reference terms to get $W\fit=Wy-\lambda D_d^\top u$. Multiply by $W^{-1}$ to obtain the fit formula. Now $u=D_d\fit-\mu\one_r=D_dy-\lambda D_dW^{-1}D_d^\top u-\mu\one_r$. Move the term containing $u$ to the left to obtain the dual system. This is exact for SPD $W$. It can exploit band structure for diagonal weights, but a fast fit alone does not supply complete exact CV diagnostics. Matrix-free CG computes $A_\lambda v=Wv+\lambda D_d^\top(D_dv)$ with two stencil passes, $O(nd)$ work per iteration. For $q$ iterations the nominal fit cost is $O(qnd)$ plus preconditioning. Iteration counts depend on conditioning; exact traces and leverage vectors require separate work.
+
+For independent Rademacher probes $\xi_k\in\{-1,1\}^n$ with independent coordinates, $\E(\xi_i\xi_j)=\delta_{ij}$. Let $F$ be a fixed square matrix. Then
+\begin{align*}
+\E[\xi^\top F\xi]&=\sum_{ij}F_{ij}\E[\xi_i\xi_j]=\sum_i F_{ii}=\tr F,\\
+\E\left[\frac1q\sum_{k=1}^q\xi_k^\top F\xi_k\right]&=\tr F.
+\end{align*}
+For $F=PA_\lambda^{-1}P=K_\lambda$, this estimates $\nu$. Unbiasedness assumes each quadratic form is evaluated exactly; truncated iterative solves or Lanczos quadrature introduce additional numerical error. A trace does not recover individual diagonal entries. Approximate randomized diagnostics must not be labeled exact CV. The manuscript cites Hutchinson (1990) and Ubaru, Chen and Saad (2017) for these approximation approaches.

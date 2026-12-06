@@ -1,0 +1,14 @@
+\section{Difference order and physical derivatives}
+\src{(15)--(17)}
+For spacing $h>0$ and sufficiently smooth $x$, the fundamental theorem of calculus gives $\Delta_hx(t)=\int_0^h x'(t+u)\,du$. Repeating this argument yields
+\[\Delta_h^dx(t)=\int_{[0,h]^d}x^{(d)}(t+u_1+\cdots+u_d)\,du_1\cdots du_d.\]
+To see the induction, suppose the integral representation is true at order $k$. Then
+\begin{align*}
+\Delta_h^{k+1}x(t)&=\Delta_h^kx(t+h)-\Delta_h^kx(t)\\
+&=\int_{[0,h]^k}[x^{(k)}(t+h+u)-x^{(k)}(t+u)]\,d\mathbf u,
+\end{align*}
+where $u=u_1+\cdots+u_k$ and $d\mathbf u=du_1\cdots du_k$. By the fundamental theorem the bracket equals $\int_0^h x^{(k+1)}(t+u+v)\,dv$. Inserting this inside the outer integral extends the integration domain to $[0,h]^{k+1}$, proving the claim. After division by $h^d$, this is the average of the derivative over the sum of $d$ independent uniform coordinates. Their mean is $dh/2$. Expand $x^{(d)}$ about $t+dh/2$; the linear term averages to zero by symmetry. If $x^{(d+2)}$ is bounded locally, the remainder is $O(h^2)$, since the variance of the sum is $dh^2/12$. Consequently
+\[h^{-d}\Delta_h^dx(t)=x^{(d)}(t+dh/2)+O(h^2).\]
+For a cubic $x(t)=a+bt+ct^2+jt^3/6$, the third derivative is constant $j$, so the integral gives exactly $\Delta_h^3x(t)=jh^3$. This explains why a reference $\mu=jh^3$ imposes constant jerk at the constrained endpoint. Raw differences are not physical derivatives until divided by the appropriate power of the sampling interval. For noisy data differences amplify noise.
+
+If $d$ is not fixed, one may select $(d,s)$ by minimizing a declared validation loss over $d\in\mathcal D$ and $s\in\mathcal S_d$. This is a definition of a model-selection protocol, not a theorem of predictive superiority. For forecasting, training and validation must respect time order; an outer test is needed for evaluating a tuned configuration.

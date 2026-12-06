@@ -1,0 +1,28 @@
+\section{Effective degrees of freedom and normalized smoothness}
+\src{(18)--(21), Section 2.2}
+\step{Step 1. Trace in the spectral basis}
+Trace is the sum of diagonal entries and also the sum of eigenvalues. Similarity preserves trace, so
+\begin{align*}
+\nu_d&=\tr H_\lambda=\tr K_\lambda\\
+&=\tr I-\tr(V\diag(w)V^\top)\\
+&=n-\tr(\diag(w)V^\top V)=n-\sum_{j=1}^r w_j\\
+&=d+\sum_{j=1}^r\frac1{1+\lambda\rho_j}.
+\end{align*}
+For clarity, the trace of the shrinkage term can also be evaluated directly, without invoking trace cyclicity:
+\begin{align*}
+\tr(V\diag(w)V^\top)&=\sum_{i=1}^n\sum_{j=1}^r V_{ij}w_jV_{ij}\\
+&=\sum_{j=1}^r w_j\sum_{i=1}^n V_{ij}^2\\
+&=\sum_{j=1}^r w_j.
+\end{align*}
+The last equality uses the fact that each singular vector has norm one. Also $n-\sum_jw_j=n-\sum_j(1-h_j^{\rm spec})=n-r+\sum_jh_j^{\rm spec}=d+\sum_jh_j^{\rm spec}$.
+\step{Step 2. Why the trace is an effective parameter count}
+For fixed affine $\fit=Hy+c$, $\partial\fit_i/\partial y_i=H_{ii}$. Summing the self-sensitivities gives $\tr H$. If $\Cov(y)=\sigma^2I$ then
+\begin{align*}
+\Cov(\fit_i,y_i)&=\Cov\left(\sum_kH_{ik}y_k+c_i,y_i\right)\\
+&=\sum_kH_{ik}\Cov(y_k,y_i)=\sigma^2H_{ii}.
+\end{align*}
+Thus $\sum_i\Cov(\fit_i,y_i)/\sigma^2=\tr H$. For an orthogonal projection of rank $k$, exactly $k$ eigenvalues are one and the rest zero: the trace is the ordinary parameter count. A smoother has fractional eigenvalues, so the trace measures fractional retained flexibility. In the weighted model the corresponding covariance interpretation holds in whitened coordinates when $\Cov(y)=\sigma^2W^{-1}$. This is not generally the residual degrees of freedom of a variance estimator. Choosing $\lambda$ or $\mu$ adaptively can change the derivative of the full procedure.
+\step{Step 3. Normalize the maximal reduction}
+The historical trace reduction is $S_d^{\rm trace}=(n-\nu_d)/n$. Its maximum is $(n-d)/n=r/n$. Divide by this maximum:
+\[\boxed{S_d(\lambda)=\frac{n-\nu_d}{r}=\frac1r\sum_{j=1}^r\frac{\lambda\rho_j}{1+\lambda\rho_j}.}\]
+Equivalently $\nu_d=n-rs$ when $S_d(\lambda)=s$. For $n=100,d=2,s=.9$, $\nu=100-98(.9)=11.8$. It is the fraction of penalizable flexibility removed, not the percentage of variance explained or a physical curvature measurement.

@@ -1,0 +1,34 @@
+\section{Notation, dimensions, and the objective}
+\src{Section 2, (5)--(7)}
+We have $n$ equally spaced observations $y=(y_1,\ldots,y_n)^\top\in\R^n$. The unknown trend is $\tau\in\R^n$. Choose an integer $1\le d<n$ and let $r=n-d$. The order must be positive and smaller than $n$ so that there is at least one difference and at least one unpenalized direction. The reference $\mu\in\R$ is fixed, not estimated from $y$.
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}llX@{}}\toprule
+Symbol & Size & Interpretation\\\midrule
+$W=\diag(\omega_i)$ & $n\times n$ & positive fidelity weights\\
+$P=W^{1/2}$ & $n\times n$ & diagonal square root\\
+$D_d$ & $r\times n$ & finite-difference operator\\
+$Q_d=D_d^\top D_d$ & $n\times n$ & roughness Gram matrix\\
+$L=D_dP^{-1}$ & $r\times n$ & whitened differences\\
+$A_\lambda=W+\lambda Q_d$ & $n\times n$ & normal matrix\\
+$H_\lambda=A_\lambda^{-1}W$ & $n\times n$ & raw influence matrix\\
+$K_\lambda=PH_\lambda P^{-1}$ & $n\times n$ & whitened influence matrix\\
+$U,\Sigma,V$ & $r\times r,r\times r,n\times r$ & reduced SVD factors\\
+$\sigma,\rho,w,z,b$ & $r\times 1$ & spectral coordinates\\
+$e,a,q$ & $n\times 1$ & residual, leverage gap, deletion residual\\
+$B=(V_{ij}^2)$ & $n\times r$ & entrywise squared basis\\
+$\nu,S_d,s$ & scalar & degrees of freedom, map, target\\\bottomrule
+\end{tabularx}\end{center}
+The symbols $\odot$ and $\oslash$ denote componentwise multiplication and division: $(u\odot v)_j=u_jv_j$, $(u\oslash v)_j=u_j/v_j$ when $v_j\ne0$. They are not matrix products. A transpose is denoted by $\top$, the identity by $I$, and a vector of ones by $\one_k$.
+
+At a fixed finite penalty $\lambda\ge0$, the objective is
+\begin{align*}
+J(\tau)&=(y-\tau)^\top W(y-\tau)+\lambda\norm{D_d\tau-\mu\one_r}^2\\
+&=\sum_{i=1}^n\omega_i(y_i-\tau_i)^2+\lambda\sum_{i=1}^{r}((D_d\tau)_i-\mu)^2.
+\end{align*}
+To obtain the first sum explicitly, let $u=y-\tau$. Since $W$ is diagonal, $(Wu)_i=\omega_i u_i$. Therefore
+\begin{align*}
+u^\top Wu&=\sum_{i=1}^n u_i(Wu)_i\\
+&=\sum_{i=1}^n\omega_i u_i^2\\
+&=\sum_{i=1}^n\omega_i(y_i-\tau_i)^2.
+\end{align*}
+For the second sum, set $v=D_d\tau-\mu\one_r$, so that $v_i=(D_d\tau)_i-\mu$. Then $\norm{v}^2=v^\top v=\sum_i v_i^2$. This proves the scalar and matrix formulations are identical.
+The first term is fidelity (closeness to data); the second is roughness relative to the reference difference. The parameter $\lambda$ balances them. Positive definite means $x^\top W x>0$ for every nonzero $x$. Positive semidefinite replaces $>$ by $\ge$.

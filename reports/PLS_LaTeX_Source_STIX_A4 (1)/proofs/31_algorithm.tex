@@ -1,0 +1,12 @@
+\section{Complete selection algorithm and stable arithmetic}
+\src{(66)--(67), Algorithm 1, Appendix C.2.1}
+The mathematical optimizer is a minimizer over explicitly evaluated admissible candidates, not automatically the continuous global minimizer. Given $y,d,W,\mu,\mathcal S$ and a criterion set:
+\begin{enumerate}
+\item Construct the difference stencil, whiten columns, obtain positive singular values and the reduced right basis. Record $r$ and check that the spectrum is positive within the numerical method's admissibility policy; do not arbitrarily delete theoretically positive modes.
+\item If $\mu\ne0$, compute $b$; form $z=V^\top Py-\mu b$ once per series. If CV is needed, form $B$.
+\item For each interior $s$, use the spectral inverse bracket, solve the monotone scalar equation, and check the achieved smoothness. For $t_j=\log\lambda+2\log\sigma_j$, evaluate $w_j=1/(1+e^{-t_j})$ when $t_j\ge0$; otherwise use $w_j=e^{t_j}/(1+e^{t_j})$. Both forms agree algebraically and avoid exponentiating a large positive argument.
+\item At $s=0$ take actual $w=0$ for reconstruction, RSS and degrees of freedom; use $v=\rho$ in the homogeneous CV/GCV formulas for the right limit. At $s=1$ use $w=\one_r$. Else use $v=w$.
+\item Evaluate requested criteria, respecting RSS positivity, AICc denominator, deletion denominators, finite values, and numerical tolerances. Record invalid candidates explicitly.
+\item Retain the best admissible candidate for each score. Reconstruct the actual fitted trend at each selected penalty. Check the stationarity or endpoint constraint. Report the grid, tolerances, and whether endpoints are included.
+\end{enumerate}
+The cache key includes $n,d,W$ for the decomposition and smoothness mapping, plus $\lambda$ for leverages, and data/reference for $z$. A memory-feasible method with valid output is in $\mathfrak A_{valid}$; select the cheapest among those only if comparable complete-pipeline costs are known. A grid scan may miss stationary points, and a local Brent minimization is not a global certificate. Brent root finding for the monotone $S_d$ map is a different operation.

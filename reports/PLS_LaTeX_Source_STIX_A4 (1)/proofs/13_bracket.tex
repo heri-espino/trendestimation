@@ -1,0 +1,14 @@
+\section{Proposition 6: certified spectral inverse bracket}
+\src{(25)}
+For fixed $\lambda>0$, $f(x)=\lambda x/(1+\lambda x)$ has derivative $\lambda/(1+\lambda x)^2>0$. Thus the mean of its values lies between its extremes:
+\[\frac{\lambda\rho_{\min}}{1+\lambda\rho_{\min}}\le S_d(\lambda)\le\frac{\lambda\rho_{\max}}{1+\lambda\rho_{\max}}.\]
+At the desired $s=S_d(\lambda)$, the right inequality implies $s(1+\lambda\rho_{\max})\le\lambda\rho_{\max}$, so $s\le(1-s)\lambda\rho_{\max}$ and $\lambda\ge s/[(1-s)\rho_{\max}]$. For the upper bound, start from the other inequality and write each rearrangement:
+\begin{align*}
+\frac{\lambda\rho_{\min}}{1+\lambda\rho_{\min}}&\le s,\\
+\lambda\rho_{\min}&\le s(1+\lambda\rho_{\min}),\\
+(1-s)\lambda\rho_{\min}&\le s,\\
+\lambda&\le \frac{s}{(1-s)\rho_{\min}}.
+\end{align*}
+No inequality reverses because the multipliers and divisors are positive. Therefore
+\[\boxed{\frac{s}{(1-s)\rho_{\max}}\le\Lambda(s)\le\frac{s}{(1-s)\rho_{\min}}.}\]
+All factors divided by are strictly positive. If all positive eigenvalues are equal, the bounds coincide. Taking natural logarithms gives an interval of width $\log(\rho_{\max}/\rho_{\min})$. A monotone bisection on this interval halves its width at each iteration: to attain log-penalty width $\epsilon$, at most $\max(0,\lceil\log_2(\text{width}/\epsilon)\rceil)$ halvings suffice for positive width. This does not itself guarantee a specific smoothness residual; evaluate that residual separately. Near $s=1$ use the equivalent sum of retained fractions $r^{-1}\sum_j(1+\lambda\rho_j)^{-1}=1-s$. At the exact endpoints use the limiting fits instead of a root solver.

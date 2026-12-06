@@ -1,0 +1,9 @@
+\section{General SPD fidelity and missing-weight conditions}
+\src{Appendix C.3}
+If $W$ is dense SPD, its symmetric square root exists by diagonalization. All quadratic, whitening, spectral, smoothness and endpoint proofs remain valid; so do weighted RSS, trace, whitened GCV and known-variance risk. But $H=P^{-1}KP$ is now a dense similarity whose individual diagonal entries need not equal those of $K$. Deleting one whitened coordinate generally removes a linear combination of raw observations, not a single raw point. Thus ordinary CV in whitened coordinates cannot automatically be interpreted as original-coordinate deletion.
+
+If $W$ is a precision matrix and observation $i$ is missing, partition it as $W=\begin{pmatrix}a&b^\top\\b&C\end{pmatrix}$. Completing the square in the deleted residual $u$ gives
+\[au^2+2ub^\top v+v^\top Cv=a(u+a^{-1}b^\top v)^2+v^\top(C-bb^\top/a)v.\]
+To verify the completed square, expand $a(u+a^{-1}b^\top v)^2=au^2+2ub^\top v+a^{-1}(b^\top v)^2$. Since $(b^\top v)^2=v^\top bb^\top v$, the extra quadratic cancels with the term $-v^\top bb^\top v/a$. Gaussian marginalization integrates out the first quadratic and leaves the Schur complement precision $C-bb^\top/a$, not simply $C$. A different correlated-observation CV protocol is needed. Also dense whitening may destroy band structure and incur $O(n^3)$ setup and $O(n^2)$ storage.
+
+If $W$ is merely PSD, for $\lambda>0$ the form $v^\top A_\lambda v=v^\top Wv+\lambda\norm{D_dv}^2$ vanishes precisely when $v\in\ker W\cap\ker D_d$ (the first term is $\norm{W^{1/2}v}^2$). Hence uniqueness is equivalent to this intersection being trivial. With zero weights and $\lambda=0$, some fitted coordinates may be undetermined. The original whitening proof requires strictly positive weights and cannot be extended silently.

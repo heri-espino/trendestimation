@@ -1,0 +1,20 @@
+\section{Lemma 1: rank and polynomial nullspace}
+\src{Lemma 1, Section 2.1}
+\step{Step 1. Independence of rows}
+Consider columns $1,\ldots,r$ of $D_d$. Their $r\times r$ submatrix is upper triangular: row $i$ has its first nonzero in column $i$, with value $(-1)^d$. Its determinant is $((-1)^d)^r\ne0$. Hence $\rank D_d\ge r$. Since there are only $r$ rows, equality holds. Rank--nullity yields $\dim\ker D_d=n-r=d$.
+\step{Step 2. Polynomials are annihilated}
+For the monomial $t^m$, $(t+1)^m-t^m=\sum_{k=0}^{m-1}\binom mk t^k$ has degree $m-1$ if $m\ge1$. A constant has zero difference. Repeating $d$ times annihilates every polynomial of degree below $d$. Thus the vectors $(1)_t,(t)_t,\ldots,(t^{d-1})_t$ are in $\ker D_d$. They are independent: a linear relation is a polynomial of degree at most $d-1$ with $n\ge d$ distinct roots, hence it is the zero polynomial. There are $d$ independent vectors in a $d$-dimensional space, so they span the entire kernel.
+\step{Step 3. Gram matrix and whitening}
+We prove both directions of $\ker Q_d=\ker D_d$. If $D_dx=0_r$, then
+\[Q_dx=(D_d^\top D_d)x=D_d^\top(D_dx)=D_d^\top0_r=0_n.\]
+Conversely, assume $Q_dx=0_n$. Multiplying by $x^\top$ and using the norm identity proved in the preceding section,
+\begin{align*}
+0&=x^\top0_n=x^\top Q_dx\\
+&=x^\top D_d^\top D_dx\\
+&=(D_dx)^\top(D_dx)\\
+&=\sum_{i=1}^r((D_dx)_i)^2.
+\end{align*}
+A sum of nonnegative real numbers is zero only when each summand is zero. Hence $(D_dx)_i=0$ for every $i$, so $D_dx=0_r$. The same argument works for $L^\top L$. Since $P$ is invertible,
+\[Lv=0\iff D_dP^{-1}v=0\iff v\in P\ker D_d.\]
+To count the zero eigenvalues, note that $Q_dx=0$ is exactly the eigenvector equation for eigenvalue zero, provided $x\ne0$. The kernel has dimension $d$. Since $Q_d$ is real symmetric, the spectral theorem guarantees an orthonormal eigenbasis and equality of geometric and algebraic multiplicities. Also, if $Q_dv=\gamma v$ and $v\ne0$, then $0\le v^\top Q_dv=\gamma v^\top v=\gamma\norm{v}^2$, so $\gamma\ge0$. Thus both Gram matrices have $d$ zero eigenvalues and $r$ positive eigenvalues: symmetry supplies a real orthogonal eigenbasis and positive semidefiniteness excludes negative eigenvalues.
+\result{The zero spectrum has an exact algebraic origin, not an arbitrary numerical threshold. The whitened nullspace is $P\ker D_d$, not necessarily the raw polynomial subspace.}

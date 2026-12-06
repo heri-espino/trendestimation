@@ -1,0 +1,62 @@
+\section{Proposition 9: exact nonconvexity witness}
+\src{Appendix A.1, (77)--(80)}
+Use the paper's exact example $n=4,d=1,W=I,\mu=0,y=(0,-3,0,2)^\top$, with $x=\lambda$. Then
+\[D_1=\begin{pmatrix}-1&1&0&0\\0&-1&1&0\\0&0&-1&1\end{pmatrix},\qquad Q_1=\begin{pmatrix}1&-1&0&0\\-1&2&-1&0\\0&-1&2&-1\\0&0&-1&1\end{pmatrix}.\]
+The determinant of $I+xQ_1$ can be calculated by the tridiagonal recurrence $T_0=1,T_1=1+x,T_k=a_kT_{k-1}-x^2T_{k-2}$ with $a_2=a_3=1+2x,a_4=1+x$. In detail the recurrence gives
+\begin{align*}
+T_2&=(1+2x)(1+x)-x^2=1+3x+x^2,\\
+T_3&=(1+2x)(1+3x+x^2)-x^2(1+x)\\
+&=1+5x+6x^2+x^3,\\
+T_4&=(1+x)T_3-x^2T_2\\
+&=1+6x+10x^2+4x^3\\
+&=(1+2x)(1+4x+2x^2).
+\end{align*}
+The result is $(1+2x)(1+4x+2x^2)$, giving the positive eigenvalues $2,2-\sqrt2,2+\sqrt2$. Since $\det(I+xQ)=\prod_j(1+x\rho_j)$, logarithmic differentiation gives $S_1(x)=x(\log\det(I+xQ_1))'/3$. Thus
+\[S_1(x)=\frac{x}{3}\left(\frac2{1+2x}+\frac{4+4x}{1+4x+2x^2}\right)=\frac{2x(6x^2+10x+3)}{3(2x+1)(2x^2+4x+1)}.\]
+\step{Compute exact deletion errors}
+One may solve the deleted systems or use Cramer's rule. To make the cancellation explicit, set $u=Q_1y=(3,-6,1,2)^\top$ and $A=I+xQ_1$. The numerator of each raw residual is $x[\adj(A)u]_i$, divided by $\det A$. Its leverage gap is $x[\adj(A)Q_1]_{ii}/\det A$. For clarity, the cofactor products (before any common-factor cancellation) are
+\begin{center}\begin{tabular}{ccl}\toprule
+$i$ & $[\adj(A)u]_i$ & $[\adj(A)Q_1]_{ii}$\\\midrule
+1 & $x^2+9x+3$ & $(x+1)(3x+1)$\\
+2 & $-11x^2-20x-6$ & $3x^2+6x+2$\\
+3 & $x^2+1$ & $3x^2+6x+2$\\
+4 & $(x+1)(9x+2)$ & $(x+1)(3x+1)$\\\bottomrule
+\end{tabular}\end{center}
+For example, the first row of $\adj(A)$ consists of the cofactors in the first column of $A$. Expansion of their tridiagonal minors gives
+\begin{align*}
+a_{11}&=1+5x+6x^2+x^3,\\
+a_{12}&=x(1+3x+x^2),\\
+a_{13}&=x^2(1+x),\\
+a_{14}&=x^3.
+\end{align*}
+Thus the first residual numerator is
+\begin{align*}
+p_1&=3a_{11}-6a_{12}+a_{13}+2a_{14}\\
+&=3+15x+18x^2+3x^3\\
+&\quad-6x-18x^2-6x^3+x^2+x^3+2x^3\\
+&=3+9x+x^2.
+\end{align*}
+The first leverage numerator is $a_{11}-a_{12}=1+4x+3x^2=(1+x)(1+3x)$. These are obtained by forming the signed $3\times3$ minors of $A$, transposing the cofactor matrix, and multiplying by $u$ or $Q_1$. Cancelling yields the four rational functions:
+\begin{align*}
+q_1&=\frac{x^2+9x+3}{(x+1)(3x+1)},&q_2&=-\frac{11x^2+20x+6}{3x^2+6x+2},\\
+q_3&=\frac{x^2+1}{3x^2+6x+2},&q_4&=\frac{9x+2}{3x+1}.
+\end{align*}
+For instance when deleting the first point the first equation becomes $x(\tau_1-\tau_2)=0$, so $\tau_1=\tau_2$. Solving the three remaining tridiagonal equations with observations $(-3,0,2)$ yields $\tau_2=-(x^2+9x+3)/[(x+1)(3x+1)]$, hence the displayed $q_1$. The included symbolic verification script independently derives all four ratios directly from the normal matrix.
+\step{Expand around zero}
+Use $(1+ax+bx^2)^{-1}=1-ax+(a^2-b)x^2+O(x^3)$, verified by multiplying the two polynomials. Applying this to the four ratios gives
+\begin{align*}
+q_1&=3-3x+4x^2+O(x^3),\\
+q_2&=-3-x+2x^2+O(x^3),\\
+q_3&=\tfrac12-\tfrac32x+\tfrac{17}4x^2+O(x^3),\\
+q_4&=2+3x-9x^2+O(x^3).
+\end{align*}
+For each $q_i=A_i+B_ix+C_ix^2+O(x^3)$, multiply the series by itself to get $A_i^2+2A_iB_ix+(B_i^2+2A_iC_i)x^2+O(x^3)$. Hence
+\begin{align*}
+q_1^2&=9-18x+33x^2+O(x^3),\\
+q_2^2&=9+6x-11x^2+O(x^3),\\
+q_3^2&=\tfrac14-\tfrac32x+\tfrac{13}2x^2+O(x^3),\\
+q_4^2&=4+12x-27x^2+O(x^3).
+\end{align*}
+Adding the constant terms gives $89/4$; adding the linear coefficients gives $-3/2$; adding the quadratic coefficients gives $3/2$. Divide all three by $n=4$. Squaring and averaging gives $C(x)=89/16-3x/8+3x^2/8+O(x^3)$. Similarly, expanding the spectral sum, $S_1(x)=\tfrac{x}{3}\sum\rho_j-\tfrac{x^2}{3}\sum\rho_j^2+O(x^3)=2x-16x^2/3+O(x^3)$. Consequently $C'(0)=-3/8,C''(0)=3/4,S_1'(0)=2,S_1''(0)=-32/3$. Substituting into the change-of-coordinate formula,
+\[F''(0+)=\frac{(3/4)2-(-3/8)(-32/3)}{2^3}=-\frac5{16}.\]
+Since rational denominators are positive at zero, $C$ is analytic there after cancellation, and $S_1'(0)>0$ makes the local inverse differentiable. By continuity $F''<0$ on some nonempty interior interval. Also $F(0)=89/16>0$ and $G''=F''/(2\sqrt F)-(F')^2/(4F^{3/2})<0$ on a sufficiently small interval. Both scores are therefore not generally convex in normalized smoothness. This example establishes nonconvexity, not multiple minima.

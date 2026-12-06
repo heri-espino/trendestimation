@@ -1,0 +1,9 @@
+\section{Proposition 5: change of selection coordinate and scaling}
+\src{(23), Proposition 5, weight scaling}
+Let $C(\lambda)$ be a criterion and $C_s(s)=C(\Lambda(s))$. Since the map is bijective, every admissible $\lambda$ corresponds to exactly one admissible $s$. Therefore $C(\lambda_*)\le C(\lambda)$ for all admissible $\lambda$ if and only if $C_s(S_d(\lambda_*))\le C_s(s)$ for all corresponding $s$. Interior local minima are also preserved by continuity and monotonicity of the inverse.
+
+With $t=\log\lambda$, $d\lambda/dt=\lambda$, and
+\[\frac{dC_s}{ds}=\frac{C'(\lambda)}{S_d'(\lambda)}=\frac{dC/dt}{\lambda S_d'(\lambda)}.\]
+Indeed, $dC/dt=C'(\lambda)d\lambda/dt=\lambda C'(\lambda)$. Also $ds/d\lambda=S_d'(\lambda)$, so $d\lambda/ds=1/S_d'(\lambda)$. Composing gives $dC_s/ds=C'(\lambda)/S_d'(\lambda)$; replacing $C'(\lambda)$ by $(dC/dt)/\lambda$ yields the second formula. The denominator is positive in the interior but tends to zero as $\lambda\to0$ or $\lambda\to\infty$. Thus changing the coordinate does not automatically improve optimization conditioning.
+
+For a scalar $c>0$, replace $W$ by $cW$. Then $P$ becomes $\sqrt cP$, $L$ becomes $L/\sqrt c$, and $\rho_j$ becomes $\rho_j/c$. Using $\lambda_c=c\lambda$ preserves every product $\lambda_c(\rho_j/c)=\lambda\rho_j$, hence preserves $S_d$. Also $J_c(\tau;c\lambda)=cJ(\tau;\lambda)$, so the same fit minimizes both. Nonuniform changes in weights generally do not obey this identity.

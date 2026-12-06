@@ -1,0 +1,23 @@
+\section{Theorem 11: retained spectral workload}
+\src{(52)--(53), (59), Section 4.1}
+Let $M$ be the number of distinct smoothness candidates, $R$ the number of series sharing geometry, $I$ the maximum number of scalar mapping evaluations per candidate, $c$ the number of criteria, and $\chi_{CV}\in\{0,1\}$ indicate exact ordinary CV. Here $I$ is an iteration-count bound, not the identity matrix. All input series are held, but only the best summaries need be retained.
+\begin{center}\begin{tabular}{p{0.49\linewidth}p{0.37\linewidth}}\toprule
+Operation & Work bound\\\midrule
+Dense reduced SVD of $r\times n$ operator & $O(nr^2)$\\
+One-time reference projection & $O(nr)$\\
+Map $M$ targets, at most $I$ sums of $r$ terms each & $O(MIr)$\\
+Project each of $R$ series & $O(Rnr)$\\
+Evaluate $c$ scalar scores per candidate and series & $O(MRcr)$\\
+Exact CV residual and leverage matrix-vector products & $O(\chi_{CV}MRnr)$\\\bottomrule
+\end{tabular}\end{center}
+A general dense rectangular SVD has upper bound $O(nr^2)$: bidiagonalization uses $O(r)$ steps with at most $O(nr)$ work each, and the subsequent square bidiagonal spectral computation and accumulation fit the same standard dense bound. If one explicitly forms a dense input from a sparse stencil, charge its allocation; column scaling of nonzero stencil entries itself costs $O(r(d+1))\subseteq O(nr)$. A reference projection also costs $O(nr)$ and is absorbed in setup. The scalar scores reuse $z$ and $w$; exact CV additionally reconstructs $e$ and $a$. Summing the terms yields
+\[\boxed{\begin{aligned}
+\mathcal W_{SVD}&=O(nr^2+MIr+Rnr\\ &\quad +MRcr+\chi_{CV}MRnr).
+\end{aligned}}\]
+Leverages depend only on geometry and the penalty, so reuse can replace $MRnr$ by $Mnr+MRnr$ (same upper bound for $R\ge1$). The $R$ residuals are still different.
+
+Retained storage: $nr$ for $V$, $r$ for spectrum, $O(nr)$ for optional $B$, $M$ for mapped penalties, and $Rn$ for inputs/projections. Thus $O(nr+M+Rn)$ with streamed score summaries for a fixed number of criteria. Two-sided retained factors need $r^2+nr+r$ scalars; right-only needs $nr+r$. The fractional saving is $r^2/(r^2+nr+r)=r/(n+r+1)$, approaching one half for fixed $d$ and $n\to\infty$. This is retained-factor storage, not peak workspace or measured time.
+
+Dividing total work by $MR$ allocates costs per candidate-series pair:
+\[O\left(\frac{nr^2}{MR}+\frac{Ir}{R}+\frac{nr}{M}+cr+\chi_{CV}nr\right).\]
+A large grid amortizes preparation; it cannot remove the $O(nr)$ cost of each exact CV reconstruction. Singular-values-only preparation needs $O(r)$ retained spectral storage but cannot reconstruct ordinary CV or full fits.

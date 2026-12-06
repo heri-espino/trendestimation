@@ -1,0 +1,46 @@
+\section{Whitening and the reduced SVD}
+\src{(1)--(4), (11)--(12), (45)--(48)}
+\step{Step 1. Change the metric}
+For $P=W^{1/2}$, $P=P^\top$, $P^2=W$ and $P^{-1}$ exists. Define $\widetilde y=Py$, $\widetilde\tau=P\tau$. Then
+\begin{align*}
+(y-\tau)^\top W(y-\tau)&=\norm{\widetilde y-\widetilde\tau}^2,\\
+D_d\tau&=D_dP^{-1}\widetilde\tau=L\widetilde\tau,\\
+A_\lambda&=P(I+\lambda L^\top L)P,\\
+H_\lambda&=P^{-1}(I+\lambda L^\top L)^{-1}P.
+\end{align*}
+Here are the intermediate products behind these equalities. With $u=y-\tau$,
+\begin{align*}
+u^\top Wu&=u^\top P^\top Pu=(Pu)^\top(Pu)\\
+&=\norm{Py-P\tau}^2,\\
+L^\top L&=(D_dP^{-1})^\top(D_dP^{-1})\\
+&=P^{-1}D_d^\top D_dP^{-1}=P^{-1}Q_dP^{-1},\\
+P(I+\lambda L^\top L)P&=P^2+\lambda PP^{-1}Q_dP^{-1}P\\
+&=W+\lambda Q_d=A_\lambda.
+\end{align*}
+Taking the inverse reverses the factors, so
+\begin{align*}
+A_\lambda^{-1}&=P^{-1}(I+\lambda L^\top L)^{-1}P^{-1},\\
+H_\lambda&=A_\lambda^{-1}W\\
+&=P^{-1}(I+\lambda L^\top L)^{-1}P^{-1}P^2\\
+&=P^{-1}(I+\lambda L^\top L)^{-1}P,\\
+PH_\lambda P^{-1}&=(I+\lambda L^\top L)^{-1}.
+\end{align*}
+The congruence by $P^{-1}$ produces identity fidelity. Thus $K_\lambda=(I+\lambda L^\top L)^{-1}$ is symmetric, while $H_\lambda$ is generally not. Similarity implies $\tr H_\lambda=\tr K_\lambda$ by cyclicity of trace. Also $WH_\lambda=PK_\lambda P=H_\lambda^\top W$. When $P$ is diagonal, $(P^{-1}K_\lambda P)_{ii}=K_{ii}$.
+\step{Step 2. Construct the reduced singular basis}
+Write $L=U\Sigma V^\top$, with $U^\top U=I_r$, $V^\top V=I_r$, $\Sigma=\diag(\sigma_1,\ldots,\sigma_r)>0$. Then
+\[L^\top L=V\Sigma U^\top U\Sigma V^\top=V\Sigma^2V^\top.\]
+The transpose is $L^\top=V\Sigma^\top U^\top=V\Sigma U^\top$ since $\Sigma$ is real diagonal. Multiplying the two factors cancels $U^\top U=I_r$. Since $V^\top v_j$ is the $j$th standard coordinate vector in $\R^r$, multiplication gives
+\[L^\top Lv_j=V\Sigma^2(V^\top v_j)=V\Sigma^2u_j^{\rm coord}=\sigma_j^2v_j.\]
+Hence $L^\top Lv_j=\rho_jv_j$ for $\rho_j=\sigma_j^2$. Let $V_0$ be an orthonormal basis of its kernel. The square matrix $[V,V_0]$ is orthogonal, so $VV^\top+V_0V_0^\top=I$. The identity $VV^\top+V_0V_0^\top=I$ follows by block multiplication of $[V,V_0][V,V_0]^\top$. The matrix $VV^\top$ projects onto the penalized subspace: for $x=Va$, $VV^\top x=V(V^\top V)a=Va=x$. Conversely, $VV^\top x=x$ implies $x=Va$ with $a=V^\top x$. Its symmetry and idempotence were proved in the algebra toolkit. The complementary projection $V_0V_0^\top$ fixes the nullspace and annihilates the penalized directions.
+\step{Step 3. Invert by eigen-directions}
+$I+\lambda L^\top L$ acts on $v_j$ by multiplication by $1+\lambda\rho_j$ and on $V_0$ by one. Its inverse acts by the reciprocal. Define
+\[h_j^{\rm spec}=\frac1{1+\lambda\rho_j},\qquad w_j=1-h_j^{\rm spec}=\frac{\lambda\rho_j}{1+\lambda\rho_j}.\]
+Then
+\begin{align*}
+K_\lambda&=V_0V_0^\top+V\diag(h_j^{\rm spec})V^\top\\
+&=I-VV^\top+V\diag(h_j^{\rm spec})V^\top\\
+&=\boxed{I-V\diag(w_j)V^\top}.
+\end{align*}
+This is an exact reduced representation, not rank truncation. The $d$ nullspace modes have unit influence and are present in the leading identity. All $r$ penalized modes are retained.
+\step{Historical relationship}
+The Demmler--Reinsch spline construction diagonalizes the sampled roughness quadratic form in a basis orthogonal for the fidelity metric. Biessy's full finite-difference Gram basis diagonalizes $D_d^\top D_d$; retaining only low-eigenvalue directions is a distinct approximation. With nonuniform $W$, an unweighted Gram basis $Z$ leaves $Z^\top WZ$ generally nondiagonal. The present exact basis instead diagonalizes the whitened $L^\top L$. Either a direct SVD or an exact symmetric eigendecomposition of that matrix yields the same mathematical spectrum. One does not need to compute or retain $U$ to use the right-sided reconstruction.

@@ -1,0 +1,19 @@
+\section{Residuals, leverages, and scalar spectral sums}
+\src{(26), (27), (31)--(33)}
+Let $e=P(y-\fit)$ be the whitened residual, $h_i=(H_\lambda)_{ii}$ the leverage, and $a_i=1-h_i$. By Proposition 2,
+\[e=V(w\odot z),\quad RSS=e^\top e.\]
+Multiplying the reconstruction formula by $P$ gives $P(y-\fit)=PP^{-1}V(w\odot z)=V(w\odot z)$. The weighted residual sum of squares is $(y-\fit)^\top W(y-\fit)=[P(y-\fit)]^\top[P(y-\fit)]=e^\top e$. Compute its squared norm by writing $u=w\odot z$:
+\begin{align*}
+RSS&=e^\top e\\
+&=(Vu)^\top(Vu)\\
+&=(u^\top V^\top)(Vu)\\
+&=u^\top(V^\top V)u\\
+&=u^\top I_ru=u^\top u\\
+&=\sum_{j=1}^r u_j^2\\
+&=\sum_{j=1}^r(w_jz_j)^2=\sum_{j=1}^r w_j^2z_j^2.
+\end{align*}
+The diagonal of $V\diag(w)V^\top$ at index $i$ is $\sum_j V_{ij}w_jV_{ij}=\sum_j V_{ij}^2w_j$. Since $P$ is diagonal, the diagonals of $H_\lambda$ and $K_\lambda$ are identical. Thus
+\[h_i=1-\sum_j V_{ij}^2w_j,\qquad a=Bw,\qquad B_{ij}=V_{ij}^2.\]
+In particular $\sum_i a_i=\sum_jw_j\sum_iV_{ij}^2=\sum_jw_j=rs$. This shows why $B$ is an entrywise square, not $V^2$ (the latter is generally not even dimensionally defined). It is also more stable to compute $a$ directly than to subtract a rounded leverage close to one.
+
+A scalar sum over $r$ modes costs $O(r)$ after projection. The residual and leverage vectors require $n$ dot products of length $r$, hence $O(nr)$ in general. Raw-unit squared error instead equals $e^\top W^{-1}e$; the matrix $V^\top W^{-1}V$ is generally not diagonal. Therefore it does not reduce to the same scalar spectral sum.

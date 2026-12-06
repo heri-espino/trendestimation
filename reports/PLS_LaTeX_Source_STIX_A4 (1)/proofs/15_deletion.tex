@@ -1,0 +1,33 @@
+\section{Proposition 8: the exact leave-one-out identity}
+\src{(29)--(30)}
+\step{Step 1. What is deleted?}
+Ordinary leave-one-out CV removes the fidelity term at one observation, but retains the original $n$ time locations, $D_d$, $\mu$ and $\lambda>0$. Let $u_i$ be the $i$th standard coordinate vector (one at index $i$, zero elsewhere). The deleted normal equations are
+\begin{align*}
+A_{-i}&=A_\lambda-\omega_i u_i u_i^\top,\\
+A_{-i}\fit^{(-i)}&=c-\omega_i y_i u_i.
+\end{align*}
+For any $v$, $v^\top A_{-i}v=\sum_{k\ne i}\omega_kv_k^2+\lambda\norm{D_dv}^2$. If this is zero, all $v_k$ except possibly $v_i$ vanish, and $v\in\ker D_d$. A polynomial of degree at most $d-1$ with $n-1\ge d$ distinct zeros is identically zero. Thus $A_{-i}$ is SPD.
+\step{Step 2. Show the denominator is positive}
+Write $v=A_\lambda^{-1/2}u_i$. Congruence gives $A_\lambda^{-1/2}A_{-i}A_\lambda^{-1/2}=I-\omega_i vv^\top$. The congruence is SPD since $A_\lambda^{-1/2}$ is invertible and $A_{-i}$ is SPD. Evaluating it on $v\ne0$ yields
+\begin{align*}
+0&<v^\top(I-\omega_ivv^\top)v\\
+&=v^\top v-\omega_i(v^\top v)(v^\top v)\\
+&=\norm{v}^2-\omega_i\norm{v}^4\\
+&=\norm{v}^2(1-\omega_i\norm{v}^2).
+\end{align*}
+Dividing by $\norm{v}^2>0$ gives $1-\omega_i\norm{v}^2>0$. Since $\norm{v}^2=u_i^\top A_\lambda^{-1}u_i$, this is precisely $1-h_i>0$.
+\step{Step 3. Subtract and solve}
+The full fit satisfies $A_\lambda\fit=c$. Hence $A_{-i}\fit=c-\omega_i\fit_i u_i$. Subtract this equation from the deleted normal equations:
+\[A_{-i}(\fit^{(-i)}-\fit)=-\omega_i(y_i-\fit_i)u_i.\]
+To compute $A_{-i}^{-1}u_i$, observe directly that
+\[A_{-i}A_\lambda^{-1}u_i=(1-\omega_i u_i^\top A_\lambda^{-1}u_i)u_i=(1-h_i)u_i.\]
+Indeed, the left-hand side expands to $A_\lambda A_\lambda^{-1}u_i-\omega_i u_i u_i^\top A_\lambda^{-1}u_i=u_i-\omega_i u_i(u_i^\top A_\lambda^{-1}u_i)$. The expression in parentheses is a scalar. Multiplying the identity on the left by $A_{-i}^{-1}$, then dividing by $1-h_i$, gives $A_{-i}^{-1}u_i=A_\lambda^{-1}u_i/(1-h_i)$. Dividing by the positive factor proves the required special case of the rank-one inverse identity. Therefore
+\[\fit^{(-i)}-\fit=-\frac{\omega_i A_\lambda^{-1}u_i(y_i-\fit_i)}{1-h_i}=-\frac{\sqrt{\omega_i}A_\lambda^{-1}u_i e_i}{1-h_i}.\]
+\step{Step 4. Extract the held-out coordinate}
+Take the $i$th entry. Since $\omega_i(A_\lambda^{-1})_{ii}=h_i$,
+\begin{align*}
+y_i-\fit_i^{(-i)}&=y_i-\fit_i+\frac{h_i(y_i-\fit_i)}{1-h_i}\\
+&=(y_i-\fit_i)\frac{1-h_i+h_i}{1-h_i}\\
+&=\frac{y_i-\fit_i}{1-h_i}.
+\end{align*}
+Multiply by $\sqrt{\omega_i}$ to obtain $\boxed{q_i=e_i/(1-h_i)}$. The ordinary weighted CV score is $C=n^{-1}\sum_i q_i^2$. This computes all $n$ deleted errors from one full fit and its leverage diagonal; no $n$ refits. If the reference or weights are refitted in each fold, or if the time grid is shortened, this proof no longer applies directly.

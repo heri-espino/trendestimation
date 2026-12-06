@@ -1,0 +1,487 @@
+\documentclass[11pt,a4paper,oneside]{article}
+
+\usepackage[a4paper,left=28mm,right=28mm,top=27mm,bottom=27mm,headheight=14pt,footskip=12mm]{geometry}
+\usepackage{stix2}
+\usepackage{amsmath,amssymb,mathtools,amsthm,bm}
+\usepackage[protrusion=false,expansion=true]{microtype}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\usepackage{booktabs,tabularx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlist[itemize]{leftmargin=1.5em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.7em,itemsep=2pt,topsep=3pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[C]{\thepage}
+\AtBeginDocument{\justifying}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\RSS}{\operatorname{RSS}}
+\newcommand{\CV}{\operatorname{CV}}
+\newcommand{\GCV}{\operatorname{GCV}}
+\newcommand{\SURE}{\operatorname{SURE}}
+\newcommand{\fit}{\widehat{\tau}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\Had}{\mathbin{\odot}}
+\newcommand{\Div}{\mathbin{\oslash}}
+\newcommand{\step}[1]{\medskip\textbf{#1}\par}
+\newcommand{\paperref}[1]{\par\vspace{-2pt}\noindent\hfill{\footnotesize\color{gray}\textit{Main manuscript reference: #1}}\par\vspace{2pt}}
+
+\title{Core Mathematical Derivations for Penalized Least Squares Smoothing}
+\author{A concise companion to\\[2pt]\parbox{0.88\textwidth}{\centering\textit{Spectral and structured algorithms for smoothness-indexed PLS selection}}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1.2em}
+\begin{center}
+\small This companion reproduces the equations needed for the derivations below. The labels “Main manuscript, Eq. (k)” preserve the numbering of the 31-page paper, so the corresponding formula can be found here without opening another file.
+\end{center}
+\par\medskip
+\noindent\textbf{Main-manuscript equation map.} Finite differences and PLS setup: Eqs. (5)--(9); reference polynomial: Eq. (10); spectral factorization and reconstruction: Eqs. (2)--(4), (11)--(14); degrees of freedom and smoothness: Eqs. (18)--(25); CV/GCV, leverage and risk criteria: Eqs. (26)--(29), (31)--(32), (34)--(35); analytic derivatives and curvature: Eqs. (36)--(42). The formulas are reproduced in the relevant sections below.
+\tableofcontents
+\newpage
+
+\section{Model, notation, and the quadratic-form identity}
+
+Let $n$ be the number of observations, $d\in\{1,\ldots,n-1\}$ the finite-difference order, and $r=n-d$. We use
+\begin{itemize}
+  \item $y\in\R^n$: observed data; $\tau\in\R^n$: trend to be estimated;
+  \item $D_d\in\R^{r\times n}$: forward-difference matrix of order $d$;
+  \item $W=\diag(\omega_1,\ldots,\omega_n)$, with $\omega_i>0$: fidelity weights;
+  \item $\lambda\geq0$: smoothing penalty; $\mu\in\R$: fixed reference mean of the $d$th differences;
+  \item $Q_d=D_d^\top D_d$: the difference Gram matrix.
+\end{itemize}
+The forward-difference operator is defined componentwise by
+\[
+(D_dx)_i=\sum_{k=0}^{d}(-1)^{d-k}\binom{d}{k}x_{i+k},\qquad i=1,\ldots,r.
+\]
+Thus $Q_d=D_d^\top D_d$ is the difference Gram matrix. The estimator minimizes
+\begin{equation}\label{eq:objective}
+J_{\lambda,\mu}(\tau)
+=(y-\tau)^\top W(y-\tau)
++\lambda\norm{D_d\tau-\mu\one_r}^{2}.
+\end{equation}
+The first term measures fidelity to the observations; the second penalizes departures of the $d$th differences from the reference $\mu$. This is the finite-penalty objective in the main manuscript, Eq. (6). Its fully smoothed endpoint is the constrained problem
+\[
+\widehat\tau_{1,\mu}=\arg\min_{D_d\tau=\mu\one_r}(y-\tau)^\top W(y-\tau).
+\]
+\paperref{Eqs.~(5)--(7)}
+
+\subsection{Why $x^\top Q_dx=\norm{D_dx}^2$}
+
+This identity is fundamental: it proves that $Q_d$ is positive semidefinite. For any $x\in\R^n$,
+\begin{align*}
+x^\top Q_dx
+&=x^\top(D_d^\top D_d)x && \text{definition of }Q_d\\
+&=(x^\top D_d^\top)(D_dx) && \text{associativity}\\
+&=(D_dx)^\top(D_dx) && (x^\top D_d^\top)=(D_dx)^\top\\
+&=\sum_{i=1}^{r}(D_dx)_i^2 && \text{Euclidean inner product}\\
+&=\norm{D_dx}^{2} && \text{definition of the norm}\\
+&\geq0. && \text{a sum of squares is nonnegative}
+\end{align*}
+The result is a scalar. It is zero exactly when $D_dx=0$. Consequently, $Q_d$ is symmetric positive semidefinite, and
+\[
+\ker(Q_d)=\ker(D_d),\qquad \operatorname{rank}(Q_d)=\operatorname{rank}(D_d)=r.
+\]
+The nullspace consists of sampled polynomials of degree at most $d-1$; hence there are exactly $d$ zero eigenvalues and $r$ positive eigenvalues.
+
+\subsection{A small numerical check}
+
+For $d=2$ and $n=5$,
+\[
+D_2=\begin{pmatrix}
+1&-2&1&0&0\\0&1&-2&1&0\\0&0&1&-2&1
+\end{pmatrix}.
+\]
+Take $x=(1,2,4,7,11)^\top$. Then
+\[
+D_2x=(1,1,1)^\top,\qquad \norm{D_2x}^2=1+1+1=3.
+\]
+The other side gives the same result:
+\[
+Q_2x=D_2^\top(D_2x)=(1,-1,0,-1,1)^\top,
+\quad x^\top Q_2x=1-2+0-7+11=3.
+\]
+This verifies the identity numerically without forming the full Gram matrix.
+
+\section{Normal equations and the nonzero reference}
+
+Write $A_\lambda=W+\lambda Q_d$. Differentiating the two terms of \eqref{eq:objective} with respect to $\tau$ gives
+\[
+\nabla_\tau (y-\tau)^\top W(y-\tau)=-2W(y-\tau),
+\]
+\[
+\nabla_\tau\norm{D_d\tau-\mu\one_r}^2
+=2D_d^\top(D_d\tau-\mu\one_r).
+\]
+Setting the gradient of $J_{\lambda,\mu}$ equal to zero and dividing by $2$,
+\begin{align*}
+-W(y-\fit)+\lambda D_d^\top(D_d\fit-\mu\one_r)&=0,\\
+W\fit+\lambda D_d^\top D_d\fit&=Wy+\lambda\mu D_d^\top\one_r,\\
+A_\lambda\fit&=Wy+\lambda\mu D_d^\top\one_r.
+\end{align*}
+The two gradient expressions are the main manuscript's Eq. (8); the resulting normal equation and definition $A_\lambda=W+\lambda Q_d$ are Eq. (9).
+\paperref{Eqs.~(8)--(9)}
+Since, for $v\ne0$,
+\[
+v^\top A_\lambda v=v^\top Wv+\lambda\norm{D_dv}^2>0,
+\]
+$A_\lambda$ is positive definite and the minimizer is unique. Define the influence matrix
+\[
+H_\lambda=A_\lambda^{-1}W.
+\]
+
+\subsection{The polynomial $p_{\mu,t}$}
+
+For integer $t\geq1$, define
+\[
+p_{\mu,t}=\mu\binom{t-1}{d}.
+\]
+Pascal's identity implies
+\[
+\Delta\binom{t-1}{k}=\binom{t-1}{k-1};
+\]
+applying the difference operator $d$ times therefore gives $D_dp_\mu=\mu\one_r$. Thus $p_\mu$ is a particular sequence whose $d$th differences equal the prescribed reference. Every other solution of $D_d\tau=\mu\one_r$ differs from it by an element of $\ker D_d$.
+
+Set $\tau=p_\mu+u$. Then
+\[
+D_d\tau-\mu\one_r=D_du,\qquad y-\tau=(y-p_\mu)-u.
+\]
+The normal equation for $u$ is $A_\lambda u=W(y-p_\mu)$, so
+\begin{equation}\label{eq:affinefit}
+\fit=p_\mu+H_\lambda(y-p_\mu).
+\end{equation}
+This is the affine-smoother representation in the main manuscript, Eq. (10). It is useful theoretically, but explicitly constructing and subtracting a high-degree polynomial can be numerically undesirable. The spectral formula below avoids that subtraction.
+\paperref{Eq.~(10)}
+
+\section{Whitening and the reduced SVD}
+
+Let
+\[
+P=W^{1/2},\qquad L=D_dP^{-1},\qquad \widetilde y=Py,\qquad \widetilde\tau=P\tau.
+\]
+Because $P$ is diagonal and positive, it is invertible. Substituting $\tau=P^{-1}\widetilde\tau$ into \eqref{eq:objective} gives
+\[
+J_{\lambda,\mu}
+=\norm{\widetilde y-\widetilde\tau}^{2}
++\lambda\norm{L\widetilde\tau-\mu\one_r}^{2}.
+\]
+The weighted problem has therefore become an ordinary Euclidean least-squares problem with the whitened difference operator $L$.
+
+For comparison, the main manuscript first records the unweighted Gram-matrix eigendecomposition
+\[
+D_d^\top D_d=U_B\Lambda_B U_B^\top,
+\]
+which is its Eq. (2). That is not generally the correct spectral basis for nonuniform fidelity weights. Whitening gives the weighted difference operator $L=D_dP^{-1}$, whose reduced SVD is
+\[
+L=U\Sigma V^\top,\qquad L^\top L=V\Sigma^2V^\top.
+\]
+This weighted decomposition appears as Eq. (3) in the introduction and Eq. (11) in the main derivation. With $\rho_j=\sigma_j^2$, the positive-mode shrinkage factor in the main manuscript's Eq. (4) is
+\[
+h_j^{\mathrm{spec}}(\lambda)=\frac{1}{1+\lambda\rho_j},\qquad
+w_j(\lambda)=1-h_j^{\mathrm{spec}}(\lambda)=\frac{\lambda\rho_j}{1+\lambda\rho_j}.
+\]
+Here $U\in\R^{r\times r}$ is orthogonal, $\Sigma=\diag(\sigma_1,\ldots,\sigma_r)$ with $\sigma_j>0$, and $V\in\R^{n\times r}$ satisfies $V^\top V=I_r$. Only the positive right singular vectors $V$ and singular values are needed for the formulas below; the left factor $U$ is not needed for reconstruction.
+\paperref{Eqs.~(2)--(4), (11)}
+
+\subsection{The shrinkage representation}
+
+The whitened influence matrix is
+\[
+K_\lambda=PH_\lambda P^{-1}=(I_n+\lambda L^\top L)^{-1}.
+\]
+On each column of $V$, this matrix has eigenvalue $(1+\lambda\rho_j)^{-1}$; on the $d$-dimensional nullspace of $L$, it acts as the identity. Define
+\[
+w_j(\lambda)=\frac{\lambda\rho_j}{1+\lambda\rho_j}.
+\]
+Since $1-w_j=(1+\lambda\rho_j)^{-1}$, the full matrix can be written without constructing a nullspace basis:
+\begin{equation}\label{eq:K}
+K_\lambda=I_n-V\diag(w_1,\ldots,w_r)V^\top,
+\qquad H_\lambda=P^{-1}K_\lambda P.
+\end{equation}
+This is the influence-operator representation in the main manuscript, Eq. (12).
+
+\subsection{Shift-free reconstruction for $\mu\ne0$}
+
+Define componentwise division by $\oslash$ and componentwise multiplication by $\odot$. Let
+\[
+b=(V^\top L^\top\one_r)\oslash\rho,
+\qquad z=V^\top Py-\mu b,
+\]
+where $\rho=(\rho_1,\ldots,\rho_r)^\top$. To see why the reference correction is $\mu b$, use $D_dp_\mu=\mu\one_r$ and $L Pp_\mu=D_dp_\mu$:
+\begin{align*}
+L^\top L(Pp_\mu)&=\mu L^\top\one_r,\\
+V^\top L^\top L(Pp_\mu)&=\mu V^\top L^\top\one_r,\\
+\diag(\rho)V^\top Pp_\mu&=\mu V^\top L^\top\one_r,\\
+V^\top Pp_\mu&=\mu b.
+\end{align*}
+Substitute this into \eqref{eq:affinefit}, expressed in whitened coordinates, and use \eqref{eq:K}. The result is
+\begin{equation}\label{eq:reconstruction}
+\boxed{\fit=y-P^{-1}V(w\odot z).}
+\end{equation}
+This is the shift-free reconstruction formula in the main manuscript, Eq. (13). It uses the reduced right basis, avoids an explicit reference polynomial, and can be reused for every value of $\lambda$ once the SVD is available.
+
+\section{Effective degrees of freedom and normalized smoothness}
+
+The effective degrees of freedom of the fixed linear part of the smoother are
+\[
+\nu_d(\lambda)=\tr(H_\lambda)=\tr(K_\lambda)
+=d+\sum_{j=1}^{r}\frac{1}{1+\lambda\rho_j}.
+\]
+This is the spectral trace formula in the main manuscript, Eq. (18). The historical trace reduction divided by $n$ is
+\[
+S_d^{\mathrm{trace}}(\lambda)=\frac{n-\nu_d(\lambda)}{n},
+\qquad
+S_d(\lambda)=\frac{n-\nu_d(\lambda)}{n-d}.
+\]
+The first is the classical trace reduction (main manuscript Eq. (19)); the second is its rank-normalized version (Eq. (20)), dividing by the number $r=n-d$ of penalized directions.
+The equality follows because $H_\lambda$ and $K_\lambda$ are similar matrices. From \eqref{eq:K} and $V^\top V=I_r$,
+\begin{align*}
+\nu_d(\lambda)
+&=\tr(I_n)-\tr\{V\diag(w)V^\top\}\\
+&=n-\tr\{\diag(w)V^\top V\}\\
+&=n-\sum_{j=1}^r w_j\\
+&=d+\sum_{j=1}^r\frac{1}{1+\lambda\rho_j}.
+\end{align*}
+The trace measures the total sensitivity of the fitted values to the observations: for $\fit=H_\lambda y+c$,
+\[
+\sum_{i=1}^n\frac{\partial\fit_i}{\partial y_i}=\tr(H_\lambda).
+\]
+At $\lambda=0$, $H_0=I_n$ and $\nu_d=n$. As $\lambda\to\infty$, the $r$ penalized directions are suppressed and $\nu_d\to d$, the dimension of the polynomial nullspace.
+
+We use the rank-normalized smoothness coordinate
+\begin{equation}\label{eq:smoothness}
+S_d(\lambda)=\frac{n-\nu_d(\lambda)}{r}
+=\frac1r\sum_{j=1}^r\frac{\lambda\rho_j}{1+\lambda\rho_j}.
+\end{equation}
+It measures the fraction of penalizable degrees of freedom removed by smoothing. In particular, the main manuscript's Eq. (21) gives the equivalent degree-of-freedom identity
+\[
+\nu_d=n-(n-d)s.
+\]
+Its first derivative and the inverse-map derivative are
+\[
+S_d'(\lambda)=\frac1r\sum_{j=1}^r\frac{\rho_j}{(1+\lambda\rho_j)^2}>0,
+\qquad
+\frac{d\lambda}{ds}=\frac{1}{S_d'(\lambda)}.
+\]
+For any criterion $C(\lambda)$, the derivative after reparameterization is
+\[
+\frac{d\widetilde C}{ds}
+=\frac{dC/d\log\lambda}{dS_d/d\log\lambda},
+\qquad
+\frac{dS_d}{d\log\lambda}
+=\frac1r\sum_{j=1}^r\frac{\lambda\rho_j}{(1+\lambda\rho_j)^2},
+\]
+which is the chain-rule identity in main manuscript Eq. (23). Its second derivative is
+\[
+S_d''(\lambda)=-\frac2r\sum_{j=1}^r\frac{\rho_j^2}{(1+\lambda\rho_j)^3}<0.
+\]
+These are the main manuscript's Eqs. (22)--(24); Eq. (23) also gives the chain rule for a criterion expressed in $s$.
+Therefore $S_d$ is continuous and strictly increasing, with $S_d(0)=0$ and $S_d(\lambda)\to1$. Every target $s\in[0,1]$ has a unique extended inverse $\lambda=\Lambda_{n,d,W}(s)$, with $\lambda(0)=0$ and $\lambda(1)=+\infty$. In particular,
+\[
+\nu_d=n-(n-d)s,
+\]
+which is main manuscript Eq. (21).
+
+For $0<s<1$, let $\rho_{\min}$ and $\rho_{\max}$ be the smallest and largest positive eigenvalues. Monotonicity of $x\mapsto\lambda x/(1+\lambda x)$ gives the useful bracket
+\begin{equation}\label{eq:bracket}
+\frac{s}{(1-s)\rho_{\max}}
+\leq \Lambda_{n,d,W}(s)
+\leq \frac{s}{(1-s)\rho_{\min}}.
+\end{equation}
+This provides a finite interval for bisection or safeguarded root-finding. It is the spectral inverse bracket in the main manuscript, Eq. (25).
+
+\section{Residuals, leverage, CV, and GCV}
+
+From \eqref{eq:reconstruction}, the whitened residual is
+\[
+e=P(y-\fit)=V(w\odot z).
+\]
+Its weighted residual sum of squares is therefore
+\begin{align*}
+\RSS_\lambda=e^\top e
+&=(w\odot z)^\top V^\top V(w\odot z)\\
+&=(w\odot z)^\top(w\odot z)\\
+&=\sum_{j=1}^r w_j^2z_j^2.
+\end{align*}
+This residual-norm identity is part of main manuscript Eq. (31).
+
+For diagonal $P$, the diagonal entries of $H_\lambda=P^{-1}K_\lambda P$ equal those of $K_\lambda$. Define leverage $h_i=(H_\lambda)_{ii}$ and its complement $a_i=1-h_i$. Let $B$ be the elementwise square of $V$, that is, $B_{ij}=V_{ij}^2$ (not the matrix product $V V^\top$). Taking the diagonal in \eqref{eq:K},
+\[
+h_i=1-\sum_{j=1}^rV_{ij}^2w_j,
+\qquad a=Bw.
+\]
+The leverage measures the sensitivity of fitted value $i$ to observation $i$. The diagonal formula is the main manuscript's Eq. (27).
+
+For fixed $\lambda$ and fixed $\mu$, the exact leave-one-out identity is the main manuscript's Eq. (29):
+\[
+\sqrt{\omega_i}\bigl(y_i-\fit_i^{(-i)}\bigr)
+=\frac{e_i}{1-h_i}=\frac{e_i}{a_i}.
+\]
+The standard observation-wise CV and trace-based GCV definitions are given together in main manuscript Eq. (26):
+\[
+\CV(\lambda)=\frac1n\sum_{i=1}^n\left(\frac{e_i}{1-h_i}\right)^2,
+\qquad
+\GCV(\lambda)=\frac{\RSS_\lambda/n}{(1-\nu_d/n)^2}.
+\]
+Thus ordinary weighted leave-one-out cross-validation is
+\begin{equation}\label{eq:cv}
+\boxed{\CV(\lambda)=\frac1n\norm{e\oslash a}^{2}.}
+\end{equation}
+This avoids refitting the smoother $n$ times, but it still requires the observation-specific leverage vector.
+
+Generalized cross-validation replaces individual leverage corrections with their average:
+\begin{equation}\label{eq:gcv}
+\GCV(\lambda)=\frac{\RSS_\lambda/n}{(1-\nu_d/n)^2}
+=\frac{n\sum_{j=1}^r w_j^2z_j^2}{\left(\sum_{j=1}^r w_j\right)^2}.
+\end{equation}
+The last equality uses $n-\nu_d=\sum_jw_j=rs$. This is the spectral form of main manuscript Eq. (32), derived from its general definitions in Eq. (26). GCV is a scalar spectral calculation; ordinary CV additionally needs $e$ and $a$ in observation coordinates. They are different criteria and need not have the same minimizer.
+
+Two residual-based information scores considered in the paper are
+\[
+\operatorname{AICc}_{\RSS}
+=\log(\RSS_\lambda/n)+\frac{2\nu_d+1}{n-\nu_d-2},
+\]
+\[
+\operatorname{BIC}_{\RSS}
+=\log(\RSS_\lambda/n)+\frac{\nu_d\log n}{n}.
+\]
+These are the residual-based conventions in the main manuscript, Eq. (28). The first requires $n-\nu_d>2$. The second has a boundary pathology: for nondegenerate data it tends to $-\infty$ as $\lambda\downarrow0$, so merely excluding the exact interpolation endpoint does not repair its global minimization problem.
+
+If $y=\tau+\varepsilon$, $\mathbb E\varepsilon=0$, and $\operatorname{Cov}(\varepsilon)=\sigma^2W^{-1}$ with known $\sigma^2$, the expected weighted residual risk satisfies
+\[
+\frac{\mathbb E\norm{P(\widehat\tau-\tau)}^2}{n}
+=\frac{\mathbb E\RSS_\lambda}{n}+\frac{2\sigma^2\nu_d}{n}-\sigma^2.
+\]
+The corresponding fixed-penalty SURE is
+\[
+\SURE(\lambda)=\frac{\RSS_\lambda+2\sigma^2\nu_d}{n}-\sigma^2.
+\]
+These are the main manuscript's Eqs. (34)--(35).
+Its unbiasedness is for a fixed penalty; it does not automatically persist after minimizing the estimated risk over $\lambda$.
+
+\section{Derivatives, optimization, and computation}
+
+For derivative calculations, the first two derivatives of the spectral weights in penalty coordinates are
+\[
+w_j'(\lambda)=\frac{\rho_j}{(1+\lambda\rho_j)^2},
+\qquad
+w_j''(\lambda)=-\frac{2\rho_j^2}{(1+\lambda\rho_j)^3}.
+\]
+These are the main manuscript's Eq. (38). It is often convenient to use $t=\log\lambda$ instead; then
+\[
+\dot w_j=\frac{dw_j}{dt}=\lambda w_j'(\lambda)=w_j(1-w_j).
+\]
+With $e=V(w\odot z)$, $a=Bw$, and $q=e\oslash a$, we obtain
+\[
+\dot e=V(\dot w\odot z),\qquad \dot a=B\dot w,
+\]
+\[
+\dot q=(\dot e-\dot a\odot q)\oslash a,
+\qquad
+\frac{d\CV}{dt}=\frac2n q^\top\dot q.
+\]
+For completeness, the explicit log-penalty derivatives in the main manuscript's Eqs. (36)--(37) are
+\[
+\frac{d\CV}{dt}
+=\frac2n\sum_{i=1}^n\left(\frac{e_i\dot e_i}{a_i^2}-\frac{e_i^2\dot a_i}{a_i^3}\right),
+\]
+\[
+\frac{d\GCV}{dt}
+=n\left(\frac{\dot F_{\mathrm{spec}}}{L_w^2}-\frac{2F_{\mathrm{spec}}\dot L_w}{L_w^3}\right),
+\quad
+F_{\mathrm{spec}}=\sum_{j=1}^r w_j^2z_j^2,\quad L_w=\sum_{j=1}^r w_j,
+\]
+where $\dot F_{\mathrm{spec}}=2\sum_jw_j\dot w_jz_j^2$ and $\dot L_w=\sum_j\dot w_j$. For curvature in $\lambda$, define $e'=V(w'\odot z)$, $a'=Bw'$, and similarly with double primes. Differentiating $a\odot q=e$ gives
+\[
+q'=(e'-a'\odot q)\oslash a,
+\qquad
+q''=(e''-a''\odot q-2a'\odot q')\oslash a,
+\]
+\[
+C'(\lambda)=\frac2n q^\top q',
+\qquad
+C''(\lambda)=\frac2n\left(\norm{q'}^2+q^\top q''\right),
+\]
+which reproduce main manuscript Eqs. (39)--(40), with $C=\CV$. In smoothness coordinates $F(s)=C(\Lambda_{n,d,W}(s))$, the inverse-function and chain rules give
+\[
+F'(s)=\frac{C'}{S_d'},
+\qquad
+F''(s)=\frac{C''S_d'-C'S_d''}{(S_d')^3}.
+\]
+These are the transformations in main manuscript Eq. (41). For $G(s)=\sqrt{F(s)}$ and $F>0$, the curvature condition is
+\[
+G''(s)\geq0\quad\Longleftrightarrow\quad
+2C\bigl(C''S_d'-C'S_d''\bigr)\geq(C')^2S_d'.
+\]
+This is main manuscript Eq. (42). The paper's Proposition 9 and Appendix A give an exact finite-dimensional counterexample: CV is not generally convex in $s$. Its noisy-sine illustration also exhibits two local minima. A single local optimizer therefore does not certify a global minimum; scan the declared search interval, refine all detected stationary brackets, and compare admissible endpoint limits.
+
+\subsection{Which computation is appropriate?}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+Method & Main cost & Appropriate use / qualification\\
+\midrule
+Reduced SVD of $L$ & Dense setup $O(nr^2)$; retain $V$ and $\rho$ & Many penalties or series sharing $(n,d,W)$; scalar GCV is $O(r)$ per candidate, while exact CV needs $O(nr)$.\\
+Banded Cholesky & $O(nd^2)$ factorization; $O(nd)$ storage & One or a few fits when $d$ is small; selected-inverse work is needed for exact leverage diagnostics.\\
+Dense Gram eigendecomposition & Typically $O(n^3)$ and $O(n^2)$ storage & Exact in arithmetic, but forming $L^\top L$ squares the positive condition number.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The direct rectangular SVD avoids explicitly forming a Gram matrix. Since the positive eigenvalues of $L^\top L$ are $\rho_j=\sigma_j^2$,
+\[
+\kappa_+(L^\top L)
+=\frac{\sigma_{\max}^2}{\sigma_{\min}^2}
+=\kappa_+(L)^2.
+\]
+This is a conditioning argument, not a universal claim that SVD is always faster. For diagonal weights and fixed small $d$, banded methods may be preferable for a small number of fits. For many candidate smoothness levels, a reusable spectral factorization may amortize its setup cost.
+
+\section{Endpoints and interpretation}
+
+The fitted trend has well-defined limits at both ends of the smoothness interval:
+\begin{itemize}
+  \item $s=0$ (equivalently $\lambda=0$): $\fit=y$, exact interpolation.
+  \item $s=1$ (equivalently $\lambda=\infty$): the weighted least-squares fit subject to $D_d\tau=\mu\one_r$.
+\end{itemize}
+At the fully smoothed endpoint, the main manuscript also gives the spectral representation
+\[
+\widehat\tau_{\infty,\mu}=y-P^{-1}Vz
+=\arg\min_{D_d\tau=\mu\one_r}(y-\tau)^\top W(y-\tau),
+\]
+which is its Eq. (14), consistent with the constrained formulation in Eq. (7). These are exact limiting definitions, not finite numerical substitutes such as an arbitrarily large $\lambda$. CV and GCV can have indeterminate endpoint expressions and should be evaluated using their analytic limits, not by blindly substituting $0/0$.
+
+The reference $\mu$ is held fixed throughout these identities. If it is estimated from the same observations, its estimation and possible refitting within each deletion fold must be specified separately. Finally, ordinary leave-one-out deletion evaluates retrospective smoothing performance; it is not automatically a measure of future forecasting accuracy for dependent time series. Chronological forecasting questions require rolling-origin or forward-chaining validation.
+
+\section*{References}
+\small
+\begin{enumerate}[label={},leftmargin=0pt,itemsep=2pt]
+\item Espino-Montelongo, H., and Cortés-Toto, D. (2026). \textit{Spectral and structured algorithms for smoothness-indexed penalized least-squares selection}. Main manuscript, 31 pages. Equation numbers cited throughout this companion refer to this version.
+\item Biessy, G. (2026). Whittaker--Henderson smoothing revisited: A modern statistical framework for practical use. \textit{ASTIN Bulletin}, 56, 1--31. https://doi.org/10.1017/asb.2025.10061.
+\item Craven, P., and Wahba, G. (1979). Smoothing noisy data with spline functions: Estimating the correct degree of smoothing by the method of generalized cross-validation. \textit{Numerische Mathematik}, 31, 377--403.
+\item Demmler, A., and Reinsch, C. (1975). Oscillation matrices with spline smoothing. \textit{Numerische Mathematik}, 24, 375--382.
+\item Golub, G. H., Heath, M., and Wahba, G. (1979). Generalized cross-validation as a method for choosing a good ridge parameter. \textit{Technometrics}, 21, 215--223.
+\item Guerrero, V. M. (2007). Time series smoothing by penalized least squares. \textit{Statistics \& Probability Letters}, 77, 1225--1234.
+\item Weinert, H. L. (2007). Efficient computation for Whittaker--Henderson smoothing. \textit{Computational Statistics \& Data Analysis}, 52, 959--974.
+\item Whittaker, E. T. (1923). On a new method of graduation. \textit{Proceedings of the Edinburgh Mathematical Society}, 41, 63--75.
+\end{enumerate}
+
+\end{document}

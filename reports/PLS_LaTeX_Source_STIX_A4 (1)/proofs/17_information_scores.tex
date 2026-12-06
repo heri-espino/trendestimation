@@ -1,0 +1,25 @@
+\section{Residual information scores and Proposition 7}
+\src{(28), Proposition 7}
+For independent Gaussian whitened noise with variance $\sigma^2$, the log likelihood at a specified mean $m$ is
+\[-2\ell(m,\sigma^2)=n\log(2\pi\sigma^2)-\log\det W+\frac{(y-m)^\top W(y-m)}{\sigma^2}.\]
+To derive this likelihood, assume that $y_i-m_i$ are independent normals of variance $v/\omega_i$, where $v=\sigma^2$. Their joint density is the product
+\[p(y\mid m,v)=\prod_{i=1}^n\sqrt{\frac{\omega_i}{2\pi v}}\exp\left[-\frac{\omega_i(y_i-m_i)^2}{2v}\right].\]
+Taking logarithms turns products into sums, giving
+\begin{align*}
+\ell&=\tfrac12\sum_i\log\omega_i-\tfrac n2\log(2\pi v)\\
+&\qquad-\frac1{2v}\sum_i\omega_i(y_i-m_i)^2.
+\end{align*}
+Multiplying by $-2$ and using $\log\det W=\sum_i\log\omega_i$ recovers the displayed formula. At a fixed fitted mean, treating $RSS>0$ as constant when differentiating with respect to $v=\sigma^2$, the derivative is $n/v-RSS/v^2=0$, so $\widehat v=RSS/n$. The second derivative at $\widehat v$ is $-n/\widehat v^2+2RSS/\widehat v^3=n/\widehat v^2>0$ for the negative twice-log-likelihood, and its first derivative has the sign of $nv-RSS$, so this is its global minimum for $v>0$. Substitution gives
+\[\frac{-2\ell(m,\widehat v)}n=\log(RSS/n)+\log(2\pi)+1-\frac{\log\det W}{n}.\]
+The profiled expression divided by $n$ differs from $\log(RSS/n)$ only by constants independent of the candidate when $W$ is fixed. This explains the common residual logarithm. The paper uses the following specific residual conventions, not a derivation of an exact likelihood for a data-dependent mean or every variant of AICc/BIC:
+\[AICc_{RSS}=\log(RSS/n)+\frac{2\nu+1}{n-\nu-2},\qquad BIC_{RSS}=\log(RSS/n)+\frac{\nu\log n}{n}.\]
+AICc requires $n-\nu-2=rs-2>0$ and $RSS>0$; if $r\le2$ this condition is never met. BIC requires $RSS>0$ for a finite score.
+\step{Proof of interpolation pathology}
+As $\lambda\downarrow0$, use $w_j=\lambda\rho_j+O(\lambda^2)$ (from the Taylor expansion of $(1+\lambda\rho_j)^{-1}$). Then
+\begin{align*}
+e&=\lambda V(\rho\odot z)+O(\lambda^2)\\
+&=\lambda L^\top LP(y-p_\mu)+O(\lambda^2)\\
+&=\lambda P^{-1}Q_d(y-p_\mu)+O(\lambda^2),\\
+RSS&=\lambda^2 c_0+O(\lambda^3),\quad c_0=\norm{P^{-1}Q_d(y-p_\mu)}^2.
+\end{align*}
+If $Q_d(y-p_\mu)\ne0$, then $c_0>0$. Taking logarithms gives $\log(RSS/n)=2\log\lambda+\log(c_0/n+O(\lambda))\to-\infty$. Meanwhile $\nu\to n$, so the BIC penalty tends to the finite constant $\log n$. The sum tends to $-\infty$. By the bijection, this is also the limit as $s\downarrow0$. The exact interpolation point has zero RSS, not a finite log score. An interior local minimum or a grid with a positive lower bound is not an unrestricted global minimizer. If the observations already satisfy the difference constraint, $z=0$ and RSS is zero at every penalty; the residual-log scores are undefined as finite numbers.

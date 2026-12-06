@@ -1,0 +1,36 @@
+\section{Normal equations, gradient, and uniqueness}
+\src{(6), (8), (9)}
+\step{Step 1. Expand every product}
+\begin{align*}
+J(\tau)={}&y^\top Wy-y^\top W\tau-\tau^\top Wy+\tau^\top W\tau\\
+&+\lambda[\tau^\top D_d^\top D_d\tau-2\mu\one_r^\top D_d\tau+\mu^2r]\\
+={}&y^\top Wy+\lambda\mu^2r+\tau^\top A_\lambda\tau-2c^\top\tau,
+\end{align*}
+where $c=Wy+\lambda\mu D_d^\top\one_r$. Symmetry of $W$ and the fact that a scalar equals its transpose justify combining the cross terms.
+For the fidelity cross terms,
+\[\tau^\top Wy=(\tau^\top Wy)^\top=y^\top W^\top\tau=y^\top W\tau.\]
+For the penalty, expand $(D_d\tau-\mu\one_r)^\top(D_d\tau-\mu\one_r)$ by distributivity. The two cross terms are equal because they are transposes of the same scalar. The constant term is $\mu^2\one_r^\top\one_r=\mu^2\sum_{i=1}^r 1=\mu^2r$. Finally, $c^\top\tau=y^\top W\tau+\lambda\mu\one_r^\top D_d\tau$, which explains the collected linear term.
+\step{Step 2. Differentiate component by component}
+For any symmetric $A$, $\tau^\top A\tau=\sum_{ij}\tau_iA_{ij}\tau_j$. Differentiation in $\tau_k$ gives $\sum_j A_{kj}\tau_j+\sum_i\tau_i A_{ik}=2(A\tau)_k$. Similarly $\partial(c^\top\tau)/\partial\tau_k=c_k$. Therefore
+\begin{align*}
+\nabla_\tau [(y-\tau)^\top W(y-\tau)]&=-2Wy+2W\tau,\\
+\nabla_\tau\norm{D_d\tau-\mu\one_r}^2&=2D_d^\top(D_d\tau-\mu\one_r),\\
+\nabla J&=2A_\lambda\tau-2c.
+\end{align*}
+Setting this equal to zero and dividing by two yields $A_\lambda\fit=c$.
+\step{Step 3. Prove a unique global minimizer}
+For any $v\ne0$, $v^\top A_\lambda v=v^\top Wv+\lambda\norm{D_dv}^2>0$. In detail, $v^\top Wv=\sum_i\omega_i v_i^2>0$ for $v\ne0$ because all weights are positive and at least one coordinate is nonzero; the penalty contributes a nonnegative number by the Gram identity. Thus $A_\lambda$ is invertible and the Hessian $2A_\lambda$ is positive definite. More directly, let $\fit=A_\lambda^{-1}c$ and $u=\tau-\fit$. Writing $C_0=y^\top Wy+\lambda\mu^2r$, expand:
+\begin{align*}
+J(\fit+u)&=C_0+(\fit+u)^\top A_\lambda(\fit+u)\\
+&\qquad-2c^\top(\fit+u)\\
+&=J(\fit)+\fit^\top A_\lambda u+u^\top A_\lambda\fit\\
+&\qquad+u^\top A_\lambda u-2c^\top u\\
+&=J(\fit)+2u^\top A_\lambda\fit-2u^\top c+u^\top A_\lambda u\\
+&=J(\fit)+2u^\top(c-c)+u^\top A_\lambda u\\
+&=J(\fit)+u^\top A_\lambda u.
+\end{align*}
+Consequently the difference is strictly positive whenever $u\ne0$. This proves global uniqueness rather than merely stationarity.
+\[
+\boxed{\fit_{\lambda,\mu}=(W+\lambda Q_d)^{-1}(Wy+\lambda\mu D_d^\top\one_r).}
+\]
+For fixed $\mu$ this is affine in $y$: $\fit=H_\lambda y+\lambda\mu A_\lambda^{-1}D_d^\top\one_r$. The derivative with respect to $y$ is $H_\lambda$ even when the intercept is nonzero.

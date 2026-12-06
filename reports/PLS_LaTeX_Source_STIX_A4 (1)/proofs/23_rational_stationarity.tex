@@ -1,0 +1,17 @@
+\section{Rational stationarity and exact root isolation}
+\src{(43)--(44), Appendix A.2, (81)--(83)}
+Set $x=\lambda>0$, $u=Q_dy-\mu D_d^\top\one_r$. Subtract the full normal equation from $A_xy=Wy+xQ_dy$ to get $A_x(y-\fit)=xu$. Similarly $I-H_x=A_x^{-1}(A_x-W)=xA_x^{-1}Q_d$. Since $A_x^{-1}=\adj(A_x)/\det A_x$, define $p_i(x)=[\adj(A_x)u]_i$, $b_i(x)=[\adj(A_x)Q_d]_{ii}$. Entries of the adjugate are determinants of affine-in-$x$ submatrices, hence polynomials. The residual divided by leverage gap cancels $x$ and $\det A_x$:
+\[q_i=\sqrt{\omega_i}\,p_i/b_i,\quad b_i=\det(A_x)(1-h_i)/x>0.\]
+Since $C=n^{-1}\sum_i\omega_i(p_i/b_i)^2$, write the $i$th term as $\omega_ip_i^2b_i^{-2}$. The product rule gives $2\omega_ip_ip_i'b_i^{-2}-2\omega_ip_i^2b_i^{-3}b_i'$. Factoring $2\omega_ip_i/b_i^3$ leaves $p_i'b_i-p_ib_i'$. Using the quotient rule and squaring gives
+\[C'=\frac2n\sum_i\omega_i\frac{p_i(p_i'b_i-p_ib_i')}{b_i^3}.\]
+Multiplying by $\prod_i b_i^3>0$ yields a polynomial numerator $N$ with the same sign as the derivative. Rational input gives rational polynomial coefficients. If $N\equiv0$, the function is constant. Otherwise take its square-free part to remove repeated factors for counting roots; retain the original $N$ for determining signs. Sturm's theorem counts distinct roots in an interval via the difference of variations of the signed Euclidean remainder sequence at the two boundaries. A strict local minimum has derivative changing from negative to positive, a maximum from positive to negative. An isolated stationary root with no sign change is neither. Compare all minima and both endpoint limits for a global certificate; the root count alone does not compare objective values.
+\step{The manuscript's four-point witness}
+Differentiating the ratios of the preceding proof and reducing to a common denominator produces
+\[C'(x)=\frac{P_*(x)}{2(x+1)^3(3x+1)^3(3x^2+6x+2)^3},\]
+where
+\begin{align*}
+P_*(x)={}&2052x^{10}+10314x^9+17361x^8+4896x^7\\
+&-19657x^6-27618x^5-16900x^4-5652x^3\\
+&-1074x^2-114x-6.
+\end{align*}
+There is one coefficient sign change in descending order. Descartes' rule gives exactly one positive real root (counting multiplicity). Alternatively, the Sturm sequence has signs at $0+$ of $--++-++++--$ and at $+\infty$ of $++++---++--$, giving four and three variations. The derivative starts negative and ends positive, so this root is the unique global minimum, including the continuous endpoints. Its rational bracket is $(1.23420283,1.23420285)$; the manuscript reports $S\approx0.6464985178$ and $\sqrt C\approx2.3204959673$. The symbolic check in the source bundle evaluates the polynomial, series, signs, and bracket without floating-point root counting. For large $n$, coefficient growth and exact root isolation may be expensive. A grid or local optimizer is not an exact global certificate.

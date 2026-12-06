@@ -1,0 +1,25 @@
+\section{Analytic derivatives in penalty and log-penalty coordinates}
+\src{(36)--(40)}
+Write $t=\log\lambda$ and use dots for derivatives in $t$, primes for derivatives in $\lambda$. Since $d\lambda/dt=\lambda$,
+\[\dot w_j=\lambda\frac{\rho_j}{(1+\lambda\rho_j)^2}=w_j(1-w_j).\]
+The chain rule can be checked directly:
+\begin{align*}
+\frac{dw_j}{dt}&=\frac{dw_j}{d\lambda}\frac{d\lambda}{dt}\\
+&=\frac{\lambda\rho_j}{(1+\lambda\rho_j)^2}\\
+&=\frac{\lambda\rho_j}{1+\lambda\rho_j}\frac{1}{1+\lambda\rho_j}\\
+&=w_j(1-w_j).
+\end{align*}
+Because $V,B,z$ are constant, $\dot e=V(\dot w\odot z)$ and $\dot a=B\dot w$. For $q_i=e_i/a_i$, the quotient rule gives $\dot q_i=\dot e_i/a_i-e_i\dot a_i/a_i^2$. Hence
+\[\frac{dCV}{dt}=\frac2n\sum_i\frac{e_i}{a_i}\left(\frac{\dot e_i}{a_i}-\frac{e_i\dot a_i}{a_i^2}\right).\]
+Define $T=\sum_jw_j$ and $R_0=\sum_jw_j^2z_j^2$ (the manuscript uses $L,F$ locally). Then $\dot T=\sum_j\dot w_j$, $\dot R_0=2\sum_jw_j\dot w_j z_j^2$. Differentiating $GCV=nR_0T^{-2}$ gives
+\[\frac{dGCV}{dt}=n\left(\frac{\dot R_0}{T^2}-\frac{2R_0\dot T}{T^3}\right).\]
+\step{Second derivatives of ordinary CV}
+Now differentiate in $\lambda$. As in Theorem 4,
+\[w_j'=\frac{\rho_j}{(1+\lambda\rho_j)^2},\qquad w_j''=-\frac{2\rho_j^2}{(1+\lambda\rho_j)^3}.\]
+The derivatives of $e,a$ replace $w$ by $w'$ or $w''$. Starting from $a_iq_i=e_i$ gives $a_i'q_i+a_iq_i'=e_i'$, hence $q_i'=(e_i'-a_i'q_i)/a_i$. Differentiate again:
+\[a_i''q_i+2a_i'q_i'+a_iq_i''=e_i''.\]
+Therefore
+\[q'= (e'-a'\odot q)\oslash a,\quad q''=(e''-a''\odot q-2a'\odot q')\oslash a.\]
+Since $C=n^{-1}\sum_iq_i^2$, differentiate termwise once and twice:
+\[\boxed{C'=\frac2nq^\top q',\qquad C''=\frac2n(\norm{q'}^2+q^\top q'').}\]
+In components, $d(q_i^2)/d\lambda=2q_iq_i'$ by the chain rule, and $d(2q_iq_i')/d\lambda=2(q_i')^2+2q_iq_i''$ by the product rule. Summation and the identities $\sum_iq_iq_i'=q^\top q'$ and $\sum_i(q_i')^2=\norm{q'}^2$ produce the boxed formulas. The nonnegative squared-norm term does not control the second term's sign. A stationary point is a candidate, not a guarantee of a minimum. CV derivatives cost $O(nr)$ and GCV slopes $O(r)$ given the retained spectrum and projections.

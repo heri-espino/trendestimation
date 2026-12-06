@@ -1,0 +1,18 @@
+\section{Theorem 4: monotone bijection and inverse curvature}
+\src{(20), (22), (24), Theorem 4}
+Write $w_j=1-(1+\lambda\rho_j)^{-1}$. Differentiating each term gives
+\begin{align*}
+w_j'&=\rho_j(1+\lambda\rho_j)^{-2},\\
+w_j''&=-2\rho_j^2(1+\lambda\rho_j)^{-3},\\
+S_d'&=r^{-1}\sum_j w_j'>0,\qquad S_d''=r^{-1}\sum_jw_j''<0.
+\end{align*}
+For the first derivative, differentiate $1-(1+\lambda\rho_j)^{-1}$: the derivative of $1$ is zero and the derivative of the negative power is $-(-1)(1+\lambda\rho_j)^{-2}\rho_j$. Differentiating again multiplies by $-2\rho_j/(1+\lambda\rho_j)$. Because $S_d=r^{-1}\sum_jw_j$, its derivatives are the averages of these derivatives. Positivity is strict since $r\ge1$ and every $\rho_j>0$. The rational functions are continuous for $\lambda\ge0$. At zero they are zero; at infinity each tends to one. For every $0<s<1$, there exists a finite $b$ with $S_d(b)>s$, and the intermediate value theorem gives a solution in $(0,b)$. Strict monotonicity makes it unique. Adding the endpoint $\infty$ yields a bijection from $[0,\infty]$ to $[0,1]$. The inverse is denoted $\Lambda(s)$.
+
+Differentiate the identity $S_d(\Lambda(s))=s$:
+\begin{align*}
+S_d'(\Lambda)\Lambda'&=1,\\
+S_d''(\Lambda)(\Lambda')^2+S_d'(\Lambda)\Lambda''&=0,\\
+\Lambda'&=1/S_d'(\Lambda)>0,\\
+\Lambda''&=-S_d''(\Lambda)/(S_d'(\Lambda))^3>0.
+\end{align*}
+The inverse second derivative follows by isolating the term containing $\Lambda''$ in the second line: $S_d'\Lambda''=-S_d''(\Lambda')^2$. Divide by $S_d'>0$, then substitute $(\Lambda')^2=1/(S_d')^2$. Thus the direct map is strictly concave in $\lambda$, and the inverse strictly convex on $(0,1)$. It depends only on $(n,d,W)$, not $y$ or a fixed $\mu$. The map need not be concave in $\log\lambda$: its second derivative in that coordinate is $\lambda S_d'+\lambda^2S_d''$, whose sign is not fixed.

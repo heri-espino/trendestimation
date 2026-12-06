@@ -1,0 +1,11 @@
+\section{Theorem 12: streamed banded workload}
+\src{(54), (60), Appendix B.2}
+To assemble $Q_d$ directly, each of the $r$ rows of $D_d$ contributes its outer product involving $(d+1)^2$ pairs, at most $O(nd^2)$ operations. Exact smoothness mapping using banded selected inversion evaluates $\nu=\sum_i\omega_iZ_{ii}$ for every trial; $MI$ trials at $O(nd^2)$ each cost $O(MInd^2)$. At each accepted penalty a new factor and selected inverse may be required, costing $O(Mnd^2)$. They are shared across series at that penalty. Each of $MR$ candidate-series pairs needs two triangular solves and weighted residual calculation, at most $O(nd)$, plus $c$ scalar reductions of length $n$. Thus
+\[\boxed{\begin{aligned}
+\mathcal W_{band}&=O(nd^2+MInd^2+Mnd^2\\ &\quad +MRnd+MRcn).
+\end{aligned}}\]
+With candidate streaming, discard the previous factor and selected inverse; storage is $O(nd+M+Rn)$, for fixed $c$ and best-score summaries. Keeping all factors adds $O(Mnd)$. Dividing by $MR$ yields
+\[O\left(\frac{nd^2}{MR}+\frac{Ind^2}{R}+\frac{nd^2}{R}+nd+cn\right).\]
+For prescribed penalties, set $I=0$; no mapping is required. For fixed small $d$, $r\sim n$, so banded complete CV costs $O(n)$ per candidate (plus mapping), while dense spectral exact CV costs $O(n^2)$ after setup. For scalar projected GCV, both have an $O(n)$ per-series scoring term or bound, but reuse and constants differ. When $M=11,R=1$, the spectral scalar total is $O(nr^2+nr+11Ir+11cr)$, plus $O(11nr)$ if all fits or CV scores are requested; banded mapping contributes $O(11Ind^2)$ and accepted factorizations $O(11nd^2)$. A fitted trend alone is not a complete score.
+
+These are arithmetic upper bounds for specified algorithm families. They are not lower bounds for every algorithm, not measured timings, and not proof of a crossover. Dense arrays can fail memory constraints independently of arithmetic: one $n\times n$ float64 array takes $8n^2$ bytes, or $128$ GiB at $n=131072$.

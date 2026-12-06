@@ -1,0 +1,22 @@
+\section{Forecast continuation by repeated summation}
+\src{(71)--(73), (76), Sections 5.4--5.5}
+At time $t$, write $b_k=\nabla^k\fit_{t|t}$ for $0\le k<d$, where $\nabla x_t=x_t-x_{t-1}$. Let $f_h$ denote the extrapolated fitted trend at $t+h$. Impose $\nabla^d f_h=\mu$ for every $h\ge1$. We will prove
+\[\boxed{f_h=\sum_{k=0}^{d-1}\binom{h+k-1}{k}b_k+\mu\binom{h+d-1}{d},\quad h\ge1.}\]
+Define $g_{k,h}=\nabla^k f_h$ for $0\le k\le d$. For $h\ge1$, $g_{d,h}=\mu$, and by the definition of backward difference, $g_{k,h}-g_{k,h-1}=g_{k+1,h}$. Hence $g_{k,h}=b_k+\sum_{j=1}^h g_{k+1,j}$. At $k=d-1$, this gives $g_{d-1,h}=b_{d-1}+h\mu$. Repeatedly sum downwards. The identity
+\[\sum_{j=1}^h\binom{j+m-1}{m}=\binom{h+m}{m+1}\]
+follows by telescoping Pascal's formula $\binom{j+m}{m+1}-\binom{j+m-1}{m+1}=\binom{j+m-1}{m}$. Suppose the expression at order $k+1$ is
+\[g_{k+1,h}=\sum_{m=0}^{d-k-2}\binom{h+m-1}{m}b_{k+1+m}+\mu\binom{h+d-k-2}{d-k-1}.\]
+For clarity, at the next lower order the contribution of $b_{k+1+m}$ is
+\[\sum_{j=1}^h\binom{j+m-1}{m}b_{k+1+m}=\binom{h+m}{m+1}b_{k+1+m}.\]
+Set $\ell=m+1$, so the coefficient becomes $\binom{h+\ell-1}{\ell}$ and the boundary value becomes $b_{k+\ell}$. The constant $b_k$ is the $\ell=0$ term because $\binom{h-1}{0}=1$. The reference sum similarly gives $\mu\binom{h+d-k-1}{d-k}$. Summing termwise using the identity and adding $b_k$ gives the corresponding formula at order $k$, with binomial indices incremented by one. Induction down to $k=0$ yields the claimed result.
+\step{Special cases and spectral representation}
+\begin{align*}
+d=1:\quad f_h&=\fit_t+h\mu,\\
+d=2:\quad f_h&=\fit_t+h\nabla\fit_t+\binom{h+1}{2}\mu,\\
+d=3:\quad f_h&=\fit_t+h\nabla\fit_t+\binom{h+1}{2}\nabla^2\fit_t+\binom{h+2}{3}\mu.
+\end{align*}
+The backward difference of order $k$ is a linear functional of the last $k+1$ fitted values, so combine the first $d$ terms as $a_h^\top\fit$. Substitute Proposition 2:
+\[f_h=a_h^\top y-a_h^\top P^{-1}V(w\odot z)+\mu\binom{h+d-1}{d}.\]
+This is (72) with $c_h^\top=a_h^\top P^{-1}V$. For $d=3,\mu=0$, $\binom{h+1}{2}=h(h+1)/2$, giving the quadratic continuation (73). For a chosen horizon $H$ and explicit reference displacement $\delta$, set $\mu_d=\delta/\binom{H+d-1}{d}$; then the explicit term at horizon $H$ equals $\delta$. The fitted history also changes when $\mu$ changes, so total forecast displacement is not necessarily exactly $\delta$.
+
+For $\lambda>0$, extending the objective with zero future fidelity adds only nonnegative penalty squares. Given any fitted history, the continuation sets all new penalty squares to zero; the recurrence uniquely fixes each future point from the previous $d$. Thus the historical optimum extended by the recurrence minimizes the extended objective. At $\lambda=0$, future values are not identified by the objective, and continuation is an additional rule. At $s=1$, the constrained polynomial extends. Interpreting $f_h$ as a point forecast assumes future observation noise has zero conditional mean; neither that assumption nor the continuation establishes forecast accuracy or periodicity.

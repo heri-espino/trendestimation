@@ -1,0 +1,28 @@
+\section{Exact third-order matrix example}
+\src{Appendix B.1, (84)--(88)}
+For $n=6,d=3,W=I$ the difference matrix and its smaller Gram matrix are
+\[D_3=\begin{pmatrix}-1&3&-3&1&0&0\\0&-1&3&-3&1&0\\0&0&-1&3&-3&1\end{pmatrix},\qquad D_3D_3^\top=\begin{pmatrix}20&-15&6\\-15&20&-15\\6&-15&20\end{pmatrix}.\]
+For example, the first row's squared norm is $1+9+9+1=20$. Its inner product with the second is $-3-9-3=-15$. The antisymmetric vector $(1,0,-1)^\top$ has eigenvalue $14$. For a symmetric vector $(a,b,a)^\top$, the eigenvalue equations are $(26-\rho)a-15b=0$ and $-30a+(20-\rho)b=0$. Hence $(26-\rho)(20-\rho)-450=0$, giving $\rho=23\pm3\sqrt{51}$. The singular values are the positive square roots of these three values. Normalize each left eigenvector and compute the corresponding right vector via $D_3^\top u_j/\sqrt{\rho_j}$. Signs are arbitrary; simultaneous sign reversal of the left and right vectors leaves all exact formulas unchanged.
+
+\step{Construct the exact inverse using a smaller matrix}
+Instead of directly inverting the $6\times6$ matrix, let $M=I_3+D_3D_3^\top$. The following identity can be checked by multiplication:
+\begin{align*}
+&(I_6+D_3^\top D_3)(I_6-D_3^\top M^{-1}D_3)\\
+&=I_6+D_3^\top D_3-D_3^\top M^{-1}D_3\\
+&\quad-D_3^\top D_3D_3^\top M^{-1}D_3\\
+&=I_6+D_3^\top D_3-D_3^\top(I_3+D_3D_3^\top)M^{-1}D_3\\
+&=I_6+D_3^\top D_3-D_3^\top M M^{-1}D_3\\
+&=I_6.
+\end{align*}
+Hence $H_1=I_6-D_3^\top M^{-1}D_3$. In this example,
+\[M=\begin{pmatrix}21&-15&6\\-15&21&-15\\6&-15&21\end{pmatrix}.\]
+Expansion along the first row gives $\det M=21(441-225)+15(-315+90)+6(225-126)=1755$. The adjugate, obtained from the signed $2\times2$ minors, is
+\[\adj(M)=\begin{pmatrix}216&225&99\\225&405&225\\99&225&216\end{pmatrix}.\]
+For example the $(1,1)$ cofactor is $21^2-15^2=216$, and the $(1,2)$ adjugate entry is $-((-15)(21)-6(-15))=225$. Divide by $1755$ to obtain $M^{-1}$. The first column of $D_3$ is $(-1,0,0)^\top$, so $(D_3^\top M^{-1}D_3)_{11}=216/1755=24/195$. Subtracting from $1$ gives $(H_1)_{11}=171/195$. The other entries follow from the same row-by-column product.
+The exact inverse at $\lambda=1$ is
+\[H_1=\frac1{195}\begin{pmatrix}171&47&-8&-18&-8&11\\47&84&59&19&-6&-8\\-8&59&84&59&19&-18\\-18&19&59&84&59&-8\\-8&-6&19&59&84&47\\11&-8&-18&-8&47&171\end{pmatrix}.\]
+This is checked by multiplication with $I+D_3^\top D_3$ to obtain $I$. The entry $H_{1,6}=11/195\ne0$ illustrates that an inverse of a banded matrix need not be banded. Its trace is $678/195=226/65$ and its normalized smoothness at this penalty is $(6-226/65)/3=164/195$.
+
+For the paper's $y=(0,2,0,1,3,2)^\top$ and $\mu=1$, the reference right-hand side correction is $D_3^\top\one_3=(-1,2,-1,1,-2,1)^\top$. Thus $y+D_3^\top\one_3=(-1,4,-1,2,1,3)^\top$. The first coordinate of the product with $195H_1$ is $-171+188+8-36-8+33=14$. Multiplying all rows gives
+\[\fit=\frac1{195}(14,238,243,238,308,519)^\top.\]
+The reduced spectral formula yields exactly the same result in exact arithmetic, as proved in Proposition 2. The included check script verifies the rational matrix, right-hand side, and solution.

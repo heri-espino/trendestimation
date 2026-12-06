@@ -1,0 +1,17 @@
+\section{Corollary 3: limiting fits and affine projection}
+\src{(7), (14)}
+At $\lambda=0$, all $w_j=0$, giving $\fit=y$. As $\lambda\to\infty$, $w_j\to1$, yielding $\fit_\infty=y-P^{-1}Vz$. To show this is the constrained minimizer, write $\widetilde\tau=P\tau$ and decompose $\widetilde\tau=V\alpha+V_0\beta$. Then
+\[L\widetilde\tau=U\Sigma\alpha,\qquad L\widetilde\tau=\mu\one_r\iff \alpha=\mu\Sigma^{-1}U^\top\one_r=\mu b.\]
+To derive the constraint, substitute the decomposition:
+\[L\widetilde\tau=U\Sigma V^\top(V\alpha+V_0\beta)=U\Sigma(I_r\alpha+0)=U\Sigma\alpha.\]
+Multiplying $U\Sigma\alpha=\mu\one_r$ first by $U^\top$ and then by $\Sigma^{-1}$ proves the claimed value of $\alpha$. For the norm, set $a=V^\top Py-\alpha$ and $b_0=V_0^\top Py-\beta$. Then $Py-\widetilde\tau=Va+V_0b_0$. Squaring gives
+\begin{align*}
+\norm{Va+V_0b_0}^2&=a^\top V^\top Va+2a^\top V^\top V_0b_0\\
+&\qquad+b_0^\top V_0^\top V_0b_0\\
+&=a^\top a+0+b_0^\top b_0.
+\end{align*}
+Since $[V,V_0]$ is orthogonal,
+\[\norm{Py-\widetilde\tau}^2=\norm{V^\top Py-\alpha}^2+\norm{V_0^\top Py-\beta}^2.\]
+The first term is fixed by the constraint; the second is minimized uniquely at $\beta=V_0^\top Py$. Therefore $\widetilde\tau_\infty=V\mu b+V_0V_0^\top Py=Py-Vz$. Multiplying by $P^{-1}$ gives the claimed formula. Equivalently every feasible $\tau$ equals $p_\mu+k$ with $k\in\ker D_d$, a polynomial of degree at most $d-1$. Hence the limiting trend has degree at most $d-1$ when $\mu=0$, and exactly $d$ when $\mu\ne0$ under the given sampling convention.
+
+This is a weighted orthogonal projection onto an affine set; it is not necessarily a linear projection of the origin if $\mu\ne0$. The fit at $s=1$ is defined by the constraint, not the meaningless expression $\infty\times0$.

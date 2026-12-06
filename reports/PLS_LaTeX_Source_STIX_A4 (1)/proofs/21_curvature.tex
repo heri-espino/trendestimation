@@ -1,0 +1,17 @@
+\section{Curvature in smoothness and in RMSE}
+\src{(41)--(42), Section 3.5}
+Let $F(s)=C(\Lambda(s))$ and $G(s)=\sqrt{F(s)}$. By $d\lambda/ds=1/S_d'$, we first have $F'=C'/S_d'$. Differentiate the quotient in $\lambda$ and multiply by $d\lambda/ds$:
+\begin{align*}
+F''&=\frac{d}{d\lambda}(C'/S_d')\frac{d\lambda}{ds}\\
+&=\frac{C''S_d'-C'S_d''}{(S_d')^2}\frac1{S_d'}=\frac{C''S_d'-C'S_d''}{(S_d')^3}.
+\end{align*}
+For $F>0$, $G'=\tfrac12F^{-1/2}F'$. Differentiating once more yields
+\[G''=\frac{F''}{2\sqrt F}-\frac{(F')^2}{4F^{3/2}}=\frac{2FF''-(F')^2}{4F^{3/2}}.\]
+Because the denominator is strictly positive, $G''\ge0$ iff $2FF''\ge(F')^2$. Substitute the formulas above and multiply by $(S_d')^3>0$:
+\[\boxed{G''\ge0\iff 2C(C''S_d'-C'S_d'')\ge (C')^2S_d'.}\]
+To verify the last equivalence, substitute $F=C$, $F'=C'/S_d'$ and $F''=(C''S_d'-C'S_d'')/(S_d')^3$ into $2FF''-(F')^2\ge0$:
+\begin{align*}
+\frac{2C(C''S_d'-C'S_d'')}{(S_d')^3}-\frac{(C')^2}{(S_d')^2}&\ge0,\\
+\frac{2C(C''S_d'-C'S_d'')-(C')^2S_d'}{(S_d')^3}&\ge0.
+\end{align*}
+Because $S_d'>0$, the denominator does not change the sign. No global sign follows from $S_d''<0$: $C'$ may change sign and $C''$ may be negative. At an interior stationary point $C'=0$, $F''=C''/(S_d')^2$, so a nondegenerate stationary point retains its classification. Even if curvature vanishes, monotonicity of the coordinate preserves the local ordering and hence minima. Square root is strictly increasing on nonnegative scores and preserves minima, including zeros, though derivatives at zeros need not exist. If $r=1$, $w$ is a scalar common factor in all deletion ratios and CV is constant. Nonconvexity is possible, not inevitable.

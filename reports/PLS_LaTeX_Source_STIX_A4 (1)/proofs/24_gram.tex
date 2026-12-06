@@ -1,0 +1,19 @@
+\section{Proposition 10: spectral equivalence and Gram conditioning}
+\src{(45)--(48), Section 4.2}
+The weighted penalty $Q_W=L^\top L=P^{-1}Q_dP^{-1}$ is positive semidefinite of rank $r$. Since $L=U\Sigma V^\top$, $Q_W=V\Sigma^2V^\top$. Its positive eigenvalues are $\sigma_j^2$. Define the positive-spectrum condition number $\kappa_+(L)=\sigma_{\max}/\sigma_{\min}$. The ordinary condition number of the singular $Q_W$ is infinite; restricting to positive modes gives
+\[\kappa_+(Q_W)=\frac{\sigma_{\max}^2}{\sigma_{\min}^2}=\kappa_+(L)^2.\]
+For example, a ratio $10^6$ becomes $10^{12}$. This is why forming a Gram matrix can lose relative information in the smallest modes. The exact eigenvectors nevertheless give the same operator $K_\lambda$ as in the SVD proof.
+
+The smaller Gram matrix $LL^\top=U\Sigma^2U^\top$ is SPD because $L$ has full row rank. If $LL^\top u_j=\rho_ju_j$, $\norm{u_j}=1$, then $v_j=L^\top u_j/\sqrt{\rho_j}$ has norm one and $L^\top Lv_j=\rho_jv_j$. To verify the norm and eigenvector equations,
+\begin{align*}
+v_j^\top v_j&=\rho_j^{-1}u_j^\top LL^\top u_j\\
+&=\rho_j^{-1}u_j^\top(\rho_ju_j)=u_j^\top u_j=1,\\
+L^\top Lv_j&=\rho_j^{-1/2}L^\top LL^\top u_j\\
+&=\rho_j^{-1/2}L^\top(\rho_ju_j)\\
+&=\rho_jv_j.
+\end{align*}
+For distinct orthogonal $u_i,u_j$, the same calculation yields $v_i^\top v_j=(\rho_i\rho_j)^{-1/2}\rho_j u_i^\top u_j=0$. This back-transformation divides by a singular value and can be sensitive. For diagonal weights, $LL^\top$ has half-bandwidth $d$ because rows with disjoint stencils do not overlap. It is an alternative for obtaining the spectrum alone.
+
+For the generalized eigenproblem, define $x_j=P^{-1}v_j$. Multiplying $P^{-1}Q_dP^{-1}v_j=\rho_jv_j$ by $P$ gives $Q_dx_j=\rho_jWx_j$, and $x_i^\top Wx_j=v_i^\top v_j=\delta_{ij}$. An unweighted basis $Z$ diagonalizes $Q_d$ but leaves $Z^\top WZ$ coupled unless a simultaneous orthogonal diagonalization is possible (for symmetric matrices, commutation is sufficient and necessary for the existence of such a common basis). Whitening instead reduces fidelity to $I$.
+
+An eigenanalysis of $K_{\lambda_0}$ also gives the common basis, but recovering $\rho=(h^{-1}-1)/\lambda_0$ for $h$ close to one involves subtracting nearly equal numbers. Neither the equivalence nor the condition-number result proves a universal runtime or accuracy ranking.

@@ -1,0 +1,7 @@
+\section{First differences: analytic path-graph spectrum and hybrid mapping}
+\src{(58), Section 4.4.1}
+For $W=I,d=1$, $Q_1$ is the tridiagonal path Laplacian with endpoint diagonal one, interior diagonal two, and off-diagonals $-1$. For $j=0,\ldots,n-1$, set $\theta_j=\pi j/n$ and $v_i=\cos((i-1/2)\theta_j)$. At interior indices,
+\[2v_i-v_{i-1}-v_{i+1}=2v_i(1-\cos\theta_j).\]
+By the addition formulas, $v_{i-1}=\cos((i-1/2)\theta_j)\cos\theta_j+\sin((i-1/2)\theta_j)\sin\theta_j$ and $v_{i+1}$ has the same cosine term with the opposite sine term. Their sum is $2v_i\cos\theta_j$, proving the displayed recurrence. At the first endpoint, extend with $v_0=\cos(-\theta_j/2)=v_1$. At the last endpoint,\[v_{n+1}-v_n=-2\sin(n\theta_j)\sin(\theta_j/2)=0.\] Thus the same recurrence holds with the endpoint diagonal one. Therefore $\rho_j=2-2\cos\theta_j$. For $j=0$ the eigenvector is constant with eigenvalue zero; the other $n-1$ eigenvalues are distinct positive values and provide a complete spectrum. Numerically $4\sin^2(\theta_j/2)$ is an equivalent stable form near zero.
+
+This spectrum costs $O(n)$ to generate and $O(MIn)$ to map the targets; it may be used with banded fitting and selected inversion. More generally a values-only structured spectral mapping engine can be paired with a banded criterion engine. The analytic cosine expression must not be assumed for arbitrary $d$ or nonuniform weights, since boundary and weight changes alter the matrix.
