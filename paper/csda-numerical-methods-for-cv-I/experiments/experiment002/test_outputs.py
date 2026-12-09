@@ -50,3 +50,10 @@ def test_no_future_data_used_in_cv_profiles():
     manifest = json.loads((OUT / "manifest.json").read_text(encoding="utf-8"))
     assert manifest["n_train"] == 64
     assert manifest["holdout_policy"].startswith("first eight")
+
+
+def test_findings_are_fully_rendered():
+    findings = (OUT / "findings.tex").read_text(encoding="utf-8")
+    assert "{forecast_signal" not in findings
+    assert "{slope" not in findings
+    assert "\\n" not in findings
