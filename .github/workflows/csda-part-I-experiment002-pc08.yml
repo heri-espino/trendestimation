@@ -1,0 +1,84 @@
+name: Part I Experiment002 long-horizon order dashboard PC08
+on:
+  push:
+    branches:
+      - editorial/csda-I-right-only-note
+    paths:
+      - 'paper/csda-numerical-methods-for-cv-I/experiments/experiment002/run.py'
+      - '.github/workflows/csda-part-I-experiment002-pc08.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: manuscript-compile-pc08
+  cancel-in-progress: false
+jobs:
+  experiment:
+    runs-on: [self-hosted, Windows, X64]
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: powershell
+    env:
+      CONDA_EXE: 'C:\Users\175199\AppData\Local\miniconda3\Scripts\conda.exe'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Verify authorized PC08 and source commit
+        run: |
+          $ErrorActionPreference='Stop'
+          if ($env:RUNNER_NAME -ne 'PCAG103A-08') { throw 'Wrong runner' }
+          if ($env:GITHUB_REF_NAME -ne 'editorial/csda-I-right-only-note') { throw 'Unexpected branch' }
+          if ((git rev-parse HEAD).Trim() -ne $env:GITHUB_SHA) { throw 'Source SHA mismatch' }
+          if (-not (Test-Path $env:CONDA_EXE)) { throw 'Conda executable missing' }
+          $env:PYTHONPATH=(Join-Path $pwd 'src')
+          & $env:CONDA_EXE run --no-capture-output -n trendestimation python --version
+          if ($LASTEXITCODE -ne 0) { throw 'Conda environment unavailable' }
+      - name: Run real Experiment002 on the frozen realization
+        run: |
+          $ErrorActionPreference='Stop'
+          $env:PYTHONPATH=(Join-Path $pwd 'src')
+          & $env:CONDA_EXE run --no-capture-output -n trendestimation python paper/csda-numerical-methods-for-cv-I/experiments/experiment002/run.py
+          if ($LASTEXITCODE -ne 0) { throw 'Experiment002 failed' }
+          & $env:CONDA_EXE run --no-capture-output -n trendestimation python -m pytest paper/csda-numerical-methods-for-cv-I/experiments/experiment002/test_outputs.py -q
+          if ($LASTEXITCODE -ne 0) { throw 'Experiment002 output tests failed' }
+      - name: Verify figure typography and numerical archive
+        run: |
+          $ErrorActionPreference='Stop'
+          $p='paper/csda-numerical-methods-for-cv-I/experiments/experiment002/outputs'
+          if (Get-Command pdffonts -ErrorAction SilentlyContinue) {
+            & pdffonts (Join-Path $p 'order_forecast.pdf') | Out-File (Join-Path $p 'figure_fonts.txt') -Encoding utf8
+            if (-not (Select-String -Path (Join-Path $p 'figure_fonts.txt') -Pattern 'STIXGeneral')) { throw 'STIXGeneral not embedded in figure PDF' }
+          } else { throw 'pdffonts is required for figure font audit' }
+          if (Get-Command pdfinfo -ErrorAction SilentlyContinue) {
+            & pdfinfo (Join-Path $p 'order_forecast.pdf') | Out-File (Join-Path $p 'figure_pdfinfo.txt') -Encoding utf8
+          }
+          if (-not (Test-Path (Join-Path $p 'manifest.json'))) { throw 'Manifest missing' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: csda-I-experiment002-pc08
+          path: |
+            paper/csda-numerical-methods-for-cv-I/experiments/experiment002/outputs/
+          if-no-files-found: warn
+      - name: Publish immutable experiment results branch
+        if: success()
+        run: |
+          $ErrorActionPreference='Stop'
+          $p='paper/csda-numerical-methods-for-cv-I/experiments/experiment002'
+          $branch="results/csda-I-experiment002-pc08-$env:GITHUB_RUN_ID-a$env:GITHUB_RUN_ATTEMPT"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c $branch
+          if ($LASTEXITCODE -ne 0) { throw 'Results branch creation failed' }
+          git add -f -- "$p/outputs"
+          if ($LASTEXITCODE -ne 0) { throw 'Output staging failed' }
+          git commit -m 'paper(csda-I): archive Experiment002 extended order forecast'
+          if ($LASTEXITCODE -ne 0) { throw 'Results commit failed' }
+          git push origin "HEAD:refs/heads/$branch"
+          if ($LASTEXITCODE -ne 0) { throw 'Results branch push failed' }
+          Write-Host "RESULT_BRANCH=$branch"
