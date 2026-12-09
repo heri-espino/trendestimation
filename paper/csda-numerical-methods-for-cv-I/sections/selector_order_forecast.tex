@@ -1,0 +1,17 @@
+\subsection{Joint selection of difference order and smoothness}
+\label{sec:selector-comparison}
+We extend the same selected realization to $d\in\{0,1,2,3,4\}$ and $\mu=0$, treating difference order as a discrete hyperparameter. At $d=0$, $D_0=I$ and $H_\lambda=I/(1+\lambda)$; CV and GCV are constant for positive penalties. We use their interpolation right limit as a tie convention, not a unique unregularized deletion fit. For each order we scan 6001 log-penalties on $[-25,35]$, refine detected valleys by bounded scalar minimization, and compare admissible endpoint limits. Joint selection compares each criterion across orders. Residual BIC diverges at interpolation for every order, so its interior local choice and limiting fit are distinguished. SURE uses known $\sigma^2=0.16$, and the oracle minimizes realized training trend RMSE
+\begin{equation}\label{eq:trend-rmse}
+R_{\rm obs}(d,\lambda)=n^{-1/2}\|\widehat\tau_{\lambda,0}-\tau\|.
+\end{equation}
+
+To illustrate extrapolation without future leakage, extend the sine wave by eight equally spaced samples beyond $x=2\pi$. Fit only the original 64 observations. Use the same deterministic continuation for every fit: an OLS slope $\widehat b$ on its final eight fitted values, anchored at the last fitted point, gives $\widehat\tau_{n+k}=\widehat\tau_n+k\widehat b$, $k=1,\ldots,8$. This is the library's local-linear extrapolation, not a forecast-optimal PLS estimator. Evaluate future RMSE against the unseen latent sine values; the future observations and all per-order criterion outcomes are archived. No future values enter parameter selection.
+
+\input{experiments/experiment001/outputs/selection_table}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.98\textwidth]{experiments/experiment001/outputs/order_forecast.pdf}
+\caption{Joint order and smoothness illustration. (a) CV-selected historical fits; (b) eight-step local-linear extrapolation with the vertical line marking the forecast origin; (c) CV profiles and selected candidates; (d) historical trend and held-out signal RMSE. The same training realization is used throughout. This is not a forecast-validation campaign.}
+\label{fig:selector-comparison}
+\end{figure*}
+\input{experiments/experiment001/outputs/findings}

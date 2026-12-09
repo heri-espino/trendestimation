@@ -1,0 +1,14 @@
+# Compact Part I editorial draft (2026-12-09)
+
+Focus on direct SVD of D, normalized smoothness, exact criteria and practical grid plus local refinement. Preserve the original 24-page publication at afbd41fdce9a605c25e53e646bcc81dd10b16f74 and all original source files, figures and results. Main text uses new compact introduction, cost, algorithms and conclusion, with the exact witness, original model/criteria/smoothness and both frozen illustrations retained. Extended workload, selected-inverse, matrix examples and provenance remain in the source archive and original PDF, not in the compact PDF. The title removes "and structured" to match the narrower focus. Original main.pdf and checksum ledger are historical until a source-matched new build is published.
+
+Verified library behavior at dbf494ebbd02793f3ec5767d061169e35c473fde: CV grid/Brent derivative refinement/bounded valley minimization; Newton, secant, bisection and Brent for smoothness inversion. Newton and L-BFGS-B for CV are described as alternatives, not claimed as implemented. No exact global guarantee from a finite mesh. Funding, CRediT and interests still need author confirmation. The advanced weighted manuscript is out of scope.
+
+Build in this directory with latexmk -pdf -interaction=nonstopmode -file-line-error -halt-on-error main.tex; run python verify_layout.py main.log and inspect PDF pages. No landscape rotation is needed in compact main. The dedicated PR workflow builds a PDF and logs without overwriting the committed archival PDF. Target 14–16 pages is editorial, not a measured page count until compilation. No experiments or library changes.
+
+
+## Second focused revision
+No typeset appendix or Python listing; exact witness condensed in the main text, extended derivations preserved. Right-only reference projection and motivation for CV versus GCV and Cholesky clarified; optional CV refinements cited against the successful PR #168 source commit. See REPRODUCIBILITY.md. No new repository, no code or experiments changed, no new speedup claimed. The previous PDF remains archival until the new build is checked.
+
+## Content-preserving condensation
+Author clarified that shortening should preserve scientific content. Restored compact order/reference interpretation, joint order selection, workload formulas and amortization, crossover qualification, analytic first-difference spectrum and hybrid mapping, conditioning sensitivity and diagnostic checks, exact rational nonconvexity witness and unique minimum, general polynomial stationarity, and alternative smoother context. Extended tables/code remain archived. No new experiments, changed empirical results or new claims of speedup.

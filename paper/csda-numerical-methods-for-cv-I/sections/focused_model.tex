@@ -1,0 +1,67 @@
+\subsection{Penalized least squares and spectral solution}\label{sec:model}
+For equally spaced observations $y\in\R^n$, let $1\le d<n$, $r=n-d$, and define the forward difference operator by
+\begin{equation}\label{eq:difference}
+(D_dx)_i=\sum_{k=0}^d(-1)^{d-k}{d\choose k}x_{i+k}.
+\end{equation}
+For a fixed numeric reference $\mu$, the PLS estimator minimizes
+\begin{equation}\label{eq:pls}
+\|y-\tau\|^2+\lambda\|D_d\tau-\mu\mathbf1_r\|^2.
+\end{equation}
+The normal equations are
+\begin{equation}\label{eq:rhs}
+A_\lambda\widehat\tau=y+\lambda\mu D_d^\top\mathbf1_r,
+\end{equation}
+where $Q_d=D_d^\top D_d$, $A_\lambda=I+\lambda Q_d$ and $H_\lambda=A_\lambda^{-1}$. Since $A_\lambda$ is positive definite for finite $\lambda\ge0$, the estimate is unique and affine in $y$.
+
+\begin{lemma}\label{lem:kernel}
+The nullspace of $D_d$ consists of sampled polynomials of degree at most $d-1$; hence its rank is $r$.
+\end{lemma}
+\begin{proof}
+The sequences $\binom{t-1}{k}$, $0\le k<d$, are independent and annihilated by $D_d$. The difference equation determines every subsequent sample from the first $d$ values, so the nullspace has dimension $d$.
+\end{proof}
+The particular polynomial $p_{\mu,t}=\mu\binom{t-1}{d}$ satisfies $D_dp_\mu=\mu\mathbf1_r$, giving $\widehat\tau=p_\mu+H_\lambda(y-p_\mu)$. Direct evaluation of this shift can suffer cancellation. Instead use the reduced SVD
+\begin{equation}\label{eq:svd-target}
+D_d=U\Sigma V^\top
+\end{equation}
+and let $\rho_j=\sigma_j^2>0$, $w_j=\lambda\rho_j/(1+\lambda\rho_j)$. The unpenalized directions are included implicitly:
+\begin{equation}\label{eq:svd-generated-smoother}
+H_\lambda=I-V\diag(w)V^\top.
+\end{equation}
+Define the reference vector $g=\Sigma^{-1}U^\top\mathbf1_r$ and $z=V^\top y-\mu g$.
+\begin{proposition}[Shift-free reconstruction]\label{prop:shiftfree}
+For fixed $\mu$,
+\begin{equation}\label{eq:shiftfree}
+\widehat\tau_{\lambda,\mu}=y-V(w\odot z).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Since $D_dp_\mu=\mu\mathbf1_r$, multiplication by $\Sigma^{-1}U^\top$ yields $V^\top p_\mu=\mu g$. Substitute into the affine estimator and use \eqref{eq:svd-generated-smoother}. Here $\odot$ and $\oslash$ denote componentwise multiplication and division.
+\end{proof}
+Neither an explicit polynomial shift nor a dense inverse is required. The factors depend only on $(n,d)$; the observation and reference enter through $z$, while $\lambda$ changes only $w$.
+
+\begin{corollary}\label{cor:endfits}
+The limiting estimates are $\widehat\tau_{0,\mu}=y$ and
+\begin{equation}\label{eq:inftyfit}
+\widehat\tau_{\infty,\mu}=y-Vz.
+\end{equation}
+The latter is the least-squares projection onto $D_d\tau=\mu\mathbf1_r$.
+\end{corollary}
+\begin{proof}
+The weights converge to zero and one, respectively. The second fit satisfies the affine constraint and differs from $y$ only in the row space of $D_d$, proving the projection claim.
+\end{proof}
+The constrained limit has degree at most $d-1$ if $\mu=0$ and degree $d$ if $\mu\ne0$. The reference model is due to \citet{guerrero2007}; estimating $\mu$ from the same observations requires a different deletion calculation.
+
+\paragraph{Difference order and reference.}
+With sampling interval $h$, the centered stencil gives
+\begin{equation}\label{eq:difference-derivative-approximation}
+h^{-d}(D_dx)_i=x^{(d)}(t_i+dh/2)+O(h^2)
+\end{equation}
+for sufficiently smooth $x$. For position data, $d=1,2,3$ correspond to velocity, acceleration and jerk. For example, constant jerk $j$ gives $(D_3x)_i=jh^3$ exactly for a cubic trajectory. Hence $\mu=0$ favors a quadratic limiting fit, whereas $\mu=jh^3$ favors a constant-jerk cubic limit. Units matter: an unscaled third difference is not physical jerk, and differencing noisy observations amplifies noise \citep{vanbreugel2020}.
+
+When $d$ is unknown, one can minimize a validation loss jointly over a finite set of orders and their smoothness grids,
+\[
+(\widehat d,\widehat s)\in
+\arg\min_{d\in\mathcal D,\ s\in\mathcal S_d}
+\widehat R_{\rm valid}(d,s).
+\]
+The common normalized scale does not make different derivative penalties equivalent. Adaptive order selection needs independent assessment; forecasting requires chronological validation \citep{tashman2000,bergmeir2018}. The subsequent theory conditions on $d$ and $\mu$.

@@ -1,0 +1,47 @@
+\subsection{Why a reusable spectrum rather than repeated Cholesky?}\label{sec:complexity}
+The distinction is between solving one normal system and selecting its penalty. Cholesky of $A_\lambda$ is appropriate when a single $\lambda$ is given, but its numerical factors generally change with $\lambda$. Ordinary CV additionally needs the inverse diagonal, not just the fitted values. Direct refitting would require $n$ deletions per penalty; the exact deletion identity and spectral leverage complements avoid those refits. GCV instead aggregates leverage corrections and is not statistically equivalent to CV, even if both can be computed efficiently.
+
+For a standard dense reduced SVD the one-time preparation costs $O(nr^2)$ work and $O(nr)$ storage; projecting a new series costs $O(nr)$. For each subsequent penalty, smoothness, effective degrees of freedom, RSS and the scalar criteria cost $O(r)$; ordinary CV and its analytical derivatives cost $O(nr)$. In contrast, the banded Cholesky factor and selected inverse diagonal cost $O(nd^2)$ work per penalty and $O(nd)$ storage, with an $O(nd)$ solve per series \citep{weinert2007,erisman1975,golubvanloan2013}. Banded methods are strong competitors for small fixed $d$ and large $n$. The attraction of the spectral approach is reuse across penalties, criteria and series, together with an inexpensive smoothness inverse, not universal computational superiority.
+
+The primal condition number is $1+\lambda\rho_{\max}$. Near interpolation, evaluating $Bw$ rather than subtracting leverages from one avoids cancellation. Stable weights and a bracketed smoothness inverse are important near the endpoints. Detailed workload accounting and structured recurrences are available in the source archive; no timing ranking is asserted here.
+
+\paragraph{Complete-workload amortization.}
+Let $M$ be the number of interior smoothness targets, $R$ the number of series of common length and order, $c$ the number of criteria and $I$ the maximum number of evaluations per inverse-map solve. With $\chi_{\rm CV}$ indicating ordinary CV, the original complete-pipeline bounds are
+\begin{equation}\label{eq:svdwork}
+\begin{aligned}
+W_{\rm SVD}=O(&nr^2+MIr+Rnr\\
+ &+MRcr+\chi_{\rm CV}MRnr),
+\end{aligned}
+\end{equation}
+\begin{equation}\label{eq:bandwork}
+\begin{aligned}
+W_{\rm band}=O(&nd^2+MInd^2+Mnd^2\\
+ &+MRnd+MRcn).
+\end{aligned}
+\end{equation}
+The terms account for preparation, smoothness inversion, accepted-penalty factorization (banded), projections or solves, and complete criterion scores. The banded bound assumes selected inversion for both mapping and diagnostics. Streaming candidates and retaining the inputs requires $O(nr+M+Rn)$ and $O(nd+M+Rn)$ storage, respectively, when only best-score summaries are kept. The mapping is independent of the series and reference; CV leverages can also be shared across series at the same penalty. Additional local evaluations incur their respective per-candidate costs. For the spectral grid the amortized work per candidate--series pair is
+\[
+O\left(\frac{nr^2}{MR}+\frac{Ir}{R}+
+\frac{nr}{M}+cr+\chi_{\rm CV}nr\right).
+\]
+For fixed small $d$, ordinary spectral CV remains quadratic per candidate--series pair while structured CV is linear. Amortizing preparation does not remove that difference. If calibrated total times are locally $T_s=a_s+b_sM$ and $T_b=a_b+b_bM$, a positive crossover with spectral faster above it requires $a_s>a_b$ and $b_b>b_s$, giving $M_\star=(a_s-a_b)/(b_b-b_s)$. These are conditional arithmetic and timing models, not measured performance.
+
+For $d=1$ the positive spectrum is known explicitly,
+\[
+\rho_j=2-2\cos(\pi j/n),\quad j=1,\ldots,n-1.
+\]
+It can be obtained without a dense SVD; this identity does not extend unchanged to higher orders. Spectral mapping can also be combined with structured fitting, with its own preparation cost.
+
+\paragraph{Numerical admissibility.}
+The stencil implies $\|D_d\|_2\le 2^d$, hence $\kappa_2(A_\lambda)\le1+\lambda4^d$. For a fixed target $s$, implicit differentiation of \eqref{eq:S} gives the spectral sensitivity
+\begin{equation}
+\frac{\partial\Lambda_{n,d}}{\partial\rho_j}
+=-\frac{\lambda}{(1+\lambda\rho_j)^2
+\sum_k\rho_k/(1+\lambda\rho_k)^2}.
+\end{equation}
+This explains why small spectral errors may affect the inverse map without asserting a uniform error ranking. A computed trend can be checked by its normal-equation residual
+\[
+y-\widetilde\tau-\lambda D_d^\top
+(D_d\widetilde\tau-\mu\mathbf1_r).
+\]
+A small scaled residual does not ensure small forward error for an ill-conditioned system. Factorization failure, inaccurate solves, unsuccessful smoothness inversion and inadmissible criteria should be distinguished. Since the primal system is positive definite in exact arithmetic, numerical Cholesky failure does not contradict its mathematical existence. Comparisons must first enforce matched tolerances, memory and criterion admissibility; the detailed method tables and selected-inverse derivation remain in the reproducibility archive.

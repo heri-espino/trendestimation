@@ -1,0 +1,86 @@
+\subsection{Two local minima in a noisy sine wave}
+\label{sec:cv-sine}
+Proposition~\ref{prop:cv-nonconvex} establishes failure of convexity,
+while its exact witness has a unique minimum. To illustrate multiple
+basins, consider $n=64$ equally
+spaced points
+\begin{equation}
+x_i=\frac{2\pi(i-1)}{63},\qquad
+y_i=\sin(x_i)+0.4\varepsilon_i,
+\end{equation}
+where $\varepsilon_i$ are one realization of independent
+standard-normal draws. We use the third difference $d=3$,
+the unscaled unit-index difference operator and the
+fixed reference $\mu=0$. The realization is generated
+by NumPy's \texttt{default\_rng(32)}; the seed was selected
+to exhibit multimodality, not to estimate how frequently
+it occurs.
+
+The executable example, figure renderer and realized data are available in the reproducibility files linked in the data and code availability statement.
+
+For the independent figure calculation, we evaluate the derivative
+in \eqref{eq:cv-gradient} on a fine grid in
+$t=\log\lambda$, then refine sign-changing brackets
+by Brent's root method. Table~\ref{tab:sine-stationary}
+reports the detected stationary points in the
+normalized coordinate. The two minima have
+substantially different smoothing parameters.
+The intervening maximum separates their basins.
+The signs of the derivative on the two sides of
+each refined root are checked numerically, and the
+CV scores are independently verified by deleting
+each fidelity observation and solving the resulting
+normal equations.
+
+\begin{table}[t]
+\centering\small
+\caption{Detected stationary points for the noisy-sine
+example, rounded from the refined numerical roots.
+The final row is the lower of the two detected minima.}
+\label{tab:sine-stationary}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Type & $S$ & $\lambda$ & CV RMSE\\
+\midrule
+Minimum & 0.321446 & 0.044147 & 0.453777\\
+Maximum & 0.650092 & 1.001903 & 0.478109\\
+Minimum & 0.960228 & 25852.96 & 0.424042\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/cv_noisy_sine/cv_noisy_sine.pdf}
+\caption{A noisy sine-wave illustration of two local
+CV minima for third-order PLS.
+(a) The observations, generating sine wave and two
+fitted trends at the refined local minima.
+(b) Exact conditional CV RMSE (evaluated numerically
+using the retained SVD) as a function of normalized
+smoothness. Both minima and the intervening maximum
+are marked; their penalties are given in
+Table~\ref{tab:sine-stationary}. The endpoint values
+use the one-sided limits. The lower detected minimum
+has $S\simeq0.960228$ and $\lambda\simeq25852.96$.
+The figure is a selected illustration, not a
+benchmark or a certificate of the number of all roots.}
+\label{fig:cv-noisy-sine}
+\end{figure*}
+
+Figure~\ref{fig:cv-noisy-sine} shows that one basin
+corresponds to a relatively rough fitted curve while
+the other produces a substantially smoother curve.
+The lower detected minimum reduces CV RMSE by about
+$6.6\%$ relative to the first. The limiting RMSE
+values at $S=0$ and $S=1$ are approximately
+$0.474319$ and $0.613927$, respectively.
+Although the refined second minimum is better than
+all other detected stationary points and both endpoints,
+we do not claim an exact global certificate for this
+64-point realization: a finite derivative scan may
+miss additional roots. This illustration complements the exact nonconvexity argument in Section~\ref{sec:cv-nonconvex}.
+It demonstrates the risk of relying on one local
+optimization start. The source archive includes the
+renderer, realized observations, both fitted vectors,
+profile, derivative brackets and verification metadata.

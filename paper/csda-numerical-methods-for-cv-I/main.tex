@@ -5,8 +5,7 @@
 \usepackage[authoryear,longnamesfirst]{natbib}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{graphicx,booktabs,tabularx,enumitem,url,capt-of}
-\usepackage{rotating} % full-width sideways float pages for legible algorithm tables
-\usepackage{xcolor,listings}
+\usepackage{xcolor}
 % Journal-compatible, scalable caption type and double-stroke real-number symbol.
 \usepackage[scaled=0.95]{helvet}
 \usepackage{dsfont}
@@ -28,40 +27,6 @@
 % CAS v2.4 natively selects STIX for both text and mathematics when
 % stix.sty exists but its older optional Charis style is unavailable.
 % The dedicated CI requires stix.sty to prevent fallback to CMR.
-% VS Code Light+ inspired Python syntax: publication-safe, no shell-escape.
-\definecolor{codeBlue}{HTML}{0000FF}
-\definecolor{codeRed}{HTML}{A31515}
-\definecolor{codeGreen}{HTML}{008000}
-\definecolor{codePurple}{HTML}{795E26}
-\definecolor{codeInk}{HTML}{24292F}
-\definecolor{codeEdge}{HTML}{D0D7DE}
-\lstdefinestyle{vscodeLightPython}{%
- language=Python,
- basicstyle=\ttfamily\fontsize{8.2}{10.1}\selectfont\color{codeInk},
- keywordstyle=\color{codeBlue}\bfseries,
- stringstyle=\color{codeRed},
- commentstyle=\color{codeGreen}\itshape,
- emph={TrendSmoother,select_lambda,linspace,len,fit},
- emphstyle=\color{codePurple},
- backgroundcolor=\color{white},
- frame=none,
- framesep=0pt,
- xleftmargin=0pt,
- xrightmargin=0pt,
- linewidth=\linewidth,
- breaklines=true,
- breakatwhitespace=false,
- breakautoindent=true,
- prebreak=\mbox{\textcolor{codeInk}{\tiny$\hookleftarrow$}},
- postbreak=\mbox{},
- columns=fullflexible,
- keepspaces=true,
- showstringspaces=false,
- upquote=true,
- tabsize=4,
- aboveskip=8pt,
- belowskip=8pt
-}
 % Emergency interword flexibility keeps body copy inside the two CAS columns.
 % Math and special unbreakable tokens still receive targeted local fixes.
 \setlength{\emergencystretch}{2.5em}
@@ -89,7 +54,7 @@
 \def\textpagefraction{.001}
 \shorttitle{Spectral algorithms for PLS selection}
 \shortauthors{Espino-Montelongo and Cort\'es-Toto}
-\title[mode=title]{Spectral and structured algorithms for smoothness-indexed penalized least-squares selection}
+\title[mode=title]{Spectral algorithms for smoothness-indexed penalized least-squares selection}
 % Author identities, ORCID identifiers and corresponding-author status supplied
 % directly by the corresponding author (2026-11-24).
 \author[1]{Heriberto Espino-Montelongo}[orcid=0009-0009-1230-2931]
@@ -106,86 +71,41 @@
  country={Mexico}}
 \cortext[cor1]{Corresponding author}
 \begin{abstract}
-Finite-difference penalized least squares is inexpensive at a
-prescribed penalty, but selecting that penalty requires repeated
-evaluation of a statistical criterion. Ordinary leave-one-out
-cross-validation (CV) requires observation-specific leverage
-corrections, whereas generalized cross-validation (GCV) uses an
-aggregate trace. We develop a theoretical framework for evaluating
-both criteria, residual-based information criteria and a known-variance risk estimate in
-arbitrary-order, unweighted finite-difference smoothing with a
-prescribed, potentially nonzero difference reference. Rank
-normalization of the established trace reduction gives a bounded
-smoothness coordinate with exact endpoints, a strictly monotone
-inverse and explicit spectral brackets. A retained reduced singular
-value decomposition of the original difference operator yields
-shift-free reconstruction and exact residual and leverage formulas,
-without a new factorization or dense inverse at every penalty.
-We distinguish scalar spectral computations from the additional
-work required by exact CV, derive complete-workload arithmetic and
-storage bounds for spectral and structured alternatives, and identify
-conditions under which setup and mapping costs can be amortized.
-The analysis includes interpolation limits of the criteria,
-conditioning of Gram versus direct spectral decompositions, and
-the role of existing banded selected-inverse algorithms. We derive
-general curvature and stationarity formulas for ordinary CV and its
-root in normalized smoothness, establish that convexity is not
-guaranteed, and characterize stationary points algebraically.
-A reproducible noisy-sine illustration exhibits two local minima and compares the selected trends against a known signal. The results concern
-exact finite-sample identities and theoretical computational costs,
-not measured execution times or a new statistical selection criterion.
+Selecting the penalty in finite-difference penalized least squares requires repeated evaluation of statistical criteria. We develop an exact spectral formulation for unweighted smoothing of arbitrary difference order with a prescribed, potentially nonzero difference reference. Rank normalization of the established trace reduction gives a bounded smoothness coordinate, a strictly monotone inverse and exact endpoint fits. One reduced singular value decomposition of the rectangular difference operator supplies shift-free reconstruction, residual norms, leverage complements and effective degrees of freedom, allowing repeated CV, GCV and related scores without a new factorization. We derive analytic CV derivatives and an algebraic stationarity characterization, show that convexity in normalized smoothness is not guaranteed, and describe grid-based local refinement. Complete-workload bounds distinguish spectral reuse from structured methods. A reproducible noisy-sine illustration demonstrates multiple local minima and compares selection criteria. The results concern exact finite-sample identities and theoretical costs, rather than a new statistical criterion or measured runtime superiority.
 \end{abstract}
 \begin{keywords}
 Penalized least squares \sep smoothness index \sep spectral decomposition
 \sep Whittaker--Henderson smoothing \sep finite differences
-\sep banded Cholesky \sep numerical stability \sep amortized complexity
+\sep cross-validation \sep smoothing-parameter selection
 \end{keywords}
 \maketitle
 
-\input{sections/introduction}
+\input{sections/focused_introduction}
 
 % I. Mathematical and statistical foundations.
 \section{Finite-difference PLS and smoothness parameterization}
 \label{sec:foundations}
-\input{sections/reading_guide}
-\input{sections/model}
+\input{sections/focused_model}
 \input{sections/smoothness}
 
 % II. Criteria to select an interpretable smoothing level.
-\input{sections/criteria}
-\input{sections/cv_nonconvexity}
+\input{sections/focused_criteria}
+\input{sections/focused_cv_curvature}
 
-% III. Numerical methods realizing all requested criterion diagnostics.
-\input{sections/algorithms}
-
-% IV. Complete workload, finite precision and operational selection.
-\label{sec:decision}
-\input{sections/complexity}
-\input{sections/stability}
-\input{sections/policy}
-\input{sections/spectral_pseudocode}
+% III. Spectral computation and practical optimization.
+\input{sections/focused_spectral}
+\input{sections/focused_cost}
+\input{sections/focused_refinement}
 
 % V. One compact, reproducible example after the theory.
 \section{Reproducible illustration}\label{sec:software}
-\input{sections/cv_sine_illustration}
-\input{sections/selector_comparison}
+\input{sections/focused_sine}
+\input{sections/selector_order_forecast}
 
 % VI. Implications and open questions.
-\input{sections/conclusion}
+\input{sections/compact_conclusion}
 
-% Supporting derivations and algorithmic history belong after the argument.
-\clearpage
-\appendix
-\section{Exact algebraic witness and stationary-root certificate}\label{app:cv-witness}
-\input{sections/appendix_cv_witness}
-\section{Supplementary matrix and workload examples}\label{app:examples}
-\input{sections/third_difference_example}
-\input{sections/appendix_workloads}
-\section{Supplementary computational methods}\label{app:methods}
-\input{sections/appendix_methods}
-\input{sections/algorithm_provenance}
-
-\input{sections/declarations}
+\input{sections/focused_declarations}
 \bibliographystyle{cas-model2-names}
 % References are reused without duplicating/diverging the existing BibTeX source.
 \bibliography{references,algorithmic_references}
