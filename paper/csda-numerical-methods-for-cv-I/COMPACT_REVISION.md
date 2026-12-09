@@ -20,3 +20,7 @@ Explicit right-only LAPACK options, exact singular-vector output storage ratio 2
 
 ## Abbreviation and capitalization audit
 Author requests first-use expansions independently in abstract and body, with Title Case technical names consistently (PLS, SVD, CV, GCV, RSS, RMSE, AICc, BIC, SURE, L-BFGS-B, OLS, LAPACK, CRediT, AI). Retain correct standard spelling L-BFGS-B and singular Criterion. Existing mathematical notation, tables, figure assets and numerical results unchanged. No rerun or API change. Rebuild from frozen results only.
+
+
+## CSDA title revision
+Author-approved title: Spectral Methods for Smoothing Parameter Selection in Penalized Least Squares. The running header and README heading match the new terminology. This is an editorial change only; retain frozen figures, numerical results and all other manuscripts. Build source-matched PDF on PC08.

@@ -1,3 +1,5 @@
+**Current author-approved title:** Spectral Methods for Smoothing Parameter Selection in Penalized Least Squares. Preserve this title and the shorter running header in Part I; rebuild only from frozen assets.
+
 **Abbreviation style (author request):** Expand technical abbreviations at first use independently in abstract and main text. Use Title Case for their full names throughout Part I (e.g., Penalized Least Squares, Ordinary Least Squares). Preserve formulas, numerical assets and bibliography titles; no experiments rerun.
 
 **Experiment001 author authorization:** Run only the new order-selection and eight-step forecast illustration on PCAG103A-08 using AwesomeFigures STIXGeneral. Preserve original sine data and previous selector section; archive new outputs in results branch, review before merging. See experiments/experiment001/README.md.
