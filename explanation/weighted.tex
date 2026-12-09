@@ -1,0 +1,352 @@
+\clearpage
+\normalsize
+\section{Weighted penalized least squares: the complete spectral derivation}
+\label{sec:weighted}
+This chapter extends the previous unweighted notes. All numbered identities in this chapter use the prefix W to distinguish them from the original manuscript. The model itself has established antecedents: Guerrero (2007) allows a known observation covariance matrix; Biessy (2026, Sec.~1.1) uses diagonal observation weights. Here we derive the exact whitening and shift-free spectral representation for a fixed, possibly nonzero reference. No new novelty claim is made.
+
+\subsection{What changes when we introduce weights?}
+Let $D=D_d\in\R^{r\times n}$, $r=n-d$, and $Q=D^\top D$. Throughout this chapter assume $W\in\R^{n\times n}$ is fixed, symmetric and positive definite (SPD), $\mu\in\R$ is fixed, and $\lambda\ge0$. Consider
+\begin{equation*}
+\boxed{\min_{\tau\in\R^n}
+ (y-\tau)^\top W(y-\tau)+
+ \lambda\|D\tau-\mu\one_r\|^2.}\tag{W1}
+\end{equation*}
+For diagonal $W=\diag(\omega_1,\ldots,\omega_n)$, $\omega_i>0$, the first term is $\sum_i\omega_i(y_i-\tau_i)^2$. An observation with a larger weight is more expensive to move away from. A dense $W$ also introduces cross-products between residuals. It may represent inverse relative covariance, e.g. $\operatorname{Cov}(\varepsilon)=\sigma_e^2 W^{-1}$ in $y=\tau+\varepsilon$; it need not have this interpretation if weights are chosen for other reasons. Do not confuse the observation weights $\omega_i$ with spectral removal weights $w_j$.
+
+The weighted inner product and norm are
+\[
+\langle x,z\rangle_W=x^\top Wz,\qquad
+\|x\|_W^2=x^\top Wx.
+\]
+Positive definiteness ensures $\|x\|_W>0$ for $x\ne0$. Therefore angles, orthogonality and distances now use $W$. In two dimensions with $W=\diag(1,4)$, the points satisfying $\|x\|_W=1$ form an ellipse, not a circle.
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+\draw[->,gray] (-1.3,0)--(1.45,0) node[right] {$x_1$};
+\draw[->,gray] (0,-1.15)--(0,1.2) node[above] {$x_2$};
+\draw[gray,dashed] (0,0) circle (1);
+\draw[thick,ink] (0,0) ellipse (1 and .5);
+\node[ink,align=left] at (2.8,.45) {$x_1^2+4x_2^2=1$\\weighted unit ball boundary};
+\node[gray,align=left] at (2.8,-.45) {$x_1^2+x_2^2=1$\\Euclidean boundary};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Normal equations and the weighted hat matrix}
+Expand the data term as $y^\top Wy-2\tau^\top Wy+\tau^\top W\tau$, using $W=W^\top$. Differentiate:
+\begin{align*}
+\nabla_\tau (y-\tau)^\top W(y-\tau)&=2W(\tau-y),\\
+\nabla_\tau\|D\tau-\mu\one_r\|^2&=2D^\top(D\tau-\mu\one_r).
+\end{align*}
+Set the sum of the first gradient and $\lambda$ times the second to zero:
+\begin{align*}
+ W\tau-Wy+\lambda D^\top D\tau-\lambda\mu D^\top\one_r&=0,\\
+ (W+\lambda Q)\widehat\tau&=Wy+\lambda\mu D^\top\one_r.\tag{W2}
+\end{align*}
+For $x\ne0$, $x^\top(W+\lambda Q)x=x^\top Wx+\lambda\|Dx\|^2>0$, so the normal matrix is SPD and the minimizer unique. Define
+\begin{align*}
+ A_{\lambda,W}&=W+\lambda Q,\\
+ H_{\lambda,W}&=A_{\lambda,W}^{-1}W,\\
+ c_{\lambda,\mu,W}&=\lambda\mu A_{\lambda,W}^{-1}D^\top\one_r.
+\end{align*}
+Then
+\[
+\boxed{\widehat\tau=H_{\lambda,W}y+c_{\lambda,\mu,W}.}\tag{W3}
+\]
+Important: $A^{-1}$ alone is not the weighted hat matrix. The derivative of the fit with respect to $y$ is $A^{-1}W$ for fixed $\mu,\lambda,W$.
+
+As before, choose any $p$ satisfying $Dp=\mu\one_r$, for example $p_t=\mu\binom{t-1}{d}$. The substitution $\tau=p+z$ turns the penalty into $\|Dz\|^2$ and the fidelity into $\|y-p-z\|_W^2$. The resulting normal equations give
+\[
+\boxed{\widehat\tau=p+H_{\lambda,W}(y-p).}\tag{W4}
+\]
+Nothing about the reference polynomial changes when weights change.
+
+\subsection{Why decompose the whitened difference matrix?}
+The unweighted SVD $D=U_0\Sigma_0V_0^\top$ diagonalizes $Q$, but it does not generally diagonalize $W$. If we extend $V_0$ to a square orthogonal basis $T$ and put $\tau=Ta$, the normal matrix in this basis becomes
+\[
+ T^\top W T+\lambda T^\top Q T.
+\]
+The second term is diagonal, but the first usually is not. Thus the spectral coordinates remain coupled. A decomposition of $W+\lambda Q$ can diagonalize that particular system, but it generally changes with $\lambda$. We want one basis for the whole regularization path.
+
+\textbf{Step 1: factor the metric.} Choose the upper triangular Cholesky factor $C$ such that $W=C^\top C$. Then for any $x$,
+\[
+ x^\top Wx=x^\top C^\top Cx=(Cx)^\top(Cx)=\|Cx\|^2.
+\]
+For diagonal weights, $C=\diag(\sqrt{\omega_i})$. Alternatively choose the symmetric SPD square root $C=W^{1/2}$, obtained conceptually by taking square roots of its eigenvalues. Both choices are valid; Cholesky avoids computing the symmetric square root for dense SPD weights.
+
+\textbf{Step 2: change coordinates.} Put
+\[
+ z=Cy,\qquad x=C\tau,\qquad \tau=C^{-1}x.
+\]
+The data term is $\|z-x\|^2$. The penalty becomes
+\[
+ \|D C^{-1}x-\mu\one_r\|^2.
+\]
+Therefore define the rectangular whitened difference operator
+\[
+ \boxed{B=D C^{-1}\in\R^{r\times n}.}\tag{W5}
+\]
+We have reduced (W1) exactly to
+\[
+ \min_x\{\|z-x\|^2+\lambda\|Bx-\mu\one_r\|^2\}.\tag{W6}
+\]
+This has precisely the same form as the unweighted problem. Since $C^{-1}$ is invertible, $B$ has rank $r$ and nullity $d$. For diagonal weights, $B_{ij}=D_{ij}/\sqrt{\omega_j}$: each column, not each row, is scaled.
+
+\textbf{Step 3: take the reduced SVD.} Use
+\[
+ \underbrace{B}_{r\times n}
+ =\underbrace{U}_{r\times r}
+ \underbrace{\Sigma}_{r\times r}
+ \underbrace{V^\top}_{r\times n},\qquad
+ \rho_j=\sigma_j^2>0.
+\]
+The orthonormal columns of $V$ span the row space of $B$; $U$ is square orthogonal. Then
+\[
+ B^\top B=C^{-\top}QC^{-1}=V\Sigma^2 V^\top.
+\]
+Here and below $C^{-\top}=(C^{-1})^\top$. The diagonalization is independent of $y,\lambda,\mu$ but depends on both $D$ and $W$.
+
+\key{Whitening makes the fidelity matrix the identity before the SVD. That is why the resulting spectral coordinates are independent scalar problems rather than coupled equations.}
+
+\subsection{From the transformed hat matrix to the original one}
+The unweighted derivation (7) applies to $B$:
+\begin{align*}
+ \widetilde H_\lambda&=(I+\lambda B^\top B)^{-1}\\
+ &=I-V\diag(w)V^\top,\qquad
+ w_j=\frac{\lambda\rho_j}{1+\lambda\rho_j}.
+\end{align*}
+To map back, use the factorization
+\begin{align*}
+ A_{\lambda,W}&=C^\top(I+\lambda B^\top B)C,\\
+ A_{\lambda,W}^{-1}&=C^{-1}\widetilde H_\lambda C^{-\top},\\
+ H_{\lambda,W}&=C^{-1}\widetilde H_\lambda C^{-\top}C^\top C\\
+ &=C^{-1}\widetilde H_\lambda C.
+\end{align*}
+Thus
+\[
+\boxed{H_{\lambda,W}=I-C^{-1}V\diag(w)V^\top C.}\tag{W7}
+\]
+This is a similarity transform: $H$ and $\widetilde H$ have the same eigenvalues, rank and trace. But $H$ need not be symmetric in ordinary Euclidean geometry. Instead
+\[
+ H^\top W=WH.
+\]
+This follows from $H=A^{-1}W$, since $A^{-1}$ is symmetric. It means $H$ is self-adjoint in the weighted inner product.
+
+\subsection{What happens to the orthogonal projections?}
+In whitened coordinates, $\widetilde P=VV^\top$ is the Euclidean projector onto $\operatorname{range}(B^\top)$ and $I-\widetilde P$ projects onto $\ker B$. In the original coordinates,
+\[
+ P_W=C^{-1}VV^\top C,\qquad P_{0,W}=I-P_W.
+\]
+Set $F=C^{-1}V$. Then
+\[
+ F^\top WF=V^\top C^{-\top}C^\top CC^{-1}V=I_r,\qquad
+ P_W=FF^\top W.
+\]
+This is the weighted least-squares projector onto $\operatorname{col}(F)$. Indeed minimizing $\|y-Fa\|_W^2$ gives $a=(F^\top WF)^{-1}F^\top Wy=F^\top Wy$. Consequently the residual satisfies $F^\top W(y-P_Wy)=0$ and $P_W^2=P_W$. The projector is $W$-self-adjoint, though it may not be Euclidean symmetric.
+
+Because $Bx=0$ exactly when $DC^{-1}x=0$, $P_{0,W}$ maps onto $\ker D$. Also $\operatorname{col}(F)=\operatorname{range}(W^{-1}D^\top)$. To see this, use $B^\top=C^{-\top}D^\top$ and $\operatorname{col}(V)=\operatorname{range}(B^\top)$. Hence
+\[
+ \R^n=\ker D\ \oplus_W\ \operatorname{range}(W^{-1}D^\top).
+\]
+The notation $\oplus_W$ means that the two subspaces are complementary and orthogonal under $W$. For $d=1$, the limiting fit at $\mu=0$ is the weighted mean times $\one_n$, with mean $\one_n^\top Wy/(\one_n^\top W\one_n)$, not generally the ordinary mean.
+
+\subsection{Deriving the shift-free fit for nonzero reference}
+Apply (8) to the transformed problem (W6). For completeness, write $\widetilde p=Cp$, so $B\widetilde p=\mu\one_r$. From $U\Sigma V^\top\widetilde p=\mu\one_r$, multiplication by $U^\top$ and $\Sigma^{-1}$ gives
+\[
+ V^\top\widetilde p=\mu\Sigma^{-1}U^\top\one_r.
+\]
+Substitute in the shifted representation:
+\begin{align*}
+ \widehat x&=\widetilde p+\widetilde H_\lambda(z-\widetilde p)\\
+ &=z-V\diag(w)(V^\top z-V^\top\widetilde p)\\
+ &=z-V\diag(w)(V^\top Cy-\mu\Sigma^{-1}U^\top\one_r).
+\end{align*}
+Multiply by $C^{-1}$ and define $a=V^\top Cy$ and $b=U^\top\one_r$. We obtain
+\[
+\boxed{\widehat\tau
+=y-C^{-1}V\left[w\odot a-\mu(w\oslash\sigma)\odot b\right].}\tag{W8}
+\]
+This is the weighted analogue of (8). The dimensions inside the brackets are all $r\times1$; multiplication by $V$ produces an $n$-vector, then a triangular solve with $C$ returns the correction in observation coordinates. Do not explicitly invert $C$ in an implementation.
+
+An alternative proof starts directly from (W2). Its whitened form is $(I+\lambda B^\top B)\widehat x=z+\lambda\mu B^\top\one_r$. Using $\widetilde H_\lambda V=V\diag((1+\lambda\rho)^{-1})$ gives the reference term with coefficients $\lambda\sigma_j/(1+\lambda\sigma_j^2)=w_j/\sigma_j$. This yields the same formula without constructing $p$.
+
+\subsection{A second exact representation in difference space}
+Let $e=Dy-\mu\one_r$ be the deviations of the observed differences, and define
+\[
+ K=DW^{-1}D^\top=BB^\top=U\Sigma^2U^\top\in\R^{r\times r}.
+\]
+The matrix $K$ is SPD because $D$ has full row rank and $W^{-1}$ is SPD. Start with (W2):
+\[
+ W(y-\widehat\tau)=\lambda D^\top(D\widehat\tau-\mu\one_r).
+\]
+Write $q=D\widehat\tau-\mu\one_r$. Multiplication by $W^{-1}$ and then $D$ gives
+\begin{align*}
+ y-\widehat\tau&=\lambda W^{-1}D^\top q,\\
+ Dy-D\widehat\tau&=\lambda Kq,\\
+ e-q&=\lambda Kq,\\
+ q&=(I_r+\lambda K)^{-1}e.
+\end{align*}
+Consequently
+\[
+ \boxed{\widehat\tau
+ =y-W^{-1}D^\top U\diag(g)U^\top e,}\tag{W9}
+ \qquad g_j=\frac{\lambda}{1+\lambda\rho_j}.
+\]
+In particular $q=U\diag(h)U^\top e$, where $h_j=(1+\lambda\rho_j)^{-1}$. Equivalently $V^\top Cy=\Sigma^{-1}U^\top Dy$, so the bracket in (W8) is $(w\oslash\sigma)\odot(U^\top e)$. The two formulas agree exactly. This route offers an alternative using only the left spectral coordinates; it is not necessarily numerically preferable. Computing differences of large data values or small singular values may cause cancellation or amplification.
+
+\subsection{Which matrix should we decompose?}
+There are several mathematically legitimate choices.
+\begin{center}
+\small
+\begin{tabular}{p{.25\linewidth}p{.15\linewidth}p{.48\linewidth}}
+\toprule
+Matrix & Size & Interpretation\\\midrule
+$D$ & $r\times n$ & Ignores $W$; does not generally separate the weighted problem.\\
+$B=DC^{-1}$ & $r\times n$ & Direct SVD; both singular bases and singular values.\\
+$B^\top B$ & $n\times n$ & Symmetric Gram eigendecomposition; $d$ zero eigenvalues.\\
+$BB^\top=K$ & $r\times r$ & Smaller positive definite Gram matrix; left eigenvectors.\\
+$(Q,W)$ & two $n\times n$ & Symmetric generalized eigenproblem.\\
+$W+\lambda Q$ & $n\times n$ & Direct system factorization; usually repeated for each $\lambda$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the generalized eigenproblem, let $v_j$ be a right singular vector of $B$ and $f_j=C^{-1}v_j$. Then
+\[
+ C^{-\top}QC^{-1}v_j=\rho_jv_j
+ \quad\Longrightarrow\quad Qf_j=\rho_jWf_j.
+\]
+The $f_j$ are $W$-orthonormal, so this is the finite-difference counterpart of the generalized Demmler--Reinsch construction. It supplies precisely the same spectrum as whitening and SVD. A symmetric square root $C=W^{1/2}$ gives $B^\top B=W^{-1/2}QW^{-1/2}$; a Cholesky factor gives an orthogonally similar whitened Gram matrix.
+
+\textbf{Numerical trade-off.} On the positive spectrum,
+\[
+ \kappa_+(B^\top B)=\kappa(K)=
+ \left(\frac{\sigma_{\max}(B)}{\sigma_{\min}(B)}\right)^2.
+\]
+Forming a Gram matrix squares the spectral condition number. Direct SVD of $B$ avoids that explicit squaring, but cannot undo ill-conditioning in $W$ or $B$ itself. If weights vary extremely, the transformed operator may be badly conditioned. Do not claim a universal speed or accuracy advantage.
+
+Biessy (2026, Sec.~6.4) diagonalizes the original penalty matrix and restricts to a subset of its eigenvectors; with nonconstant weights, the transformed fidelity term remains non-diagonal. The construction here instead whitens the fidelity and keeps all penalizable directions. Rank truncation is a separate approximation choice. When $W=cI$, $B=D/\sqrt c$ and the original basis suffices, with effective penalty $\lambda/c$. More generally, if $WQ=QW$, the two symmetric matrices admit a common orthonormal eigenbasis.
+
+For diagonal $W$, both $W+\lambda Q$ and $K$ are banded with half-bandwidth at most $d$. For dense $W$, this structure may disappear. For one or a few fits with diagonal weights, a banded Cholesky solve can be much cheaper than a dense SVD. For many candidate penalties and fixed weights, the reusable spectral setup may amortize. For diagonal weights and fixed $d$, banded fitting costs $O(nd^2)$ arithmetic and $O(nd)$ storage per factorization; a dense spectral setup is $O(n^3)$ arithmetic and $O(n^2)$ storage when $r$ is comparable to $n$. Full reconstruction or all leverages generally costs $O(nr)$ with a cached basis; scalar spectral scores need only $O(r)$. These are operation-count comparisons, not measured timings.
+
+\subsection{Endpoints, degrees of freedom and smoothness}
+At $\lambda=0$, $H=I$ and $\widehat\tau=y$. As $\lambda\to\infty$, $w_j\to1$ and
+\[
+ \widehat\tau_\infty=P_{0,W}y+
+ \mu C^{-1}V\Sigma^{-1}U^\top\one_r.
+\]
+This is the unique minimizer of $\|y-\tau\|_W^2$ subject to $D\tau=\mu\one_r$. The particular vector in this formula has minimum $W$-norm among all solutions of the difference equation. Equivalently, taking the limit of (W9),
+\[
+ \widehat\tau_\infty=y-W^{-1}D^\top K^{-1}(Dy-\mu\one_r).
+\]
+Both enforce the same affine target as the unweighted model, but choose the closest point in a different metric.
+
+Trace is invariant under similarity:
+\begin{align*}
+ \nu_{d,W}(\lambda)&=\tr(H_{\lambda,W})
+ =\tr(C^{-1}\widetilde H_\lambda C)\\
+ &=\tr(\widetilde H_\lambda)
+ =d+\sum_{j=1}^r\frac{1}{1+\lambda\rho_j}.
+\end{align*}
+Hence
+\[
+ \boxed{S_{d,W}(\lambda)=\frac{n-\nu_{d,W}(\lambda)}{r}
+ =\frac1r\sum_{j=1}^r w_j.}\tag{W10}
+\]
+The derivative is $S'_{d,W}(\lambda)=r^{-1}\sum_j\rho_j/(1+\lambda\rho_j)^2>0$ for finite nonnegative $\lambda$. Therefore every $s\in(0,1)$ corresponds to a unique positive $\lambda$. If $W$ is multiplied by a positive constant $c$, $S_{d,cW}(c\lambda)=S_{d,W}(\lambda)$ and the fit is unchanged. Thus $\lambda$ depends on the scale of the weights; the normalized index does not under this joint rescaling. Different relative weights generally change the entire spectrum.
+
+The trace is still the sum of own-observation sensitivities. If noise covariance is $\sigma_e^2 W^{-1}$, the weighted covariance definition is
+\[
+ \frac{\tr[W\operatorname{Cov}(\widehat\tau,y)]}{\sigma_e^2}
+ =\tr(WHW^{-1})=\tr H.
+\]
+The weighted independent-replicate optimism is $2\sigma_e^2\tr H$. These are conditional identities, not necessarily the degrees of freedom of a data-adaptive procedure.
+
+\subsection{Reusable diagnostics and selection criteria}
+For diagonal $W$, $H_{ii}=1-\sum_j V_{ij}^2 w_j$ because the two diagonal metric factors cancel on the diagonal of (W7). For dense weights the correct identity is instead
+\[
+ H_{ii}=1-\sum_j (C^{-1}V)_{ij}\,w_j\,(V^\top C)_{ji}.
+\]
+Thus one cannot blindly reuse the squared-basis leverages for a general dense $W$. Write $c=a-\mu b\oslash\sigma$, where $c$ here denotes the $r$ spectral coordinates, not the affine offset in (W3). The whitened residual is $C(y-\widehat\tau)=V(w\odot c)$. Consequently
+\[
+ \operatorname{RSS}_W=\|y-\widehat\tau\|_W^2=\sum_jw_j^2c_j^2.
+\]
+Weighted GCV in whitened coordinates is $n\operatorname{RSS}_W/(n-\nu)^2$. For diagonal positive $W$, weighted leave-one-out CV is $n^{-1}\sum_i\omega_i[(y_i-\widehat\tau_i)/(1-H_{ii})]^2$ when $\lambda>0$ and the deletion fit is unique. This is obtained by a rank-one deletion of the $i$th fidelity term; the unweighted prediction-loss convention omits $\omega_i$ in the score, not in the fit. Dense $W$ mixes observations; deleting a physical observation does not generally equal deleting a whitened coordinate. A separate deletion and covariance convention is needed for physical-observation CV. At $\lambda=0$, exact LOOCV can be undefined; GCV is $0/0$, so limits must be treated separately.
+
+Under the Gaussian model with independent observation and difference disturbances, $y=\tau+\varepsilon$, $D\tau=\mu\one_r+u$, $\operatorname{Cov}(\varepsilon)=\sigma_e^2W^{-1}$ and $\operatorname{Cov}(u)=\sigma_u^2 I$, the error contrast $e=Dy-\mu\one_r$ has covariance $\sigma_u^2 I+\sigma_e^2 K$. Setting $\lambda=\sigma_e^2/\sigma_u^2$ and $t=U^\top e$, the log determinant of the scaled covariance is $\sum_j\log(1+\lambda\rho_j)$ and its quadratic form is $T(\lambda)=\sum_j t_j^2/(1+\lambda\rho_j)$. Profiling $\sigma_u^2=T/r$ gives the negative twice log likelihood, up to constants,
+\[
+ r\log(T/r)+\sum_j\log(1+\lambda\rho_j).
+\]
+This is an error-contrast likelihood with fixed $W,\mu$; degenerate $T=0$ and endpoint behavior require separate handling. It is not a new likelihood principle.
+
+\subsection{Numerical example with every matrix visible}
+Use $n=3,d=1,y=(1,2,6)^\top,\mu=2,\lambda=1$, and let
+\[
+ D=\begin{pmatrix}-1&1&0\\0&-1&1\end{pmatrix},\quad
+ W=\diag(1,4,1),\quad C=\diag(1,2,1).
+\]
+Then
+\[
+ B=\begin{pmatrix}-1&1/2&0\\0&-1/2&1\end{pmatrix},\quad
+ K=BB^\top=\begin{pmatrix}5/4&-1/4\\-1/4&5/4\end{pmatrix}.
+\]
+The two eigenvalues of $K$ are $1,3/2$, with orthonormal eigenvectors
+\[
+ U=\frac1{\sqrt2}\begin{pmatrix}1&-1\\1&1\end{pmatrix}.
+\]
+Thus $\sigma=(1,\sqrt{3/2})^\top$. From $v_j=B^\top u_j/\sigma_j$ we obtain
+\[
+ V=\begin{pmatrix}
+ -1/\sqrt2&1/\sqrt3\\
+ 0&-1/\sqrt3\\
+ 1/\sqrt2&1/\sqrt3
+ \end{pmatrix},\quad
+ a=V^\top Cy=\begin{pmatrix}5/\sqrt2\\3/\sqrt3\end{pmatrix},
+ \quad b=\begin{pmatrix}\sqrt2\\0\end{pmatrix}.
+\]
+Here $w=(1/2,3/5)^\top$. The correction coordinates in (W8) are
+\[
+ w\odot a-\mu(w\oslash\sigma)\odot b
+ =\begin{pmatrix}1/(2\sqrt2)\\9/(5\sqrt3)\end{pmatrix}.
+\]
+Reconstructing,
+\[
+ \widehat\tau=y-C^{-1}V
+ \begin{pmatrix}1/(2\sqrt2)\\9/(5\sqrt3)\end{pmatrix}
+ =\frac1{20}\begin{pmatrix}13\\46\\103\end{pmatrix}.
+\]
+Verify directly in the original normal equations:
+\[
+ \begin{pmatrix}2&-1&0\\-1&6&-1\\0&-1&2\end{pmatrix}
+ \frac1{20}\begin{pmatrix}13\\46\\103\end{pmatrix}
+ =\begin{pmatrix}-1\\8\\8\end{pmatrix}=Wy+2D^\top\one_2.
+\]
+The trend differences are $33/20$ and $57/20$, which are not exactly two at finite penalty. At infinity the constrained fit is $(1/2,5/2,9/2)^\top$. Its intercept is the weighted mean of $y-(0,2,4)^\top$, equal to $(1+4\cdot0+2)/6=1/2$. Finally, $\nu=1+1/2+2/5=1.9$ and $S=(3-1.9)/2=0.55$.
+
+\subsection{Implementation: what should be cached?}
+The companion file \texttt{weighted\_pls.py} implements the two spectral routes and a direct reference solve. The basic dense SPD route is:
+\begin{verbatim}
+from scipy.linalg import cholesky, solve_triangular, svd
+import numpy as np
+
+C = cholesky(W, lower=False)  # W = C.T @ C
+B = solve_triangular(C.T, D.T, lower=True).T
+U, sigma, Vt = svd(B, full_matrices=False)
+V = Vt.T
+b = U.T @ np.ones(D.shape[0])
+a = Vt @ (C @ y)
+
+# finite positive lambda, using log-domain weights
+logz = np.log(lam) + 2*np.log(sigma)
+w = np.exp(-np.logaddexp(0., -logz))
+correction = V @ (w*a - mu*(w/sigma)*b)
+trend = y - solve_triangular(C, correction)
+edf = D.shape[1] - D.shape[0] + np.sum(
+    np.exp(-np.logaddexp(0., logz)))
+smoothness = np.mean(w)
+\end{verbatim}
+Cache $C,V,\sigma,b$ for a fixed $D,W$; cache $a$ for each series. If $W$ changes, the basis must generally be recomputed. For diagonal weights no dense Cholesky is necessary: use elementwise multiplication/division by $\sqrt{\omega}$. The companion implementation includes both endpoint branches and does not construct $C^{-1}$ or $H$ for trend reconstruction. Computing a full $H$ is only useful for small validation examples or specific downstream requirements.
+
+This is an educational implementation, not a production guarantee for extreme conditioning. Log-domain weights mitigate overflow in $\lambda\sigma^2$; division by a tiny $\sigma$, reconstruction cancellation, and loss of significant digits remain possible. The original package is not modified. Small deterministic regression checks in \texttt{test\_weighted\_pls.py} compare the weighted SVD, the difference-space formula and direct normal equations, test identity weights, scaling, endpoints, generalized eigenvalues, and weighted projections.
+
+\subsection{Boundary of the derivation: zero observation weights}
+Biessy also discusses settings with zero weights. If $W$ is positive semidefinite but singular, $C^{-1}$ does not exist and the whitening derivation above does not apply. For $\lambda>0$ the normal matrix is SPD exactly when $\ker W\cap\ker D=\{0\}$: both quadratic forms are nonnegative, and their sum vanishes only on that intersection. The direct system may still be uniquely solvable, but zero-penalty interpolation and the EDF normalization cannot be transferred without separate analysis. Do not replace a zero weight by a positive constant silently; that changes the model. Generalized SVD or a suitable constrained formulation is an alternative topic.
+
+\key{The weighted spectral chain is $W=C^\top C$, $B=DC^{-1}$, $B=U\Sigma V^\top$, followed by the same scalar shrinkage as before and a return to the original coordinates. The polynomial target is unchanged, but the geometry is weighted.}
