@@ -57,6 +57,5 @@ def test_findings_are_fully_rendered():
     findings = (OUT / "findings.tex").read_text(encoding="utf-8")
     assert "{forecast_signal" not in findings
     assert "{slope" not in findings
+    assert "continuation slope" in findings
     assert "\\n" not in findings
-    assert "$|\\\\widehat b_d|" in findings
-    assert "$|\\\\\\\\widehat b_d|" not in findings
