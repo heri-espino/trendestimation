@@ -1,3 +1,5 @@
+**Right-only note:** See `sections/focused_spectral.tex` for the right spectral sufficiency argument, storage ratio and conditional preparation cost model. No new experiment or measured speedup. Compile from frozen results only; see PR build archive.
+
 **Focused draft reproducibility:** [REPRODUCIBILITY.md](REPRODUCIBILITY.md) indexes code, frozen data, supplementary proofs and build instructions.
 
 **Compact editorial draft:** See [COMPACT_REVISION.md](COMPACT_REVISION.md). The checked-in original PDF and build ledger are historical pending a new source-matched build. Build the compact `main.tex` as directed in the revision note; do not run the old landscape rotation script for this version.

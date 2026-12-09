@@ -17,3 +17,5 @@ The content-preserving revision restores the original complete-workload bounds, 
 
 
 New author-requested extension: [Experiment001](experiments/experiment001/README.md), five orders, held-out eight-step illustration and AwesomeFigures. Generated results remain isolated until verified.
+
+Right-only note: direct DGESVD can request only the reduced right basis; 2-d/n refers only to singular-vector output storage, not peak memory. Conditional speedup model assumes equal side work and positive common work; actual implementation remains full SVD. No experiments rerun.

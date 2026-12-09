@@ -12,3 +12,7 @@ No typeset appendix or Python listing; exact witness condensed in the main text,
 
 ## Content-preserving condensation
 Author clarified that shortening should preserve scientific content. Restored compact order/reference interpretation, joint order selection, workload formulas and amortization, crossover qualification, analytic first-difference spectrum and hybrid mapping, conditioning sensitivity and diagnostic checks, exact rational nonconvexity witness and unique minimum, general polynomial stationarity, and alternative smoother context. Extended tables/code remain archived. No new experiments, changed empirical results or new claims of speedup.
+
+
+## Right-only preparation note
+Explicit right-only LAPACK options, exact singular-vector output storage ratio 2-d/n and conditional additive work speedup below 2 under equal side costs. Not a timing result or library backend change; no positive modes removed. Existing experiments are frozen. Source-only edit; source-matched PDF to be archived by scoped PC08 build.
