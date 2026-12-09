@@ -1,9 +1,11 @@
+**CSDA Part I source-matched release (2026-12-09):** The compact manuscript *Spectral Methods for Smoothing Parameter Selection in Penalized Least Squares* is compiled as a 13-page PDF on PCAG103A-08 ([build #48423311607](https://github.com/heri-espino/trendestimation/actions/runs/48423311607), SHA-256 `196408832208f2e9038dd976ae24e8004d10d3ad9b37ba66d5834c70c024b646`). Experiment002 adds d=5 and a 17-step held-out extrapolation to x=8 while preserving Experiment001 ([run #48423092653](https://github.com/heri-espino/trendestimation/actions/runs/48423092653)). See [latest manuscript index](paper/LATEST_PAPERS.md), [Part I reproducibility](paper/csda-numerical-methods-for-cv-I/REPRODUCIBILITY.md), and [split provenance](paper/CSDA_NUMERICAL_SPLIT.md). PR #170 is ready for final checks and merge; Part II PR #171 remains separate.
+
 # trendestimation
 
 **CV refinement extension (2026-12-09):** See [notes/cv_refinement_methods.md](notes/cv_refinement_methods.md) for optional CV-only Newton, secant, bisection, Brent and L-BFGS-B methods, unchanged defaults and test instructions. No new benchmark or global-optimality claim.
 
 
-**Latest compiled research papers:** [Springer empirical selection, unified CSDA theory and third-order PLS/NGSIM manuscripts](paper/LATEST_PAPERS.md) (source TeX, PDFs, AwesomeFigures galleries and reproducibility records).
+**Latest compiled research papers:** [Springer empirical selection, unified CSDA theory, CSDA Part I smoothing-parameter selection and third-order PLS/NGSIM manuscripts](paper/LATEST_PAPERS.md) (source TeX, PDFs, AwesomeFigures galleries and reproducibility records).
 
 
 **Paper C research continuation (2026-11-05):**

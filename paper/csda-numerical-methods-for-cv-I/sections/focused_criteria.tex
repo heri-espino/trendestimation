@@ -1,10 +1,15 @@
 \section{Statistical criteria for smoothing selection}\label{sec:criteria}
 The smoothness coordinate of Section~\ref{sec:smoothness}
 specifies a fit; selecting that coordinate requires an
-explicit statistical objective.  We first define the
+explicit statistical objective. For a criterion $C$ expressed in penalty coordinates, the selection problem is
+\[
+\widehat s\in\arg\min_{s\in\mathcal A_C}
+C(\Lambda_{n,d}(s)),
+\]
+where $\mathcal A_C\subseteq[0,1]$ is its admissible domain, including endpoint limits when specified. A minimizer need not exist for every criterion. We first define the
 classical retrospective prediction and residual-based
 information scores, and derive the required spectral diagnostics.
-The cost of \emph{selecting} a smoothing level is not the cost of one fit. For fixed numeric $\mu$ and finite $\lambda>0$, write $e_\lambda=y-\widehat\tau_{\lambda,\mu}$, $\RSS_\lambda=e_\lambda^\top e_\lambda$, $h_i=(H_\lambda)_{ii}$, and $\nu=\tr H_\lambda$. The exact classical leave-one-out and generalized cross-validation scores are
+The cost of \emph{selecting} a smoothing level is not the cost of one fit. For fixed numeric $\mu$ and finite $\lambda>0$, write $e_\lambda=y-\widehat\tau_{\lambda,\mu}$, the Residual Sum of Squares (RSS) $\RSS_\lambda=e_\lambda^\top e_\lambda$, $h_i=(H_\lambda)_{ii}$, and $\nu=\tr H_\lambda$. The exact classical leave-one-out and Generalized Cross-Validation scores are
 \begin{equation}\label{eq:cvgcv}
 \begin{aligned}
 \CV(\lambda)&=\frac1n\sum_{i=1}^n
@@ -56,7 +61,7 @@ and $1-h_i\to0$ simultaneously; the
 literal ratio $0/0$ at interpolation
 cannot be evaluated without a limit.
 
-For comparability with the conventions in \citet{cortes2017}, we also consider the residual-based expressions
+Comparisons of information criteria and GCV also arise in penalized spline Cox models \citep{malloy2009csda}, whose partial-likelihood scores differ from ours. For comparability with the conventions in \citet{cortes2017}, we also consider residual-based versions of the Corrected Akaike Information Criterion (AICc) and Bayesian Information Criterion (BIC):
 \begin{equation}\label{eq:ic}
 \begin{aligned}
 \mathrm{AICc}_{\RSS}(\lambda)
@@ -181,7 +186,7 @@ $\|y-\widehat\tau\|^2$,
 =\frac{\mathbb E\RSS_\lambda}{n}
 +\frac{2\sigma^2\nu}{n}-\sigma^2.
 \end{equation}
-Thus Stein's unbiased risk estimate (SURE)
+Thus Stein's Unbiased Risk Estimate (SURE)
 \citep{stein1981risk} has the spectral form
 \begin{equation}\label{eq:sure}
 \begin{aligned}
@@ -211,7 +216,7 @@ This does not define a unique unpenalized deletion fit.
 At $\lambda\to\infty$, $w_j\to1$ and the constrained
 fit from Corollary~\ref{cor:endfits} supplies the other limit.
 For residual AICc, admissibility requires $rs>2$ and a
-positive residual sum of squares; if $r\le2$, no point in
+positive Residual Sum of Squares; if $r\le2$, no point in
 the normalized interval is admissible. The residual BIC
 divergence in Proposition~\ref{prop:bic} is not cured by
 excluding only the exact endpoint. If $z=0$, every candidate

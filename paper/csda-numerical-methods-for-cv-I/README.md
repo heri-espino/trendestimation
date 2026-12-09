@@ -1,8 +1,18 @@
+**2026-12-09 Experiment002 complete:** The final order-and-smoothness dashboard and selection table now use the reproducible 17-step extension, orders d=0,...,5, and the original seed-32 training realization. The first eight held-out observations and first-eight forecasts for d=0,...,4 are checked against Experiment001; nine new held-out observations extend the horizon to x=8. The figure uses observations as points, continuous marker-free curves, AwesomeFigures 0.1.0, and embedded STIXGeneral. See the Experiment002 README and manifest. The original Experiment001 outputs remain unchanged.
+
+**Smoothness-first formulation:** The PLS objective is indexed by s in [0,1], with the inverse trace map defined immediately below it and a separate constrained endpoint. Lambda is retained as the auxiliary penalty coordinate. See `sections/focused_model.tex` and `sections/smoothness.tex`. No numerical changes.
+
+**CSDA literature:** See [CSDA_LITERATURE_AUDIT.md](CSDA_LITERATURE_AUDIT.md) for verified bibliographic records and exact citation roles. Rebuild from frozen assets only.
+
+**Abbreviation audit:** Technical names are expanded on first use and use consistent Title Case in the active abstract and manuscript. See COMPACT_REVISION.md. No numerical changes.
+
+**Right-only note:** See `sections/focused_spectral.tex` for the right spectral sufficiency argument, storage ratio and conditional preparation cost model. No new experiment or measured speedup. Compile from frozen results only; see PR build archive.
+
 **Focused draft reproducibility:** [REPRODUCIBILITY.md](REPRODUCIBILITY.md) indexes code, frozen data, supplementary proofs and build instructions.
 
 **Compact editorial draft:** See [COMPACT_REVISION.md](COMPACT_REVISION.md). The checked-in original PDF and build ledger are historical pending a new source-matched build. Build the compact `main.tex` as directed in the revision note; do not run the old landscape rotation script for this version.
 
-# Spectral and structured algorithms for smoothness-indexed PLS selection
+# Spectral Methods for Smoothing Parameter Selection in Penalized Least Squares
 
 Independent theoretical manuscript, not submitted. Restored from the author-supplied 20-page unified manuscript (matching Git source at 6ec125ad955b549e135db12218ca8166d6f4b790, original main.tex blob b572204ca1f9a6388f2e281a6b81593e9d12be88). Only this numerical paper is revised. The Gaussian paper, unified paper and Springer manuscript remain unchanged.
 
