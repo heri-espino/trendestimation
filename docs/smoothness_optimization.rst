@@ -612,3 +612,29 @@ conventions, :doc:`api/selection` for current signatures,
   https://doi.org/10.1016/j.csda.2006.11.038
 * Biessy (2026), *Whittaker–Henderson smoothing revisited*:
   https://doi.org/10.1017/asb.2025.10061
+
+
+Optional CV refinements
+-----------------------
+
+Use the same broad grid and retained SVD, followed by the selected local
+method in either search coordinate. The default remains Brent-based.
+
+.. code-block:: python
+
+   for method in ("brentq", "newton", "secant", "bisect", "lbfgsb"):
+       result = select_lambda(solver, y, criterion="cv", mu=0.1,
+                              search_space="smoothness", method=method)
+       print(method, result.smoothness, result.score)
+
+Newton uses analytic CV curvature; Newton and secant are bracket-safeguarded.
+Bisection (also spelled "bisection") and Brent solve the analytic derivative
+root equation. L-BFGS-B minimizes the CV score using its analytic gradient
+inside sampled basins. Bounded scalar minimization remains a fallback for
+sampled valleys with unresolved derivatives in the root-based methods. All
+methods retain sampled candidates even if local refinement fails, and compare
+with the infinite-penalty limit. The zero-penalty CV score is undefined and
+remains +infinity; the right limit is approximated by positive grid points.
+Refinement requires fixed numeric mu, criterion="cv", and no explicit grid.
+The finite scan does not certify global optimality. This is distinct from
+choosing the solver for the monotone smoothness inversion.

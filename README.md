@@ -1,5 +1,8 @@
 # trendestimation
 
+**CV refinement extension (2026-12-09):** See [notes/cv_refinement_methods.md](notes/cv_refinement_methods.md) for optional CV-only Newton, secant, bisection, Brent and L-BFGS-B methods, unchanged defaults and test instructions. No new benchmark or global-optimality claim.
+
+
 **Latest compiled research papers:** [Springer empirical selection, unified CSDA theory and third-order PLS/NGSIM manuscripts](paper/LATEST_PAPERS.md) (source TeX, PDFs, AwesomeFigures galleries and reproducibility records).
 
 
