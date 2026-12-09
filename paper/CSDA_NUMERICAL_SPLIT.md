@@ -27,3 +27,26 @@ The historical 24-page recovery above remains preserved in Git history; the curr
 Experiment002 was run on PCAG103A-08 in [Actions #48423092653](https://github.com/heri-espino/trendestimation/actions/runs/48423092653), with seven output tests passing and STIXGeneral embedded. It preserves Experiment001, adds d=5 and nine further held-out observations for a 17-step horizon to x=8. Results branch: results/csda-I-experiment002-pc08-48423092653-a1; source SHA: a4fb39d9f593da9b8563c5237dccde592c856d43.
 
 The final source-matched 13-page Part I PDF was compiled on PCAG103A-08 in [Actions #48423311607](https://github.com/heri-espino/trendestimation/actions/runs/48423311607), SHA-256 196408832208f2e9038dd976ae24e8004d10d3ad9b37ba66d5834c70c024b646. STIXGeneral and STIXMath fonts are embedded. The original Experiment001 and the advanced weighted manuscript remain unchanged. PR #170 was merged into main as f0af7be; separate Part II PR #169 remains open and unmerged.
+
+
+## Experiment003 — polynomial-degree-matched extrapolation to x=7 (2026-12-09)
+
+The author identified that the previous dashboard used a local-linear continuation for every order and that its d=0 case was the D_0=I penalty, not the intended constant extrapolation. Experiment003 separates polynomial degree p from the PLS difference order q=p+1. For mu=0, ker(D_q) is the sampled polynomial space of degree at most p; at maximum smoothness s=1, the constrained fit is therefore constant for p=0, linear for p=1, quadratic for p=2, etc. The finite-smoothness CV-selected PLS trend is generally not itself a polynomial. Forecasts are a separate endpoint-anchored local polynomial of degree p, fitted to the final eight in-sample trend values.
+
+The sine-wave horizontal axis ends at x=7. The training set remains the original 64 observations; seven held-out samples extend to x=6.981. The first seven holdout observations match Experiment002 exactly. The experiment used the actual TrendSmoother implementation, six 6001-point criterion grids, bounded local refinement, and the same fixed seed-32 noisy-sine realization. It did not alter the library API or rerun Experiment001/002.
+
+- PCAG103A-08 Actions run: [#48430380052](https://github.com/heri-espino/trendestimation/actions/runs/48430380052).
+- Source commit: `5665898c1ddbf99b63fcedb22dc3633f4bc8aee0`.
+- Result archive branch: `results/csda-I-experiment003-pc08-48430380052-a1`.
+- Result commit: `77b6b0af1560dab96202a62c8d4ed59ba48fc878`.
+- Eight output and mathematical tests passed; STIXGeneral is embedded in the figure and manuscript.
+- Source-matched PDF: 13 pages, SHA-256 `2fdc5e746c4734f1027ce9cee1e64445ac9f24c1c2b8c41f765c193e2ff618a0`.
+- Joint CV selects p=5 (q=6) at s=1, with CV RMSE 0.4189. The lowest seven-step held-out signal RMSE is 0.0596 at p=3; p=5 gives 0.7137. The largest scaled local-polynomial coefficient norm is 0.9044 at p=2.
+- Forecast errors are evaluation-only. These are results from one synthetic realization and one origin, not a general degree ranking. Coefficient shrinkage/regularization is proposed future work and was not tested.
+
+The updated Part I branch is experiment/csda-I-polynomial-forecast-x7; PR review and merge remain pending. Experiment001, Experiment002, the advanced weighted manuscript and Part II are unchanged.
+
+
+## Final Part I PDF build after the polynomial-forecast correction (2026-12-09)
+
+The Experiment003 source and actual-data AwesomeFigures dashboard were generated on PCAG103A-08 in [Actions #48431175153](https://github.com/heri-espino/trendestimation/actions/runs/48431175153), with eight numerical/output tests passing. The abstract was then aligned with the degree-matched continuation, and the 13-page manuscript was compiled from frozen outputs on PCAG103A-08 in [Actions #48433185260](https://github.com/heri-espino/trendestimation/actions/runs/48433185260). Source commit: `a772875ccd5a9353abad5fc1c1eb682d50067fdd`; immutable build archive: `results/csda-I-right-only-pc08-48433185260-a1`; PDF SHA-256: `338233513aecdbad46f4cebeda2f581cac5e99fc4dc1941f70a9954dd5db9615`. STIXGeneral and STIXMath are embedded. No experiment was rerun for this text-only build. Part II PR #169 and the advanced weighted manuscript remain separate.

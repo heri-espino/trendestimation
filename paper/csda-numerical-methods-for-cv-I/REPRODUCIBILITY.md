@@ -38,3 +38,27 @@ conda run -n trendestimation python paper/csda-numerical-methods-for-cv-I/experi
 conda run -n trendestimation python -m pytest paper/csda-numerical-methods-for-cv-I/experiments/experiment002/test_outputs.py -q
 ~~~
 Do not rerun Experiment001; its data and outputs are preserved.
+
+
+## Experiment003 — degree-matched polynomial continuation to x=7
+
+The source and results are in experiments/experiment003/. The author-requested convention is polynomial degree p=0,...,5 with PLS difference order q=p+1. At mu=0, the s=1 constrained fit belongs to ker(D_q), the sampled polynomial space of degree at most p. Finite-s CV-selected fits are not generally polynomials; the extrapolation is a separate endpoint-anchored degree-p local polynomial fitted to the final eight fitted values. Its coordinate is u=sample_step/(window-1).
+
+Run on PCAG103A-08 in [Actions #48430380052](https://github.com/heri-espino/trendestimation/actions/runs/48430380052). Eight tests passed. The original 64 training values and first seven holdout values are preserved exactly from Experiment002. The x-axis ends at 7; the final held-out sample is at x=6.9813170. The experiment uses seed 32, noise SD 0.4, mu=0, a 6001-point log-penalty grid [-25,35] and bounded refinement of detected local minima. AwesomeFigures 0.1.0 and STIXGeneral were used.
+
+The joint CV choice is p=5 (q=6) at s=1, CV RMSE 0.4188649. The best seven-step held-out signal RMSE among the CV-selected degree continuations is 0.0596193 at p=3; p=5 gives 0.7137196. The largest scaled coefficient norm is 0.9043508 at p=2. Forecast errors are evaluation-only, not selection criteria. One synthetic realization does not establish expected forecast risk or a general degree ranking.
+
+The source-matched Part I PDF was compiled in the same run: 13 pages, SHA-256 2fdc5e746c4734f1027ce9cee1e64445ac9f24c1c2b8c41f765c193e2ff618a0. Result branch: results/csda-I-experiment003-pc08-48430380052-a1; result commit 77b6b0af1560dab96202a62c8d4ed59ba48fc878.
+
+Reproduce with the existing Conda environment:
+~~~powershell
+$env:PYTHONPATH = (Join-Path $PWD "src")
+conda run -n trendestimation python paper/csda-numerical-methods-for-cv-I/experiments/experiment003/run.py
+conda run -n trendestimation python -m pytest paper/csda-numerical-methods-for-cv-I/experiments/experiment003/test_outputs.py -q
+~~~
+Do not overwrite Experiment001 or Experiment002.
+
+
+## Final source-matched manuscript build (2026-12-09)
+
+Experiment003 and its actual-data AwesomeFigures dashboard were generated on PCAG103A-08 in [Actions #48431175153](https://github.com/heri-espino/trendestimation/actions/runs/48431175153), with eight mathematical/output tests passing. After correcting the abstract to describe the polynomial-degree-matched continuation, the 13-page Part I PDF was compiled from frozen outputs on PCAG103A-08 in [Actions #48433185260](https://github.com/heri-espino/trendestimation/actions/runs/48433185260). Source SHA: `a772875ccd5a9353abad5fc1c1eb682d50067fdd`; result branch: `results/csda-I-right-only-pc08-48433185260-a1`; PDF SHA-256: `338233513aecdbad46f4cebeda2f581cac5e99fc4dc1941f70a9954dd5db9615`. The build verifies the CAS column margin and embedded STIXGeneral/STIXMath fonts. The experiment was not rerun for the abstract-only change.
