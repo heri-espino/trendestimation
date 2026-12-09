@@ -1,3 +1,6 @@
+## Superseding update — Experiment003 (2026-12-09)
+The previous dashboard's local-linear continuation for every difference order is superseded. The current experiment labels polynomial degree p=0,...,5, uses PLS difference order q=p+1, and applies an endpoint-anchored local polynomial continuation of degree p. Thus p=0 is constant, p=1 linear and p=2 quadratic. The sine-wave axis ends at x=7 with seven held-out samples. Experiment003 and its 13-page source-matched build passed on PCAG103A-08 (Actions #48430380052; eight tests; PDF SHA-256 2fdc5e746c4734f1027ce9cee1e64445ac9f24c1c2b8c41f765c193e2ff618a0). Experiment001 and Experiment002 remain preserved. See the Experiment003 README and REPRODUCIBILITY.md.
+
 ## Superseding scientific update — Experiment002 (2026-12-09)
 The final compact manuscript now includes a new, reproducible extension of the noisy-sine example: d=0,...,5 and a 17-step held-out local-linear continuation through x=8. The original Experiment001 and its first eight held-out observations are preserved; new results live only in experiments/experiment002/outputs/. This is the sole authorized new experiment in this revision. No library API, unrelated benchmark or Part II manuscript is changed. See REPRODUCIBILITY.md and the Experiment002 README.
 

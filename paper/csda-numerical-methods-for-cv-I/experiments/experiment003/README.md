@@ -50,3 +50,16 @@ Requires the repository package, NumPy, SciPy, Matplotlib, AwesomeFigures 0.1.0 
 ## Interpretation and limitations
 
 A local polynomial of degree \(p\) is a transparent continuation rule, not a consequence that the finite-\(\lambda\) PLS fit itself has degree \(p\). Higher-degree coefficients can amplify endpoint estimation error outside the training interval. Coefficient shrinkage, ridge regularization or a degree-dependent penalty is a natural next study, but is not implemented here. This is one synthetic realization and one forecast origin, not a forecast-validation campaign.
+
+
+## Completed execution record
+
+- Runner: PCAG103A-08, Windows x64.
+- GitHub Actions: run 48430380052.
+- Source commit: 5665898c1ddbf99b63fcedb22dc3633f4bc8aee0.
+- Immutable result branch: results/csda-I-experiment003-pc08-48430380052-a1.
+- Result commit: 77b6b0af1560dab96202a62c8d4ed59ba48fc878.
+- Eight tests passed, including the nullspace degree and exact forecast polynomial-degree checks.
+- STIXGeneral is embedded in the figure and manuscript. The source-matched PDF has 13 pages and SHA-256 2fdc5e746c4734f1027ce9cee1e64445ac9f24c1c2b8c41f765c193e2ff618a0.
+- CV jointly selects p=5, q=6 at s=1 (CV RMSE 0.4189). The lowest seven-step forecast RMSE is 0.0596 at p=3; p=5 has 0.7137. The largest scaled coefficient norm is 0.9044 at p=2.
+- The first 64 training observations and first seven holdout observations match Experiment002 exactly. Experiment001 and Experiment002 were not rerun or changed.
