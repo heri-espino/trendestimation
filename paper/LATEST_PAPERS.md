@@ -1,5 +1,8 @@
 # Current research manuscripts — updated 30 November 2026
 
+
+**December 8 CSDA numerical manuscript split:** [Part I — unweighted direct SVD, 24-page PDF](csda-numerical-methods-for-cv-I/main.pdf) ([source and assets](csda-numerical-methods-for-cv-I/)); [advanced weighted manuscript](csda-numerical-methods-for-cv/main.pdf) ([source and assets](csda-numerical-methods-for-cv/)). See [exact recovery provenance](CSDA_NUMERICAL_SPLIT.md). The existing weighted directory is unchanged.
+
 **30 November consolidation:** [PR #163](https://github.com/heri-espino/trendestimation/pull/163) merged the latest CSDA numerical SVD, notation and typography revision after full CI and source-matched builds. See [branch history inventory](../notes/branch-consolidation-20261130.md) for historical refs. No experiments or journal submission.
 
 

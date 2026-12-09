@@ -1,0 +1,83 @@
+\subsection{Reproducible Python example: nonconvex CV}
+\label{sec:cv-illustration}
+The four-observation counterexample in
+Proposition~\ref{prop:cv-nonconvex} is also
+a complete selection example. The following Python
+listing computes the retained spectral representation,
+uses a derivative-based scalar root finder on the
+certified bracket $(1,2)$, and returns the fitted
+trend and selected smoothness. The choice of bracket
+and global interpretation are justified by
+\eqref{eq:counter-poly}, not by the root finder.
+The same mathematical calculation applies for
+arbitrary order and fixed numeric reference with
+$z$ defined as in \eqref{eq:score-reductions}.
+
+\begin{lstlisting}[style=vscodeLightPython]
+import numpy as np
+from scipy.optimize import brentq
+
+y = np.array([0., -3., 0., 2.])
+D = np.diff(np.eye(len(y)), axis=0)
+U, sigma, Vt = np.linalg.svd(
+    D, full_matrices=False
+)
+V = Vt.T
+rho = sigma**2
+B = V**2
+z = Vt @ y  # fixed mu = 0
+
+def weights(lam):
+    return lam*rho/(1 + lam*rho)
+
+def cv_gradient(lam):
+    w = weights(lam)
+    dw = rho/(1 + lam*rho)**2
+    e, a = V @ (w*z), B @ w
+    de, da = V @ (dw*z), B @ dw
+    q = e/a
+    return 2*np.mean(q*(de-q*da)/a)
+
+lam = brentq(cv_gradient, 1., 2.)
+w = weights(lam)
+S = w.mean()
+trend = y - V @ (w*z)
+rmse = np.sqrt(np.mean(
+    ((V @ (w*z))/(B @ w))**2
+))
+\end{lstlisting}
+
+\noindent\begin{minipage}{\columnwidth}
+\centering
+\includegraphics[width=0.98\linewidth]{figures/cv_nonconvex/cv_nonconvex.pdf}
+{\CSDAlocalcaptionstyle
+\captionof{figure}{Reproducible CV example for $n=4$,
+$d=1$, $y=(0,-3,0,2)^\top$, $\mu=0$.
+(a) Observations and the PLS fit at the unique
+global CV minimum.
+(b) Cross-validated RMSE versus normalized
+smoothness $S$, with the minimum marked and
+the corresponding $\lambda$ reported.
+(c) Magnification near interpolation: the curve
+lies above a chord between two interior smoothness
+levels, illustrating failure of convexity.
+At $S=0$ the plotted CV value is the right limit.
+The smoothness grid is used only for visualization;
+the optimum is a certified stationary root.}
+\label{fig:cv-nonconvex}}
+\end{minipage}
+
+Figure~\ref{fig:cv-nonconvex} is reproduced by
+\texttt{render.py}, provided in the CV figure directory.
+The script saves the exact rational Sturm signs,
+the independent direct-deletion verification,
+the plotted profile and fitted values, and the
+selected $S^\star,\lambda^\star$ and RMSE as
+machine-readable outputs. This is a deliberately
+small deterministic counterexample, not a simulation,
+timing or comparative predictive-accuracy study.
+The graph demonstrates that the normalized axis
+does not automatically turn the optimization
+into a convex problem. The proof is algebraic
+and does not depend on the pixel resolution,
+grid spacing or numerical derivative estimates.

@@ -1,0 +1,44 @@
+# Spectral and structured algorithms for smoothness-indexed PLS selection
+
+Independent theoretical manuscript, not submitted. Restored from the author-supplied 20-page unified manuscript (matching Git source at 6ec125ad955b549e135db12218ca8166d6f4b790, original main.tex blob b572204ca1f9a6388f2e281a6b81593e9d12be88). Only this numerical paper is revised. The Gaussian paper, unified paper and Springer manuscript remain unchanged.
+
+## Scope
+- Full deterministic PLS, difference-order interpretation, polynomial nullspace, direct SVD and Gram equivalence, shift-free reconstruction, normalized S and inverse, exact CV/GCV/AICc/residual BIC.
+- Full structured algorithm comparison, selected-inverse recurrences, two landscape tables (method costs and reference provenance), amortized work and memory, stability and workload policy, fixed third-order worked example.
+- New explicit derivations: concavity and inverse brackets, deletion identity, residual/trace reductions, interior score derivatives, four workload cases. These algebraic developments require coauthor review. No experiments, timing, implementation benchmark or Gaussian likelihood/precision section. Retained historic audits in provenance/ refer to the ORIGINAL unified manuscript, not the scope of this article. Existing prior numerical manuscript and figures are preserved in Git history (publication commit 6ec125ad955b549e135db12218ca8166d6f4b790) and original archives; not evidence in this theory paper.
+- Existing bibliography files and CAS template retained verbatim.
+
+## Build
+From this directory: pdflatex -interaction=nonstopmode -halt-on-error main.tex; bibtex main; repeat pdflatex three times. Run python verify_layout.py main.log and python rotate_landscape_tables.py main.pdf (pypdf), then the latter with --check. ZIP includes modular sections, bibliographies, template and icons, PDF and logs. No experimental or numerical runner invoked; PC08 is used only for typesetting and packaging. Review rendered pages, source and declarations before submission.
+
+
+## CV nonconvexity and algorithm addendum
+The current revision retains all original non-Gaussian theory,
+the third-order matrix example, cost and provenance tables, and restores
+the former code-and-figure teaching format using a four-point CV
+counterexample (not a Gaussian example). It adds the complete retained-SVD
+pseudocode, exact nonconvexity of CV and CV-RMSE in S, rational
+stationarity, Sturm signs and the certified unique minimum of the
+counterexample. The general polynomial theorem is about exact arithmetic,
+not a practical universal optimizer or a proof that every series is
+nonconvex/multimodal. Brent and quasi-Newton are future refinement paths.
+
+Before compiling, run `python figures/cv_nonconvex/render.py` from this directory.
+Requires NumPy, SciPy, Matplotlib; uses Python's exact Fraction arithmetic
+for the Sturm certificate. The renderer independently checks spectral CV
+against direct deletion solves and the rational formula. The figure and
+CSV/JSON outputs are illustrative, not a new benchmark experiment.
+The build ZIP contains only this new figure directory, not legacy
+empirical graphics tracked for historical continuity.
+
+## Noisy-sine illustration
+Run `python figures/cv_noisy_sine/render.py` after the four-point renderer. The fixed n=64, d=3, mu=0, seed=32, noise SD=0.4 series illustrates two local minima. The analytic log-penalty derivative is scanned on [-25,35] and its three sign-changing roots refined with Brent; direct deletion verifies the stationary scores. The figure, exact generated observations, profile, stationary points and metadata are included in the ZIP. The lower detected minimum is not an exact global certificate. The seed was selected to illustrate multimodality, not to estimate its prevalence. No benchmarks rerun.
+
+## Algebra-first editorial revision
+Main text now has six sections: introduction, foundations, criteria and general curvature, computational methods and amortization, one noisy-sine illustration, discussion. The exact four-point witness and Sturm certificate, third-order matrices, numerical workload examples, supplementary algorithm tables and provenance are in appendices. The earlier four-point code and plot remain source assets, not duplicated in print. Run `python figures/cv_noisy_sine/verify_library_example.py` with repository src on PYTHONPATH after rendering; this executes the exact listing included using lstinputlisting. Library CV returns MSE and the listing takes the square root. Retained source history: 7c631dd383db1bfe8323142a90b5a73ae31fbed6.
+
+## Selector comparison addendum
+Section 3 includes the exact CV–GCV gap and known-variance SURE; Section 5 compares CV, GCV, residual AICc/BIC, SURE and the realized oracle on the existing sine example. Run `python figures/selector_comparison/render.py` to verify the archived table and render the comparison. The renderer checks the same frozen realization and stores the selected fits and profile. No new benchmark or general risk ranking. BIC interpolation is a limit, not a finite optimum. SURE and oracle have additional information.
+
+## Spectral lineage clarification
+The existing introduction now gives the Demmler–Reinsch (1975) sampled-value spline penalty, Biessy (2026, Sec. 6.4) discrete Gram eigendecomposition and direct reduced SVD of D, with the common shrinkage law. It distinguishes the exact full Gram basis from optional rank truncation; no claim of first SVD, first exact CV or new shrinkage law. Model and algorithm paragraphs cross-reference this progression. No computations, figures, library changes or new benchmarks.
