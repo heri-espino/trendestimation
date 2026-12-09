@@ -1,3 +1,5 @@
+**CSDA literature audit:** See CSDA_LITERATURE_AUDIT.md. Preserve explicit comparison with Garcia's cosine-transform PLS/GCV and the distinct scope of spline/forecasting references; do not claim priority or equivalence from abstract-only comparisons.
+
 **Current author-approved title:** Spectral Methods for Smoothing Parameter Selection in Penalized Least Squares. Preserve this title and the shorter running header in Part I; rebuild only from frozen assets.
 
 **Abbreviation style (author request):** Expand technical abbreviations at first use independently in abstract and main text. Use Title Case for their full names throughout Part I (e.g., Penalized Least Squares, Ordinary Least Squares). Preserve formulas, numerical assets and bibliography titles; no experiments rerun.

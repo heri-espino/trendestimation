@@ -56,7 +56,7 @@ With sampling interval $h$, the centered stencil gives
 \begin{equation}\label{eq:difference-derivative-approximation}
 h^{-d}(D_dx)_i=x^{(d)}(t_i+dh/2)+O(h^2)
 \end{equation}
-for sufficiently smooth $x$. For position data, $d=1,2,3$ correspond to velocity, acceleration and jerk. For example, constant jerk $j$ gives $(D_3x)_i=jh^3$ exactly for a cubic trajectory. Hence $\mu=0$ favors a quadratic limiting fit, whereas $\mu=jh^3$ favors a constant-jerk cubic limit. Units matter: an unscaled third difference is not physical jerk, and differencing noisy observations amplifies noise \citep{vanbreugel2020}.
+for sufficiently smooth $x$. For position data, $d=1,2,3$ correspond to velocity, acceleration and jerk. For example, constant jerk $j$ gives $(D_3x)_i=jh^3$ exactly for a cubic trajectory. Hence $\mu=0$ favors a quadratic limiting fit, whereas $\mu=jh^3$ favors a constant-jerk cubic limit. Units matter: an unscaled third difference is not physical jerk, and differencing noisy observations amplifies noise \citep{vanbreugel2020,simpkin2013csda}.
 
 When $d$ is unknown, one can minimize a validation loss jointly over a finite set of orders and their smoothness grids,
 \[

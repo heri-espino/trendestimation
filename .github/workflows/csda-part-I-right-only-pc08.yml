@@ -5,7 +5,8 @@ on:
       - editorial/csda-I-right-only-note
     paths:
       - 'paper/csda-numerical-methods-for-cv-I/main.tex'
-      - 'paper/csda-numerical-methods-for-cv-I/sections/focused_spectral.tex'
+      - 'paper/csda-numerical-methods-for-cv-I/sections/**'
+      - 'paper/csda-numerical-methods-for-cv-I/*.bib'
       - '.github/workflows/csda-part-I-right-only-pc08.yml'
   workflow_dispatch:
 permissions:

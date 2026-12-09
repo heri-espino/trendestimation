@@ -24,3 +24,7 @@ Author requests first-use expansions independently in abstract and body, with Ti
 
 ## CSDA title revision
 Author-approved title: Spectral Methods for Smoothing Parameter Selection in Penalized Least Squares. The running header and README heading match the new terminology. This is an editorial change only; retain frozen figures, numerical results and all other manuscripts. Build source-matched PDF on PC08.
+
+
+## CSDA literature context
+Added six verified CSDA references, restored relevant existing Garcia and Eilers citations, clarified forecast CV scope with Bergmeir and updated its pagination. See CSDA_LITERATURE_AUDIT.md for source-to-claim mapping. No numerical changes or new performance claims.
