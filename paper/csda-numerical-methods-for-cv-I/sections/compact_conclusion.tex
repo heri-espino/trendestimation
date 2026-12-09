@@ -5,4 +5,6 @@ CV and GCV retain different statistical meanings and computational requirements:
 
 The exact nonconvexity witness and selected noisy-sine example motivate a broad grid followed by local refinement. Brent or safeguarded derivative-based methods can refine sampled basins without repeating the factorization; their convergence is local and a finite search cannot certify that all basins have been found. Exact polynomial root isolation remains a theoretical alternative for suitable small rational instances. The illustration does not establish a general risk ranking among selectors.
 
+The quadratic difference penalty is related to smoothing splines and penalized B-splines, but differs from $\ell_1$ trend filtering, which favors locally adaptive piecewise-polynomial trends \citep{reinsch1967,eilersmarx1996,kim2009,tibshirani2014}. Numerical reliability alone does not resolve the statistical interpretation of extracted cycles \citep{hamilton2018}.
+
 The scope is equally spaced observations and prescribed $d,\mu$. Data-dependent reference estimation changes the deletion problem, and chronological forecasting requires a separate validation design. Nonidentity fidelity weights and extensions beyond this unweighted setting are reserved for separate work.

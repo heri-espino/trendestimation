@@ -68,14 +68,24 @@ strictly negative curvature on a nonempty open interval
 of $(0,1)$.
 \end{proposition}
 \begin{proof}
-For $n=4$, $d=1$, $\mu=0$ and $y=(0,-3,0,2)^\top$, direct substitution in \eqref{eq:cv-spectrum} (or rational normal-equation inversion) yields
+For $n=4$, $d=1$, $\mu=0$ and $y=(0,-3,0,2)^\top$, write $x=\lambda$. Rational inversion of $I+xQ_1$ gives
+\[
+\begin{aligned}
+q_1&=\frac{x^2+9x+3}{(x+1)(3x+1)},&
+q_2&=-\frac{11x^2+20x+6}{3x^2+6x+2},\\
+q_3&=\frac{x^2+1}{3x^2+6x+2},&
+q_4&=\frac{9x+2}{3x+1}.
+\end{aligned}
+\]
+The positive eigenvalues are $2-\sqrt2,2,2+\sqrt2$.
+Expanding $C(x)=\sum_iq_i^2/4$ and \eqref{eq:S} yields
 \[
 \begin{aligned}
 C(\lambda)&=\frac{89}{16}-\frac38\lambda+\frac38\lambda^2+O(\lambda^3),\\
 S_1(\lambda)&=2\lambda-\frac{16}{3}\lambda^2+O(\lambda^3).
 \end{aligned}
 \]
-Equation~\eqref{eq:s-cv-curvature} then gives $F''(0^+)=-5/16$ and $F(0)=89/16>0$. Continuity implies $F''<0$ and $G''<0$ on an interior neighborhood. The exact rational expressions and verification script are provided with the reproducibility files.
+Equation~\eqref{eq:s-cv-curvature} then gives $F''(0^+)=-5/16$ and $F(0)=89/16>0$. Continuity implies $F''<0$ and $G''<0$ on an interior neighborhood. The derivative numerator after clearing positive denominators has degree ten and exactly one descending coefficient sign change. Its signs at zero and positive infinity are opposite, so Descartes' rule gives exactly one positive stationary root, a minimum ($\lambda\simeq1.234203$, $S\simeq0.646499$, RMSE $\simeq2.320496$). The full polynomial and independent Sturm certificate remain in the reproducibility files.
 \end{proof}
 
 Nonconvexity is not universal: for $r=1$ the common
@@ -86,3 +96,16 @@ taking a square root also preserves minimizers. The
 noisy-sine illustration in Section~\ref{sec:cv-sine}
 shows why local refinement may require several starts.
 
+
+\subsection{Algebraic characterization of stationary points}\label{sec:cv-sturm}
+Let $u=Q_dy-\mu D_d^\top\mathbf1_r$ and $A_x=I+xQ_d$. Since $e=xA_x^{-1}u$ and $I-H_x=xA_x^{-1}Q_d$, define
+\[
+p_i(x)=[\operatorname{adj}(A_x)u]_i,\qquad
+b_i(x)=[\operatorname{adj}(A_x)Q_d]_{ii}.
+\]
+The deletion residual is $p_i/b_i$, and $b_i>0$ for $x>0$ by Proposition~\ref{prop:deletion}. Thus
+\begin{equation}\label{eq:rational-gradient}
+C'(x)=\frac2n\sum_i
+\frac{p_i(p_i'b_i-p_ib_i')}{b_i^3}.
+\end{equation}
+Multiplication by $\prod_i b_i^3$ produces a polynomial $N$ with the sign of $C'$ on $(0,\infty)$. If $N\equiv0$, CV is constant. Otherwise, for rational data and reference, a Sturm sequence for the square-free part of $N$ counts and isolates distinct positive roots \citep{basupollackroy2006}. Classify them using the sign of the original $N$ on either side (negative to positive for a minimum). Comparing the associated algebraic objective values and endpoint limits can certify a global optimum. Exact coefficient growth and root separation limit scalability; the practical numerical search below does not require this certificate.

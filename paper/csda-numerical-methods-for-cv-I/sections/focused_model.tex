@@ -35,7 +35,7 @@ For fixed $\mu$,
 \end{equation}
 \end{proposition}
 \begin{proof}
-Since $D_dp_\mu=\mu\mathbf1_r$, multiplication by $\Sigma^{-1}U^\top$ yields $V^\top p_\mu=\mu g$. Substitute into the affine estimator and use \eqref{eq:svd-generated-smoother}. Here $\odot$ denotes componentwise multiplication.
+Since $D_dp_\mu=\mu\mathbf1_r$, multiplication by $\Sigma^{-1}U^\top$ yields $V^\top p_\mu=\mu g$. Substitute into the affine estimator and use \eqref{eq:svd-generated-smoother}. Here $\odot$ and $\oslash$ denote componentwise multiplication and division.
 \end{proof}
 Neither an explicit polynomial shift nor a dense inverse is required. The factors depend only on $(n,d)$; the observation and reference enter through $z$, while $\lambda$ changes only $w$.
 
@@ -50,3 +50,18 @@ The latter is the least-squares projection onto $D_d\tau=\mu\mathbf1_r$.
 The weights converge to zero and one, respectively. The second fit satisfies the affine constraint and differs from $y$ only in the row space of $D_d$, proving the projection claim.
 \end{proof}
 The constrained limit has degree at most $d-1$ if $\mu=0$ and degree $d$ if $\mu\ne0$. The reference model is due to \citet{guerrero2007}; estimating $\mu$ from the same observations requires a different deletion calculation.
+
+\paragraph{Difference order and reference.}
+With sampling interval $h$, the centered stencil gives
+\begin{equation}\label{eq:difference-derivative-approximation}
+h^{-d}(D_dx)_i=x^{(d)}(t_i+dh/2)+O(h^2)
+\end{equation}
+for sufficiently smooth $x$. For position data, $d=1,2,3$ correspond to velocity, acceleration and jerk. For example, constant jerk $j$ gives $(D_3x)_i=jh^3$ exactly for a cubic trajectory. Hence $\mu=0$ favors a quadratic limiting fit, whereas $\mu=jh^3$ favors a constant-jerk cubic limit. Units matter: an unscaled third difference is not physical jerk, and differencing noisy observations amplifies noise \citep{vanbreugel2020}.
+
+When $d$ is unknown, one can minimize a validation loss jointly over a finite set of orders and their smoothness grids,
+\[
+(\widehat d,\widehat s)\in
+\arg\min_{d\in\mathcal D,\ s\in\mathcal S_d}
+\widehat R_{\rm valid}(d,s).
+\]
+The common normalized scale does not make different derivative penalties equivalent. Adaptive order selection needs independent assessment; forecasting requires chronological validation \citep{tashman2000,bergmeir2018}. The subsequent theory conditions on $d$ and $\mu$.

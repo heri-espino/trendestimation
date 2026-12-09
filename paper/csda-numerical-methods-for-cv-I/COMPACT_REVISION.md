@@ -9,3 +9,6 @@ Build in this directory with latexmk -pdf -interaction=nonstopmode -file-line-er
 
 ## Second focused revision
 No typeset appendix or Python listing; exact witness condensed in the main text, extended derivations preserved. Right-only reference projection and motivation for CV versus GCV and Cholesky clarified; optional CV refinements cited against the successful PR #168 source commit. See REPRODUCIBILITY.md. No new repository, no code or experiments changed, no new speedup claimed. The previous PDF remains archival until the new build is checked.
+
+## Content-preserving condensation
+Author clarified that shortening should preserve scientific content. Restored compact order/reference interpretation, joint order selection, workload formulas and amortization, crossover qualification, analytic first-difference spectrum and hybrid mapping, conditioning sensitivity and diagnostic checks, exact rational nonconvexity witness and unique minimum, general polynomial stationarity, and alternative smoother context. Extended tables/code remain archived. No new experiments, changed empirical results or new claims of speedup.
