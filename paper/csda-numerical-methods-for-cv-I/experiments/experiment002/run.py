@@ -257,7 +257,7 @@ plt.rcParams.update({
     "figure.facecolor": "white", "axes.facecolor": "white",
 })
 palette = af.color_palette("okabe-ito", as_hex=True)
-colors = [palette[i] for i in (0, 2, 4, 5, 6, 7)]
+colors = [palette[i] for i in (0, 2, 4, 5, 6, 1)]
 forecast_x = np.linspace(X0, X_MAX, 400)
 forecast_steps = (forecast_x - X0) / DX
 true_grid_x = np.linspace(0.0, X_MAX, 800)
@@ -267,7 +267,7 @@ fig, axes = plt.subplots(2, 2, figsize=(7.15, 5.65), layout="constrained")
 a, b, c, e = axes.flat
 a.axvspan(X0, X_MAX, color="#8a8a8a", alpha=0.065, zorder=0)
 a.axvline(X0, color="#555555", ls=":", lw=0.9, alpha=0.8, zorder=1)
-a.plot(true_grid_x, true_grid_y, color="#202020", lw=1.55, linestyle="-", marker=None, label="Generating signal", zorder=2)
+a.plot(true_grid_x, true_grid_y, color="#202020", lw=1.55, linestyle="-", marker="None", label="Generating signal", zorder=2)
 a.scatter(X[:N], YH, s=13, color="#8b929a", alpha=0.58, edgecolors="none",
           marker="o", label="Training observations", zorder=3)
 a.scatter(X[N:], Y[N:], s=14, color="#555f6b", alpha=0.42, edgecolors="none",
