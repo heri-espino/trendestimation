@@ -11,7 +11,7 @@ Since $D_d^\top D_d=V\diag(\rho)V^\top$, the identity
 \[
 H_\lambda=I-V\diag(w)V^\top
 \]
-requires only the positive eigenpairs $(\rho_j,v_j)$ of $Q_d$, equivalently the positive singular values and right singular vectors of $D_d$. These can be obtained directly with LAPACK's \texttt{DGESVD} (\texttt{JOBU=N}, \texttt{JOBVT=S}) \citep{lapack_dgesvd_docs}, without truncating any positive mode. Compared with a two-sided reduced SVD, singular-vector output storage decreases from $r^2+nr$ to $nr$ entries, a reduction factor $1+r/n=2-d/n$. In an idealized additive cost model with shared work $T_0>0$ and equal work $T_v$ per singular-vector side, the preparation speedup is
+requires only the positive eigenpairs $(\rho_j,v_j)$ of $Q_d$, equivalently the positive singular values and right singular vectors of $D_d$. These can be obtained directly with the Linear Algebra Package (LAPACK) routine \texttt{DGESVD} (\texttt{JOBU=N}, \texttt{JOBVT=S}) \citep{lapack_dgesvd_docs}, without truncating any positive mode. Compared with a two-sided reduced SVD, singular-vector output storage decreases from $r^2+nr$ to $nr$ entries, a reduction factor $1+r/n=2-d/n$. In an idealized additive cost model with shared work $T_0>0$ and equal work $T_v$ per singular-vector side, the preparation speedup is
 \[
 \frac{T_0+2T_v}{T_0+T_v}<2,
 \]

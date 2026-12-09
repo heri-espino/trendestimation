@@ -16,3 +16,7 @@ Author clarified that shortening should preserve scientific content. Restored co
 
 ## Right-only preparation note
 Explicit right-only LAPACK options, exact singular-vector output storage ratio 2-d/n and conditional additive work speedup below 2 under equal side costs. Not a timing result or library backend change; no positive modes removed. Existing experiments are frozen. Source-only edit; source-matched PDF to be archived by scoped PC08 build.
+
+
+## Abbreviation and capitalization audit
+Author requests first-use expansions independently in abstract and body, with Title Case technical names consistently (PLS, SVD, CV, GCV, RSS, RMSE, AICc, BIC, SURE, L-BFGS-B, OLS, LAPACK, CRediT, AI). Retain correct standard spelling L-BFGS-B and singular Criterion. Existing mathematical notation, tables, figure assets and numerical results unchanged. No rerun or API change. Rebuild from frozen results only.

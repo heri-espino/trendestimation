@@ -1,3 +1,5 @@
+**Abbreviation audit:** Technical names are expanded on first use and use consistent Title Case in the active abstract and manuscript. See COMPACT_REVISION.md. No numerical changes.
+
 **Right-only note:** See `sections/focused_spectral.tex` for the right spectral sufficiency argument, storage ratio and conditional preparation cost model. No new experiment or measured speedup. Compile from frozen results only; see PR build archive.
 
 **Focused draft reproducibility:** [REPRODUCIBILITY.md](REPRODUCIBILITY.md) indexes code, frozen data, supplementary proofs and build instructions.

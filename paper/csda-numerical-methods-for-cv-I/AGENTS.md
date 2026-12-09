@@ -1,3 +1,5 @@
+**Abbreviation style (author request):** Expand technical abbreviations at first use independently in abstract and main text. Use Title Case for their full names throughout Part I (e.g., Penalized Least Squares, Ordinary Least Squares). Preserve formulas, numerical assets and bibliography titles; no experiments rerun.
+
 **Experiment001 author authorization:** Run only the new order-selection and eight-step forecast illustration on PCAG103A-08 using AwesomeFigures STIXGeneral. Preserve original sine data and previous selector section; archive new outputs in results branch, review before merging. See experiments/experiment001/README.md.
 
 **Focused Part I:** No typeset appendix or code listing. Preserve the original witness, all scripts, results and full source in the repository; see REPRODUCIBILITY.md. Use the pinned, validated CV implementation commit, distinguish right-only algebra from the current full-SVD software and do not claim exact global selection.

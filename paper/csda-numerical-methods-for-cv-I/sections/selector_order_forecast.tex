@@ -5,7 +5,7 @@ We extend the same selected realization to $d\in\{0,1,2,3,4\}$ and $\mu=0$, trea
 R_{\rm obs}(d,\lambda)=n^{-1/2}\|\widehat\tau_{\lambda,0}-\tau\|.
 \end{equation}
 
-To illustrate extrapolation without future leakage, extend the sine wave by eight equally spaced samples beyond $x=2\pi$. Fit only the original 64 observations. Use the same deterministic continuation for every fit: an OLS slope $\widehat b$ on its final eight fitted values, anchored at the last fitted point, gives $\widehat\tau_{n+k}=\widehat\tau_n+k\widehat b$, $k=1,\ldots,8$. This is the library's local-linear extrapolation, not a forecast-optimal PLS estimator. Evaluate future RMSE against the unseen latent sine values; the future observations and all per-order criterion outcomes are archived. No future values enter parameter selection.
+To illustrate extrapolation without future leakage, extend the sine wave by eight equally spaced samples beyond $x=2\pi$. Fit only the original 64 observations. Use the same deterministic continuation for every fit: an Ordinary Least Squares (OLS) slope $\widehat b$ on its final eight fitted values, anchored at the last fitted point, gives $\widehat\tau_{n+k}=\widehat\tau_n+k\widehat b$, $k=1,\ldots,8$. This is the library's local-linear extrapolation, not a forecast-optimal PLS estimator. Evaluate future RMSE against the unseen latent sine values; the future observations and all per-order criterion outcomes are archived. No future values enter parameter selection.
 
 \input{experiments/experiment001/outputs/selection_table}
 \begin{figure*}[t]

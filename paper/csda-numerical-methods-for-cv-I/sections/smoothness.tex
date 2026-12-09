@@ -1,10 +1,10 @@
 \subsection{Normalized smoothness and its inverse}\label{sec:smoothness}
-For a fixed numeric $\mu$, define the conditional effective degrees of freedom $\nu_d(\lambda)=\tr H_\lambda$. The $d$ polynomial-nullspace eigenvalues of $H_\lambda$ equal one, and the other $r=n-d$ eigenvalues equal $(1+\lambda\rho_j)^{-1}$. Therefore
+For a fixed numeric $\mu$, define the conditional Effective Degrees of Freedom $\nu_d(\lambda)=\tr H_\lambda$. The $d$ polynomial-nullspace eigenvalues of $H_\lambda$ equal one, and the other $r=n-d$ eigenvalues equal $(1+\lambda\rho_j)^{-1}$. Therefore
 \begin{equation}\label{eq:edf}
 \nu_d(\lambda)=d+\sum_{j=1}^r\frac{1}{1+\lambda\rho_j}.
 \end{equation}
 For a linear smoother, the trace $\nu=\tr H_\lambda$
-is the \emph{effective degrees of freedom}: a
+is the \emph{Effective Degrees of Freedom}: a
 quantitative measure of how much flexibility
 remains after imposing the roughness penalty.
 At $\lambda=0$, $H_0=I$ and
@@ -135,7 +135,7 @@ an implementation must check the achieved target and guard
 underflow and overflow. When all positive eigenvalues coincide,
 the two bounds agree and the inverse is explicit.
 
-\paragraph{Trace as effective degrees of freedom.}
+\paragraph{Trace as Effective Degrees of Freedom.}
 For a fixed affine fit $\widehat\tau=H_\lambda y+b$,
 $\sum_i\partial\widehat\tau_i/\partial y_i=\tr H_\lambda$.
 Equivalently, when $y$ has mean $\tau^\star$ and covariance
