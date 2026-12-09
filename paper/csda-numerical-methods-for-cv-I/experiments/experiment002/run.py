@@ -15,6 +15,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib import font_manager
+from matplotlib.lines import Line2D
 import awesomefigures as af
 from trendestimation import TrendSmoother, forecast_trend
 
@@ -266,28 +267,28 @@ fig, axes = plt.subplots(2, 2, figsize=(7.15, 5.65), layout="constrained")
 a, b, c, e = axes.flat
 a.axvspan(X0, X_MAX, color="#8a8a8a", alpha=0.065, zorder=0)
 a.axvline(X0, color="#555555", ls=":", lw=0.9, alpha=0.8, zorder=1)
-a.plot(true_grid_x, true_grid_y, color="#202020", lw=1.55, label="Generating signal", zorder=2)
+a.plot(true_grid_x, true_grid_y, color="#202020", lw=1.55, linestyle="-", marker=None, label="Generating signal", zorder=2)
 a.scatter(X[:N], YH, s=13, color="#8b929a", alpha=0.58, edgecolors="none",
-          label="Training observations", zorder=3)
+          marker="o", label="Training observations", zorder=3)
 a.scatter(X[N:], Y[N:], s=14, color="#555f6b", alpha=0.42, edgecolors="none",
-          label="Held-out observations", zorder=3)
+          marker="o", label="Held-out observations", zorder=3)
 b.axvspan(X0, X_MAX, color="#8a8a8a", alpha=0.065, zorder=0)
 b.axvline(X0, color="#555555", ls=":", lw=0.9, alpha=0.8, zorder=1)
-b.plot(true_grid_x, true_grid_y, color="#202020", lw=1.55, label="Generating signal", zorder=2)
+b.plot(true_grid_x, true_grid_y, color="#202020", lw=1.55, linestyle="-", marker=None, label="Generating signal", zorder=2)
 b.scatter(X[N:], Y[N:], s=17, color="#555f6b", alpha=0.48, edgecolors="none",
-          label="Held-out observations", zorder=3)
+          marker="o", label="Held-out observations", zorder=3)
 
 for d, row, color in zip(ORDERS, per_order_cv, colors):
     prediction = predictions[(d, "CV")]
     fit = prediction.fit.trend
     forecast_line = fit[-1] + prediction.slope * forecast_steps
     label = f"$d={d}$"
-    a.plot(X[:N], fit, color=color, lw=1.35, alpha=0.92, label=label, zorder=4)
-    a.plot(forecast_x, forecast_line, color=color, lw=1.55, alpha=0.70, zorder=4)
-    b.plot(forecast_x, forecast_line, color=color, lw=1.6, alpha=0.76, label=label, zorder=4)
+    a.plot(X[:N], fit, color=color, lw=1.35, alpha=0.92, linestyle="-", marker=None, label=label, zorder=4)
+    a.plot(forecast_x, forecast_line, color=color, lw=1.55, alpha=0.70, linestyle="-", marker=None, zorder=4)
+    b.plot(forecast_x, forecast_line, color=color, lw=1.6, alpha=0.76, linestyle="-", marker=None, label=label, zorder=4)
     order_profile = np.asarray([p for p in profile_rows if int(p[0]) == d], dtype=float)
     c.plot(order_profile[:, 2], np.sqrt(order_profile[:, 3]),
-           color=color, lw=1.45, alpha=0.88, label=label)
+           color=color, lw=1.45, alpha=0.88, linestyle="-", marker=None, label=label)
 
 curve_columns = ["x", "generating_signal"] + [f"d{d}_cv_selected" for d in ORDERS]
 curve_rows = []
@@ -320,12 +321,20 @@ a.set_ylim(low_a - pad_a, high_a + pad_a)
 low_b, high_b = min(float(np.min(v)) for v in all_b), max(float(np.max(v)) for v in all_b)
 pad_b = max(0.10 * (high_b - low_b), 0.08)
 b.set_ylim(low_b - pad_b, high_b + pad_b)
-a.legend(ncol=3, frameon=False, loc="lower left", fontsize=6.4,
-         columnspacing=0.8, handlelength=1.7, labelspacing=0.25)
-b.legend(ncol=2, frameon=False, loc="upper left", fontsize=6.5,
-         columnspacing=0.8, handlelength=1.7, labelspacing=0.25)
-c.legend(ncol=3, frameon=False, loc="upper right", fontsize=7,
-         columnspacing=0.9, handlelength=1.8)
+legend_handles = [
+    Line2D([0], [0], color="#202020", lw=1.55, linestyle="-", label="Generating signal"),
+    Line2D([0], [0], color="#8b929a", marker="o", linestyle="None", markersize=4,
+           alpha=0.58, label="Training observations"),
+    Line2D([0], [0], color="#555f6b", marker="o", linestyle="None", markersize=4,
+           alpha=0.48, label="Held-out observations"),
+]
+legend_handles.extend(
+    Line2D([0], [0], color=color, lw=1.55, linestyle="-", label=f"$d={d}$")
+    for d, color in zip(ORDERS, colors)
+)
+fig.legend(handles=legend_handles, ncol=5, frameon=False,
+           loc="outside upper center", fontsize=6.7,
+           columnspacing=1.0, handlelength=1.6, labelspacing=0.3)
 offset = 0.19
 e.bar(np.asarray(ORDERS) - offset, [row["trend_rmse"] for row in per_order_cv],
       width=0.36, color=palette[4], alpha=0.82, label="Trend")
@@ -383,23 +392,20 @@ cv_winner = joint["CV"]
 best_8 = min(per_order_cv, key=lambda row: row["forecast_signal_rmse_8"])
 best_17 = min(per_order_cv, key=lambda row: row["forecast_signal_rmse_17"])
 largest_slope = max(per_order_cv, key=lambda row: abs(row["forecast_slope"]))
-(OUT / "findings.tex").write_text(
-    "Joint CV selects $d={order}$ and $S={smoothness:.5f}$ "
-    "(CV RMSE {cv_rmse:.4f}). ".format(**cv_winner)
-    + "Among the six CV-selected fits, the smallest held-out signal RMSE is "
-    + "{forecast_signal_rmse_8:.4f} over eight steps for $d={order}$, and "
-    + "{forecast_signal_rmse_17:.4f} over 17 steps for $d={order}$. ".format(**best_8)
-    + "These forecast comparisons are evaluation-only, not selection rules. "
-    + "The largest absolute continuation slope is "
-    + "$|\\widehat b_d|={slope:.4g}$ at $d={order}$; the forecast endpoint at "
-    + "$x=8$ is {endpoint:.4g}. This single synthetic realization does not "
-    + "establish a general order or forecast-risk ranking.\\n".format(
-        slope=abs(largest_slope["forecast_slope"]),
-        order=largest_slope["order"],
-        endpoint=largest_slope["forecast_endpoint_x8"],
-    ),
-    encoding="utf-8",
+findings_text = (
+    f"Joint CV selects $d={cv_winner['order']}$ and $S={cv_winner['smoothness']:.5f}$ "
+    f"(CV RMSE {cv_winner['cv_rmse']:.4f}). "
+    f"Among the six CV-selected fits, the smallest held-out signal RMSE is "
+    f"{best_8['forecast_signal_rmse_8']:.4f} over eight steps for $d={best_8['order']}$, "
+    f"and {best_17['forecast_signal_rmse_17']:.4f} over 17 steps for $d={best_17['order']}. "
+    f"These forecast comparisons are evaluation-only, not selection rules. "
+    f"The largest absolute continuation slope is "
+    f"$|\\\\widehat b_d|={abs(largest_slope['forecast_slope']):.4g}$ "
+    f"at $d={largest_slope['order']}$; the forecast endpoint at "
+    f"$x=8$ is {largest_slope['forecast_endpoint_x8']:.4g}. "
+    "This single synthetic realization does not establish a general order or forecast-risk ranking.\n"
 )
+(OUT / "findings.tex").write_text(findings_text, encoding="utf-8")
 
 def json_clean(value):
     if isinstance(value, dict):
