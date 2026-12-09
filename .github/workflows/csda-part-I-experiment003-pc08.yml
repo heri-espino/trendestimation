@@ -4,9 +4,9 @@ on:
     branches:
       - experiment/csda-I-polynomial-forecast-x7
     paths:
-      - 'paper/csda-numerical-methods-for-cv-I/experiments/experiment003/**'
+      - 'paper/csda-numerical-methods-for-cv-I/experiments/experiment003/run.py'
+      - 'paper/csda-numerical-methods-for-cv-I/experiments/experiment003/test_outputs.py'
       - 'paper/csda-numerical-methods-for-cv-I/sections/selector_order_forecast.tex'
-      - '.github/workflows/csda-part-I-experiment003-pc08.yml'
   workflow_dispatch:
 permissions:
   contents: write
