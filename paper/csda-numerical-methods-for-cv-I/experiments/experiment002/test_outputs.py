@@ -58,3 +58,5 @@ def test_findings_are_fully_rendered():
     assert "{forecast_signal" not in findings
     assert "{slope" not in findings
     assert "\\n" not in findings
+    assert "$|\\\\widehat b_d|" in findings
+    assert "$|\\\\\\\\widehat b_d|" not in findings

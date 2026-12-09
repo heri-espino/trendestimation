@@ -16,6 +16,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib import font_manager
 from matplotlib.lines import Line2D
+from cycler import cycler
 import awesomefigures as af
 from trendestimation import TrendSmoother, forecast_trend
 
@@ -258,6 +259,9 @@ plt.rcParams.update({
 })
 palette = af.color_palette("okabe-ito", as_hex=True)
 colors = [palette[i] for i in (0, 2, 4, 5, 6, 1)]
+plt.rcParams["axes.prop_cycle"] = cycler(color=palette)
+plt.rcParams["lines.marker"] = ""
+plt.rcParams["lines.linestyle"] = "-"
 forecast_x = np.linspace(X0, X_MAX, 400)
 forecast_steps = (forecast_x - X0) / DX
 true_grid_x = np.linspace(0.0, X_MAX, 800)
@@ -267,7 +271,7 @@ fig, axes = plt.subplots(2, 2, figsize=(7.15, 5.65), layout="constrained")
 a, b, c, e = axes.flat
 a.axvspan(X0, X_MAX, color="#8a8a8a", alpha=0.065, zorder=0)
 a.axvline(X0, color="#555555", ls=":", lw=0.9, alpha=0.8, zorder=1)
-a.plot(true_grid_x, true_grid_y, color="#202020", lw=1.55, linestyle="-", marker="None", label="Generating signal", zorder=2)
+a.plot(true_grid_x, true_grid_y, color="#202020", lw=1.55, linestyle="-", marker="", label="Generating signal", zorder=2)
 a.scatter(X[:N], YH, s=13, color="#8b929a", alpha=0.58, edgecolors="none",
           marker="o", label="Training observations", zorder=3)
 a.scatter(X[N:], Y[N:], s=14, color="#555f6b", alpha=0.42, edgecolors="none",
@@ -400,7 +404,7 @@ findings_text = (
     f"and {best_17['forecast_signal_rmse_17']:.4f} over 17 steps for $d={best_17['order']}. "
     f"These forecast comparisons are evaluation-only, not selection rules. "
     f"The largest absolute continuation slope is "
-    f"$|\\\\widehat b_d|={abs(largest_slope['forecast_slope']):.4g}$ "
+    f"$|\\widehat b_d|={abs(largest_slope['forecast_slope']):.4g}$ "
     f"at $d={largest_slope['order']}$; the forecast endpoint at "
     f"$x=8$ is {largest_slope['forecast_endpoint_x8']:.4g}. "
     "This single synthetic realization does not establish a general order or forecast-risk ranking.\n"
