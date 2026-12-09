@@ -1,3 +1,5 @@
+**CSDA Part II (new weighted manuscript):** `paper/csda-numerical-methods-for-cv-II/` is a distinct rewrite with precision construction, raw/weighted CV and covariance-aware SURE and paired synthetic experiments. Preserve Part I and the older weighted directory unchanged. Read its README and AGENTS; results require verified PC08 run, not an assumed publication. No journal submission.
+
 **CV refinement extension (2026-12-09):** See [notes/cv_refinement_methods.md](notes/cv_refinement_methods.md) for optional CV-only Newton, secant, bisection, Brent and L-BFGS-B methods, unchanged defaults and test instructions. No new benchmark or global-optimality claim.
 
 **2026-12-08 CSDA split:** The original 24-page unweighted, direct-SVD numerical manuscript is restored byte-for-byte under `paper/csda-numerical-methods-for-cv-I/`. The advanced weighted manuscript remains unchanged in `paper/csda-numerical-methods-for-cv/`. See [recovery and routing note](paper/CSDA_NUMERICAL_SPLIT.md) for exact source/build/tree hashes and reproduction. No new experiments or submission.

@@ -1,0 +1,96 @@
+% Consolidated theoretical manuscript; Paper A and Paper B remain preserved.
+% Official user-provided Elsevier CAS 2.4 class: copy three files from
+% paper/els-cas-templates/ into this directory before compilation.
+\documentclass[a4paper,fleqn]{cas-dc}
+\usepackage[authoryear,longnamesfirst]{natbib}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,tabularx,enumitem,url,capt-of}
+\usepackage{xcolor}
+% Journal-compatible, scalable caption type and double-stroke real-number symbol.
+\usepackage[scaled=0.95]{helvet}
+\usepackage{dsfont}
+\usepackage[expansion=false]{microtype}
+% Match CAS's native small, bold-label Helvetica captions also in the
+% rotating-package table floats and the in-column captionof figure.
+% A local group surrounds each use, preserving the original CAS caption
+% formatter for native figure*/table* floats.
+\makeatletter
+\newcommand{\CSDAlocalcaptionstyle}{%
+  \long\def\@makecaption##1##2{%
+    \par\smallskip\noindent
+    {\sffamily\small\bfseries ##1:}~{\sffamily\small ##2}%
+    \par\smallskip
+  }%
+}
+\makeatother
+
+% CAS v2.4 natively selects STIX for both text and mathematics when
+% stix.sty exists but its older optional Charis style is unavailable.
+% The dedicated CI requires stix.sty to prevent fallback to CMR.
+% Emergency interword flexibility keeps body copy inside the two CAS columns.
+% Math and special unbreakable tokens still receive targeted local fixes.
+\setlength{\emergencystretch}{2.5em}
+\tolerance=2800
+\pretolerance=150
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue}
+\newcommand{\R}{\mathds{R}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\RSS}{\operatorname{RSS}}
+\newcommand{\edf}{\operatorname{edf}}
+\newcommand{\CV}{\operatorname{CV}}
+\newcommand{\GCV}{\operatorname{GCV}}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\1}{\mathbf 1}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+\begin{document}
+\let\WriteBookmarks\relax
+\def\floatpagepagefraction{1}
+\def\textpagefraction{.001}
+\shorttitle{Weighted spectral PLS selection}
+\shortauthors{Espino-Montelongo and Cort\'es-Toto}
+\title[mode=title]{Spectral algorithms for smoothness-indexed weighted penalized least-squares selection under heteroskedasticity}
+% Author identities, ORCID identifiers and corresponding-author status supplied
+% directly by the corresponding author (2026-11-24).
+\author[1]{Heriberto Espino-Montelongo}[orcid=0009-0009-1230-2931]
+\cormark[1]
+\ead{heriberto.espinomo@udlap.mx}
+\author[2]{Daniela Cort\'es-Toto}[orcid=0000-0003-0893-6455]
+\ead{daniela.cortes@udlap.mx}
+\affiliation[1]{organization={Universidad de las Am\'ericas Puebla},
+ city={San Andr\'es Cholula},state={Puebla},postcode={72810},
+ country={Mexico}}
+\affiliation[2]{organization={Departamento de Actuar\'ia, F\'isica y Matem\'aticas},
+ addressline={Universidad de las Am\'ericas Puebla},
+ city={San Andr\'es Cholula},state={Puebla},postcode={72810},
+ country={Mexico}}
+\cortext[cor1]{Corresponding author}
+\begin{abstract}
+Nonuniform measurement precision changes both the geometry of finite-difference penalized least squares and the statistical meaning of smoothing-parameter selection. Building on the unweighted companion study, we formulate a fixed-weight spectral smoother through the rectangular precision-transformed difference operator. We distinguish raw and precision-weighted deletion losses, derive covariance-aware risk estimates for distinct loss metrics, and clarify weight-scale invariance, independently calibrated weights and the limits of diagonal deletion formulas. A paired synthetic experiment compares unit, known inverse-variance, estimated inverse-variance and deliberately misspecified fidelity policies across signal and variance regimes using common original-unit risk. The framework distinguishes numerical equivalence from the statistical consequences of weighting and does not presume that improved fidelity specification guarantees superior adaptive selection.
+\end{abstract}
+\begin{keywords}
+Heteroskedasticity \sep weighted penalized least squares \sep Whittaker--Henderson smoothing \sep cross-validation \sep Stein risk \sep smoothness index
+\end{keywords}
+\maketitle
+\input{sections/introduction}
+\input{sections/model}
+\input{sections/weights}
+\input{sections/criteria}
+\input{sections/experiments}
+\section{Discussion}
+Precision weighting changes both the spectrum and spatial allocation of leverage. It is therefore meaningful to compare fixed-$s$ fits, but also necessary to compare selected fits using a common loss. Known covariance and independently estimated precision represent different information regimes. The present study conditions on the weight vector and reference mean when deriving deletion and risk formulas; it does not optimize observation weights on the same series. Extending the analysis to joint variance estimation, correlated observations, and rolling-origin forecasts requires new validation designs. The weighted framework complements rather than duplicates Part I.
+
+\section*{Data and code availability}
+All synthetic data generation, selection records, validation checks, figures and build instructions are in the companion repository \url{https://github.com/heri-espino/trendestimation}, under \path{paper/csda-numerical-methods-for-cv-II/}. Part I is cited at its existing versioned working-manuscript revision; replace the citation with a verified publication identifier if one becomes available. No external observational data are used.
+\section*{Funding, author contributions and competing interests}
+To be confirmed by both authors before submission.
+\section*{Declaration of generative AI and AI-assisted technologies}
+ChatGPT assisted with drafting, code and literature discovery. The authors must review and take responsibility for all mathematical, computational and editorial content.
+\bibliographystyle{cas-model2-names}
+\bibliography{references,algorithmic_references}
+\end{document}

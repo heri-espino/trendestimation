@@ -1,0 +1,46 @@
+\section{Weighted geometry and smoothness}
+Let $y=\theta+\varepsilon$ on an equally spaced grid, with $E\varepsilon=0$ and covariance $C$. For $1\le d<n$, let $D=D_d$ denote the order-$d$ forward difference matrix, $r=n-d$, and $Q=D^\top D$. Given fixed positive fidelity weights $W=\diag(\omega_i)$ and reference $\mu$, define
+\begin{equation}\label{eq:objective}
+\widehat\theta=\arg\min_x\{
+(y-x)^\top W(y-x)+
+\lambda\|Dx-\mu\mathbf1_r\|^2\}.
+\end{equation}
+The matrix $W$ describes fidelity, not the roughness penalty. The normal system and linear part of the affine estimator are
+\begin{align}
+A_\lambda&=W+\lambda Q,\\
+A_\lambda\widehat\theta&=Wy+\lambda\mu D^\top\mathbf1_r,\\
+H_\lambda&=A_\lambda^{-1}W.
+\end{align}
+The system is positive definite. Unlike Part I \citep{partone2026}, $H_\lambda$ is generally nonsymmetric, but $WH_\lambda=H_\lambda^\top W$.
+
+Let $P=W^{1/2}$, $L=DP^{-1}$, and use the reduced SVD $L=U\Sigma V^\top$. Define $\rho_j=\sigma_j^2$, $f_j=\lambda\rho_j/(1+\lambda\rho_j)$, $B_{ij}=V_{ij}^2$ and
+\begin{equation}
+z=V^\top Py-\mu\Sigma^{-1}U^\top\mathbf1_r.
+\end{equation}
+Then
+\begin{align}
+K_\lambda&=I-V\diag(f)V^\top,\\
+H_\lambda&=P^{-1}K_\lambda P,\\
+\widehat\theta&=y-P^{-1}V(f\odot z).\label{eq:fit}
+\end{align}
+Indeed, $P A_\lambda^{-1}P=(I+\lambda L^\top L)^{-1}$; substitution in the normal equation proves the result. The reference projection can alternatively be computed from $\diag(\rho)^{-1}V^\top L^\top\mathbf1_r$, but division by small squared singular values requires numerical care. Only the positive spectrum, right basis and reference projection need be retained. Direct factorization of $L$ avoids explicit Gram formation. The original $D$ spectrum does not generally diagonalize the transformed fidelity problem: the relevant eigenproblem is $Qv=\rho Wv$. This is equivalent in exact arithmetic to the positive spectrum of $L^\top L$. The symbols $\odot$ and $\oslash$ denote componentwise multiplication and division.
+
+Since similarity preserves trace and $\dim\ker L=d$,
+\begin{equation}\label{eq:s}
+S_W(\lambda)=\frac{n-\tr H_\lambda}{r}
+=\frac1r\sum_j f_j.
+\end{equation}
+It has positive derivative $r^{-1}\sum_j\rho_j/(1+\lambda\rho_j)^2$ and negative second derivative for finite $\lambda$. Thus it is bijective from $[0,\infty]$ to $[0,1]$. For $0<s<1$,
+\[
+\frac{s}{(1-s)\rho_{\max}}\le S_W^{-1}(s)
+\le\frac{s}{(1-s)\rho_{\min}}.
+\]
+At $s=0$ the fit is $y$; at $s=1$ it is the $W$-orthogonal projection onto $Dx=\mu\mathbf1_r$. These statements extend the geometry of Part I, not its statistical conclusions.
+
+\begin{proposition}[Scale invariance]\label{prop:scale}
+For $a>0$, replacing $(W,\lambda)$ by $(aW,a\lambda)$ leaves the fit, influence matrix and smoothness unchanged.
+\end{proposition}
+\begin{proof}
+The objective is multiplied by $a$ and the normal equation scales by $a$. Equivalently, $\rho_j$ is divided by $a$ so the spectral weights $f_j$ are unchanged.
+\end{proof}
+Consequently the absolute numerical value of $\lambda$ depends on the weight scale. Normalized smoothness permits comparison of effective degrees of freedom at fixed $d$, but equal $s$ does not imply equal local leverages or equal risk across different $W$.

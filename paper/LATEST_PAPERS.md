@@ -1,3 +1,5 @@
+**CSDA Part II (new weighted manuscript):** `paper/csda-numerical-methods-for-cv-II/` is a distinct rewrite with precision construction, raw/weighted CV and covariance-aware SURE and paired synthetic experiments. Preserve Part I and the older weighted directory unchanged. Read its README and AGENTS; results require verified PC08 run, not an assumed publication. No journal submission.
+
 # Current research manuscripts — updated 30 November 2026
 
 
