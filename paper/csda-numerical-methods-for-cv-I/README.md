@@ -1,3 +1,5 @@
+**Smoothness-first formulation:** The PLS objective is indexed by s in [0,1], with the inverse trace map defined immediately below it and a separate constrained endpoint. Lambda is retained as the auxiliary penalty coordinate. See `sections/focused_model.tex` and `sections/smoothness.tex`. No numerical changes.
+
 **CSDA literature:** See [CSDA_LITERATURE_AUDIT.md](CSDA_LITERATURE_AUDIT.md) for verified bibliographic records and exact citation roles. Rebuild from frozen assets only.
 
 **Abbreviation audit:** Technical names are expanded on first use and use consistent Title Case in the active abstract and manuscript. See COMPACT_REVISION.md. No numerical changes.

@@ -3,11 +3,26 @@ For equally spaced observations $y\in\R^n$, let $1\le d<n$, $r=n-d$, and define 
 \begin{equation}\label{eq:difference}
 (D_dx)_i=\sum_{k=0}^d(-1)^{d-k}{d\choose k}x_{i+k}.
 \end{equation}
-For a fixed numeric reference $\mu$, the PLS estimator minimizes
+For a fixed numeric reference $\mu$ and prescribed normalized smoothness $s\in[0,1)$, the PLS estimator is
 \begin{equation}\label{eq:pls}
-\|y-\tau\|^2+\lambda\|D_d\tau-\mu\mathbf1_r\|^2.
+\begin{aligned}
+\widehat\tau_{s,\mu}=\arg\min_{\tau\in\R^n}\bigl\{
+&\|y-\tau\|^2\\
+&+\Lambda_{n,d}(s)\|D_d\tau-\mu\mathbf1_r\|^2\bigr\}.
+\end{aligned}
 \end{equation}
-The normal equations are
+Here $\Lambda_{n,d}$ is the inverse of the normalized smoothness function
+\[
+S_d(\lambda)=
+\frac{n-\tr[(I+\lambda D_d^\top D_d)^{-1}]}{r},
+\qquad \Lambda_{n,d}=S_d^{-1}.
+\]
+Thus $\lambda=\Lambda_{n,d}(s)$ is the penalty giving the desired fraction $s$ of removed penalizable degrees of freedom. Section~\ref{sec:smoothness} establishes the bijection and its numerical inversion. At $s=1$, define the fit directly by
+\[
+\widehat\tau_{1,\mu}
+=\arg\min_{D_d\tau=\mu\mathbf1_r}\|y-\tau\|^2.
+\]
+This is the maximum-smoothness limit, with no infinite coefficient in the objective. For the spectral derivations we use the equivalent penalty-indexed notation $\widehat\tau_{\lambda,\mu}$, or simply $\widehat\tau$, with $\lambda=\Lambda_{n,d}(s)$. The normal equations for finite $\lambda$ are
 \begin{equation}\label{eq:rhs}
 A_\lambda\widehat\tau=y+\lambda\mu D_d^\top\mathbf1_r,
 \end{equation}
@@ -44,7 +59,7 @@ The limiting estimates are $\widehat\tau_{0,\mu}=y$ and
 \begin{equation}\label{eq:inftyfit}
 \widehat\tau_{\infty,\mu}=y-Vz.
 \end{equation}
-The latter is the least-squares projection onto $D_d\tau=\mu\mathbf1_r$.
+These correspond to $s=0$ and $s=1$, respectively. The latter is the least-squares projection onto $D_d\tau=\mu\mathbf1_r$ specified in the smoothness-indexed model.
 \end{corollary}
 \begin{proof}
 The weights converge to zero and one, respectively. The second fit satisfies the affine constraint and differs from $y$ only in the row space of $D_d$, proving the projection claim.

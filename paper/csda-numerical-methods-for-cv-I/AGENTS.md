@@ -1,3 +1,5 @@
+**Smoothness-first model (author request):** Introduce s as the primary modelling parameter, define Lambda as the inverse normalized trace function immediately after the objective, and treat s=1 by a constrained fit. Use equivalent lambda notation for spectral algebra and criterion derivatives. Preserve all labels, endpoint admissibility and frozen data; no experiments rerun.
+
 **CSDA literature audit:** See CSDA_LITERATURE_AUDIT.md. Preserve explicit comparison with Garcia's cosine-transform PLS/GCV and the distinct scope of spline/forecasting references; do not claim priority or equivalence from abstract-only comparisons.
 
 **Current author-approved title:** Spectral Methods for Smoothing Parameter Selection in Penalized Least Squares. Preserve this title and the shorter running header in Part I; rebuild only from frozen assets.

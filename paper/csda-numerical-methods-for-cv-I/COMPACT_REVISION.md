@@ -28,3 +28,7 @@ Author-approved title: Spectral Methods for Smoothing Parameter Selection in Pen
 
 ## CSDA literature context
 Added six verified CSDA references, restored relevant existing Garcia and Eilers citations, clarified forecast CV scope with Bergmeir and updated its pagination. See CSDA_LITERATURE_AUDIT.md for source-to-claim mapping. No numerical changes or new performance claims.
+
+
+## Smoothness-first model formulation
+The author requested s as the primary modelling coordinate. Equation (PLS) now uses Lambda_{n,d}(s) for s in [0,1), immediately defines the normalized trace map and inverse, and gives the separate constrained fit at s=1. The equivalent lambda-indexed notation is introduced explicitly for the original spectral proofs. The smoothness bijection states both extended inverse endpoints; the selection section writes minimization over the criterion-specific admissible smoothness domain. All existing labels, mathematical content, frozen numerical results and other manuscripts retained. No new experiment or library change.

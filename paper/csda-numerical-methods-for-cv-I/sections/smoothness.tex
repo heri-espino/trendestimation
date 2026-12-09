@@ -21,7 +21,7 @@ The classical trace reduction divided by $n$ is
 S^{\rm trace}_d(\lambda)=\frac{n-\nu_d(\lambda)}{n},
 \quad 0\le S^{\rm trace}_d\le1-\frac dn.
 \end{equation}
-The normalized coordinate used here divides by the number of \emph{penalized} directions:
+The normalized smoothness function introduced in Section~\ref{sec:model} divides by the number of \emph{penalized} directions. Its spectral representation is
 \begin{equation}\label{eq:S}
 S_d(\lambda)=\frac{n-\nu_d(\lambda)}{n-d}
 =\frac{1}{r}\sum_{j=1}^r\frac{\lambda\rho_j}{1+\lambda\rho_j}.
@@ -59,7 +59,7 @@ quantity, not a new statistical estimator.
 
 
 \begin{theorem}[Smoothness bijection]\label{thm:bijection}
-For every integer $1\le d<n$, $S_d$ is continuous and strictly increasing on the nonnegative finite real line, with $S_d(0)=0$ and $\lim_{\lambda\to\infty}S_d(\lambda)=1$. It extends to a bijection between $[0,\infty]$ and $[0,1]$. Each $s\in(0,1)$ has a unique inverse $\lambda=\Lambda_{n,d}(s)$ independent of $y$ and any fixed numeric $\mu$.
+For every integer $1\le d<n$, $S_d$ is continuous and strictly increasing on the nonnegative finite real line, with $S_d(0)=0$ and $\lim_{\lambda\to\infty}S_d(\lambda)=1$. It extends to a bijection between $[0,\infty]$ and $[0,1]$. The extended inverse satisfies $\Lambda_{n,d}(0)=0$ and $\Lambda_{n,d}(1)=\infty$. Each $s\in(0,1)$ has a unique finite inverse $\lambda=\Lambda_{n,d}(s)$ independent of $y$ and any fixed numeric $\mu$.
 \end{theorem}
 \begin{proof}
 All $\rho_j$ are strictly positive by Lemma~\ref{lem:kernel}, so
@@ -70,7 +70,7 @@ S_d'(\lambda)=\frac{1}{r}\sum_{j=1}^r
 Continuity and the stated endpoint values follow term by term. The inverse exists by the intermediate value theorem and strict monotonicity. Formula \eqref{eq:S} contains only $(n,d,\lambda)$ and the spectrum of $D_d$, so it is independent of the observed values and fixed reference mean.
 \end{proof}
 
-The same requested $s$ has a common interpretation across different orders, but generally corresponds to \emph{different} penalties $\Lambda_{n,d}(s)$. Direct optimization in raw $\lambda$ or $\log\lambda$ is possible. The point of $s$ is a bounded, physically interpretable search parameter, not a proof of optimization supremacy.
+The same requested $s$ has a common interpretation across different orders, but generally corresponds to \emph{different} penalties $\Lambda_{n,d}(s)$. Direct optimization in raw $\lambda$ or $\log\lambda$ is possible. The point of $s$ is a bounded, interpretable search parameter measuring trace reduction, not a proof of optimization supremacy.
 
 \begin{proposition}[Change of selection coordinate]\label{prop:coordinate}
 Let $C(\lambda)$ be any fixed-$\mu$ criterion on an admissible finite interval and set $\widetilde C(s)=C(\Lambda_{n,d}(s))$. The two objectives attain the same global minimizers after the monotone change of coordinates, provided the domains and endpoint conventions match. For $s\in(0,1)$,

@@ -1,7 +1,12 @@
 \section{Statistical criteria for smoothing selection}\label{sec:criteria}
 The smoothness coordinate of Section~\ref{sec:smoothness}
 specifies a fit; selecting that coordinate requires an
-explicit statistical objective.  We first define the
+explicit statistical objective. For a criterion $C$ expressed in penalty coordinates, the selection problem is
+\[
+\widehat s\in\arg\min_{s\in\mathcal A_C}
+C(\Lambda_{n,d}(s)),
+\]
+where $\mathcal A_C\subseteq[0,1]$ is its admissible domain, including endpoint limits when specified. A minimizer need not exist for every criterion. We first define the
 classical retrospective prediction and residual-based
 information scores, and derive the required spectral diagnostics.
 The cost of \emph{selecting} a smoothing level is not the cost of one fit. For fixed numeric $\mu$ and finite $\lambda>0$, write $e_\lambda=y-\widehat\tau_{\lambda,\mu}$, the Residual Sum of Squares (RSS) $\RSS_\lambda=e_\lambda^\top e_\lambda$, $h_i=(H_\lambda)_{ii}$, and $\nu=\tr H_\lambda$. The exact classical leave-one-out and Generalized Cross-Validation scores are
