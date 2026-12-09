@@ -14,3 +14,6 @@ From a checkout of the pinned implementation revision, install in a clean enviro
 Right-only formulation is a mathematical equivalence: rho, V and g=diag(rho)^(-1) V^T D^T 1 suffice; mu=0 needs no g. Actual library still forms full SVD and computes g via U. No claim of a right-only implementation or timing advantage. Zero-penalty CV in the library is undefined; the figures use the analytic right limit instead. Finite scans are not certified global optimizers.
 
 The content-preserving revision restores the original complete-workload bounds, numerical qualifications, derivative interpretation and algebraic stationarity to the main article. Full tables and expanded proofs remain archived. No change to frozen results.
+
+
+New author-requested extension: [Experiment001](experiments/experiment001/README.md), five orders, held-out eight-step illustration and AwesomeFigures. Generated results remain isolated until verified.

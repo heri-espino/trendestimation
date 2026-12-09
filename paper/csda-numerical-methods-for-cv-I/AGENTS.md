@@ -1,3 +1,5 @@
+**Experiment001 author authorization:** Run only the new order-selection and eight-step forecast illustration on PCAG103A-08 using AwesomeFigures STIXGeneral. Preserve original sine data and previous selector section; archive new outputs in results branch, review before merging. See experiments/experiment001/README.md.
+
 **Focused Part I:** No typeset appendix or code listing. Preserve the original witness, all scripts, results and full source in the repository; see REPRODUCIBILITY.md. Use the pinned, validated CV implementation commit, distinguish right-only algebra from the current full-SVD software and do not claim exact global selection.
 
 **2026-12-09 compact Part I direction:** User requests grid followed by local refinement and a shorter banded comparison. Preserve the full original sources and PDF in history and archive; only compact main text is reduced. See COMPACT_REVISION.md. Do not rerun experiments or alter other manuscripts; no global certificate or unavailable CV solver claims.

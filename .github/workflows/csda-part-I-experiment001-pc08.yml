@@ -1,0 +1,96 @@
+name: Part I Experiment001 order and forecast PC08
+on:
+  push:
+    branches:
+      - editorial/csda-I-compact-refinement
+    paths:
+      - 'paper/csda-numerical-methods-for-cv-I/experiments/experiment001/run.py'
+      - '.github/workflows/csda-part-I-experiment001-pc08.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: manuscript-compile-pc08
+  cancel-in-progress: false
+jobs:
+  experiment:
+    runs-on: [self-hosted, Windows, X64]
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: powershell
+    env:
+      CONDA_EXE: 'C:\Users\175199\AppData\Local\miniconda3\Scripts\conda.exe'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Verify authorized runner and generate new comparison
+        run: |
+          $ErrorActionPreference='Stop'
+          if ($env:RUNNER_NAME -ne 'PCAG103A-08') { throw 'Wrong runner' }
+          if ($env:GITHUB_REF_NAME -ne 'editorial/csda-I-compact-refinement') { throw 'Unexpected branch' }
+          if ((git rev-parse HEAD).Trim() -ne $env:GITHUB_SHA) { throw 'Source SHA mismatch' }
+          $env:PYTHONPATH=(Join-Path $pwd 'src')
+          & $env:CONDA_EXE run --no-capture-output -n trendestimation python paper/csda-numerical-methods-for-cv-I/experiments/experiment001/run.py
+          if ($LASTEXITCODE -ne 0) { throw 'Experiment001 failed' }
+      - name: Integrate generated section and compile only Part I
+        run: |
+          $ErrorActionPreference='Stop'
+          $p='paper/csda-numerical-methods-for-cv-I'
+          Push-Location $p
+          try {
+            $file=Join-Path $pwd 'main.tex'
+            $text=[IO.File]::ReadAllText($file)
+            if (-not $text.Contains('\input{sections/selector_comparison}')) { throw 'Unexpected manuscript source' }
+            $text=$text.Replace('\input{sections/selector_comparison}','\input{sections/selector_order_forecast}')
+            [IO.File]::WriteAllText($file,$text,[Text.UTF8Encoding]::new($false))
+            Remove-Item main.pdf,main.aux,main.bbl,main.blg,main.log,main.out -ErrorAction SilentlyContinue
+            & pdflatex -interaction=nonstopmode -file-line-error -halt-on-error main.tex
+            if ($LASTEXITCODE -ne 0) { throw 'First TeX pass failed' }
+            & bibtex main
+            if ($LASTEXITCODE -ne 0) { throw 'BibTeX failed' }
+            foreach($pass in @(2,3,4)) {
+              & pdflatex -interaction=nonstopmode -file-line-error -halt-on-error main.tex
+              if ($LASTEXITCODE -ne 0) { throw "TeX pass $pass failed" }
+            }
+            & $env:CONDA_EXE run --no-capture-output -n trendestimation python verify_layout.py main.log
+            if ($LASTEXITCODE -ne 0) { throw 'Column margin check failed' }
+            if (Select-String -Path main.log -Pattern 'There were undefined references|There were undefined citations|Citation .* undefined|Reference .* undefined') { throw 'Unresolved TeX references' }
+            if (Get-Command pdffonts -ErrorAction SilentlyContinue) {
+              & pdffonts experiments/experiment001/outputs/order_forecast.pdf | Out-File experiments/experiment001/outputs/figure_fonts.txt -Encoding utf8
+              & pdffonts main.pdf | Out-File experiments/experiment001/outputs/paper_fonts.txt -Encoding utf8
+            }
+            if (Get-Command pdfinfo -ErrorAction SilentlyContinue) { & pdfinfo main.pdf | Out-File experiments/experiment001/outputs/pdfinfo.txt -Encoding utf8 }
+            & $env:CONDA_EXE run --no-capture-output -n trendestimation python -c "import hashlib,pathlib; p=pathlib.Path('main.pdf'); print('PDF SHA256',hashlib.sha256(p.read_bytes()).hexdigest())"
+            if ($LASTEXITCODE -ne 0) { throw 'PDF hash failed' }
+          } finally { Pop-Location }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: csda-I-experiment001-pc08
+          path: |
+            paper/csda-numerical-methods-for-cv-I/experiments/experiment001/outputs/
+            paper/csda-numerical-methods-for-cv-I/main.pdf
+            paper/csda-numerical-methods-for-cv-I/main.log
+          if-no-files-found: warn
+      - name: Publish verified source and PDF on isolated results branch
+        if: success()
+        run: |
+          $ErrorActionPreference='Stop'
+          $p='paper/csda-numerical-methods-for-cv-I'
+          $branch="results/csda-I-experiment001-pc08-$env:GITHUB_RUN_ID-a$env:GITHUB_RUN_ATTEMPT"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c $branch
+          if ($LASTEXITCODE -ne 0) { throw 'Branch failed' }
+          git add -f -- "$p/experiments/experiment001/outputs" "$p/main.tex" "$p/main.pdf" "$p/main.log"
+          if ($LASTEXITCODE -ne 0) { throw 'Staging failed' }
+          git commit -m 'paper(csda-I): archive experiment001 order selection and forecast'
+          if ($LASTEXITCODE -ne 0) { throw 'Commit failed' }
+          git push origin "HEAD:refs/heads/$branch"
+          if ($LASTEXITCODE -ne 0) { throw 'Push failed' }
+          Write-Host "RESULT_BRANCH=$branch"
