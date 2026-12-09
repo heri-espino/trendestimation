@@ -58,4 +58,6 @@ def test_findings_are_fully_rendered():
     assert "{forecast_signal" not in findings
     assert "{slope" not in findings
     assert "continuation slope" in findings
+    assert findings.count("$") % 2 == 0
+    assert "widehat b_d" in findings
     assert "\\n" not in findings

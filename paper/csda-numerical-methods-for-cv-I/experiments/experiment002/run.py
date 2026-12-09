@@ -401,7 +401,7 @@ findings_text = (
     f"(CV RMSE {cv_winner['cv_rmse']:.4f}). "
     f"Among the six CV-selected fits, the smallest held-out signal RMSE is "
     f"{best_8['forecast_signal_rmse_8']:.4f} over eight steps for $d={best_8['order']}$, "
-    f"and {best_17['forecast_signal_rmse_17']:.4f} over 17 steps for $d={best_17['order']}. "
+    f"and {best_17['forecast_signal_rmse_17']:.4f} over 17 steps for $d={best_17['order']}$ "
     f"These forecast comparisons are evaluation-only, not selection rules. "
     f"The largest absolute continuation slope is "
     f"$|\\widehat b_d|={abs(largest_slope['forecast_slope']):.4g}$ "
