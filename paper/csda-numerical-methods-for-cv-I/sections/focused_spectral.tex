@@ -4,7 +4,7 @@ The smoother, leverage complements and smoothness depend on the positive right s
 \begin{equation}\label{eq:right-reference}
 g=\diag(\rho)^{-1}V^\top D_d^\top\mathbf1_r.
 \end{equation}
-Thus the complete left basis need not be retained or explicitly computed if the right spectral pairs and this projection are available. For $\mu=0$, the reference projection is unnecessary. Smoothness inversion alone requires only the positive eigenvalues. Exact equivalence does not imply identical floating-point errors: evaluating \eqref{eq:right-reference} may amplify projection error in small-$\rho_j$ directions. Direct SVD gives $g$ through the left singular coordinates and avoids explicit Gram formation. The current library uses a full SVD and the left-coordinate formula; right-only preparation is an alternative, not a reported speedup.
+For $\mu=0$, the reference projection is unnecessary; smoothness inversion alone requires only the positive eigenvalues. The current library uses a full SVD and obtains $g$ through the left singular coordinates, avoiding the potentially sensitive division by small $\rho_j$ in \eqref{eq:right-reference}.
 
 \paragraph{Right-only preparation.}
 Since $D_d^\top D_d=V\diag(\rho)V^\top$, the identity
