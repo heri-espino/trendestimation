@@ -1,5 +1,3 @@
-**CSDA Part I polynomial-forecast correction (2026-12-09):** Experiment003 replaces the previous local-linear continuation with endpoint-anchored polynomial extrapolation of degree p=0,...,5, using PLS difference order q=p+1. The sine illustration ends at x=7 (seven holdout samples). PCAG103A-08 run #48430380052 passed eight mathematical/output tests, embedded STIXGeneral in the figure and compiled the updated 13-page PDF (SHA-256 `2fdc5e746c4734f1027ce9cee1e64445ac9f24c1c2b8c41f765c193e2ff618a0`). CV selects p=5 at s=1, but the lowest seven-step held-out signal RMSE is 0.0596 at p=3; these are descriptive results from one synthetic realization, not a general forecast ranking. Experiment001 and Experiment002 remain unchanged. Source branch `experiment/csda-I-polynomial-forecast-x7`; immutable result archive `results/csda-I-experiment003-pc08-48430380052-a1`; PR review and merge are pending.
-
 **Current compiled manuscript index (14 November 2026):** [LATEST_PAPERS.md](LATEST_PAPERS.md) — Springer, unified CSDA and Paper C with direct PDFs, TeX sources and supplementary figure galleries.
 
 ## Archived Windows full preset: 80,640 search records
