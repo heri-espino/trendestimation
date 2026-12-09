@@ -63,3 +63,8 @@ A local polynomial of degree \(p\) is a transparent continuation rule, not a con
 - STIXGeneral is embedded in the figure and manuscript. The source-matched PDF has 13 pages and SHA-256 2fdc5e746c4734f1027ce9cee1e64445ac9f24c1c2b8c41f765c193e2ff618a0.
 - CV jointly selects p=5, q=6 at s=1 (CV RMSE 0.4189). The lowest seven-step forecast RMSE is 0.0596 at p=3; p=5 has 0.7137. The largest scaled coefficient norm is 0.9044 at p=2.
 - The first 64 training observations and first seven holdout observations match Experiment002 exactly. Experiment001 and Experiment002 were not rerun or changed.
+
+
+## Final experiment and manuscript provenance (2026-12-09)
+
+The final Experiment003 run on PCAG103A-08 is [Actions #48431175153](https://github.com/heri-espino/trendestimation/actions/runs/48431175153). It passed eight mathematical/output tests and archived the actual-data AwesomeFigures assets, CSVs, table and manifest on `results/csda-I-experiment003-pc08-48431175153-a1` (source SHA `349949bd8418a92f30760a3d6ebbf674ae831543`). The corrected abstract and final 13-page Part I manuscript were compiled from frozen experiment outputs on PCAG103A-08 in [Actions #48433185260](https://github.com/heri-espino/trendestimation/actions/runs/48433185260), PDF SHA-256 `338233513aecdbad46f4cebeda2f581cac5e99fc4dc1941f70a9954dd5db9615`, source SHA `a772875ccd5a9353abad5fc1c1eb682d50067fdd`, result branch `results/csda-I-right-only-pc08-48433185260-a1`. PR #171 was merged into main as `c51f268afee2f8813d37e6bfdad1c872f337d0fd`. The compile-only run did not rerun the experiment.
