@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.10.22)  9 DEC 2026 11:24
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.10.22)  9 DEC 2026 11:27
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1063,32 +1063,32 @@ LaTeX Font Info:    Font shape `T1/phv/m/n' will be
 (Font)              scaled to size 9.49997pt on input line 24.
 
 [2]) (sections/experiments.tex
-Underfull \hbox (badness 1509) in paragraph at lines 56--1
+Underfull \hbox (badness 1509) in paragraph at lines 73--1
 \T1/stix/m/n/10 Original-coordinate dele-tion er-rors are ob-tained by tak-
  []
 
 
-Underfull \hbox (badness 1484) in paragraph at lines 56--1
+Underfull \hbox (badness 1484) in paragraph at lines 73--1
 \T1/stix/m/n/10 ing the omit-ted en-try. Cor-re-lated er-rors also in-val-i-dat
 e
  []
 
-(experiments/experiment002/outputs/results_table.tex
+[3] (experiments/experiment002/outputs/results_table.tex
 LaTeX Font Info:    Font shape `T1/phv/m/n' will be
 (Font)              scaled to size 7.59998pt on input line 2.
 LaTeX Font Info:    Font shape `T1/phv/b/n' will be
 (Font)              scaled to size 8.54997pt on input line 3.
 )
-<experiments/experiment001/outputs/weighted_geometry.pdf, id=92, 515.76643pt x 
-378.45341pt>
+<experiments/experiment001/outputs/weighted_geometry.pdf, id=106, 515.76643pt x
+ 378.45341pt>
 File: experiments/experiment001/outputs/weighted_geometry.pdf Graphic file (typ
 e pdf)
 <use experiments/experiment001/outputs/weighted_geometry.pdf>
 Package pdftex.def Info: experiments/experiment001/outputs/weighted_geometry.pd
 f  used on input line 12.
 (pdftex.def)             Requested size: 484.61658pt x 355.60188pt.
-<experiments/experiment002/outputs/paired_risk.pdf, id=93, 512.00235pt x 389.29
-39pt>
+<experiments/experiment002/outputs/paired_risk.pdf, id=107, 512.00235pt x 389.2
+939pt>
 File: experiments/experiment002/outputs/paired_risk.pdf Graphic file (type pdf)
 
 <use experiments/experiment002/outputs/paired_risk.pdf>
@@ -1096,12 +1096,21 @@ Package pdftex.def Info: experiments/experiment002/outputs/paired_risk.pdf  use
 d on input line 18.
 (pdftex.def)             Requested size: 484.61658pt x 368.4668pt.
 
-(experiments/experiment002/outputs/findings.tex))
-Underfull \hbox (badness 1975) in paragraph at lines 1--85
+(experiments/experiment002/outputs/findings.tex)
+Underfull \hbox (badness 1975) in paragraph at lines 1--23
 \T1/stix/m/n/10 Peak / known weights: 0.0002 (95% in-ter-val [-0.0003,
  []
 
-[3]
+(experiments/experiment003/outputs/calibration_table.tex)
+<experiments/experiment003/outputs/risk_calibration.pdf, id=112, 512.00235pt x 
+374.8399pt>
+File: experiments/experiment003/outputs/risk_calibration.pdf Graphic file (type
+ pdf)
+<use experiments/experiment003/outputs/risk_calibration.pdf>
+Package pdftex.def Info: experiments/experiment003/outputs/risk_calibration.pdf
+  used on input line 31.
+(pdftex.def)             Requested size: 484.61658pt x 354.7861pt.
+) [4]
 LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
 (Font)              scaled to size 8.50006pt on input line 89.
 
@@ -1132,7 +1141,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 89--90
 rt I is cited at
  []
 
-(main.bbl
+(main.bbl [5 <./experiments/experiment001/outputs/weighted_geometry.pdf>]
 Underfull \hbox (badness 10000) in paragraph at lines 44--53
 []\T1/stix/m/n/8 Espino-Montelongo, H., Cortés-Toto, D., 2026.  Spec-tral
  []
@@ -1165,16 +1174,14 @@ Underfull \hbox (badness 10000) in paragraph at lines 44--53
 n/8 . re-vi-sion
  []
 
-[4]
+
 Underfull \hbox (badness 1270) in paragraph at lines 95--102
 []\T1/stix/m/n/8 Weinert, H.L., 2007.  Ef-fi-cient com-pu-ta-tion for whittaker
 --henderson
  []
 
-) [5
-
- <./experiments/experiment001/outputs/weighted_geometry.pdf>] [6 <./experiments
-/experiment002/outputs/paired_risk.pdf>] (main.aux)
+) [6 <./experiments/experiment002/outputs/paired_risk.pdf>] [7 <./experiments/e
+xperiment003/outputs/risk_calibration.pdf>] (main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
@@ -1183,13 +1190,13 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 20099 strings out of 467871
- 317751 string characters out of 5417891
- 779006 words of memory out of 5000000
- 48565 multiletter control sequences out of 15000+600000
- 723794 words of font info for 150 fonts, out of 8000000 for 9000
+ 20155 strings out of 467871
+ 319648 string characters out of 5417891
+ 776343 words of memory out of 5000000
+ 48610 multiletter control sequences out of 15000+600000
+ 730634 words of font info for 164 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 90i,9n,98p,1013b,623s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 90i,11n,98p,1165b,611s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/175199/AppData/Local/Programs/MiKTeX/fonts/type1/public/inconsolata
 /Inconsolata-zi4r.pfb><C:/Users/175199/AppData/Local/Programs/MiKTeX/fonts/type
 1/public/stix/STIXGeneral-Bold.pfb><C:/Users/175199/AppData/Local/Programs/MiKT
@@ -1203,9 +1210,9 @@ tix/stix-mathrm-bold.pfb><C:/Users/175199/AppData/Local/Programs/MiKTeX/fonts/t
 ype1/public/stix/stix-mathrm.pfb><C:/Users/175199/AppData/Local/Programs/MiKTeX
 /fonts/type1/urw/helvetic/uhvb8a.pfb><C:/Users/175199/AppData/Local/Programs/Mi
 KTeX/fonts/type1/urw/helvetic/uhvr8a.pfb>
-Output written on main.pdf (6 pages, 306888 bytes).
+Output written on main.pdf (7 pages, 335412 bytes).
 PDF statistics:
- 257 PDF objects out of 1000 (max. 8388607)
- 53 named destinations out of 1000 (max. 500000)
- 10768 words of extra memory for PDF output out of 12000 (max. 10000000)
+ 296 PDF objects out of 1000 (max. 8388607)
+ 59 named destinations out of 1000 (max. 500000)
+ 10773 words of extra memory for PDF output out of 12000 (max. 10000000)
 
