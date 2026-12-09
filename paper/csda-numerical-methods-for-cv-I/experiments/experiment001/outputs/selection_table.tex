@@ -1,0 +1,26 @@
+\begin{table*}[t]
+\centering\small
+\caption{Order and smoothness selection on the original noisy-sine realization. Forecast RMSE uses the eight held-out latent signal values, not the tuning data. CV rows condition on each order; the lower panel minimizes each criterion across orders and smoothness. The order-zero CV/GCV objective is flat, with the interpolation right limit used as a tie convention. Residual BIC has no unrestricted minimizer; its local row is descriptive only and its limit has order-dependent CV scores. SURE uses known noise variance and the oracle uses the true training signal.}
+\label{tab:selector-comparison}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Selector & $d$ & $S$ & $\lambda$ & CV RMSE & Trend RMSE & Forecast RMSE\\
+\midrule
+\multicolumn{7}{l}{\emph{Conditional CV by difference order}}\\
+CV & 0 & 0.00000 & $0^+$ & 0.7852 & 0.3976 & 0.2512\\
+CV & 1 & 0.83150 & 8.015 & 0.4311 & 0.1251 & 0.4501\\
+CV & 2 & 0.93887 & 506.7 & 0.4225 & 0.0923 & 0.2648\\
+CV & 3 & 0.96023 & $2.585\times10^{4}$ & 0.4240 & 0.0685 & 0.0602\\
+CV & 4 & 0.96541 & $4.806\times10^{5}$ & 0.4237 & 0.0732 & 0.0127\\
+\midrule
+\multicolumn{7}{l}{\emph{Joint order and smoothness selection}}\\
+CV (joint) & 2 & 0.93887 & 506.7 & 0.4225 & 0.0923 & 0.2648\\
+GCV & 2 & 0.94005 & 538.6 & 0.4225 & 0.0937 & 0.2728\\
+$\mathrm{AICc}_{\RSS}$ & 2 & 0.94225 & 605 & 0.4227 & 0.0968 & 0.2891\\
+$\mathrm{BIC}_{\RSS}$ (local) & 3 & 0.97447 & $1.157\times10^{5}$ & 0.4256 & 0.0883 & 0.0214\\
+SURE & 2 & 0.93937 & 519.8 & 0.4225 & 0.0929 & 0.2681\\
+Realized oracle & 3 & 0.95827 & $2.161\times10^{4}$ & 0.4241 & 0.0683 & 0.0534\\
+$\mathrm{BIC}_{\RSS}$ (limit) & all & 0 & $0^+$ & -- & 0.3976 & 0.2512\\
+\bottomrule
+\end{tabular}
+\end{table*}
