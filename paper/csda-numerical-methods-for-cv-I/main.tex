@@ -1,0 +1,192 @@
+% Consolidated theoretical manuscript; Paper A and Paper B remain preserved.
+% Official user-provided Elsevier CAS 2.4 class: copy three files from
+% paper/els-cas-templates/ into this directory before compilation.
+\documentclass[a4paper,fleqn]{cas-dc}
+\usepackage[authoryear,longnamesfirst]{natbib}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,tabularx,enumitem,url,capt-of}
+\usepackage{rotating} % full-width sideways float pages for legible algorithm tables
+\usepackage{xcolor,listings}
+% Journal-compatible, scalable caption type and double-stroke real-number symbol.
+\usepackage[scaled=0.95]{helvet}
+\usepackage{dsfont}
+\usepackage[expansion=false]{microtype}
+% Match CAS's native small, bold-label Helvetica captions also in the
+% rotating-package table floats and the in-column captionof figure.
+% A local group surrounds each use, preserving the original CAS caption
+% formatter for native figure*/table* floats.
+\makeatletter
+\newcommand{\CSDAlocalcaptionstyle}{%
+  \long\def\@makecaption##1##2{%
+    \par\smallskip\noindent
+    {\sffamily\small\bfseries ##1:}~{\sffamily\small ##2}%
+    \par\smallskip
+  }%
+}
+\makeatother
+
+% CAS v2.4 natively selects STIX for both text and mathematics when
+% stix.sty exists but its older optional Charis style is unavailable.
+% The dedicated CI requires stix.sty to prevent fallback to CMR.
+% VS Code Light+ inspired Python syntax: publication-safe, no shell-escape.
+\definecolor{codeBlue}{HTML}{0000FF}
+\definecolor{codeRed}{HTML}{A31515}
+\definecolor{codeGreen}{HTML}{008000}
+\definecolor{codePurple}{HTML}{795E26}
+\definecolor{codeInk}{HTML}{24292F}
+\definecolor{codeEdge}{HTML}{D0D7DE}
+\lstdefinestyle{vscodeLightPython}{%
+ language=Python,
+ basicstyle=\ttfamily\fontsize{8.2}{10.1}\selectfont\color{codeInk},
+ keywordstyle=\color{codeBlue}\bfseries,
+ stringstyle=\color{codeRed},
+ commentstyle=\color{codeGreen}\itshape,
+ emph={TrendSmoother,select_lambda,linspace,len,fit},
+ emphstyle=\color{codePurple},
+ backgroundcolor=\color{white},
+ frame=none,
+ framesep=0pt,
+ xleftmargin=0pt,
+ xrightmargin=0pt,
+ linewidth=\linewidth,
+ breaklines=true,
+ breakatwhitespace=false,
+ breakautoindent=true,
+ prebreak=\mbox{\textcolor{codeInk}{\tiny$\hookleftarrow$}},
+ postbreak=\mbox{},
+ columns=fullflexible,
+ keepspaces=true,
+ showstringspaces=false,
+ upquote=true,
+ tabsize=4,
+ aboveskip=8pt,
+ belowskip=8pt
+}
+% Emergency interword flexibility keeps body copy inside the two CAS columns.
+% Math and special unbreakable tokens still receive targeted local fixes.
+\setlength{\emergencystretch}{2.5em}
+\tolerance=2800
+\pretolerance=150
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue}
+\newcommand{\R}{\mathds{R}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\RSS}{\operatorname{RSS}}
+\newcommand{\edf}{\operatorname{edf}}
+\newcommand{\CV}{\operatorname{CV}}
+\newcommand{\GCV}{\operatorname{GCV}}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\1}{\mathbf 1}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+\begin{document}
+\let\WriteBookmarks\relax
+\def\floatpagepagefraction{1}
+\def\textpagefraction{.001}
+\shorttitle{Spectral algorithms for PLS selection}
+\shortauthors{Espino-Montelongo and Cort\'es-Toto}
+\title[mode=title]{Spectral and structured algorithms for smoothness-indexed penalized least-squares selection}
+% Author identities, ORCID identifiers and corresponding-author status supplied
+% directly by the corresponding author (2026-11-24).
+\author[1]{Heriberto Espino-Montelongo}[orcid=0009-0009-1230-2931]
+\cormark[1]
+\ead{heriberto.espinomo@udlap.mx}
+\author[2]{Daniela Cort\'es-Toto}[orcid=0000-0003-0893-6455]
+\ead{daniela.cortes@udlap.mx}
+\affiliation[1]{organization={Universidad de las Am\'ericas Puebla},
+ city={San Andr\'es Cholula},state={Puebla},postcode={72810},
+ country={Mexico}}
+\affiliation[2]{organization={Departamento de Actuar\'ia, F\'isica y Matem\'aticas},
+ addressline={Universidad de las Am\'ericas Puebla},
+ city={San Andr\'es Cholula},state={Puebla},postcode={72810},
+ country={Mexico}}
+\cortext[cor1]{Corresponding author}
+\begin{abstract}
+Finite-difference penalized least squares is inexpensive at a
+prescribed penalty, but selecting that penalty requires repeated
+evaluation of a statistical criterion. Ordinary leave-one-out
+cross-validation (CV) requires observation-specific leverage
+corrections, whereas generalized cross-validation (GCV) uses an
+aggregate trace. We develop a theoretical framework for evaluating
+both criteria, residual-based information criteria and a known-variance risk estimate in
+arbitrary-order, unweighted finite-difference smoothing with a
+prescribed, potentially nonzero difference reference. Rank
+normalization of the established trace reduction gives a bounded
+smoothness coordinate with exact endpoints, a strictly monotone
+inverse and explicit spectral brackets. A retained reduced singular
+value decomposition of the original difference operator yields
+shift-free reconstruction and exact residual and leverage formulas,
+without a new factorization or dense inverse at every penalty.
+We distinguish scalar spectral computations from the additional
+work required by exact CV, derive complete-workload arithmetic and
+storage bounds for spectral and structured alternatives, and identify
+conditions under which setup and mapping costs can be amortized.
+The analysis includes interpolation limits of the criteria,
+conditioning of Gram versus direct spectral decompositions, and
+the role of existing banded selected-inverse algorithms. We derive
+general curvature and stationarity formulas for ordinary CV and its
+root in normalized smoothness, establish that convexity is not
+guaranteed, and characterize stationary points algebraically.
+A reproducible noisy-sine illustration exhibits two local minima and compares the selected trends against a known signal. The results concern
+exact finite-sample identities and theoretical computational costs,
+not measured execution times or a new statistical selection criterion.
+\end{abstract}
+\begin{keywords}
+Penalized least squares \sep smoothness index \sep spectral decomposition
+\sep Whittaker--Henderson smoothing \sep finite differences
+\sep banded Cholesky \sep numerical stability \sep amortized complexity
+\end{keywords}
+\maketitle
+
+\input{sections/introduction}
+
+% I. Mathematical and statistical foundations.
+\section{Finite-difference PLS and smoothness parameterization}
+\label{sec:foundations}
+\input{sections/reading_guide}
+\input{sections/model}
+\input{sections/smoothness}
+
+% II. Criteria to select an interpretable smoothing level.
+\input{sections/criteria}
+\input{sections/cv_nonconvexity}
+
+% III. Numerical methods realizing all requested criterion diagnostics.
+\input{sections/algorithms}
+
+% IV. Complete workload, finite precision and operational selection.
+\label{sec:decision}
+\input{sections/complexity}
+\input{sections/stability}
+\input{sections/policy}
+\input{sections/spectral_pseudocode}
+
+% V. One compact, reproducible example after the theory.
+\section{Reproducible illustration}\label{sec:software}
+\input{sections/cv_sine_illustration}
+\input{sections/selector_comparison}
+
+% VI. Implications and open questions.
+\input{sections/conclusion}
+
+% Supporting derivations and algorithmic history belong after the argument.
+\clearpage
+\appendix
+\section{Exact algebraic witness and stationary-root certificate}\label{app:cv-witness}
+\input{sections/appendix_cv_witness}
+\section{Supplementary matrix and workload examples}\label{app:examples}
+\input{sections/third_difference_example}
+\input{sections/appendix_workloads}
+\section{Supplementary computational methods}\label{app:methods}
+\input{sections/appendix_methods}
+\input{sections/algorithm_provenance}
+
+\input{sections/declarations}
+\bibliographystyle{cas-model2-names}
+% References are reused without duplicating/diverging the existing BibTeX source.
+\bibliography{references,algorithmic_references}
+\end{document}
