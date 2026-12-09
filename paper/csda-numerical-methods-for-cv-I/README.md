@@ -1,3 +1,5 @@
+**2026-12-09 Experiment002 complete:** The final order-and-smoothness dashboard and selection table now use the reproducible 17-step extension, orders d=0,...,5, and the original seed-32 training realization. The first eight held-out observations and first-eight forecasts for d=0,...,4 are checked against Experiment001; nine new held-out observations extend the horizon to x=8. The figure uses observations as points, continuous marker-free curves, AwesomeFigures 0.1.0, and embedded STIXGeneral. See the Experiment002 README and manifest. The original Experiment001 outputs remain unchanged.
+
 **Smoothness-first formulation:** The PLS objective is indexed by s in [0,1], with the inverse trace map defined immediately below it and a separate constrained endpoint. Lambda is retained as the auxiliary penalty coordinate. See `sections/focused_model.tex` and `sections/smoothness.tex`. No numerical changes.
 
 **CSDA literature:** See [CSDA_LITERATURE_AUDIT.md](CSDA_LITERATURE_AUDIT.md) for verified bibliographic records and exact citation roles. Rebuild from frozen assets only.

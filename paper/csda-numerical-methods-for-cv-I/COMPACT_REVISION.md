@@ -1,3 +1,6 @@
+## Superseding scientific update — Experiment002 (2026-12-09)
+The final compact manuscript now includes a new, reproducible extension of the noisy-sine example: d=0,...,5 and a 17-step held-out local-linear continuation through x=8. The original Experiment001 and its first eight held-out observations are preserved; new results live only in experiments/experiment002/outputs/. This is the sole authorized new experiment in this revision. No library API, unrelated benchmark or Part II manuscript is changed. See REPRODUCIBILITY.md and the Experiment002 README.
+
 # Compact Part I editorial draft (2026-12-09)
 
 Focus on direct SVD of D, normalized smoothness, exact criteria and practical grid plus local refinement. Preserve the original 24-page publication at afbd41fdce9a605c25e53e646bcc81dd10b16f74 and all original source files, figures and results. Main text uses new compact introduction, cost, algorithms and conclusion, with the exact witness, original model/criteria/smoothness and both frozen illustrations retained. Extended workload, selected-inverse, matrix examples and provenance remain in the source archive and original PDF, not in the compact PDF. The title removes "and structured" to match the narrower focus. Original main.pdf and checksum ledger are historical until a source-matched new build is published.

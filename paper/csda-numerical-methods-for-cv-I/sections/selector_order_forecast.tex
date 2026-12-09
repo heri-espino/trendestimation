@@ -1,17 +1,26 @@
 \subsection{Joint selection of difference order and smoothness}
 \label{sec:selector-comparison}
-We extend the same selected realization to $d\in\{0,1,2,3,4\}$ and $\mu=0$, treating difference order as a discrete hyperparameter. At $d=0$, $D_0=I$ and $H_\lambda=I/(1+\lambda)$; CV and GCV are constant for positive penalties. We use their interpolation right limit as a tie convention, not a unique unregularized deletion fit. For each order we scan 6001 log-penalties on $[-25,35]$, refine detected valleys by bounded scalar minimization, and compare admissible endpoint limits. Joint selection compares each criterion across orders. Residual BIC diverges at interpolation for every order, so its interior local choice and limiting fit are distinguished. SURE uses known $\sigma^2=0.16$, and the oracle minimizes realized training trend RMSE
+We treat the difference order $d$ as a discrete hyperparameter and compare $d\in\{0,1,2,3,4,5\}$ at the fixed reference $\mu=0$. The experiment preserves the original seed-32 noisy-sine realization and its 64 training observations. At $d=0$, $D_0=I$ and $H_\lambda=I/(1+\lambda)$; CV and GCV are constant for positive penalties. We use their interpolation right limit as a tie convention, not a unique unregularized deletion fit. For each order we scan 6001 log-penalties on $[-25,35]$, refine detected valleys by bounded scalar minimization, and compare admissible endpoint limits. Joint selection compares each criterion across orders. Residual BIC diverges at interpolation for every order, so its interior local choice and limiting fit are distinguished. SURE uses known $\sigma^2=0.16$, and the oracle minimizes realized training trend RMSE
 \begin{equation}\label{eq:trend-rmse}
 R_{\rm obs}(d,\lambda)=n^{-1/2}\|\widehat\tau_{\lambda,0}-\tau\|.
 \end{equation}
 
-To illustrate extrapolation without future leakage, extend the sine wave by eight equally spaced samples beyond $x=2\pi$. Fit only the original 64 observations. Use the same deterministic continuation for every fit: an Ordinary Least Squares (OLS) slope $\widehat b$ on its final eight fitted values, anchored at the last fitted point, gives $\widehat\tau_{n+k}=\widehat\tau_n+k\widehat b$, $k=1,\ldots,8$. This is the library's local-linear extrapolation, not a forecast-optimal PLS estimator. Evaluate future RMSE against the unseen latent sine values; the future observations and all per-order criterion outcomes are archived. No future values enter parameter selection.
+We extend the held-out evaluation from eight to 17 future samples, ending at $x\approx7.979$; the plotted horizontal axis extends to $x=8$. The original eight held-out observations are unchanged, and nine further observations are appended. For $d=0,\ldots,4$, the CV-selected fits and their first eight forecast values reproduce Experiment001. All selection uses only the original 64 training observations; future observations and forecast errors are excluded from tuning.
 
-\input{experiments/experiment001/outputs/selection_table}
+For each selected trend, we use the same local-linear continuation: an Ordinary Least Squares (OLS) slope $\widehat b_d$ fitted to the final eight in-sample trend values, anchored at the last fitted point, gives
+\[
+\widehat\tau_{n+k}^{(d)}=\widehat\tau_n^{(d)}+k\widehat b_d,
+\qquad k=1,\ldots,17.
+\]
+This continuation is a separate illustrative forecasting rule, not part of the PLS estimator. Forecast RMSE is evaluated against the known generating signal.
+
+Joint CV selects $d=5$ at $S=0.98290$ (CV RMSE $0.4211$). The longer-horizon results also illustrate why extrapolation should be interpreted separately from in-sample smoothing. In this realization, the eight-step to 17-step signal RMSE increases from $0.0602$ to $0.3134$ for $d=3$, and from $0.0127$ to $0.2271$ for $d=4$. The $d=5$ 17-step RMSE is $0.1589$. The largest absolute continuation slope occurs at $d=3$ ($|\widehat b_3|=0.09846$), so the effect is not monotone in difference order. Since slope error is multiplied by the forecast horizon $k$, regularizing or shrinking the continuation coefficients---particularly the endpoint slope---is a natural extension. We do not investigate that regularization here; this single synthetic realization is not a forecast-validation campaign.
+
+\input{experiments/experiment002/outputs/selection_table}
 \begin{figure*}[t]
 \centering
-\includegraphics[width=.98\textwidth]{experiments/experiment001/outputs/order_forecast.pdf}
-\caption{Joint order and smoothness illustration. (a) CV-selected historical fits; (b) eight-step local-linear extrapolation with the vertical line marking the forecast origin; (c) CV profiles and selected candidates; (d) historical trend and held-out signal RMSE. The same training realization is used throughout. This is not a forecast-validation campaign.}
+\includegraphics[width=.98\textwidth]{experiments/experiment002/outputs/order_forecast.pdf}
+\caption{Joint order-and-smoothness illustration on the seed-32 noisy-sine realization. (a) Training and held-out observations (points), CV-selected historical trends and their local-linear continuations to $x=8$; the vertical line marks the forecast origin $x_0=2\pi$, and the shaded region denotes the 17-step horizon. (b) Extrapolation-region zoom, showing the generating signal and held-out observations. (c) CV RMSE profiles over normalized smoothness $S$ for $d=0,\ldots,5$. (d) In-sample trend RMSE and 17-step held-out signal RMSE by difference order. The first eight held-out observations are preserved from Experiment001; nine additional observations extend the horizon. \emph{Note:} Long-horizon local-linear continuation can move substantially away from the generating signal when the endpoint slope is large. Here the effect is nonmonotone in $d$; regularization of the continuation slope is a promising extension, not evaluated in this experiment.}
 \label{fig:selector-comparison}
 \end{figure*}
-\input{experiments/experiment001/outputs/findings}
+\input{experiments/experiment002/outputs/findings}
