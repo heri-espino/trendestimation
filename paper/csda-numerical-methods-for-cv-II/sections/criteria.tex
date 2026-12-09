@@ -34,6 +34,23 @@ n^{-1}\{\sum_j f_j^2z_j^2+\sum_i\omega_i v_i(1-2a_i)\}.
 \end{equation}
 The latter costs $O(r)$ using $B^\top(\omega\odot v)$ cached once. If $C=cW^{-1}$, it reduces to $n^{-1}\sum_j f_j^2z_j^2+c(1-2rs/n)$. The raw criterion is generally not this scalar expression. Known-covariance risk estimates remain unbiased at fixed $s$ even under misspecified fidelity weights. Substituting estimated variances is a plug-in approximation; if $W$ depends on those estimates the covariance correction and smoother may be dependent. Minimizing an unbiased risk estimate does not make its minimum unbiased for the selected estimator's risk.
 
+
+\subsection{Exact conditional risk as a reference}
+For $M=\diag(m_i)$ and diagonal $C$, define
+\[
+G=V^\top\diag(m_i/\omega_i)V,\quad
+J=V^\top\diag(\omega_i v_i)V.
+\]
+The bias $\beta=E\widehat\theta-\theta$ follows from \eqref{eq:fit} with $y=\theta$. Expanding the variance of $H_\lambda\varepsilon$ yields
+\begin{equation}\label{eq:exact-risk}
+\begin{aligned}
+nR_M={}&\beta^\top M\beta+\sum_i m_iv_i
+-2\sum_i m_iv_i a_i\\
+&+ f^\top(G\odot J)f.
+\end{aligned}
+\end{equation}
+The final term follows from cyclic trace permutation and symmetry of $G,J$. This reference is computable when the signal and covariance are known, as in simulation, but is not a feasible selector on ordinary data. It permits a direct assessment of risk-estimation bias at fixed $s$, including conditional on independently estimated fidelity. For adaptive $W$ independent of the fitting errors, average the conditional risk over the calibration distribution.
+
 \subsection{Residual criteria and optimization}
 Using weighted $\RSS=\sum_j f_j^2z_j^2$, we retain the residual-score conventions of \citet{cortes2017}:
 \[

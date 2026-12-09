@@ -1,0 +1,102 @@
+name: CSDA Part II fixed-s risk calibration and build PC08
+on:
+  push:
+    branches: [paper/csda-II-weighted]
+    paths:
+      - 'paper/csda-numerical-methods-for-cv-II/experiments/risk_calibration.py'
+      - '.github/workflows/csda-part-II-calibration-pc08.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: manuscript-compile-pc08
+  cancel-in-progress: false
+jobs:
+  weighted-paper:
+    runs-on: [self-hosted, Windows, X64]
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: powershell
+    env:
+      CONDA_EXE: 'C:\Users\175199\AppData\Local\miniconda3\Scripts\conda.exe'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Run fixed-s calibration on archived realizations
+        run: |
+          $ErrorActionPreference='Stop'
+          if ($env:RUNNER_NAME -ne 'PCAG103A-08') { throw 'Wrong runner' }
+          if ($env:GITHUB_REF_NAME -ne 'paper/csda-II-weighted') { throw 'Wrong branch' }
+          if ((git rev-parse HEAD).Trim() -ne $env:GITHUB_SHA) { throw 'Source mismatch' }
+          & $env:CONDA_EXE run --no-capture-output -n trendestimation python paper/csda-numerical-methods-for-cv-II/experiments/risk_calibration.py
+          if ($LASTEXITCODE -ne 0) { throw 'Fixed-s calibration failed' }
+      - name: Compile Part II only
+        run: |
+          $ErrorActionPreference='Stop'
+          $p='paper/csda-numerical-methods-for-cv-II'
+          $src='paper/csda-numerical-methods-for-cv-I'
+          foreach($f in @('cas-dc.cls','cas-common.sty','cas-model2-names.bst')) { Copy-Item "$src/$f" "$p/$f" -Force }
+          if (-not (Test-Path "$p/thumbnails")) { Copy-Item "$src/thumbnails" "$p/thumbnails" -Recurse -Force }
+          Push-Location $p
+          try {
+            Remove-Item main.pdf,main.aux,main.bbl,main.blg,main.log,main.out -ErrorAction SilentlyContinue
+            & pdflatex -interaction=nonstopmode -file-line-error -halt-on-error main.tex
+            if ($LASTEXITCODE -ne 0) { throw 'First TeX pass failed' }
+            & bibtex main
+            if ($LASTEXITCODE -ne 0) { throw 'BibTeX failed' }
+            foreach($pass in @(2,3,4)) {
+              & pdflatex -interaction=nonstopmode -file-line-error -halt-on-error main.tex
+              if ($LASTEXITCODE -ne 0) { throw "TeX pass $pass failed" }
+            }
+            & $env:CONDA_EXE run --no-capture-output -n trendestimation python verify_layout.py main.log
+            if ($LASTEXITCODE -ne 0) { throw 'Margin audit failed' }
+            if (Select-String -Path main.log -Pattern 'There were undefined references|There were undefined citations|Citation .* undefined|Reference .* undefined') { throw 'Unresolved references' }
+            if (Get-Command pdffonts -ErrorAction SilentlyContinue) {
+              & pdffonts main.pdf | Out-File fonts.txt -Encoding utf8
+              & pdffonts experiments/experiment001/outputs/weighted_geometry.pdf | Out-File figure_fonts.txt -Encoding utf8
+            }
+            if (Get-Command pdfinfo -ErrorAction SilentlyContinue) { & pdfinfo main.pdf | Out-File pdfinfo.txt -Encoding utf8 }
+            if (Get-Command pdftoppm -ErrorAction SilentlyContinue) {
+              New-Item -ItemType Directory -Path page_review -Force | Out-Null
+              & pdftoppm -r 100 -png main.pdf page_review/page
+              if ($LASTEXITCODE -ne 0) { throw 'PDF rendering failed' }
+            }
+            "source=$env:GITHUB_SHA" | Out-File build_sha256.txt -Encoding ascii
+            (Get-FileHash main.pdf -Algorithm SHA256).Hash | Out-File build_sha256.txt -Append -Encoding ascii
+          } finally { Pop-Location }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: csda-II-calibration
+          path: |
+            paper/csda-numerical-methods-for-cv-II/main.pdf
+            paper/csda-numerical-methods-for-cv-II/main.log
+            paper/csda-numerical-methods-for-cv-II/experiments/experiment*/outputs/
+            paper/csda-numerical-methods-for-cv-II/page_review/
+            paper/csda-numerical-methods-for-cv-II/*fonts.txt
+            paper/csda-numerical-methods-for-cv-II/pdfinfo.txt
+            paper/csda-numerical-methods-for-cv-II/build_sha256.txt
+          if-no-files-found: warn
+      - name: Archive source-matched manuscript and experiments
+        if: success()
+        run: |
+          $ErrorActionPreference='Stop'
+          $p='paper/csda-numerical-methods-for-cv-II'
+          $branch="results/csda-II-calibration-pc08-$env:GITHUB_RUN_ID-a$env:GITHUB_RUN_ATTEMPT"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c $branch
+          if ($LASTEXITCODE -ne 0) { throw 'Branch failed' }
+          git add -f -- "$p/experiments/experiment001/outputs" "$p/experiments/experiment002/outputs" "$p/experiments/experiment003/outputs" "$p/main.pdf" "$p/main.log" "$p/cas-dc.cls" "$p/cas-common.sty" "$p/cas-model2-names.bst" "$p/thumbnails" "$p/build_sha256.txt"
+          if ($LASTEXITCODE -ne 0) { throw 'Stage failed' }
+          foreach($f in @('fonts.txt','figure_fonts.txt','pdfinfo.txt')) { if(Test-Path "$p/$f") {git add -f -- "$p/$f"} }
+          git commit -m 'paper(csda-II): archive fixed-s calibration and rebuilt PDF'
+          if ($LASTEXITCODE -ne 0) { throw 'Commit failed' }
+          git push origin "HEAD:refs/heads/$branch"
+          if ($LASTEXITCODE -ne 0) { throw 'Push failed' }
+          Write-Host "RESULT_BRANCH=$branch"

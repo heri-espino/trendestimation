@@ -20,3 +20,15 @@ Experiment001 checks the spectral identity against direct solves and all deletio
 \label{fig:risk}
 \end{figure*}
 \input{experiments/experiment002/outputs/findings}
+
+For the heterogeneous sine, weighted CV with known precision reduces pooled original-unit RMSE from 0.1199 to 0.0967; the calibrated precision version gives 0.1077. In contrast, raw CV with calibrated precision gives 0.1212, slightly above unit fidelity. In the heterogeneous peak scenario, raw CV with known precision gives 0.1306 against 0.1299 with unit fidelity, whereas weighted CV gives 0.1239. Reversed precision substantially worsens several selectors, particularly GCV. These point estimates illustrate the interaction between fidelity and selection metric; the raw-CV paired intervals above are the designated uncertainty analysis, not significance tests for all criterion rankings.
+
+\subsection{Fixed-smoothness risk calibration}
+Experiment003 reuses the 200 heterogeneous-noise realizations from Experiment002; no observations are resimulated. For each fidelity policy and each of 58 declared distinct smoothness targets (the precise grid is archived), evaluate raw and weighted SURE, their plug-in versions, realized signal loss and the exact conditional risk \eqref{eq:exact-risk}. The fixed target is mapped separately for every weight vector. We also archive noise-corrected CV, which estimates a deleted-fit risk rather than full-fit risk. Figure~\ref{fig:calibration} shows the peak scenario, focusing on the upper part of the smoothness range for readability. Table~\ref{tab:calibration} gives a predeclared fixed target, $s=0.95$. Monte Carlo standard errors are computed across the 100 independent seed streams; they are not uncertainty intervals for individual fitted trends. Conditional known-covariance SURE is unbiased by the preceding identity, whereas independently calibrated plug-in SURE may be biased. The empirical differences quantify finite-simulation variability and the effect of covariance substitution.
+\input{experiments/experiment003/outputs/calibration_table}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.98\textwidth]{experiments/experiment003/outputs/risk_calibration.pdf}
+\caption{Fixed-smoothness risk calibration, heterogeneous peak signal. Curves average 100 paired realizations; the exact conditional risk averages over the estimated fidelity when applicable. Raw and weighted panels have different loss metrics and should not be directly compared in magnitude.}
+\label{fig:calibration}
+\end{figure*}
