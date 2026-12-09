@@ -1,3 +1,5 @@
+**Focused Part I:** No typeset appendix or code listing. Preserve the original witness, all scripts, results and full source in the repository; see REPRODUCIBILITY.md. Use the pinned, validated CV implementation commit, distinguish right-only algebra from the current full-SVD software and do not claim exact global selection.
+
 **2026-12-09 compact Part I direction:** User requests grid followed by local refinement and a shorter banded comparison. Preserve the full original sources and PDF in history and archive; only compact main text is reduced. See COMPACT_REVISION.md. Do not rerun experiments or alter other manuscripts; no global certificate or unavailable CV solver claims.
 
 # Numerical theory manuscript

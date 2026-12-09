@@ -5,3 +5,7 @@ Focus on direct SVD of D, normalized smoothness, exact criteria and practical gr
 Verified library behavior at dbf494ebbd02793f3ec5767d061169e35c473fde: CV grid/Brent derivative refinement/bounded valley minimization; Newton, secant, bisection and Brent for smoothness inversion. Newton and L-BFGS-B for CV are described as alternatives, not claimed as implemented. No exact global guarantee from a finite mesh. Funding, CRediT and interests still need author confirmation. The advanced weighted manuscript is out of scope.
 
 Build in this directory with latexmk -pdf -interaction=nonstopmode -file-line-error -halt-on-error main.tex; run python verify_layout.py main.log and inspect PDF pages. No landscape rotation is needed in compact main. The dedicated PR workflow builds a PDF and logs without overwriting the committed archival PDF. Target 14–16 pages is editorial, not a measured page count until compilation. No experiments or library changes.
+
+
+## Second focused revision
+No typeset appendix or Python listing; exact witness condensed in the main text, extended derivations preserved. Right-only reference projection and motivation for CV versus GCV and Cholesky clarified; optional CV refinements cited against the successful PR #168 source commit. See REPRODUCIBILITY.md. No new repository, no code or experiments changed, no new speedup claimed. The previous PDF remains archival until the new build is checked.

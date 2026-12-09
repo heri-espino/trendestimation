@@ -1,0 +1,13 @@
+\section{Spectral computation and smoothing-parameter search}\label{sec:algorithms}
+\subsection{Which spectral quantities are needed?}
+The smoother, leverage complements and smoothness depend on the positive right singular vectors and their squared singular values, not on the left singular basis. For a nonzero fixed reference only the vector $g$ is additionally needed. From $D_dV=U\Sigma$,
+\begin{equation}\label{eq:right-reference}
+g=\diag(\rho)^{-1}V^\top D_d^\top\mathbf1_r.
+\end{equation}
+Thus the complete left basis need not be retained or explicitly computed if the right spectral pairs and this projection are available. For $\mu=0$, the reference projection is unnecessary. Smoothness inversion alone requires only the positive eigenvalues. Exact equivalence does not imply identical floating-point errors: evaluating \eqref{eq:right-reference} may amplify projection error in small-$\rho_j$ directions. Direct SVD gives $g$ through the left singular coordinates and avoids explicit Gram formation. The current library uses a full SVD and the left-coordinate formula; right-only preparation is an alternative, not a reported speedup.
+
+Alternatively, one can compute the positive eigenpairs of the symmetric banded $Q_d$. This gives the same exact $H_\lambda$ and criteria, without computing $U$. The distinction is numerical: writing $\kappa_+$ for the ratio of largest to smallest positive singular values,
+\begin{equation}\label{eq:gram-conditioning}
+\kappa_+(Q_d)=\kappa_+(D_d)^2.
+\end{equation}
+An eigensolver on explicitly formed $Q_d$ may therefore lose relative accuracy in small positive eigenvalues \citep{golubreinsch1970,golubvanloan2013}. This motivates direct SVD, not a general claim that it is faster or more accurate than every structured eigensolver. The nullspace is accounted for exactly; unlike optional low-rank truncation \citep{biessy2026}, no positive modes are discarded.

@@ -1,3 +1,5 @@
+**Focused draft reproducibility:** [REPRODUCIBILITY.md](REPRODUCIBILITY.md) indexes code, frozen data, supplementary proofs and build instructions.
+
 **Compact editorial draft:** See [COMPACT_REVISION.md](COMPACT_REVISION.md). The checked-in original PDF and build ledger are historical pending a new source-matched build. Build the compact `main.tex` as directed in the revision note; do not run the old landscape rotation script for this version.
 
 # Spectral and structured algorithms for smoothness-indexed PLS selection
