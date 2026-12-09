@@ -18,3 +18,12 @@ Part I: W=I, direct reduced SVD of D_d, fixed reference mu, normalized smoothnes
 ## Reproduction
 
 Use the restored README and AGENTS instructions in the Part I directory. The original source-matched build artifacts, historical path references and ZIP filename are deliberately unchanged. The historical build ledger is relative to the manuscript folder. Verify with `git rev-parse HEAD:paper/csda-numerical-methods-for-cv-I` and compare against the original tree SHA above. No experiments, figure regeneration, new PDF compilation, journal submission, library changes or branch deletion were performed for this recovery.
+
+
+## Current Part I evolution and verified release — 2026-12-09
+
+The historical 24-page recovery above remains preserved in Git history; the current Part I source is a compact 13-page manuscript titled *Spectral Methods for Smoothing Parameter Selection in Penalized Least Squares*. Its mathematical and editorial revisions include the smoothness-first parameterization, first-use acronym expansions, CSDA-specific references and a concise right-only SVD sufficiency/cost note.
+
+Experiment002 was run on PCAG103A-08 in [Actions #48423092653](https://github.com/heri-espino/trendestimation/actions/runs/48423092653), with seven output tests passing and STIXGeneral embedded. It preserves Experiment001, adds d=5 and nine further held-out observations for a 17-step horizon to x=8. Results branch: results/csda-I-experiment002-pc08-48423092653-a1; source SHA: a4fb39d9f593da9b8563c5237dccde592c856d43.
+
+The final source-matched 13-page Part I PDF was compiled on PCAG103A-08 in [Actions #48423311607](https://github.com/heri-espino/trendestimation/actions/runs/48423311607), SHA-256 196408832208f2e9038dd976ae24e8004d10d3ad9b37ba66d5834c70c024b646. STIXGeneral and STIXMath fonts are embedded. The original Experiment001 and the advanced weighted manuscript remain unchanged. PR #170 is the Part I integration; separate Part II PR #171 is not merged.

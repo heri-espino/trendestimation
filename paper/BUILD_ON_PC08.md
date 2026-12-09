@@ -128,3 +128,10 @@ tests/test_pc08_paper_build.py. CI tests and workflow inspection do
 not prove the actual PC08 MiKTeX/Perl environment can compile all
 seven papers. The first successful complete workstation run and its
 uploaded logs/manifest are the evidence required to make that claim.
+
+
+## Part I dedicated PC08 workflows (2026-12-09)
+
+The general seven-entrypoint workflow above remains manually dispatched and LaTeX-only. Part I has two scoped workflows: csda-part-I-experiment002-pc08.yml runs only the author-authorized Experiment002 on PCAG103A-08; csda-part-I-right-only-pc08.yml compiles the focused Part I manuscript from frozen experiment outputs and archives the PDF/log/font/layout evidence. Neither workflow reruns Experiment001 or modifies Part II, the advanced weighted manuscript or the library API.
+
+Verified Part I build: Actions #48423311607, 13 pages, PDF SHA-256 196408832208f2e9038dd976ae24e8004d10d3ad9b37ba66d5834c70c024b646. Verified Experiment002: Actions #48423092653, seven tests passed, STIXGeneral embedded.

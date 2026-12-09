@@ -47,9 +47,9 @@ The local-linear continuation is separate from the PLS estimator. A large estima
 ## Completed execution record
 
 - Successful runner: PCAG103A-08, Windows x64.
-- GitHub Actions: run 48421929942.
-- Source commit: e8724b026c84dbb00d5be4f447b1f596dd1324ee.
-- Results branch: results/csda-I-experiment002-pc08-48421929942-a1.
+- GitHub Actions: run 48423092653.
+- Source commit: a4fb39d9f593da9b8563c5237dccde592c856d43.
+- Results branch: results/csda-I-experiment002-pc08-48423092653-a1.
 - Validation: seven output tests passed; the figure PDF embeds STIXGeneral.
 - CV jointly selects d=5 at S=0.9828968 (CV RMSE 0.42110). Largest absolute continuation slope: 0.09846 at d=3. Forecast RMSE at 17 steps: d=0 0.2071, d=1 0.4896, d=2 0.2453, d=3 0.3134, d=4 0.2271, d=5 0.1589.
 - The 8-to-17-step error increase is nonmonotone in d. Regularization of the local-linear continuation slope is a proposed next study, not a result of this experiment.
