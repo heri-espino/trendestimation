@@ -57,3 +57,8 @@ conda run -n trendestimation python paper/csda-numerical-methods-for-cv-I/experi
 conda run -n trendestimation python -m pytest paper/csda-numerical-methods-for-cv-I/experiments/experiment003/test_outputs.py -q
 ~~~
 Do not overwrite Experiment001 or Experiment002.
+
+
+## Final source-matched manuscript build (2026-12-09)
+
+Experiment003 and its actual-data AwesomeFigures dashboard were generated on PCAG103A-08 in [Actions #48431175153](https://github.com/heri-espino/trendestimation/actions/runs/48431175153), with eight mathematical/output tests passing. After correcting the abstract to describe the polynomial-degree-matched continuation, the 13-page Part I PDF was compiled from frozen outputs on PCAG103A-08 in [Actions #48433185260](https://github.com/heri-espino/trendestimation/actions/runs/48433185260). Source SHA: `a772875ccd5a9353abad5fc1c1eb682d50067fdd`; result branch: `results/csda-I-right-only-pc08-48433185260-a1`; PDF SHA-256: `338233513aecdbad46f4cebeda2f581cac5e99fc4dc1941f70a9954dd5db9615`. The build verifies the CAS column margin and embedded STIXGeneral/STIXMath fonts. The experiment was not rerun for the abstract-only change.

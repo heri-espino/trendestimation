@@ -45,3 +45,8 @@ The sine-wave horizontal axis ends at x=7. The training set remains the original
 - Forecast errors are evaluation-only. These are results from one synthetic realization and one origin, not a general degree ranking. Coefficient shrinkage/regularization is proposed future work and was not tested.
 
 The updated Part I branch is experiment/csda-I-polynomial-forecast-x7; PR review and merge remain pending. Experiment001, Experiment002, the advanced weighted manuscript and Part II are unchanged.
+
+
+## Final Part I PDF build after the polynomial-forecast correction (2026-12-09)
+
+The Experiment003 source and actual-data AwesomeFigures dashboard were generated on PCAG103A-08 in [Actions #48431175153](https://github.com/heri-espino/trendestimation/actions/runs/48431175153), with eight numerical/output tests passing. The abstract was then aligned with the degree-matched continuation, and the 13-page manuscript was compiled from frozen outputs on PCAG103A-08 in [Actions #48433185260](https://github.com/heri-espino/trendestimation/actions/runs/48433185260). Source commit: `a772875ccd5a9353abad5fc1c1eb682d50067fdd`; immutable build archive: `results/csda-I-right-only-pc08-48433185260-a1`; PDF SHA-256: `338233513aecdbad46f4cebeda2f581cac5e99fc4dc1941f70a9954dd5db9615`. STIXGeneral and STIXMath are embedded. No experiment was rerun for this text-only build. Part II PR #169 and the advanced weighted manuscript remain separate.

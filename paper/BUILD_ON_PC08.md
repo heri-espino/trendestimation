@@ -140,3 +140,8 @@ Verified Part I build: Actions #48423311607, 13 pages, PDF SHA-256 196408832208f
 ## Part I Experiment003 and source-matched build (2026-12-09)
 
 The scoped workflow .github/workflows/csda-part-I-experiment003-pc08.yml runs only on experiment/csda-I-polynomial-forecast-x7. It executes the degree-matched polynomial continuation experiment, runs eight numerical/output tests, checks STIXGeneral in the figure, compiles Part I, verifies the hard body-column margin and embedded STIX fonts, and publishes all outputs/PDF/logs to an immutable results branch. Successful run: [#48430380052](https://github.com/heri-espino/trendestimation/actions/runs/48430380052). Result branch: results/csda-I-experiment003-pc08-48430380052-a1. The source branch contains the archived outputs and PDF; the build is 13 pages, SHA-256 2fdc5e746c4734f1027ce9cee1e64445ac9f24c1c2b8c41f765c193e2ff618a0.
+
+
+## Final CSDA Part I build after abstract correction (2026-12-09)
+
+The final 13-page Part I PDF was compiled on PCAG103A-08 from frozen Experiment003 outputs, without rerunning the experiment, in [Actions #48433185260](https://github.com/heri-espino/trendestimation/actions/runs/48433185260). Source commit: `a772875ccd5a9353abad5fc1c1eb682d50067fdd`. Result archive: `results/csda-I-right-only-pc08-48433185260-a1`. PDF SHA-256: `338233513aecdbad46f4cebeda2f581cac5e99fc4dc1941f70a9954dd5db9615`. The build verified the column margin and embedded STIXGeneral/STIXMath fonts. Experiment003 itself was generated separately in [Actions #48431175153](https://github.com/heri-espino/trendestimation/actions/runs/48431175153); eight numerical/output tests passed.
