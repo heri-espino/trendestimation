@@ -5,14 +5,16 @@ from dataclasses import dataclass
 from typing import Literal
 
 import numpy as np
-from scipy.optimize import brentq, minimize_scalar
+from scipy.optimize import bisect, brentq, minimize, minimize_scalar
 from scipy.special import expit
 
 from .core import TrendSmoother
 from .likelihood import _score_profile_mle
 
 Criterion = Literal["cv", "gcv", "aicc", "bic", "mle"]
-Method = Literal["auto", "grid", "derivative"]
+Method = Literal["auto", "grid", "derivative", "brentq", "newton", "secant",
+                 "bisect", "bisection", "lbfgsb"]
+_CV_REFINEMENTS = {"derivative", "brentq", "newton", "secant", "bisect", "bisection", "lbfgsb"}
 SearchSpace = Literal["lambda", "smoothness"]
 
 
@@ -118,6 +120,131 @@ def _cv_score_and_log_derivative(
     if not np.isfinite(derivative):
         derivative = float("nan")
     return score, derivative
+
+
+def _cv_log_curvature(smoother: TrendSmoother, coord: np.ndarray, lam: float) -> float:
+    """Analytic second derivative of CV with respect to log(lambda).
+
+    For small penalties the common lambda factor cancels from the
+    deletion ratio. Differentiate the rescaled weights in that regime
+    rather than subtracting near-unit leverages.
+    """
+    if not np.isfinite(lam) or lam <= 0:
+        return float("nan")
+    rank = smoother.n - smoother.order
+    delta = smoother.eigenvalues[:rank]
+    U = smoother.eigenvectors[:, :rank]
+    U2 = smoother._basis_squares[:, :rank]
+    z = coord[:rank]
+    t = np.log(lam) + np.log(delta)
+    w, a = expit(t), expit(-t)
+    if lam <= 1.0 / float(np.max(delta)):
+        v = delta * a
+        dv = -v * w
+        ddv = v * w * (w - a)
+    else:
+        v = w
+        dv = w * a
+        ddv = dv * (a - w)
+    denominator = U2 @ v
+    if np.any(denominator <= 0) or not np.all(np.isfinite(denominator)):
+        return float("nan")
+    q = (U @ (v * z)) / denominator
+    db = U2 @ dv
+    dq = (U @ (dv * z) - q * db) / denominator
+    ddq = (U @ (ddv * z) - q * (U2 @ ddv) - 2 * dq * db) / denominator
+    return float(2 * np.mean(dq * dq + q * ddq))
+
+
+def _cv_smoothness_curvature(
+    smoother: TrendSmoother, coord: np.ndarray, lam: float, derivative_log: float,
+) -> float:
+    """Chain-rule curvature in S using log-penalty derivatives."""
+    t = np.log(lam) + smoother._log_positive_eigenvalues
+    w, a = expit(t), expit(-t)
+    slope = float(np.mean(w * a))
+    curvature = float(np.mean(w * a * (a - w)))
+    if slope <= 0:
+        return float("nan")
+    cv_second = _cv_log_curvature(smoother, coord, lam)
+    with np.errstate(over="ignore", divide="ignore", invalid="ignore"):
+        return float(np.divide(cv_second - (derivative_log / slope) * curvature,
+                               slope * slope))
+
+
+def _refine_root(derivative, curvature, left, right, method, *, tol, maxiter):
+    """Bracket-preserving refinement of a sign-changing stationary root."""
+    if method in {"derivative", "brentq"}:
+        return brentq(derivative, left, right, xtol=tol, maxiter=maxiter)
+    if method in {"bisect", "bisection"}:
+        return bisect(derivative, left, right, xtol=tol, maxiter=maxiter)
+
+    fl, fr = derivative(left), derivative(right)
+    if fl == 0:
+        return left
+    if fr == 0:
+        return right
+    if not np.isfinite(fl) or not np.isfinite(fr) or np.signbit(fl) == np.signbit(fr):
+        raise ValueError("Refinement requires a finite sign-changing bracket.")
+    x = left + (right - left) / 2
+    fx = derivative(x)
+    for _ in range(maxiter):
+        if fx == 0 or right - left <= tol:
+            return x
+        if not np.isfinite(fx):
+            raise ValueError("Nonfinite CV derivative during refinement.")
+        if np.signbit(fx) == np.signbit(fl):
+            left, fl = x, fx
+        else:
+            right, fr = x, fx
+        width = right - left
+        midpoint = left + width / 2
+        if width <= tol or midpoint in (left, right):
+            return midpoint
+        candidate = midpoint
+        if method == "newton":
+            second = curvature(x)
+            if np.isfinite(second) and second != 0:
+                candidate = x - fx / second
+        else:  # bracket-safeguarded secant
+            scale = max(abs(fl), abs(fr))
+            if scale > 0:
+                f_left, f_right = fl / scale, fr / scale
+                candidate = left - f_left * width / (f_right - f_left)
+        # Require contraction of the bracket even for nearly flat roots.
+        if not left + 0.1 * width < candidate < right - 0.1 * width:
+            candidate = midpoint
+        x = candidate
+        fx = derivative(x)
+    raise RuntimeError("CV root refinement did not converge within maxiter.")
+
+
+def _refine_valley(objective, derivative, left, right, method, *, tol, maxiter):
+    """Locally minimize within a sampled valley; return a converged point."""
+    if method == "lbfgsb":
+        width = right - left
+        scale = max(abs(objective(left)), abs(objective(right)),
+                    abs(objective(left + width / 2)), np.finfo(float).tiny)
+
+        def fun(x):
+            point = left + width * float(x[0])
+            return objective(point) / scale, np.array([derivative(point) * width / scale])
+
+        result = minimize(
+            fun, np.array([0.5]), jac=True, method="L-BFGS-B",
+            bounds=[(0.0, 1.0)],
+            options={"ftol": np.finfo(float).eps, "gtol": tol, "maxiter": maxiter},
+        )
+        if result.success:
+            return left + width * float(result.x[0])
+        raise RuntimeError(str(result.message))
+    result = minimize_scalar(
+        objective, bounds=(left, right), method="bounded",
+        options={"xatol": tol, "maxiter": maxiter},
+    )
+    if result.success:
+        return float(result.x)
+    raise RuntimeError(str(result.message))
 
 
 def cv_derivative(
@@ -229,6 +356,7 @@ def score_lambda(
 
 def _select_cv_derivative(
     smoother: TrendSmoother, coordinates: np.ndarray,
+    refinement: str = "derivative",
 ) -> tuple[np.ndarray, np.ndarray]:
     """Explore a broad log scale and refine all sampled stationary brackets.
 
@@ -268,6 +396,9 @@ def _select_cv_derivative(
     def objective(loglam: float) -> float:
         return evaluate(float(np.exp(loglam)))[0]
 
+    def curvature(loglam: float) -> float:
+        return _cv_log_curvature(smoother, coordinates, float(np.exp(loglam)))
+
     values = [evaluate(lam)[1] for lam in points]
     scores = [evaluate(lam)[0] for lam in points]
     score_scale = max(1.0, max(s for s in scores if np.isfinite(s)))
@@ -281,8 +412,14 @@ def _select_cv_derivative(
         if np.signbit(left) == np.signbit(right):
             continue
         try:
-            root = brentq(df_dt, log_points[i], log_points[i + 1],
-                          xtol=1e-11, maxiter=100)
+            if refinement == "lbfgsb":
+                if not left < 0 < right:
+                    continue
+                root = _refine_valley(objective, df_dt, log_points[i], log_points[i + 1],
+                                      refinement, tol=1e-11, maxiter=100)
+            else:
+                root = _refine_root(df_dt, curvature, log_points[i], log_points[i + 1],
+                                    refinement, tol=1e-11, maxiter=100)
             evaluate(float(np.exp(root)))
         except (ValueError, RuntimeError, OverflowError):
             continue
@@ -295,12 +432,9 @@ def _select_cv_derivative(
                 and values[i - 1] < 0 < values[i + 1]):
             continue
         try:
-            result = minimize_scalar(
-                objective, bounds=(log_points[i - 1], log_points[i + 1]),
-                method="bounded", options={"xatol": 1e-10},
-            )
-            if result.success:
-                evaluate(float(np.exp(result.x)))
+            root = _refine_valley(objective, df_dt, log_points[i - 1], log_points[i + 1],
+                                  refinement, tol=1e-10, maxiter=500)
+            evaluate(float(np.exp(root)))
         except (ValueError, RuntimeError, OverflowError):
             continue
 
@@ -311,6 +445,7 @@ def _select_cv_derivative(
 
 def _select_cv_smoothness(
     smoother: TrendSmoother, coordinates: np.ndarray,
+    refinement: str = "derivative",
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Refine classical fixed-mu CV directly in normalized smoothness.
 
@@ -351,6 +486,11 @@ def _select_cv_smoothness(
     def objective(s: float) -> float:
         return evaluate(s)[1]
 
+    def curvature(s: float) -> float:
+        lam = evaluate(s)[0]
+        _, derivative_log = _cv_score_and_log_derivative(smoother, coordinates, lam)
+        return _cv_smoothness_curvature(smoother, coordinates, lam, derivative_log)
+
     slopes = [evaluate(float(s))[2] for s in sampled]
     scores = [evaluate(float(s))[1] for s in sampled]
     finite_scores = [v for v in scores if np.isfinite(v)]
@@ -365,10 +505,16 @@ def _select_cv_smoothness(
         if np.signbit(left) == np.signbit(right):
             continue
         try:
-            root = brentq(
-                derivative, float(sampled[i]), float(sampled[i + 1]),
-                xtol=1e-12, maxiter=100,
-            )
+            if refinement == "lbfgsb":
+                if not left < 0 < right:
+                    continue
+                root = _refine_valley(objective, derivative, float(sampled[i]),
+                                      float(sampled[i + 1]), refinement,
+                                      tol=1e-12, maxiter=100)
+            else:
+                root = _refine_root(derivative, curvature, float(sampled[i]),
+                                    float(sampled[i + 1]), refinement,
+                                    tol=1e-12, maxiter=100)
             evaluate(float(root))
         except (ValueError, ArithmeticError, OverflowError, RuntimeError):
             continue
@@ -386,13 +532,10 @@ def _select_cv_smoothness(
         ):
             continue
         try:
-            result = minimize_scalar(
-                objective,
-                bounds=(float(sampled[i - 1]), float(sampled[i + 1])),
-                method="bounded", options={"xatol": 1e-12},
-            )
-            if result.success:
-                evaluate(float(result.x))
+            root = _refine_valley(objective, derivative, float(sampled[i - 1]),
+                                  float(sampled[i + 1]), refinement,
+                                  tol=1e-12, maxiter=500)
+            evaluate(float(root))
         except (ValueError, ArithmeticError, OverflowError, RuntimeError):
             continue
 
@@ -425,9 +568,14 @@ def select_lambda(
         are nonnegative penalties, possibly infinity. For "smoothness"
         these are normalized S values in [0, 1]. Explicit grids retain
         their ordering and duplicates and override "auto" optimization.
-    method : {"auto", "grid", "derivative"}, default="auto"
-        Auto uses stationary-point refinement for CV and a grid for the
-        other criteria. Explicit "derivative" requires CV, without grid.
+    method : {"auto", "grid", "derivative", "brentq", "newton", "secant",
+              "bisect", "bisection", "lbfgsb"}, default="auto"
+        Auto uses Brent stationary-point refinement for CV and a grid for
+        other criteria. Explicit refinement methods require CV and no grid.
+        Newton and secant are bracket-safeguarded; lbfgsb minimizes the
+        objective with its analytic gradient inside sampled valleys.
+        All methods keep the original sampled candidates; failed local
+        refinements do not imply convergence or global optimality.
     search_space : {"lambda", "smoothness"}, default="lambda"
         "lambda" preserves prior behavior and grids; "smoothness"
         optimizes the same score over s=S(lambda) in [0, 1].
@@ -456,26 +604,27 @@ def select_lambda(
     name = str(criterion).lower()
     if name not in {"cv", "gcv", "aicc", "bic", "mle"}:
         raise ValueError("criterion must be cv, gcv, aicc, bic, or mle.")
-    if method not in {"auto", "grid", "derivative"}:
-        raise ValueError("method must be auto, grid, or derivative.")
+    if method not in {"auto", "grid"} | _CV_REFINEMENTS:
+        raise ValueError(f"method must be one of {sorted({'auto', 'grid'} | _CV_REFINEMENTS)}.")
     if search_space not in {"lambda", "smoothness"}:
         raise ValueError("search_space must be lambda or smoothness.")
     if isinstance(mu, str) and (mu != "data" or name != "mle"):
         raise ValueError("Only mle supports mu='data'; classical criteria require fixed mu.")
     if name == "mle" and (smoother.order == 0 or smoother.n - smoother.order < 2):
         raise ValueError("mle requires order >= 1 and at least two penalized coordinates.")
-    if name != "cv" and method == "derivative":
-        raise ValueError("method='derivative' is only supported for criterion='cv'.")
-    if grid is not None and method == "derivative":
-        raise ValueError("Provide a grid or use method='derivative', not both.")
+    if name != "cv" and method in _CV_REFINEMENTS:
+        raise ValueError("Refinement is only supported for criterion='cv'.")
+    if grid is not None and method in _CV_REFINEMENTS:
+        raise ValueError("Provide a grid or select a refinement method, not both.")
 
     _, _, _, coord = smoother._prepare(y, mu if mu == "data" else float(mu))
     if name == "cv" and grid is None and method != "grid":
+        refinement = "derivative" if method == "auto" else method
         if search_space == "lambda":
-            penalties, scores = _select_cv_derivative(smoother, coord)
+            penalties, scores = _select_cv_derivative(smoother, coord, refinement)
             searched = penalties.copy()
         else:
-            penalties, scores, searched = _select_cv_smoothness(smoother, coord)
+            penalties, scores, searched = _select_cv_smoothness(smoother, coord, refinement)
     else:
         if search_space == "lambda":
             if grid is None:
