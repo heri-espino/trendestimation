@@ -1,3 +1,5 @@
+**Compact editorial draft:** See [COMPACT_REVISION.md](COMPACT_REVISION.md). The checked-in original PDF and build ledger are historical pending a new source-matched build. Build the compact `main.tex` as directed in the revision note; do not run the old landscape rotation script for this version.
+
 # Spectral and structured algorithms for smoothness-indexed PLS selection
 
 Independent theoretical manuscript, not submitted. Restored from the author-supplied 20-page unified manuscript (matching Git source at 6ec125ad955b549e135db12218ca8166d6f4b790, original main.tex blob b572204ca1f9a6388f2e281a6b81593e9d12be88). Only this numerical paper is revised. The Gaussian paper, unified paper and Springer manuscript remain unchanged.

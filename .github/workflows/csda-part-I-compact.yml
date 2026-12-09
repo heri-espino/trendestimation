@@ -1,0 +1,46 @@
+name: Build compact CSDA Part I
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'paper/csda-numerical-methods-for-cv-I/**'
+      - '.github/workflows/csda-part-I-compact.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CAS TeX toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra texlive-pictures lmodern latexmk poppler-utils
+          for x in stix.sty inconsolata.sty helvet.sty dsfont.sty; do kpsewhich "$x"; done
+      - name: Build and verify compact manuscript
+        working-directory: paper/csda-numerical-methods-for-cv-I
+        run: |
+          rm -f main.aux main.bbl main.blg main.log main.out main.pdf main.spl main.toc main.abs
+          latexmk -pdf -interaction=nonstopmode -file-line-error -halt-on-error main.tex
+          if grep -Eq 'There were undefined references|There were undefined citations|Citation .* undefined|Reference .* undefined|Label\(s\) may have changed' main.log; then exit 1; fi
+          python verify_layout.py main.log
+          pdfinfo main.pdf | tee compact-pdfinfo.txt
+          pdffonts main.pdf > compact-fonts.txt
+          grep -iq STIX compact-fonts.txt
+          git rev-parse HEAD > compact-source-sha.txt
+          sha256sum main.pdf > compact-pdf-sha256.txt
+          mkdir -p renders
+          pdftoppm -r 90 -png main.pdf renders/page
+      - uses: actions/upload-artifact@v4
+        with:
+          name: csda-part-I-compact-build
+          path: |
+            paper/csda-numerical-methods-for-cv-I/main.pdf
+            paper/csda-numerical-methods-for-cv-I/main.log
+            paper/csda-numerical-methods-for-cv-I/compact-*.txt
+            paper/csda-numerical-methods-for-cv-I/renders/

@@ -1,0 +1,14 @@
+\subsection{Grid search and local refinement}\label{sec:grid-refinement}
+For ordinary CV define $F(s)=C(\Lambda_{n,d}(s))$, with the endpoint limits of Section~\ref{sec:criteria}. Because $F$ need not be convex, a single local optimization start is insufficient. First evaluate $F$ on a broad ordered mesh of $[0,1]$, including both endpoint limits. The finite-grid minimizer is
+\begin{equation}
+s_{\rm grid}\in\arg\min_{s\in\mathcal S}F(s).
+\end{equation}
+A uniform grid in normalized smoothness may be augmented with logit-spaced points near the endpoints. Retain every sampled valley, not just the lowest grid point, and each interior interval with a negative-to-positive derivative change. Refine the candidate basins locally and compare their converged scores with the original grid and both endpoints.
+
+The analytic derivatives in \eqref{eq:cv-curvature}--\eqref{eq:s-cv-curvature} permit Brent root refinement of $F'(s)=0$ on sign-changing brackets, or safeguarded Newton updates
+\begin{equation}
+s_{k+1}=s_k-\frac{F'(s_k)}{F''(s_k)}.
+\end{equation}
+Accept a Newton step only when it stays within the bracket and the curvature is numerically usable; otherwise use a bracketed step. Secant or bisection methods provide alternatives for root refinement. Bounded scalar minimization can refine a sampled valley when the derivative is numerically unresolved, and bound-constrained quasi-Newton optimization (e.g.\ L-BFGS-B) may be applied directly to the objective. Brent's root-finding and minimization procedures are distinct \citep{brent1973}. A tolerance on the coordinate or bracket width, with a finite evaluation limit and a convergence flag, provides a reproducible stopping rule. Retain the best admissible evaluated candidate even if refinement fails.
+
+The accompanying library already implements grid-based CV selection, Brent refinement of sampled derivative brackets and bounded scalar minimization of score valleys, in penalty or smoothness coordinates. Newton, secant, bisection and Brent are available for inversion of the monotone smoothness map; their use for CV refinement, and L-BFGS-B, are alternative strategies described here rather than existing CV selector modes. The same retained spectral factors are used throughout; only scalar weights change. A finite mesh and converged local solutions do not certify a continuous global minimum. The rational characterization in Section~\ref{sec:cv-sturm} offers an exact small-instance alternative but is not required by this practical procedure.
