@@ -1,0 +1,1221 @@
+/* The plotting library uses Matplotlib's bundled DejaVu Sans 2.37.
+ * Load its matching web face for browsers that do not install this font.
+ * Version-pinned Fontsource/JSDelivr assets; never bundle font binaries.
+ * SVG notebook labels are outlined so external <img> resources do not
+ * depend on the document's @font-face rules. */
+@font-face {
+  font-family: "DejaVu Sans";
+  src: local("DejaVu Sans"),
+       url("https://cdn.jsdelivr.net/fontsource/fonts/dejavu-sans@5.3.0/latin-400-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DejaVu Sans";
+  src: local("DejaVu Sans Bold"),
+       url("https://cdn.jsdelivr.net/fontsource/fonts/dejavu-sans@5.3.0/latin-700-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DejaVu Sans";
+  src: local("DejaVu Sans Oblique"),
+       url("https://cdn.jsdelivr.net/fontsource/fonts/dejavu-sans@5.3.0/latin-400-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* The only brand-color choice. Pantone 2955 C-inspired sRGB approximation.
+ * Change --te-brand to retheme the site; all accent tints are derived.
+ * Neutrals remain neutral for readability and WCAG contrast.
+ */
+:root {
+  --te-brand: #003A70;
+  --te-radius: 0px;  /* square geometry: cards, buttons, notebooks, callouts */
+  --te-accent: var(--te-brand);
+  --te-accent-strong: color-mix(in srgb, var(--te-brand) 78%, black);
+  --te-accent-muted: color-mix(in srgb, var(--te-brand) 60%, white);
+  --te-accent-subtle: color-mix(in srgb, var(--te-brand) 6%, white);
+  --te-accent-border: color-mix(in srgb, var(--te-brand) 22%, white);
+  --te-chart-observed: color-mix(in srgb, var(--te-brand) 35%, #b7bdc6);
+  --te-focus: color-mix(in srgb, var(--te-brand) 75%, white);
+  --te-surface: #fff;
+
+  /* Furo and Sphinx Design: brand links, nav, active states and buttons. */
+  --color-brand-primary: var(--te-accent);
+  --color-brand-content: var(--te-accent);
+  --color-link: var(--te-accent);
+  --color-link--hover: var(--te-accent-strong);
+  --color-link--visited: var(--te-accent);
+  --sd-color-primary: var(--te-accent);
+  --sd-color-primary-highlight: var(--te-accent-strong);
+}
+
+[data-theme="dark"] {
+  --te-accent: color-mix(in srgb, var(--te-brand) 36%, white);
+  --te-accent-strong: color-mix(in srgb, var(--te-brand) 22%, white);
+  --te-accent-muted: color-mix(in srgb, var(--te-brand) 48%, white);
+  --te-accent-subtle: color-mix(in srgb, var(--te-brand) 24%, #141b25);
+  --te-accent-border: color-mix(in srgb, var(--te-brand) 57%, #3b475a);
+  --te-chart-observed: color-mix(in srgb, var(--te-brand) 36%, #b9c8d9);
+  --te-focus: color-mix(in srgb, var(--te-brand) 32%, white);
+  --te-surface: #1b2531;
+}
+
+/*
+ * trendestimation documentation design system.
+ * Restrained square-corner editorial design.
+ * Syntax colors are owned by Furo/Pygments, not by the brand palette.
+ */
+
+:root {
+  --te-font: "DejaVu Sans", Arial, sans-serif;
+  /* Furo uses its own font stacks for article text and headings.
+     Set both, not just body, so every page component matches figures. */
+  --font-stack: var(--te-font);
+  --font-stack--headings: var(--te-font);
+  --te-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+body {
+  font-family: var(--te-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+.content :is(h1, h2, h3, h4),
+.sidebar-brand-text {
+  font-family: var(--te-font);
+  letter-spacing: -0.025em;
+}
+
+.content a,
+.sidebar-tree a,
+.sidebar-brand,
+.headerlink {
+  transition: color .55s ease, background-color .55s ease, border-color .55s ease;
+}
+
+:focus-visible {
+  outline: 3px solid var(--te-focus);
+  outline-offset: 3px;
+  border-radius: var(--te-radius);
+}
+
+body:has(.te-landing) {
+  --content-width: 76rem;
+}
+
+body:has(.te-landing) .content {
+  max-width: 76rem;
+}
+
+body:has(.te-landing) .content > article > section > h1,
+body:has(.te-landing) .content > article > h1 {
+  font-size: .84rem;
+  font-weight: 750;
+  line-height: 1.5;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  margin: 0 0 1.1rem;
+  color: var(--te-accent);
+}
+
+.te-landing {
+  --te-ink: #202936;
+  --te-muted: #697685;
+  --te-blue: var(--te-accent);
+  --te-blue-deep: var(--te-accent-strong);
+  --te-blue-soft: var(--te-accent-subtle);
+  --te-border: #dce3ec;
+  --te-white: #fff;
+  --te-shadow: 0 24px 65px -48px rgba(22, 56, 111, .42);
+  color: var(--te-ink);
+  font-family: var(--te-font);
+  width: 100%;
+  min-width: 0;
+}
+
+.te-landing *,
+.te-landing *::before,
+.te-landing *::after {
+  box-sizing: border-box;
+}
+
+.te-landing h2,
+.te-landing h3,
+.te-landing p {
+  margin: 0;
+  color: inherit;
+  letter-spacing: normal;
+}
+
+.te-landing a {
+  text-decoration: none;
+}
+
+.te-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.6rem, 4vw, 3.5rem);
+  align-items: center;
+  padding: clamp(1.9rem, 4vw, 3.5rem) 0 clamp(3rem, 5vw, 4.2rem);
+}
+
+.te-hero::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+  top: -2rem;
+  right: -2rem;
+  width: 65%;
+  height: 92%;
+  border-radius: 50%;
+  background: none;
+}
+
+.te-eyebrow,
+.te-overline,
+.te-chart-kicker,
+.te-feature-number {
+  color: var(--te-blue);
+  font-size: .73rem;
+  line-height: 1.5;
+  font-weight: 750;
+  letter-spacing: .12em;
+}
+
+.te-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .72rem;
+  flex-wrap: wrap;
+  text-transform: uppercase;
+  animation: te-arrive 1.3s ease-out both;
+}
+
+.te-status-dot {
+  width: .48rem;
+  height: .48rem;
+  border-radius: 50%;
+  background: var(--te-accent);
+  box-shadow: 0 0 0 4px var(--te-accent-subtle);
+}
+
+.te-eyebrow-divider {
+  width: 1px;
+  height: 13px;
+  background: #dce3ec;
+}
+
+.te-hero h2 {
+  font-size: clamp(2.45rem, 3.8vw, 4.25rem);
+  line-height: 1.09;
+  letter-spacing: -.042em;
+  font-weight: 700;
+  margin: 1.4rem 0 1.35rem;
+  text-wrap: balance;
+  animation: te-arrive 1.45s .14s ease-out both;
+}
+
+.te-hero h2 span {
+  color: var(--te-blue);
+}
+
+.te-hero-description {
+  max-width: 37rem;
+  font-size: clamp(1.02rem, 1.35vw, 1.16rem);
+  line-height: 1.82;
+  color: var(--te-muted) !important;
+  animation: te-arrive 1.55s .24s ease-out both;
+}
+
+.te-actions {
+  display: flex;
+  gap: .8rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+  animation: te-arrive 1.6s .32s ease-out both;
+}
+
+.te-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.1rem;
+  min-height: 3.05rem;
+  padding: .78rem 1.15rem;
+  border: 1px solid transparent;
+  border-radius: var(--te-radius);
+  font-size: .9rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: transform .7s ease, background-color .7s ease, border-color .7s ease;
+}
+
+.te-button:hover {
+  transform: translateY(-1px);
+}
+
+.te-button-primary {
+  background: var(--te-blue);
+  color: #fff !important;
+  box-shadow: none;
+}
+
+.te-button-primary:hover {
+  background: var(--te-blue-deep);
+  box-shadow: none;
+}
+
+.te-button-secondary,
+.te-button-outline {
+  background: var(--te-white);
+  color: var(--te-ink) !important;
+  border-color: var(--te-border);
+}
+
+.te-button-secondary:hover,
+.te-button-outline:hover {
+  background: var(--te-blue-soft);
+  border-color: var(--te-accent-border);
+}
+
+.te-hero-footnote {
+  color: var(--te-muted) !important;
+  font-size: .75rem;
+  margin-top: 1.3rem !important;
+  line-height: 1.55;
+}
+
+.te-hero-visual {
+  min-width: 0;
+  animation: te-arrive 1.6s .3s ease-out both;
+}
+
+.te-chart-panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--te-radius);
+  border: 1px solid var(--te-border);
+  background: var(--te-surface);
+  box-shadow: 0 8px 30px -24px rgba(18, 35, 54, .16);
+  padding: 1.25rem 1.25rem 1.15rem;
+  transition: box-shadow .8s ease, transform .8s ease;
+}
+
+.te-chart-panel:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 30px -23px rgba(18, 35, 54, .18);
+}
+
+.te-chart-top,
+.te-code-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.te-chart-kicker {
+  color: #657589;
+  font-size: .63rem;
+}
+
+.te-chart-dots,
+.te-code-dots {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+}
+
+.te-chart-dots i,
+.te-code-dots i {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ced7e2;
+}
+
+.te-chart {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin-top: .3rem;
+  overflow: visible;
+}
+
+.te-grid {
+  fill: none;
+  stroke: #e3e8ee;
+  stroke-width: 1;
+}
+
+.te-observed {
+  fill: none;
+  stroke: var(--te-chart-observed);
+  stroke-width: 2.1;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.te-trend-glow { display: none; }
+
+.te-trend {
+  fill: none;
+  stroke: var(--te-accent);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 650;
+  stroke-dashoffset: 650;
+  animation: te-draw 3.2s .8s ease-out forwards;
+}
+
+.te-endpoint {
+  fill: var(--te-accent);
+  stroke: white;
+  stroke-width: 2;
+}
+
+.te-chart-legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.35rem;
+  color: #687889;
+  font-size: .76rem;
+}
+
+.te-chart-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+}
+
+.te-chart-legend i {
+  display: inline-block;
+  width: 1rem;
+  height: 3px;
+  border-radius: 3px;
+}
+
+.te-legend-observed { background: var(--te-chart-observed); }
+.te-legend-trend { background: var(--te-accent); }
+
+.te-illustration-caption {
+  text-align: center;
+  color: var(--te-muted) !important;
+  font-size: .71rem;
+  margin-top: .85rem !important;
+}
+
+.te-section {
+  padding: 1.5rem 0 5.5rem;
+}
+
+.te-section-heading {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: end;
+  gap: 3rem;
+  margin-bottom: 1.9rem;
+}
+
+.te-section-heading h2,
+.te-demo h2,
+.te-footer-panel h2 {
+  font-size: clamp(1.75rem, 3vw, 2.7rem);
+  font-weight: 750;
+  line-height: 1.18;
+  letter-spacing: -.047em;
+  margin-top: .6rem;
+  text-wrap: balance;
+}
+
+.te-section-heading > p {
+  color: var(--te-muted) !important;
+  font-size: .94rem;
+  line-height: 1.77;
+  max-width: 24rem;
+  justify-self: end;
+}
+
+.te-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.te-feature {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 19.5rem;
+  padding: clamp(1.2rem, 2.1vw, 1.8rem);
+  border: 1px solid var(--te-border);
+  border-radius: var(--te-radius);
+  background: var(--te-white);
+  color: var(--te-ink) !important;
+  box-shadow: none;
+  transition: transform .85s ease, border-color .7s ease, background-color .7s ease, box-shadow .8s ease;
+}
+
+.te-feature:hover {
+  transform: translateY(-2px);
+  border-color: var(--te-accent-border);
+  background: #fff;
+  box-shadow: 0 6px 20px -16px rgba(18, 35, 54, .13);
+}
+
+.te-feature-number {
+  font-size: .65rem;
+  color: var(--te-accent-muted);
+}
+
+.te-feature-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1.65rem;
+  margin-bottom: 1.05rem;
+  width: 2.55rem;
+  height: 2.55rem;
+  border-radius: var(--te-radius);
+  background: var(--te-blue-soft);
+  color: var(--te-blue);
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.te-feature h3 {
+  font-size: 1.13rem;
+  line-height: 1.32;
+  letter-spacing: -.035em;
+  font-weight: 745;
+  margin-bottom: .72rem;
+}
+
+.te-feature p {
+  font-size: .86rem;
+  line-height: 1.72;
+  color: var(--te-muted) !important;
+}
+
+.te-feature-link {
+  display: inline-flex;
+  gap: .65rem;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 1.35rem;
+  color: var(--te-blue);
+  font-size: .81rem;
+  font-weight: 750;
+}
+
+.te-feature-link span,
+.te-text-link span,
+.te-button span {
+  transition: transform .7s ease;
+}
+
+.te-feature:hover .te-feature-link span,
+.te-text-link:hover span,
+.te-button:hover span {
+  transform: translateX(2px);
+}
+
+.te-demo {
+  display: grid;
+  grid-template-columns: minmax(0, .68fr) minmax(0, 1.32fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4.5rem);
+  padding: clamp(2rem, 4vw, 3.3rem);
+  border-radius: .85rem;
+  background: linear-gradient(145deg, var(--te-accent-subtle), color-mix(in srgb, var(--te-brand) 3%, white));
+  border: 1px solid #dce3ec;
+}
+
+.te-demo-copy > p:not(.te-overline) {
+  color: var(--te-muted) !important;
+  line-height: 1.78;
+  font-size: .92rem;
+  margin-top: 1.15rem;
+}
+
+.te-text-link {
+  display: inline-flex;
+  gap: .65rem;
+  align-items: center;
+  margin-top: 1.5rem;
+  color: var(--te-blue) !important;
+  font-size: .88rem;
+  font-weight: 750;
+}
+
+.te-code-window {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--te-radius);
+  background: #162232;
+  border: 1px solid #354355;
+  box-shadow: none;
+}
+
+.te-code-header {
+  min-height: 2.9rem;
+  padding: .75rem 1.05rem;
+  color: #c8d5e5;
+  font-size: .73rem;
+  border-bottom: 1px solid #354355;
+}
+
+.te-code-header > span:last-child {
+  color: #a4b4c8;
+  font-size: .61rem;
+  font-weight: 750;
+  letter-spacing: .1em;
+}
+
+.te-code-dots i:nth-child(1) { background: var(--te-accent-muted); }
+.te-code-dots i:nth-child(2) { background: var(--te-accent-muted); }
+.te-code-dots i:nth-child(3) { background: var(--te-accent-muted); }
+
+.te-landing .te-code {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 1.3rem;
+  margin: 0;
+  font-size: clamp(.71rem, 1.03vw, .83rem);
+  line-height: 1.84;
+  color: #e6ecf5;
+  font-family: var(--te-mono);
+  white-space: pre;
+}
+
+.te-code code {
+  color: inherit;
+  background: none;
+  border: none;
+  font-family: inherit;
+  padding: 0;
+  font-size: inherit;
+}
+
+/* The homepage example uses conventional multihue syntax on its dark panel.
+   Branding affects borders/navigation, never Python semantics. */
+.te-code-keyword { color: #c792ea; }
+.te-code-number { color: #f7bc7d; }
+.te-code-string { color: #a8d8a0; }
+
+.te-footer-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  margin: 3.5rem 0 3.7rem;
+  padding: 2.15rem 0;
+  border-top: 1px solid var(--te-border);
+  border-bottom: 1px solid var(--te-border);
+}
+
+.te-footer-panel > div {
+  max-width: 36rem;
+}
+
+.te-footer-panel h2 {
+  font-size: clamp(1.55rem, 2.4vw, 2.1rem);
+}
+
+.te-footer-panel p:last-child {
+  margin-top: .7rem;
+  color: var(--te-muted) !important;
+  font-size: .87rem;
+  line-height: 1.78;
+}
+
+.te-footer-panel .te-button { flex-shrink: 0; }
+
+[data-theme="dark"] .te-landing {
+  --te-ink: #e7ebf2;
+  --te-muted: #b9c4d1;
+  --te-blue: var(--te-accent);
+  --te-blue-deep: var(--te-accent-strong);
+  --te-blue-soft: var(--te-accent-subtle);
+  --te-border: #3a4655;
+  --te-white: var(--te-surface);
+}
+[data-theme="dark"] .te-hero::before { background: none; }
+[data-theme="dark"] .te-status-dot { box-shadow: 0 0 0 4px var(--te-accent-subtle); }
+[data-theme="dark"] .te-eyebrow-divider { background: #3a4655; }
+[data-theme="dark"] .te-chart-panel { background: var(--te-surface); }
+[data-theme="dark"] .te-grid { stroke: #384557; }
+[data-theme="dark"] .te-observed { stroke: var(--te-chart-observed); }
+[data-theme="dark"] .te-chart-kicker,
+[data-theme="dark"] .te-chart-legend { color: #b9c4d1; }
+[data-theme="dark"] .te-feature:hover {
+  background: #202f3e;
+  border-color: var(--te-accent-border);
+}
+[data-theme="dark"] .te-demo {
+  background: linear-gradient(145deg,
+    color-mix(in srgb, var(--te-brand) 15%, #141d28),
+    color-mix(in srgb, var(--te-brand) 22%, #141d28));
+  border-color: #39495c;
+}
+[data-theme="dark"] .te-button-primary {
+  color: #102335 !important;
+  background: var(--te-accent);
+}
+[data-theme="dark"] .te-button-primary:hover {
+  background: var(--te-accent-strong);
+}
+
+@keyframes te-arrive {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes te-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@media (max-width: 1100px) {
+  .te-hero { gap: 1.9rem; }
+  .te-hero h2 { font-size: clamp(2.4rem, 3.8vw, 3.5rem); }
+}
+
+@media (max-width: 900px) {
+  .te-hero, .te-demo { grid-template-columns: 1fr; }
+  .te-hero { padding-top: 2rem; }
+  .te-hero-visual { width: min(100%, 590px); }
+  .te-feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .te-section-heading { grid-template-columns: 1fr; gap: 1rem; }
+  .te-section-heading > p { justify-self: start; max-width: 36rem; }
+}
+
+@media (max-width: 650px) {
+  .te-hero { padding: 1.5rem 0 3.1rem; }
+  .te-hero h2 { font-size: clamp(2.1rem, 8vw, 3.1rem); }
+  .te-feature-grid { grid-template-columns: 1fr; }
+  .te-feature { min-height: 15.5rem; }
+  .te-demo { padding: 1.35rem; }
+  .te-footer-panel { flex-direction: column; align-items: flex-start; gap: 1.4rem; }
+  .te-actions { align-items: stretch; }
+  .te-hero-description { font-size: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .te-landing *,
+  .te-landing *::before,
+  .te-landing *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .te-trend { stroke-dashoffset: 0; }
+}
+
+/* Consistent link/visited/hover treatment throughout Furo and MyST.
+   Visited links must NOT switch to the browser's purple default. */
+.content a:not(.te-button),
+.content a:visited:not(.te-button),
+.sidebar-tree a:link,
+.sidebar-tree a:visited,
+.toc-tree a:link,
+.toc-tree a:visited,
+a.headerlink,
+a.headerlink:visited {
+  color: var(--te-accent);
+}
+.content a:hover:not(.te-button),
+.sidebar-tree a:hover,
+.toc-tree a:hover { color: var(--te-accent-strong); }
+.sidebar-tree .current > a,
+.sidebar-tree a.current,
+.toc-tree .current > a { color: var(--te-accent); }
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--te-focus);
+  outline-offset: 2px;
+}
+.content a:not(.te-button) {
+  text-decoration-color: color-mix(in srgb, var(--te-accent) 37%, transparent);
+}
+
+/* Decorations ONLY: notebook input and ordinary code block framing.
+   Pygments/Furo own syntax token colors (keywords, strings, operators,
+   comments, numbers); do not override .highlight span token classes. */
+.cell_input,
+.cell_input .highlight,
+.cell_input .highlight-ipython3,
+.nbinput,
+.nbinput .input_area,
+.nbinput .highlight,
+div.highlight,
+div.highlight-python,
+div.highlight-ipython3 {
+  border-left-color: var(--te-accent) !important;
+}
+.cell_input,
+.nbinput,
+div.highlight {
+  border-left-style: solid;
+  border-left-width: 2px;
+  border-radius: var(--te-radius);
+}
+.cell_input, .nbinput,
+.highlight, .highlight pre,
+.nbinput .input_area {
+  background-color: var(--color-background-secondary);
+}
+.cell_output, .nboutput {
+  border-left-color: var(--color-background-border) !important;
+}
+
+/* Links, cards and Sphinx Design affordances share the same accent. */
+.sd-btn-primary, .sd-bg-primary {
+  background-color: var(--te-accent) !important;
+  border-color: var(--te-accent) !important;
+}
+.sd-btn-outline-primary, .sd-text-primary { color: var(--te-accent) !important; }
+.sd-btn-primary:hover {
+  background-color: var(--te-accent-strong) !important;
+  border-color: var(--te-accent-strong) !important;
+}
+.sd-card:focus-within { border-color: var(--te-accent-border); }
+
+
+/* Square 90-degree geometry across Furo, Sphinx Design and notebook cells.
+   Keep circles on data-point markers and site illustrations only. */
+.te-landing :is(.te-button,.te-feature,.te-feature-icon,.te-chart-panel,
+                .te-code-window,.te-demo,.te-chart-dots i,.te-code-dots i,
+                .te-status-dot,.te-legend-observed,.te-legend-trend),
+.content :is(.highlight,.highlight pre,.cell_input,.cell_output,.nbinput,
+             .nboutput,.admonition,.admonition-title,.sd-card,.sd-card-header,
+             .sd-card-footer,.sd-btn,.sd-tab-label,.sd-summary-title,
+             .sphinx-tabs-tab,.sphinx-tabs-panel,.dropdown,.toggle),
+.content .highlight > .highlight,
+.sidebar-search-container :is(input,button),
+.search-container :is(input,button),
+input[type="search"], button.copybtn {
+  border-radius: var(--te-radius) !important;
+}
+.te-landing .te-status-dot { box-shadow: none; }
+.te-landing .te-chart-dots i, .te-landing .te-code-dots i {
+  border-radius: var(--te-radius);
+}
+
+/* Notebook explanatory notes use the same restrained interface accent.
+   Keep warning/error admonition semantic colors unchanged. */
+.content :is(.admonition.note,.admonition.seealso) {
+  border-left-color: var(--te-accent);
+}
+.content :is(.admonition.note,.admonition.seealso) > .admonition-title {
+  background: var(--te-accent-subtle);
+  color: var(--te-accent);
+}
+.content :is(.admonition.note,.admonition.seealso) > .admonition-title::before {
+  color: var(--te-accent);
+}
+
+/* Link accents, not code token colors. Prefer native Furo typography. */
+.content a:not(.te-button):not(.te-feature):visited,
+.content a:not(.te-button):not(.te-feature):link,
+.sidebar-tree a:visited, .sidebar-tree a:link,
+.toc-tree a:visited, .toc-tree a:link,
+.related-pages a:visited, .related-pages a:link,
+.footer a:visited, .footer a:link {
+  color: var(--te-accent);
+}
+.content .te-feature:visited { color: var(--te-ink) !important; }
+.content .te-feature-link { color: var(--te-accent); }
+
+/* Consistent low-key animation timing, without forced scroll behavior. */
+html { scroll-behavior: smooth; }
+.te-landing :is(.te-feature,.te-chart-panel,.te-button,.te-text-link),
+.content a, .sidebar-tree a, .toc-tree a {
+  transition-duration: .7s;
+  transition-timing-function: ease-in-out;
+}
+
+/* Scroll reveal is opt-in and progressive: elements remain visible when
+   JavaScript is disabled, IntersectionObserver is missing or reduced
+   motion is requested. The script adds data-te-reveal-ready only after
+   creating an observer. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-te-reveal-ready="true"] .te-reveal:not(.te-visible) {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  html[data-te-reveal-ready="true"] .te-reveal {
+    transition: opacity 1.45s ease-out, transform 1.45s ease-out;
+  }
+  html[data-te-reveal-ready="true"] .te-reveal.te-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .te-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   Muted links + Furo sidebar motion, independent of Pygments syntax colors.
+   Furo uses distinct --color-sidebar-link-text--top-level and
+   --color-brand-visited tokens, which must be overridden explicitly.
+   ========================================================================== */
+:root {
+  --te-link: color-mix(in srgb, var(--te-brand) 72%, #465160);
+  --te-sidebar-text: #354353;
+  --te-nav-hover: color-mix(in srgb, var(--te-brand) 5%, #fff);
+  --te-nav-current: color-mix(in srgb, var(--te-brand) 9%, #fff);
+  --color-brand-primary: var(--te-link);
+  --color-brand-content: var(--te-link);
+  --color-brand-visited: var(--te-link);
+  --color-sidebar-link-text: var(--te-sidebar-text);
+  --color-sidebar-link-text--top-level: var(--te-sidebar-text);
+  --color-sidebar-item-background--current: var(--te-nav-current);
+  --color-sidebar-item-background--hover: var(--te-nav-hover);
+  --color-sidebar-item-expander-background--hover: var(--te-nav-hover);
+  --color-toc-item-text--active: var(--te-link);
+  --color-link: var(--te-link);
+  --color-link--visited: var(--te-link);
+  --color-link--hover: var(--te-brand);
+  --color-link--visited--hover: var(--te-brand);
+}
+[data-theme="dark"] {
+  --te-link: color-mix(in srgb, var(--te-brand) 35%, #e0e7ef);
+  --te-sidebar-text: #c0c9d3;
+  --te-nav-hover: color-mix(in srgb, var(--te-brand) 14%, #20242b);
+  --te-nav-current: color-mix(in srgb, var(--te-brand) 19%, #20242b);
+  --color-link--hover: color-mix(in srgb, var(--te-link) 82%, white);
+  --color-link--visited--hover: var(--color-link--hover);
+}
+
+/* Body links, including previously visited references, have one restrained
+   tone. Avoid tinting <code> contents or syntax token elements. */
+.content article a:not(.te-button):not(.te-feature):not(.sd-btn):link,
+.content article a:not(.te-button):not(.te-feature):not(.sd-btn):visited,
+.related-pages a:link, .related-pages a:visited,
+.footer a:link, .footer a:visited {
+  color: var(--te-link);
+}
+.content article a:not(.te-button):not(.te-feature):not(.sd-btn):hover {
+  color: var(--color-link--hover);
+}
+.sidebar-tree li > a.reference:link,
+.sidebar-tree li > a.reference:visited {
+  color: var(--te-sidebar-text);
+  transition: color .65s ease, background-color .65s ease,
+              transform .65s ease, box-shadow .65s ease;
+}
+.sidebar-tree li > a.reference:hover,
+.sidebar-tree li > a.reference:focus-visible {
+  color: var(--te-link);
+  background: var(--te-nav-hover);
+}
+.sidebar-tree li.current-page > a.reference,
+.sidebar-tree li.current > a.reference {
+  color: var(--te-link);
+  background: var(--te-nav-current);
+  box-shadow: inset 2px 0 0 var(--te-link);
+  font-weight: 650;
+}
+.sidebar-tree label {
+  transition: background-color .65s ease;
+}
+.sidebar-tree label .icon svg,
+.sidebar-tree .toctree-checkbox ~ label .icon svg {
+  transition: transform .65s cubic-bezier(.22, 1, .36, 1),
+              color .65s ease;
+}
+.sidebar-tree .toctree-checkbox:checked ~ label .icon svg {
+  transform: rotate(-90deg);
+}
+.sidebar-tree .toctree-checkbox:not(:checked) ~ label .icon svg {
+  transform: rotate(90deg);
+}
+
+/* Navigation is never hidden without JavaScript. Animate only where supported.
+   Furo controls the checked state; sidebar.js merely animates the <ul>
+   height/opacity after that state changes. */
+.sidebar-tree li.has-children > ul { transform-origin: top; }
+.sidebar-tree .toctree-l1 > .reference { font-weight: 500; }
+.sidebar-tree .current-page > .reference { font-weight: 650; }
+
+/* True page-to-page navigation keeps ordinary anchors and browser history.
+   A subtle arrival animation runs on the freshly loaded Sphinx article. */
+@keyframes te-document-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .content > article {
+    animation: te-document-enter .85s cubic-bezier(.22, 1, .36, 1) both;
+  }
+  .sidebar-tree {
+    animation: te-document-enter 1s cubic-bezier(.22, 1, .36, 1) both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .content > article, .sidebar-tree { animation: none !important; }
+  .sidebar-tree li > a.reference,
+  .sidebar-tree label, .sidebar-tree label .icon svg {
+    transition: none !important;
+  }
+}
+
+/* Scalable vector plots, independent from the site's single navy UI color. */
+.content :is(.cell_output,.nboutput,.output_area) svg,
+.content :is(.cell_output,.nboutput,.output_area) img[src$=".svg"],
+.content img[src*=".svg"] {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+
+/* -----------------------------------------------------------------------
+   Chart/document typography and navigation sequencing, October 2026.
+   DejaVu Sans is also the reproducible Matplotlib figure font.
+   Furo renders the article at #furo-main-content, not .content > article.
+   Keep the sidebar stationary while a new article fades into the viewport.
+   ----------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  .sidebar-tree {
+    animation: none !important;
+  }
+  #furo-main-content {
+    animation: te-document-enter 1.15s cubic-bezier(.22, 1, .36, 1) both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #furo-main-content,
+  .sidebar-tree {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Notebook code is not a bordered card. Remove ALL nested MyST-NB/Jupyter
+   framing while retaining a subtle background and native Pygments colors.
+   Regular Sphinx code blocks outside notebooks keep their own treatment. */
+.cell_input,
+.cell_input .highlight,
+.cell_input .highlight pre,
+.cell_input .highlight-ipython3,
+.nbinput,
+.nbinput .input_area,
+.nbinput .highlight,
+.nbinput .highlight pre,
+div.cell_input,
+div.cell_input div.highlight,
+div.cell_input div.highlight pre {
+  border: none !important;
+  border-left: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+
+/* Keep the right-hand "On this page" navigation visually identical to
+   the left tree. Furo uses .toc-tree a.reference and a more specific
+   li.scroll-current selector: generic .toc-tree a rules are not enough.
+   Both palettes (light/dark) inherit the existing left-sidebar tokens. */
+:root,
+[data-theme="dark"] {
+  --color-toc-item-text: var(--te-sidebar-text);
+  --color-toc-item-text--hover: var(--te-link);
+  --color-toc-item-text--active: var(--te-link);
+}
+.toc-tree a.reference:link,
+.toc-tree a.reference:visited {
+  color: var(--te-sidebar-text);
+  font-weight: 500;
+  transition: color .65s ease, background-color .65s ease;
+}
+.toc-tree a.reference:hover,
+.toc-tree a.reference:focus-visible {
+  color: var(--te-link);
+  background: var(--te-nav-hover);
+}
+.toc-tree li.scroll-current > a.reference,
+.toc-tree li.scroll-current > a.reference:link,
+.toc-tree li.scroll-current > a.reference:visited {
+  color: var(--te-link);
+  background: var(--te-nav-current);
+  font-weight: 650;
+}
+@media (prefers-reduced-motion: reduce) {
+  .toc-tree a.reference { transition: none !important; }
+}
+
+/* Keyboard controls for Furo's sidebar groups; existing motion stays native. */
+.sidebar-tree li.has-children > label:focus-visible {
+  outline: 2px solid var(--te-focus);
+  outline-offset: -2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-tree li.has-children > label:focus-visible {
+    transition: none !important;
+  }
+}
+
+
+/* Notebook SVGs, Sphinx figures and responsive image zoom controls.
+   All interactions are progressive enhancements of the static page. */
+.te-zoom-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin-inline: auto;
+}
+.te-zoom-frame > img,
+.te-zoom-frame > svg,
+.te-zoom-frame > a.image-reference,
+.te-zoom-frame > a.image-reference > img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.te-zoom-frame .te-zoomable-media {
+  cursor: zoom-in;
+}
+.te-zoom-frame .te-zoomable-media:focus-visible,
+.te-zoom-frame > a.image-reference:focus-visible {
+  outline: 2px solid var(--te-focus);
+  outline-offset: 3px;
+}
+.te-zoom-trigger {
+  position: absolute;
+  z-index: 2;
+  top: .7rem;
+  right: .7rem;
+  padding: .45rem .7rem;
+  border: 1px solid var(--te-accent-border);
+  border-radius: var(--te-radius);
+  background: rgba(255, 255, 255, .96);
+  color: #18344b;
+  font: 600 .78rem/1.2 var(--te-font);
+  cursor: zoom-in;
+  opacity: 0;
+  transform: translateY(-2px);
+  transition: opacity .22s ease, transform .22s ease, background-color .22s ease;
+}
+.te-zoom-frame:hover > .te-zoom-trigger,
+.te-zoom-frame:focus-within > .te-zoom-trigger {
+  opacity: 1;
+  transform: none;
+}
+.te-zoom-trigger:hover,
+.te-zoom-trigger:focus-visible {
+  background: #e8f1fa;
+}
+@media (hover: none) {
+  .te-zoom-trigger { opacity: 1; transform: none; }
+}
+
+/* Native dialog supplies Escape support, a focus trap and a backdrop. */
+.te-zoom-dialog {
+  box-sizing: border-box;
+  width: min(96vw, 1340px);
+  max-width: 96vw;
+  max-height: 96vh;
+  max-height: 96dvh;
+  padding: 0;
+  border: 1px solid #c9d5e1;
+  border-radius: var(--te-radius);
+  box-shadow: 0 28px 100px rgba(15, 30, 52, .3);
+  background: #fff;
+  color: #18344b;
+  overflow: hidden;
+}
+.te-zoom-dialog::backdrop {
+  background: rgba(10, 23, 40, .78);
+}
+.te-zoom-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .55rem 1rem;
+  padding: .75rem 1rem;
+  border-bottom: 1px solid #dbe3ec;
+  background: #f7fafd;
+}
+.te-zoom-caption {
+  font: 600 .85rem/1.4 var(--te-font);
+  max-width: min(62ch, 100%);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.te-zoom-actions {
+  display: flex;
+  gap: .35rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.te-zoom-actions button {
+  border: 1px solid #cbd9e6;
+  border-radius: var(--te-radius);
+  background: #fff;
+  color: #18344b;
+  padding: .36rem .7rem;
+  font: 600 .8rem/1.5 var(--te-font);
+  cursor: pointer;
+}
+.te-zoom-actions button:hover {
+  border-color: #507b9f;
+  background: #e8f1fa;
+}
+.te-zoom-level {
+  min-width: 3.5rem;
+  color: #294b68;
+  text-align: center;
+  font: 500 .8rem/1.5 var(--te-font);
+}
+.te-zoom-viewport {
+  box-sizing: border-box;
+  width: 100%;
+  height: min(78vh, 900px);
+  height: min(78dvh, 900px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #fff;
+}
+.te-zoom-stage {
+  width: 100%;
+  min-width: 0;
+  margin: auto;
+}
+.te-zoom-media {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .te-zoom-trigger {
+    transition: none;
+    transform: none;
+  }
+}
