@@ -1,3 +1,10 @@
+
+
+## Final Banded partial-time publication update (2026-12-10)
+
+The 1000-grid Banded failures already retained elapsed-to-failure times. The final manuscript now reports their medians: at n=256, 1411.45 ms (CV) and 1044.35 ms (GCV); at n=512, 2447.09 ms (CV) and 1793.00 ms (GCV). First-score latencies are 2.21, 1.83, 4.24 and 3.46 ms. The KKT backward-error range is 1.009e-7 to 1.093e-7, exceeding the unchanged 1e-7 threshold. Failure locations and completed counts remain in the raw records and are tabulated in the Supplement. The final timing figure marks these partial runtimes with asterisks; they are not complete-search times.
+
+The final source-matched build is [Actions #48673884822](https://github.com/heri-espino/trendestimation/actions/runs/48673884822), archived on results/csda-I-publication-n512-pc08-48673884822-a1. The six-size raw archive remains intact; the publication only displays n=64,128,256,512.
 # Experiment006 — 1000-candidate matched search
 
 ## Experimental archive
