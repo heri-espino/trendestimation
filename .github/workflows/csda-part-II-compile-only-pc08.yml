@@ -54,13 +54,14 @@ jobs:
             if ($LASTEXITCODE -ne 0) { throw 'First TeX pass failed' }
             & bibtex main
             if ($LASTEXITCODE -ne 0) { throw 'BibTeX failed' }
-            foreach($pass in @(2,3,4)) {
+            foreach($pass in @(2,3,4,5)) {
               & pdflatex -interaction=nonstopmode -file-line-error -halt-on-error main.tex
               if ($LASTEXITCODE -ne 0) { throw "TeX pass $pass failed" }
             }
             & $env:CONDA_EXE run --no-capture-output -n trendestimation python verify_layout.py main.log
             if ($LASTEXITCODE -ne 0) { throw 'Hard column-margin audit failed' }
             if (Select-String -Path main.log -Pattern 'There were undefined references|There were undefined citations|Citation .* undefined|Reference .* undefined') { throw 'Unresolved references or citations' }
+            if (Select-String -Path main.log -Pattern 'Label\(s\) may have changed') { throw 'Cross-reference labels did not stabilize after five TeX passes' }
             if (-not (Test-Path main.pdf)) { throw 'PDF output missing' }
             if (Get-Command pdffonts -ErrorAction SilentlyContinue) {
               & pdffonts main.pdf | Out-File fonts.txt -Encoding utf8
