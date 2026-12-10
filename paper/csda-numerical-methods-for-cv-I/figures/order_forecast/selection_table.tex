@@ -1,0 +1,27 @@
+\begin{table*}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.1pt}
+\caption{Conditional and joint selection of polynomial degree $p$ and smoothness $S_q$, with PLS difference order $q=p+1$. Trend and seven-step forecast RMSE are measured against the generating signal. Forecast errors are used only for evaluation. The final column gives the Euclidean norm of the scaled continuation coefficients. Residual BIC is reported at an interior local minimum; its interpolation infimum is unattained. SURE uses the known noise variance, and the oracle uses the known training signal.}
+\label{tab:selector-comparison}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Selector & $p$ & $q$ & $S_q$ & $\lambda$ & CV RMSE & Trend RMSE & Forecast RMSE (7) & $\|c\|_2$\\
+\midrule
+\multicolumn{9}{l}{\emph{Conditional CV selection by polynomial degree}}\\
+CV & 0 & 1 & 0.8315 & 8.01 & 0.4311 & 0.1251 & 0.6543 & $0$\\
+CV & 1 & 2 & 0.9389 & 507 & 0.4225 & 0.0923 & 0.2544 & 0.472\\
+CV & 2 & 3 & 0.9602 & $2.585\times10^{4}$ & 0.4240 & 0.0685 & 0.2735 & 0.904\\
+CV & 3 & 4 & 0.9654 & $4.806\times10^{5}$ & 0.4237 & 0.0732 & 0.0596 & 0.728\\
+CV & 4 & 5 & 0.9829 & $5.460\times10^{7}$ & 0.4211 & 0.0772 & 0.2417 & 0.579\\
+CV & 5 & 6 & 1.0000 & $\infty$ & 0.4189 & 0.0901 & 0.7137 & 0.562\\
+\midrule
+\multicolumn{9}{l}{\emph{Joint selection across degree and smoothness}}\\
+CV (joint) & 5 & 6 & 1.0000 & $\infty$ & 0.4189 & 0.0901 & 0.7137 & 0.562\\
+GCV & 5 & 6 & 1.0000 & $\infty$ & 0.4189 & 0.0901 & 0.7137 & 0.562\\
+$\mathrm{AICc}_{\RSS}$ & 5 & 6 & 1.0000 & $\infty$ & 0.4189 & 0.0901 & 0.7137 & 0.562\\
+$\mathrm{BIC}_{\RSS}$ (local) & 2 & 3 & 0.9745 & $1.157\times10^{5}$ & 0.4256 & 0.0883 & 0.2410 & 0.904\\
+SURE & 5 & 6 & 1.0000 & $\infty$ & 0.4189 & 0.0901 & 0.7137 & 0.562\\
+Training oracle & 2 & 3 & 0.9583 & $2.161\times10^{4}$ & 0.4241 & 0.0683 & 0.2583 & 0.889\\
+\bottomrule
+\end{tabular}
+\end{table*}

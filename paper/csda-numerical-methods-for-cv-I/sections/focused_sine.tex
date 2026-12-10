@@ -11,12 +11,11 @@ y_i=\sin(x_i)+0.4\varepsilon_i,
 where $\varepsilon_i$ are one realization of independent
 standard-normal draws. We use the third difference $d=3$,
 the unscaled unit-index difference operator and the
-fixed reference $\mu=0$. The realization is generated
-by NumPy's \texttt{default\_rng(32)}; the seed was selected
-to exhibit multimodality, not to estimate how frequently
-it occurs.
+fixed reference $\mu=0$. The realization was selected to illustrate multimodality,
+not to estimate its prevalence; the realized observations
+and generation details are available with the reproducibility files.
 
-The executable example, figure renderer and realized data are available in the reproducibility files linked in the data and code availability statement.
+The executable example, figure renderer and realized data are available in the reproducibility files linked in the data availability statement.
 
 For the independent figure calculation, we evaluate the derivative
 in \eqref{eq:cv-gradient} on a fine grid in
