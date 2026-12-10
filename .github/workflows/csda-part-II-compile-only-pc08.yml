@@ -1,0 +1,112 @@
+name: CSDA Part II compile-only manuscript build PC08
+
+on:
+  push:
+    branches:
+      - paper/csda-II-weighted
+    paths:
+      - 'paper/csda-numerical-methods-for-cv-II/main.tex'
+      - 'paper/csda-numerical-methods-for-cv-II/sections/**'
+      - 'paper/csda-numerical-methods-for-cv-II/verify_layout.py'
+      - '.github/workflows/csda-part-II-compile-only-pc08.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: csda-part-II-compile-only-pc08
+  cancel-in-progress: false
+
+jobs:
+  compile:
+    runs-on: [self-hosted, Windows, X64]
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: powershell
+    env:
+      CONDA_EXE: 'C:\Users\175199\AppData\Local\miniconda3\Scripts\conda.exe'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Verify source and runner
+        run: |
+          $ErrorActionPreference='Stop'
+          if ($env:RUNNER_NAME -ne 'PCAG103A-08') { throw 'Wrong runner' }
+          if ($env:GITHUB_REF_NAME -ne 'paper/csda-II-weighted') { throw 'Wrong branch' }
+          if ((git rev-parse HEAD).Trim() -ne $env:GITHUB_SHA) { throw 'Source mismatch' }
+          if (-not (Test-Path "$env:CONDA_EXE")) { throw 'Conda executable not found' }
+
+      - name: Compile Part II from frozen experiment outputs only
+        run: |
+          $ErrorActionPreference='Stop'
+          $p='paper/csda-numerical-methods-for-cv-II'
+          Push-Location $p
+          try {
+            Remove-Item main.pdf,main.aux,main.bbl,main.blg,main.log,main.out -ErrorAction SilentlyContinue
+            & pdflatex -interaction=nonstopmode -file-line-error -halt-on-error main.tex
+            if ($LASTEXITCODE -ne 0) { throw 'First TeX pass failed' }
+            & bibtex main
+            if ($LASTEXITCODE -ne 0) { throw 'BibTeX failed' }
+            foreach($pass in @(2,3,4)) {
+              & pdflatex -interaction=nonstopmode -file-line-error -halt-on-error main.tex
+              if ($LASTEXITCODE -ne 0) { throw "TeX pass $pass failed" }
+            }
+            & $env:CONDA_EXE run --no-capture-output -n trendestimation python verify_layout.py main.log
+            if ($LASTEXITCODE -ne 0) { throw 'Hard column-margin audit failed' }
+            if (Select-String -Path main.log -Pattern 'There were undefined references|There were undefined citations|Citation .* undefined|Reference .* undefined') { throw 'Unresolved references or citations' }
+            if (-not (Test-Path main.pdf)) { throw 'PDF output missing' }
+            if (Get-Command pdffonts -ErrorAction SilentlyContinue) {
+              & pdffonts main.pdf | Out-File fonts.txt -Encoding utf8
+              $fontText=Get-Content fonts.txt -Raw
+              if ($fontText -notmatch 'STIXGeneral' -or $fontText -notmatch 'STIXMath') { throw 'Expected STIX text/math fonts are not embedded' }
+              foreach($fig in @('experiments/experiment001/outputs/weighted_geometry.pdf','experiments/experiment002/outputs/paired_risk.pdf','experiments/experiment003/outputs/risk_calibration.pdf')) {
+                if (Test-Path $fig) { & pdffonts $fig | Out-File (([IO.Path]::GetFileNameWithoutExtension($fig))+'_fonts.txt') -Encoding utf8 }
+              }
+            }
+            if (Get-Command pdfinfo -ErrorAction SilentlyContinue) { & pdfinfo main.pdf | Out-File pdfinfo.txt -Encoding utf8 }
+            if (Get-Command pdftoppm -ErrorAction SilentlyContinue) {
+              New-Item -ItemType Directory -Path page_review -Force | Out-Null
+              & pdftoppm -r 100 -png main.pdf page_review/page
+              if ($LASTEXITCODE -ne 0) { throw 'PDF page rendering failed' }
+            }
+            "source=$env:GITHUB_SHA" | Out-File build_sha256.txt -Encoding ascii
+            (Get-FileHash main.pdf -Algorithm SHA256).Hash | Out-File build_sha256.txt -Append -Encoding ascii
+          } finally { Pop-Location }
+
+      - name: Upload source-matched PDF and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: csda-part-II-compile-only
+          path: |
+            paper/csda-numerical-methods-for-cv-II/main.pdf
+            paper/csda-numerical-methods-for-cv-II/main.log
+            paper/csda-numerical-methods-for-cv-II/fonts.txt
+            paper/csda-numerical-methods-for-cv-II/*_fonts.txt
+            paper/csda-numerical-methods-for-cv-II/pdfinfo.txt
+            paper/csda-numerical-methods-for-cv-II/build_sha256.txt
+            paper/csda-numerical-methods-for-cv-II/page_review/
+          if-no-files-found: warn
+
+      - name: Commit source-matched PDF and diagnostics
+        if: success()
+        run: |
+          $ErrorActionPreference='Stop'
+          $p='paper/csda-numerical-methods-for-cv-II'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "$p/main.pdf" "$p/main.log" "$p/build_sha256.txt" "$p/fonts.txt" "$p/pdfinfo.txt"
+          foreach($f in @('weighted_geometry_fonts.txt','paired_risk_fonts.txt','risk_calibration_fonts.txt')) {
+            if (Test-Path "$p/$f") { git add -f -- "$p/$f" }
+          }
+          git commit -m 'paper(csda-II): compile source-matched manuscript from frozen outputs'
+          if ($LASTEXITCODE -ne 0) { throw 'Build artifact commit failed' }
+          git push origin 'HEAD:refs/heads/paper/csda-II-weighted'
+          if ($LASTEXITCODE -ne 0) { throw 'Build artifact push failed' }
