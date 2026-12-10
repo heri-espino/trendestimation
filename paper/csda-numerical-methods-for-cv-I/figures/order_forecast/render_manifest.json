@@ -1,0 +1,47 @@
+{
+  "source_manifest": "5665898c1ddbf99b63fcedb22dc3633f4bc8aee0",
+  "inputs_sha256": {
+    "series.csv": "ed20f44b7db6746727116338cf96cb321f0a9a0536bb2ab1041b3af8bae4b32b",
+    "fits_forecasts.csv": "efadab2f8ff40ea237c5c86ae15da05706c2ba74d473f511c6550bd196753c11",
+    "forecast_curve.csv": "44ab0e7e75544435345efab61a4d5ba45ff53cde029ea6efc5ac1a9ea4e738c6",
+    "profiles.csv": "f27647d8add49f5ee65fce3a684b822868fab9b5ae6fc5cf610983ab02cd500b",
+    "all_order_selections.csv": "1aebe57a450cd6aa7174b0d858f531abb4084d133246c292f923a505fdccbde2",
+    "forecast_coefficients.csv": "c2cc7f634df26028180a62bb8d2781dfa484aa0f0c1d8d2b48eff9181e1a0eee",
+    "selection_table.tex": "21190c8e9461a04872d10dec9e27fa53a04d66b8614db7bb36987647b04e9d39"
+  },
+  "layout": [
+    1,
+    3
+  ],
+  "line_alpha": 0.6,
+  "degree_ticks": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "font": "STIXGeneral.ttf",
+  "trend_rmse": [
+    0.12506983953313916,
+    0.09228735924271723,
+    0.06849839840437197,
+    0.0731573370245736,
+    0.07716697830617707,
+    0.09010968711362671
+  ],
+  "forecast_signal_rmse": [
+    0.6543437897117569,
+    0.2544244252160814,
+    0.2735451023380637,
+    0.059619301140693755,
+    0.24167537678161063,
+    0.7137196325774645
+  ],
+  "outputs_sha256": {
+    "order_forecast.pdf": "31a70b5d09a160b69ff18ae58a3ed955b7cc3a2bbd65316105b722ee04bcde4d",
+    "order_forecast.svg": "d8479d084e57c6bf70dd74052eeb28be3e7ac526aac652dea00e286d739ef2a0",
+    "order_forecast.png": "37e803c28e35bc2940293d32f079bbce792e4f190f85076fd38ca8094a23404b"
+  }
+}
