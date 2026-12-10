@@ -1,5 +1,7 @@
 # trendestimation
 
+[![DOI: v0.1.0a0](https://zenodo.org/badge/DOI/10.5281/zenodo.25036047.svg)](https://doi.org/10.5281/zenodo.25036047)
+
 **Finite-difference penalized least-squares trend estimation in Python.**
 
 A small scientific Python package implementing established PLS trend-smoothing methods for equally spaced observations. The implementation emphasizes reusable spectral computation, stable smoothness inversion, transparent selection criteria, and independent numerical validation.
@@ -39,7 +41,9 @@ python -m pip install -e '.[dev,docs,plot]'
 
 ## Release and citation
 
-See [RELEASING.md](RELEASING.md) for the maintainer release checklist, Zenodo archiving, PyPI Trusted Publishing and documentation deployment. Until a DOI is assigned, cite the canonical repository and exact version using [CITATION.cff](CITATION.cff).
+See [RELEASING.md](RELEASING.md) for the maintainer release checklist, Zenodo archiving, PyPI Trusted Publishing and documentation deployment. The first public alpha, `v0.1.0a0`, is archived on Zenodo. Cite the exact archived version using [CITATION.cff](CITATION.cff) and its [version DOI](https://doi.org/10.5281/zenodo.25036047).
+
+Espino-Montelongo, H. (2026). *trendestimation: Finite-Difference Penalized Least-Squares Trend Estimation* (Version 0.1.0a0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25036047
 
 ## Quick example
 

@@ -46,6 +46,12 @@ and package pages work. Do not edit or reuse the published tag.
 
 ## 4. DOI follow-up
 
+The first alpha was released on 2026-12-10 UTC and assigned version DOI
+https://doi.org/10.5281/zenodo.25036047. The concept DOI must be verified separately before adding it.
+When preparing a subsequent release, remove the previous version-specific
+DOI and release date from CITATION.cff until the new archive is assigned.
+Retain historical version-specific citations with explicit version labels.
+
 Use the Zenodo concept DOI for the repository README badge and general
 software citation; use the version DOI for reproducible publications.
 Update citation metadata, README and website via a follow-up PR. Do not

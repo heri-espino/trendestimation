@@ -6,7 +6,7 @@ trendestimation
    <div class="te-landing">
      <section class="te-hero" aria-labelledby="te-hero-title">
        <div class="te-hero-copy">
-         <div class="te-eyebrow"><span class="te-status-dot" aria-hidden="true"></span> Scientific Python <span class="te-eyebrow-divider" aria-hidden="true"></span> Pre-release 0.1</div>
+         <div class="te-eyebrow"><span class="te-status-dot" aria-hidden="true"></span> Scientific Python <span class="te-eyebrow-divider" aria-hidden="true"></span> Public alpha 0.1.0a0</div>
          <h2 id="te-hero-title">Finite-difference<br><span>trend estimation.</span></h2>
          <p class="te-hero-description">Penalized least-squares smoothing for equally spaced time series. Estimate trends across admissible difference orders, select smoothing parameters with classical criteria, and inspect the mathematics behind the implementation.</p>
          <div class="te-actions">
@@ -14,6 +14,7 @@ trendestimation
            <a class="te-button te-button-secondary" href="api.html">Explore the API <span aria-hidden="true">↗</span></a>
          </div>
          <p class="te-hero-footnote">In-sample trend estimation · Published statistical methods · Reproducible numerical tests</p>
+         <p class="te-hero-footnote">Archived release v0.1.0a0 · <a href="https://doi.org/10.5281/zenodo.25036047">DOI: 10.5281/zenodo.25036047</a></p>
        </div>
        <div class="te-hero-visual">
          <div class="te-chart-panel">
@@ -124,4 +125,5 @@ trendestimation
    likelihood
    solver_backends
    forecasting
+   citation
    api

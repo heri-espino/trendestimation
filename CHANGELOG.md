@@ -5,7 +5,11 @@ in the source tree are not evidence of a published PyPI release.
 
 ## [Unreleased]
 
-## [0.1.0a0] — Initial public alpha
+- Add citation metadata and documentation for the archived initial alpha.
+
+## [0.1.0a0] — Initial public alpha (2026-12-10 UTC)
+
+Archived software: https://doi.org/10.5281/zenodo.25036047.
 
 ### Added
 - Stable log-domain normalized and Guerrero smoothness evaluation.
