@@ -38,7 +38,7 @@ The particular polynomial $p_{\mu,t}=\mu\binom{t-1}{d}$ satisfies $D_dp_\mu=\mu\
 \begin{equation}\label{eq:svd-target}
 D_d=U\Sigma V^\top
 \end{equation}
-and let $\rho_j=\sigma_j^2>0$, $w_j=\lambda\rho_j/(1+\lambda\rho_j)$. The unpenalized directions are included implicitly:
+where $U\in\R^{r\times r}$, $V\in\R^{n\times r}$ and $\Sigma=\operatorname{diag}(\sigma_1,\ldots,\sigma_r)$, and let $\rho_j=\sigma_j^2>0$, $w_j=\lambda\rho_j/(1+\lambda\rho_j)$. The positive Gram spectrum satisfies $Q_d=V\Sigma^2V^\top$. In the spline setting, the corresponding sampled-value roughness matrix is diagonalized in Demmler--Reinsch coordinates \citep{demmler1975}; the discrete Gram representation of \citet[Sec.~6.4]{biessy2026} has the same algebraic shrinkage form $(1+\lambda\rho_j)^{-1}$, though spline and discrete spectra need not coincide. The unpenalized directions are included implicitly:
 \begin{equation}\label{eq:svd-generated-smoother}
 H_\lambda=I-V\diag(w)V^\top.
 \end{equation}
