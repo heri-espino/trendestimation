@@ -165,7 +165,7 @@ def main():
             "experiment006_raw_timings.csv": sha256(raw6_path),
             "experiment006_banded_replay40.csv": sha256(EXP6_OUT / "banded_replay40.csv"),
         },
-        "output_hashes": {"banded_failures40.csv": sha256(output_path)},
+        "hashes": {"banded_failures40.csv": sha256(output_path)},
         "interpretation": (
             "Elapsed time includes Banded setup and all completed scores up to KKT termination. "
             "These are instrumented replay timings, not the unrecorded wall times from Experiment005."
