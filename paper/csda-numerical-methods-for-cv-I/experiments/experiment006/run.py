@@ -1,6 +1,6 @@
 """Experiment006: dense grid, stage timings, failure localization, and frozen figure tables."""
 from __future__ import annotations
-import csv, json, hashlib, platform, subprocess, sys
+import csv, json, hashlib, platform, subprocess, sys, re
 from pathlib import Path
 from time import perf_counter
 import numpy as np
@@ -142,7 +142,7 @@ def table_end(lines,wide=False):
 def summary(rows,replays):
     rows=[r for r in rows if int(r["n"]) in PUBLISH_NS]
     replays=[r for r in replays if int(r["n"]) in PUBLISH_NS]
-    lines=table_header("Median total runtime in ms for 1000 grid candidates (first-score latency in parentheses), reported for $n\\leq512$. KKT failures have no complete-search runtime.","@{}rrllll@{}","$n$ & Score & SVD & Right-only & Gram & Banded",True)
+    lines=table_header("Median complete-search runtime in ms for 1000 grid candidates (first-score latency in parentheses), reported for $n\\leq512$. Starred Banded entries are elapsed times to KKT termination, not complete searches.","@{}rrllll@{}","$n$ & Score & SVD & Right-only & Gram & Banded",True)
     lines.insert(3,r"\label{tab:timing1000}")
     counts=table_header("Candidate counts for the 1000-point search at $n\\leq512$. Entries give the range of completed scores across three realizations; parentheses give valid searches out of three.","@{}rrllll@{}","$n$ & Score & SVD & Right-only & Gram & Banded",True)
     counts.insert(3,r"\label{tab:counts1000}")
@@ -151,11 +151,15 @@ def summary(rows,replays):
             a=[str(n),c.upper()];b=a.copy()
             for m in old.METHODS:
                 g=group(rows,n,c,m);t=computed(g)
+                partial=[r for r in g if r["status"]=="failed" and r.get("elapsed_until_failure_ms") not in ("",None)]
                 if t:
                     cell=fmt(med([r["total_ms"] for r in t]))+" ("+fmt(med([r["first_ms"] for r in t]))+")"
                     if any(r["status"]!="ok" for r in t):cell+=r"$^{*}$"
                     if len(t)<3:cell+=f" [{len(t)}/3]"
-                else:cell=r"KKT fail$^{*}$" if any("KKT failed" in r["error"] for r in g) else "--"
+                elif partial:
+                    cell=fmt(med([float(r["elapsed_until_failure_ms"]) for r in partial]))+" ("+fmt(med([float(r["first_ms"]) for r in partial]))+r")$^{*}$"
+                    cell+=f" [{sum(r['status']=='ok' for r in g)}/3]"
+                else:cell="--"
                 a.append(cell)
                 v=[r["completed"] for r in g];lo,hi=min(v),max(v)
                 b.append((str(lo) if lo==hi else f"{lo}--{hi}")+f" ({sum(r['status']=='ok' for r in g)}/3)")
@@ -179,19 +183,58 @@ def summary(rows,replays):
         findings+=(f"An instrumented replay of the 12 original 40-point Banded failures in this range reproduces all cases; "
           f"the failure indices range from {min(replay_positions)} to {max(replay_positions)} (one-based). "
           f"These are replay measurements, since Experiment005 did not save the original failure indices. ")
+    kkt_errors=[]
+    for r in failures:
+        match=re.search(r"backward_error=([0-9.eE+-]+)",r["error"])
+        if match:kkt_errors.append(float(match.group(1)))
+    partial_summaries=[]
+    for n in PUBLISH_NS:
+        for c in ("cv","gcv"):
+            z=[r for r in failures if int(r["n"])==n and r["criterion"]==c]
+            if z:
+                partial_summaries.append(f"$n={n}$ {c.upper()}: median {med([float(r['elapsed_until_failure_ms']) for r in z]):.2f} ms")
+    findings+="Starred Banded runtimes are elapsed times to KKT termination, not complete-search times. "
+    if kkt_errors:
+        findings+=f"The Banded KKT backward errors range from {min(kkt_errors):.3e} to {max(kkt_errors):.3e}, against the unchanged $10^{{-7}}$ threshold. "
+    if partial_summaries:
+        findings+="Median Banded time-to-failure: "+"; ".join(partial_summaries)+". "
     findings+="The 1000-point grid is a discrete workload, not a certificate of the continuous global optimum. The complete raw archive also contains n=1024 and n=2048, which are retained but omitted from publication figures and tables."
     put("findings1000.tex",findings)
     fig,axes=plt.subplots(2,2,figsize=(7.15,5.2),layout="constrained")
     for ax,(c,k) in zip(axes.flat,[(c,k) for c in ("cv","gcv") for k in ("first_ms","total_ms")]):
         for m,col in zip(old.METHODS,old.COLORS):
-            vals=[validtime(group(rows,n,c,m),k) for n in PUBLISH_NS]
-            ax.plot(PUBLISH_NS,[med(v) if len(v)==3 else np.nan for v in vals],marker="o",color=col,label=m)
-        ax.set(xscale="log",yscale="log",xticks=PUBLISH_NS,xticklabels=[str(n) for n in PUBLISH_NS],xlabel="$n$",ylabel="Time (ms)",title=c.upper()+(" first score" if k=="first_ms" else " complete search"))
+            vals=[]
+            partial_ns=[]
+            for n in PUBLISH_NS:
+                g=group(rows,n,c,m)
+                if m=="Banded":
+                    if k=="first_ms":
+                        v=[float(r[k]) for r in g if r.get(k,"") not in ("",None)]
+                    else:
+                        v=[float(r["total_ms"]) if r.get("total_ms","") not in ("",None)
+                           else float(r["elapsed_until_failure_ms"])
+                           for r in g if r.get("total_ms","") not in ("",None)
+                           or r.get("elapsed_until_failure_ms","") not in ("",None)]
+                    if any(r["status"]=="failed" for r in g):partial_ns.append(n)
+                else:
+                    v=validtime(g,k)
+                vals.append(v)
+            medians=[med(v) if len(v)==3 else np.nan for v in vals]
+            ax.plot(PUBLISH_NS,medians,marker="o",color=col,label=m)
+            if m=="Banded":
+                for n in partial_ns:
+                    j=PUBLISH_NS.index(n)
+                    if np.isfinite(medians[j]):
+                        ax.scatter([n],[medians[j]],marker="*",s=105,color=col,zorder=5)
+                        ax.annotate("*",(n,medians[j]),xytext=(5,5),textcoords="offset points",fontsize=9)
+        ax.set(xscale="log",yscale="log",xticks=PUBLISH_NS,xticklabels=[str(n) for n in PUBLISH_NS],xlabel="$n$",ylabel="Time (ms)",title=c.upper()+(" first score" if k=="first_ms" else " complete/partial search"))
         ax.grid(alpha=.18)
     axes[0,0].legend(fontsize=7,frameon=False)
+    fig.text(.99,.005,"* Banded: elapsed time to KKT termination (partial search).",ha="right",fontsize=7)
     save(fig,"timing1000")
 
-def figure_tables():
+def figure_tables(replay40=None):
+    replay40=replay40 or []
     out5=OLD/"outputs"
     station=read(out5/"stationary.csv")
     lines=table_header("Detected stationary points of the beta-mixture CV profile (main article, beta-mixture minima figure).","@{}lllll@{}","Type & Penalty & Smoothness & CV RMSE & Direct RMSE")
@@ -219,12 +262,16 @@ def figure_tables():
     # Tabulate every group represented in the 40-point violin figure, including missing cells.
     raw=read(out5/"raw_timings.csv")
     for c in ("cv","gcv"):
-        lines=table_header(f"{c.upper()} 40-candidate violin/box-plot values (ms). Quartiles use original runtime units; only validated timings are included.","@{}rllll@{}","$n$ & Method & $k$ & Median & IQR (Q1, Q3)")
+        lines=table_header(f"{c.upper()} 40-candidate runtime distributions (ms). Banded starred values at n=256,512 are partial replay times to KKT termination.","@{}rllll@{}","$n$ & Method & $k$ & Median & IQR (Q1, Q3)")
         for n in PUBLISH_NS:
             for m in old.METHODS:
-                v=validtime(group(raw,n,c,m),"total_ms")
+                if m=="Banded" and n in (256,512):
+                    v=[float(r["elapsed_until_failure_ms"]) for r in replay40 if int(r["n"])==n and r["criterion"]==c]
+                else:
+                    v=validtime(group(raw,n,c,m),"total_ms")
                 q=np.quantile(v,[.25,.5,.75]) if v else None
-                lines.append(" & ".join([str(n),m,str(len(v)),fmt(q[1]) if v else "--",f"({fmt(q[0])}, {fmt(q[2])})" if v else "--"])+r"\\")
+                label=m+(r"$^{*}$" if m=="Banded" and n in (256,512) else "")
+                lines.append(" & ".join([str(n),label,str(len(v)),fmt(q[1]) if v else "--",f"({fmt(q[0])}, {fmt(q[2])})" if v else "--"])+r"\\")
         put(f"violin_{c}.tex",table_end(lines))
     # Actual medians plotted in the first-score/total figure are in the main table.
     # Stage timings diagnose where the preparation cost comes from in the new grid.
