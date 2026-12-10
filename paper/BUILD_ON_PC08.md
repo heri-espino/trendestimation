@@ -145,3 +145,8 @@ The scoped workflow .github/workflows/csda-part-I-experiment003-pc08.yml runs on
 ## Final CSDA Part I build after abstract correction (2026-12-09)
 
 The final 13-page Part I PDF was compiled on PCAG103A-08 from frozen Experiment003 outputs, without rerunning the experiment, in [Actions #48433185260](https://github.com/heri-espino/trendestimation/actions/runs/48433185260). Source commit: `a772875ccd5a9353abad5fc1c1eb682d50067fdd`. Result archive: `results/csda-I-right-only-pc08-48433185260-a1`. PDF SHA-256: `338233513aecdbad46f4cebeda2f581cac5e99fc4dc1941f70a9954dd5db9615`. The build verified the column margin and embedded STIXGeneral/STIXMath fonts. Experiment003 itself was generated separately in [Actions #48431175153](https://github.com/heri-espino/trendestimation/actions/runs/48431175153); eight numerical/output tests passed.
+
+
+## CSDA Part I end-matter rebuild (2026-12-09)
+
+The exact Elsevier declaration headings were aligned in `paper/csda-numerical-methods-for-cv-I/sections/focused_declarations.tex`. The compile-only PCAG103A-08 run [#48437984903](https://github.com/heri-espino/trendestimation/actions/runs/48437984903) built 13 pages (502,047 bytes) from source commit `9b38fc47aa695554f029754cb5e3d36904881c00`; PDF SHA-256 `0aa7f16bf174fd7ef63d25b0d7e08813e2ffb8b42368f33d42f92a000b7aeac6`. STIXGeneral/STIXMath are embedded and the hard column-margin check passed. The immutable PDF/log/font/PDF-info archive is `results/csda-I-right-only-pc08-48437984903-a1`. No experiments or figure renderers were run. Funding, CRediT roles and competing-interest content remain pending confirmation by both authors.
