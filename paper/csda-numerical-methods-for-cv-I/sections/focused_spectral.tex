@@ -22,3 +22,13 @@ Alternatively, one can compute the positive eigenpairs of the symmetric banded $
 \kappa_+(Q_d)=\kappa_+(D_d)^2.
 \end{equation}
 An eigensolver on explicitly formed $Q_d$ may therefore lose relative accuracy in small positive eigenvalues \citep{golubreinsch1970,golubvanloan2013}. This motivates direct SVD, not a general claim that it is faster or more accurate than every structured eigensolver. The nullspace is accounted for exactly; unlike optional low-rank truncation \citep{biessy2026}, no positive modes are discarded.
+
+
+\\paragraph{AI-assisted software development.}
+OpenAI ChatGPT was used as a coding assistant in developing selected
+reproducibility notebooks, numerical benchmark scripts, and associated
+tests. The model version used in these historical development interactions
+was not consistently retained in the project records. The corresponding
+author reviewed, executed, and tested the resulting code and independently
+checked the numerical outputs. The authors remain responsible for the
+methods, results, and interpretation.
