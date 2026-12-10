@@ -6,11 +6,9 @@ finite-difference penalized least-squares trend smoothing.
 ## Scope boundary
 
 - Maintain the production package under `src/trendestimation/`.
-- Keep the package focused on in-sample finite-difference PLS trend estimation.
+- Keep the complete Python library, including fit-only solver backends, explicit conditional extrapolation, plotting, and documented experimental modules.
 - Do not add forecast-optimal smoothing, rolling-origin/TSCV methods,
-  forecast intervals, NGSIM applications, experimental research solvers,
-  manuscripts, or benchmark campaigns to this package without a separate
-  scientific review and explicit maintainer approval.
+  calibrated forecast intervals, NGSIM research applications, manuscripts, or benchmark campaigns without separate scientific review and maintainer approval. Existing numerical backends and conditional extrapolation are included; research modules must retain explicit experimental labels.
 - Preserve the distinction between fixed numeric `mu` and the
   observed-difference plug-in `mu="data"`.
 - Do not describe ordinary LOOCV as chronological forecast validation.

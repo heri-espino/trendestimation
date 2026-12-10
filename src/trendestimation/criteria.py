@@ -254,7 +254,7 @@ def cv_derivative(
 
     For H=(I+lambda*Q)^-1 and r=y-tau, let b_i=1-h_ii.
     Then r'=H Q H(y-p_mu), h'_ii=-(H Q H)_ii, and
-    CV'=2*mean((r/b)*(r'*b+r*h'_ii)/b**2).
+    The derivative is ``CV'=2*mean((r/b)*(r'*b+r*h'_ii)/b**2)``.
     The implementation uses the cached eigensystem and an equivalent
     spectral quotient stable for small positive lambda. It does not
     use finite differences or recompute a dense matrix inverse.

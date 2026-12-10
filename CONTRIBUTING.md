@@ -24,10 +24,9 @@ difference orders. Update docstrings, the Sphinx documentation, and
 
 ## Scientific scope
 
-The package provides in-sample PLS smoothing and classical smoothing-
-parameter criteria. Ordinary LOOCV is not rolling-origin validation.
+The package provides PLS smoothing, classical smoothing-parameter criteria, numerical fit-only backends, and conditional trend extrapolation. Ordinary LOOCV is not rolling-origin validation.
 Do not introduce forecast-optimal selection, forecast intervals, or
-experimental research code without separate scientific review.
+new research prototypes without separate scientific review; the existing direct spectral-weight module remains experimental.
 
 ## Branches and releases
 

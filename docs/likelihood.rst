@@ -1,5 +1,5 @@
 Gaussian marginal likelihood and variance components
-===================================================
+====================================================
 
 Model assumptions
 -----------------
@@ -96,7 +96,7 @@ Example
 Interpretation and limitations
 ------------------------------
 
-The public :class:`trendestimation.VarianceComponents` result reports
+The public :class:`trendestimation.likelihood.VarianceComponents` result reports
 observation-noise variance and latent order-d difference variance,
 together with their standard deviations. The latter is not the variance
 of the full latent trend. These estimates are conditional on the supplied
