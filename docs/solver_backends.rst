@@ -2,7 +2,7 @@ Numerical solver backends
 =========================
 
 Spectral and banded methods
-------------------------
+---------------------------
 
 The first three full-trend reconstruction backends are:
 
@@ -101,6 +101,7 @@ PCG provides ``preconditioner='fft'``, ``'dst'``, ``'jacobi'``, or
 
 .. code-block:: python
 
+   import numpy as np
    from trendestimation import PreparedPLSSolver
    y = np.sin(np.arange(1000) / 8)
    y1, y2 = y, y + 0.1

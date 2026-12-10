@@ -40,6 +40,6 @@ napoleon_numpy_docstring = True
 # Keep nitpicky checking for local API references and document links.
 nitpick_ignore_regex = [
     (r"py:class", r"(numpy|matplotlib|scipy)\..+"),
-    (r"py:class", r"(array_like|optional|default\s*=.*)"),
+    (r"py:class", r"(array_like|optional|default(?:\s*=|\s+).*)"),
     (r"py:class", r'\{?["\x27].*'),
 ]

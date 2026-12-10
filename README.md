@@ -23,7 +23,7 @@ A small scientific Python package implementing established PLS trend-smoothing m
 
 ## Installation
 
-The current `0.1.0a0` version is a source-tree pre-release candidate; it has not been published to PyPI. Install from the canonical repository:
+The initial version is `0.1.0a0` (alpha). Install from the canonical repository:
 
 ```bash
 git clone https://github.com/trendestimation/trendestimation.git
@@ -36,6 +36,10 @@ For plotting, tests, documentation, and package validation:
 ```bash
 python -m pip install -e '.[dev,docs,plot]'
 ```
+
+## Release and citation
+
+See [RELEASING.md](RELEASING.md) for the maintainer release checklist, Zenodo archiving, PyPI Trusted Publishing and documentation deployment. Until a DOI is assigned, cite the canonical repository and exact version using [CITATION.cff](CITATION.cff).
 
 ## Quick example
 
@@ -101,7 +105,7 @@ python -m build
 python -m twine check dist/*
 ```
 
-The lightweight CI runs on pull requests and pushes to `main`. Package builds and documentation previews are validated separately. PyPI publication and public documentation deployment are manually approved release steps; this contribution does not publish a distribution or deploy the public site.
+CI validates tests, documentation and distributions. PyPI publication and public documentation deployment are manually approved release steps.
 
 ## Scientific references
 
