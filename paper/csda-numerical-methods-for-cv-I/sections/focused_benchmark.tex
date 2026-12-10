@@ -14,20 +14,20 @@ Each method evaluates the same ordered candidates and reconstructs the fit at th
 Within $n\leq512$, 84 of 96 searches complete and pass the numerical checks in each grid. Full SVD, right-only SVD and Gram each pass 24 of 24 searches; Banded passes 12 of 24, with all 12 failures occurring at $n=256$ or $512$. For the 40-point grid, the instrumented replay places the Banded termination at candidate 40 for $n=256$ and candidate 35 for $n=512$. For the 1000-point grid, the corresponding failure indices are 984 or 986 at $n=256$ and 857 at $n=512$. The KKT threshold remains $10^{-7}$; no tolerance is relaxed. The Supplement gives the seed-level failure locations and completed-candidate counts. The full raw records for $n=1024,2048$ remain available in the repository archive but are not included in the displayed comparisons.
 
 \input{experiments/experiment005/outputs/benchmark_findings}
-The Banded failures are failures of this specified implementation and validation protocol, not evidence that every banded method is unreliable. We do not replace partial searches with complete-search timings. Among validated searches, right-only SVD has lower median total time than both two-sided SVD and Gram at all four displayed sizes for both criteria. At $n=512$, the 40-candidate median CV time decreases from 55.21 ms to 40.48 ms (1.36-fold), and GCV from 51.19 ms to 38.29 ms (1.34-fold). On the 1000-candidate grid, the corresponding right-only medians are 95.22 ms (CV) and 42.95 ms (GCV), compared with 105.44 ms and 56.10 ms for two-sided SVD. These are implementation- and workload-specific comparisons, not a universal ranking.
+The Banded failures are failures of this specified implementation and validation protocol, not evidence that every banded method is unreliable. We report their elapsed times to KKT termination with an asterisk rather than suppressing them or treating them as completed searches. For the 40-point grid these are instrumented replay times, because the original Experiment005 exception handler did not preserve elapsed time; for the 1000-point grid they are recorded directly in Experiment006. The failed candidate is counted as attempted but not completed. Among validated searches, right-only SVD has lower median total time than both two-sided SVD and Gram at all four displayed sizes for both criteria. At $n=512$, the 40-candidate median CV time decreases from 55.21 ms to 40.48 ms (1.36-fold), and GCV from 51.19 ms to 38.29 ms (1.34-fold). On the 1000-candidate grid, the corresponding right-only medians are 95.22 ms (CV) and 42.95 ms (GCV), compared with 105.44 ms and 56.10 ms for two-sided SVD. These are implementation- and workload-specific comparisons, not a universal ranking.
 
 \input{experiments/experiment005/outputs/benchmark_table}
 \begin{figure*}[t]
 \centering
 \includegraphics[width=.95\textwidth]{experiments/experiment005/outputs/timing.pdf}
-\caption{Median first-score latency and complete 40-candidate search time for CV and GCV at $n=64,128,256,512$. Points are medians over matched realizations passing numerical checks; lines guide the eye. Missing points indicate insufficient valid runs.}
+\caption{Median first-score latency and 40-candidate complete/partial elapsed time for CV and GCV at $n=64,128,256,512$. Asterisks mark Banded timings measured to KKT termination, not complete-search times; the 40-point Banded values are instrumented replay measurements. Lines guide the eye.}
 \label{fig:matched-timing-distributions}
 \end{figure*}
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=.95\textwidth]{experiments/experiment005/outputs/timing_violin_boxplot.pdf}
-\caption{Individual total runtimes, box summaries and illustrative log-runtime violins for the four reported sample sizes. Blue indicates CV and orange GCV; each group contains at most three valid measurements.}
+\caption{Individual total runtimes, box summaries and illustrative log-runtime violins for the four reported sample sizes. Blue indicates CV and orange GCV. Asterisks mark partial Banded elapsed times to KKT termination.}
 \label{fig:beta-timing-violins}
 \end{figure*}
 
@@ -39,7 +39,7 @@ The 1000-candidate comparison confirms the effect of one-time setup and repeated
 \begin{figure*}[t]
 \centering
 \includegraphics[width=.95\textwidth]{experiments/experiment006/outputs/timing1000.pdf}
-\caption{First-score latency and complete-search medians for the 1000-candidate grid at $n=64,128,256,512$. Only groups with three validated measurements are plotted; the numerical table retains candidate counts and incomplete Banded searches.}
+\caption{First-score latency and 1000-candidate complete/partial elapsed times at $n=64,128,256,512$. Asterisks mark Banded elapsed times to KKT termination; these are not complete-search runtimes.}
 \label{fig:timing1000}
 \end{figure*}
-The Supplement reports candidate counts, stage timings, seed-level KKT failure locations and numerical summaries of the 40-candidate violin plots. Table~\ref{tab:matched-timing} contains the timing values for the 40-candidate line plots.
+The Supplement reports candidate counts, stage timings, and for every failed Banded run the partial elapsed time, attempted and completed candidate counts, failure index and KKT backward error. The 40-point partial times are instrumented replay measurements; the 1000-point partial times are from the original Experiment006 records. Table~\ref{tab:matched-timing} contains the timing values for the 40-candidate line plots.
