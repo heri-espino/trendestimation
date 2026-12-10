@@ -1,0 +1,76 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,stix,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Supplementary material\\Spectral Methods for Smoothing Parameter Selection in Penalized Least Squares}
+\author{Heriberto Espino-Montelongo and Daniela Cort\'es-Toto}
+\date{}
+\begin{document}
+\maketitle
+\section{Exact nonconvexity witness}
+For $n=4,d=1,\mu=0$ and $y=(0,-3,0,2)^\top$, put $x=\lambda$.
+The four conditional deletion residuals are
+\[
+q_1=\frac{x^2+9x+3}{(x+1)(3x+1)},\quad
+q_2=-\frac{11x^2+20x+6}{3x^2+6x+2},\quad
+q_3=\frac{x^2+1}{3x^2+6x+2},\quad q_4=\frac{9x+2}{3x+1}.
+\]
+The normalized trace reduction is
+\[
+S_1(x)=\frac{2x(6x^2+10x+3)}{3(2x+1)(2x^2+4x+1)}.
+\]
+With $C=\sum_i q_i^2/4$ and $F(s)=C(S_1^{-1}(s))$, expanding the rational expressions gives
+\[
+C=\frac{89}{16}-\frac38x+\frac38x^2+O(x^3),\qquad
+S_1=2x-\frac{16}{3}x^2+O(x^3).
+\]
+Hence $F''(0^+)=[(3/4)2-(-3/8)(-32/3)]/2^3=-5/16$.
+Continuity gives negative curvature on an interior interval; $\sqrt F$ also has negative curvature there because $F>0$.
+Direct differentiation and clearing denominators gives
+\[
+C'(x)=\frac{P(x)}{2(x+1)^3(3x+1)^3(3x^2+6x+2)^3},
+\]
+\begin{align*}
+P(x)={}&2052x^{10}+10314x^9+17361x^8+4896x^7\\
+ &-19657x^6-27618x^5-16900x^4-5652x^3-1074x^2-114x-6.
+\end{align*}
+The denominator is positive; the descending coefficients have exactly one sign variation. Descartes' rule and opposite endpoint signs prove a unique positive stationary root, a minimum. Independent Sturm remainder signs (ordered by degrees 10 through 0) are
+\[
+\begin{array}{c|rrrrrrrrrrr}
+0^+&-&-&+&+&-&+&-&+&+&-&-\\
++\infty&+&+&+&+&-&-&-&+&+&-&-
+\end{array}
+\]
+with four and three variations respectively. The root is bracketed by the rational decimals 1.23420283 and 1.23420285. Thus the exact example is nonconvex but has a unique minimum; it is not evidence of multiple minima. Full historical verification files remain under \path{sections/appendix_cv_witness.tex} and \path{figures/cv_nonconvex/}.
+
+\section{Selected-inverse sufficiency}
+\begin{proposition}
+Let $A=LL^\top$ be symmetric positive definite with lower Cholesky half-bandwidth $d$. Its inverse diagonal and inverse entries within the band can be obtained in $O(nd^2)$ operations and $O(nd)$ storage.
+\end{proposition}
+\begin{proof}
+Let $Z=A^{-1}$; then $L^\top Z=L^{-1}$. For $j>i$ the right-hand side is zero, so
+\[
+Z_{ij}=-\sum_{k=i+1}^{\min(n,i+d)}L_{ki}Z_{kj}/L_{ii},\quad i<j\le i+d.
+\]
+For $j=i$ the right-hand side is $1/L_{ii}$, and
+\[
+Z_{ii}=L_{ii}^{-2}-\sum_{k=i+1}^{\min(n,i+d)}L_{ki}Z_{ki}/L_{ii}.
+\]
+Proceed in descending $i$, evaluating off-diagonals before the diagonal, using symmetry. Every needed $Z_{kj}$ lies within the band and in an already processed row. There are at most $d+1$ outputs per row, each with at most $d$ summands. Thus only the selected entries are required. For $Q=D_d^\top D_d$, $\operatorname{diag}(I-Z)=\lambda\operatorname{diag}(QZ)$ also uses only selected entries because $Q$ has the same band. This supplies the leverage complements for CV without a dense inverse.
+\end{proof}
+
+\section{Workload accounting}
+Write $r=n-d$, $M$ for the number of candidates, $R$ for the number of series, and $I$ for the number of inverse-map evaluations per candidate. Spectral setup costs $O(nr^2)$; projections cost $O(Rnr)$. Inverse smoothness mapping costs $O(MIr)$, scalar score evaluation $O(MRr)$, and ordinary CV $O(MRnr)$. Banded assembly costs at most $O(nd^2)$; selected inversion during mapping costs $O(MInd^2)$. At each accepted penalty, banded factorization and selected inversion cost $O(nd^2)$, and each series solve costs $O(nd)$. If penalties are prescribed, set $I=0$. For one series and one criterion:
+\[
+\begin{array}{l|lll}
+&\text{Preparation}&\text{CV grid}&\text{GCV grid}\\\hline
+\text{Reduced SVD}&O(nr^2)&O(Mnr)&O(Mr)\\
+\text{Gram eigenanalysis}&O(n^3)&O(Mnr)&O(Mr)\\
+\text{Banded}&O(nd^2)&O(Mnd^2)&O(Mnd^2)
+\end{array}
+\]
+Projection and selected-fit costs must be included in an end-to-end timing; repeated right-hand sides may share factorizations or projections. These are arithmetic upper bounds, not empirical timings. Exact discrete endpoint conventions are described in the main article.
+
+\section{Reproducibility and scope}
+Experiment004 reuses the existing Experiment006 selected-inverse implementation and records all finite grid scores, preparation and search times, reference checks, software environment and input design. Experiment001--003 remain unchanged. The editorial figures are rendered from frozen CSVs, without resampling or reselecting parameters. See the versioned source and \texttt{REPRODUCIBILITY.md} for the complete manifest. Right-only SVD is an algebraic alternative; the measured SVD computes both reduced sides.
+\end{document}

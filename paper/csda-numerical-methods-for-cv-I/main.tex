@@ -71,7 +71,7 @@
  country={Mexico}}
 \cortext[cor1]{Corresponding author}
 \begin{abstract}
-Selecting the penalty in finite-difference Penalized Least Squares (PLS) requires repeated evaluation of statistical criteria. We develop an exact spectral formulation for unweighted smoothing of arbitrary difference order with a prescribed, potentially nonzero difference reference. Rank normalization of the established trace reduction gives a bounded primary smoothness parameter, a strictly monotone inverse mapping to the penalty and exact endpoint fits. One reduced Singular Value Decomposition (SVD) of the rectangular difference operator supplies shift-free reconstruction, residual norms, leverage complements and Effective Degrees of Freedom, allowing repeated Cross-Validation (CV), Generalized Cross-Validation (GCV) and related scores without a new factorization. We derive analytic CV derivatives and an algebraic stationarity characterization, show that convexity in normalized smoothness is not guaranteed, and describe grid-based local refinement. Complete-workload bounds distinguish spectral reuse from structured methods. A reproducible noisy-sine illustration demonstrates multiple local minima and compares selection criteria. A second fixed-realization illustration compares polynomial degrees $p=0,\ldots,5$, paired with PLS difference orders $q=p+1$, using training-only selection and endpoint-anchored, degree-matched local-polynomial extrapolation; forecast errors are descriptive and are not used for selection. The results concern exact finite-sample identities and theoretical costs, rather than a new statistical criterion or measured runtime superiority.
+Smoothing-parameter selection in finite-difference Penalized Least Squares (PLS) requires repeated computation of statistical scores, not merely repeated trend fits. For unweighted observations and a fixed, possibly nonzero difference reference, we organize exact criterion evaluation around one reduced Singular Value Decomposition (SVD) of the rectangular difference operator. Rank normalization of the established trace reduction yields a bounded smoothness coordinate with a unique inverse and analytic endpoint fits. The retained spectrum supplies residual norms, leverage complements and Effective Degrees of Freedom, and permits analytic differentiation of ordinary Cross-Validation (CV). An exact counterexample proves that CV and its root-mean-square form need not be convex in normalized smoothness; a rational stationarity characterization separates exact certification from practical grid-based local refinement. Workload bounds and a small matched computational comparison distinguish spectral reuse, Gram eigendecomposition and banded Cholesky. A selected synthetic example illustrates multiple CV minima and the distinction between retrospective smoothing and future extrapolation. The contribution is a unified criterion-computation and search framework, not a new smoother or a guarantee of global numerical optimization.
 \end{abstract}
 \begin{keywords}
 Penalized Least Squares \sep smoothness index \sep spectral decomposition
@@ -96,6 +96,7 @@ Penalized Least Squares \sep smoothness index \sep spectral decomposition
 \input{sections/focused_spectral}
 \input{sections/focused_cost}
 \input{sections/focused_refinement}
+\input{sections/focused_benchmark}
 
 % V. One compact, reproducible example after the theory.
 \section{Reproducible illustration}\label{sec:software}
@@ -105,6 +106,7 @@ Penalized Least Squares \sep smoothness index \sep spectral decomposition
 % VI. Implications and open questions.
 \input{sections/compact_conclusion}
 
+\input{sections/focused_reproducibility}
 \input{sections/focused_declarations}
 \bibliographystyle{cas-model2-names}
 % References are reused without duplicating/diverging the existing BibTeX source.

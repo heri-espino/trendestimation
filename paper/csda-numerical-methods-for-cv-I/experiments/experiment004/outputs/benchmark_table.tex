@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering\scriptsize
+\caption{Median total milliseconds (preparation in parentheses), three independent series per cell. Each search scores 40 identical penalties and reconstructs the selected fit. Only parity-valid runs enter medians; $k/3$ denotes fewer than three valid runs.}
+\label{tab:matched-timing}
+\begin{tabular}{@{}rrlrrr@{}}
+\toprule
+$n$ & $d$ & Score & SVD & Gram & Banded\\
+\midrule
+64 & 2 & CV & 0.59 (0.33) & 1.21 (0.96) & 11.60 (0.24)\\
+64 & 2 & GCV & 0.48 (0.31) & 1.11 (0.94) & 8.57 (0.24)\\
+256 & 2 & CV & 5.62 (5.03) & 16.38 (15.75) & 38.56 (0.51)\\
+256 & 2 & GCV & 5.19 (4.99) & 15.88 (15.67) & 27.46 (0.52)\\
+256 & 3 & CV & 5.53 (4.95) & 16.10 (15.52) & 57.92 (0.71)\\
+256 & 3 & GCV & 5.10 (4.90) & 15.70 (15.50) & 42.63 (0.72)\\
+1024 & 2 & CV & 286.38 (275.16) & 370.56 (362.24) & 150.46 (1.70)\\
+1024 & 2 & GCV & 244.74 (244.31) & 353.81 (353.37) & 107.28 (1.71)\\
+\bottomrule
+\end{tabular}
+\end{table}

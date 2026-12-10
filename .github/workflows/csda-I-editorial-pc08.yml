@@ -1,0 +1,122 @@
+name: CSDA Part I editorial revision and Experiment004 PC08
+on:
+  push:
+    branches: [editorial/csda-I-focused-revision]
+    paths:
+      - 'paper/csda-numerical-methods-for-cv-I/sections/**'
+      - 'paper/csda-numerical-methods-for-cv-I/main.tex'
+      - 'paper/csda-numerical-methods-for-cv-I/render_timing_figure.py'
+      - '.github/workflows/csda-I-editorial-pc08.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: manuscript-compile-pc08
+  cancel-in-progress: false
+jobs:
+  benchmark_and_compile:
+    runs-on: [self-hosted, Windows, X64]
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: powershell
+    env:
+      CONDA_EXE: 'C:\Users\175199\AppData\Local\miniconda3\Scripts\conda.exe'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Validate runner, source and frozen artifact hashes
+        run: |
+          $ErrorActionPreference='Stop'
+          if ($env:RUNNER_NAME -ne 'PCAG103A-08') { throw 'Wrong runner' }
+          if ($env:GITHUB_REF_NAME -ne 'editorial/csda-I-focused-revision') { throw 'Wrong branch' }
+          if ((git rev-parse HEAD).Trim() -ne $env:GITHUB_SHA) { throw 'Source SHA mismatch' }
+          $p='paper/csda-numerical-methods-for-cv-I'
+          $out=Join-Path $p 'experiments/experiment004/outputs'
+          $manifest=Get-Content (Join-Path $out 'manifest.json') -Raw | ConvertFrom-Json
+          if ($manifest.source -ne '85994636d8722ec046b911156eef65a43c465106' -or $manifest.valid -ne 72 -or $manifest.attempted -ne 72) { throw 'Experiment provenance mismatch' }
+          foreach ($prop in $manifest.hashes.PSObject.Properties) {
+            if ((Get-FileHash (Join-Path $out $prop.Name) -Algorithm SHA256).Hash.ToLower() -ne $prop.Value) { throw "Experiment hash mismatch: $($prop.Name)" }
+          }
+          $fig=Get-Content (Join-Path $p 'editorial_outputs/manifest.json') -Raw | ConvertFrom-Json
+          foreach ($prop in $fig.inputs.PSObject.Properties) {
+            if ((Get-FileHash (Join-Path $p $prop.Name) -Algorithm SHA256).Hash.ToLower() -ne $prop.Value) { throw "Frozen input mismatch: $($prop.Name)" }
+          }
+          foreach ($prop in $fig.outputs.PSObject.Properties) {
+            if ((Get-FileHash (Join-Path (Join-Path $p 'editorial_outputs') $prop.Name) -Algorithm SHA256).Hash.ToLower() -ne $prop.Value) { throw "Figure hash mismatch: $($prop.Name)" }
+          }
+          Write-Host 'Frozen Experiment004 and figure output hashes verified; no numerical rerun.'
+      - name: Render and validate archived timing figure
+        run: |
+          $ErrorActionPreference='Stop'
+          $p='paper/csda-numerical-methods-for-cv-I'
+          & $env:CONDA_EXE run --no-capture-output -n trendestimation python "$p/render_timing_figure.py"
+          if ($LASTEXITCODE -ne 0) { throw 'Timing figure failed' }
+          & pdffonts "$p/timing_figure/timing_violin_boxplot.pdf" | Out-File "$p/timing_figure/fonts.txt" -Encoding utf8
+          if (-not (Select-String -Path "$p/timing_figure/fonts.txt" -Pattern 'STIXGeneral')) { throw 'Timing figure STIX missing' }
+      - name: Compile manuscript and supplement
+        run: |
+          $ErrorActionPreference='Stop'
+          $p='paper/csda-numerical-methods-for-cv-I'
+          Push-Location $p
+          try {
+            Remove-Item main.pdf,main.aux,main.bbl,main.blg,main.log,main.out -ErrorAction SilentlyContinue
+            & pdflatex -interaction=nonstopmode -file-line-error -halt-on-error main.tex
+            if ($LASTEXITCODE -ne 0) { throw 'First TeX pass failed' }
+            & bibtex main
+            if ($LASTEXITCODE -ne 0) { throw 'BibTeX failed' }
+            foreach($pass in @(2,3,4)) {
+              & pdflatex -interaction=nonstopmode -file-line-error -halt-on-error main.tex
+              if ($LASTEXITCODE -ne 0) { throw "TeX pass $pass failed" }
+            }
+            foreach($pass in @(1,2)) {
+              & pdflatex -interaction=nonstopmode -file-line-error -halt-on-error supplement.tex
+              if ($LASTEXITCODE -ne 0) { throw "Supplement TeX pass $pass failed" }
+            }
+            & $env:CONDA_EXE run --no-capture-output -n trendestimation python verify_layout.py main.log
+            if ($LASTEXITCODE -ne 0) { throw 'Column margin check failed' }
+            & $env:CONDA_EXE run --no-capture-output -n trendestimation python verify_layout.py supplement.log
+            if ($LASTEXITCODE -ne 0) { throw 'Supplement margin check failed' }
+            if (Select-String -Path main.log -Pattern 'There were undefined references|There were undefined citations|Citation .* undefined|Reference .* undefined') { throw 'Unresolved references' }
+            & pdffonts main.pdf | Out-File editorial-fonts.txt -Encoding utf8
+            if (-not (Select-String -Path editorial-fonts.txt -Pattern 'STIX')) { throw 'STIX missing' }
+            & pdfinfo main.pdf | Out-File editorial-pdfinfo.txt -Encoding utf8
+            "source=$env:GITHUB_SHA" | Out-File editorial-build-sha256.txt -Encoding ascii
+            Get-FileHash main.pdf,supplement.pdf -Algorithm SHA256 | Format-Table -AutoSize | Out-File editorial-build-sha256.txt -Append -Encoding ascii
+          } finally { Pop-Location }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: csda-I-editorial-pc08
+          path: |
+            paper/csda-numerical-methods-for-cv-I/experiments/experiment004/outputs/
+            paper/csda-numerical-methods-for-cv-I/editorial_outputs/
+            paper/csda-numerical-methods-for-cv-I/timing_figure/
+            paper/csda-numerical-methods-for-cv-I/main.pdf
+            paper/csda-numerical-methods-for-cv-I/main.log
+            paper/csda-numerical-methods-for-cv-I/supplement.pdf
+            paper/csda-numerical-methods-for-cv-I/supplement.log
+            paper/csda-numerical-methods-for-cv-I/editorial-*.txt
+          if-no-files-found: warn
+      - name: Archive source-matched results
+        if: success()
+        run: |
+          $ErrorActionPreference='Stop'
+          $p='paper/csda-numerical-methods-for-cv-I'
+          $branch="results/csda-I-editorial-pc08-$env:GITHUB_RUN_ID-a$env:GITHUB_RUN_ATTEMPT"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c $branch
+          if ($LASTEXITCODE -ne 0) { throw 'Branch creation failed' }
+          git add -f -- "$p/timing_figure" "$p/experiments/experiment004/outputs" "$p/editorial_outputs" "$p/main.pdf" "$p/main.log" "$p/supplement.pdf" "$p/supplement.log" "$p/editorial-fonts.txt" "$p/editorial-pdfinfo.txt" "$p/editorial-build-sha256.txt"
+          if ($LASTEXITCODE -ne 0) { throw 'Staging failed' }
+          git commit -m 'paper(csda-I): archive editorial benchmark and compiled supplement'
+          if ($LASTEXITCODE -ne 0) { throw 'Commit failed' }
+          git push origin "HEAD:refs/heads/$branch"
+          if ($LASTEXITCODE -ne 0) { throw 'Push failed' }
+          Write-Host "RESULT_BRANCH=$branch"
