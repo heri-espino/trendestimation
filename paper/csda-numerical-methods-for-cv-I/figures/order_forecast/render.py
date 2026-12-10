@@ -10,6 +10,7 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 from matplotlib.ticker import FixedLocator, FixedFormatter
 from matplotlib import font_manager
+from cycler import cycler
 import awesomefigures as af
 
 HERE = Path(__file__).resolve().parent
@@ -76,14 +77,17 @@ plt.rcParams.update({
 })
 palette = af.color_palette("okabe-ito", as_hex=True)
 colors = [palette[i] for i in (0, 2, 4, 5, 6, 1)]
+plt.rcParams["axes.prop_cycle"] = cycler(color=palette)
+plt.rcParams["lines.marker"] = ""
+plt.rcParams["lines.linestyle"] = "-"
 alpha = 0.60
 fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.15, 2.95),
                               gridspec_kw={"width_ratios": [1.12, 1, 1]})
-fig.subplots_adjust(left=.07, right=.988, bottom=.19, top=.65, wspace=.40)
+fig.subplots_adjust(left=.07, right=.988, bottom=.19, top=.70, wspace=.40)
 a.axvspan(x0, xmax, color="#8a8a8a", alpha=.065, zorder=0)
 a.axvline(x0, color="#555555", ls=":", lw=.8, alpha=.8)
 a.plot(cx, col(curve, "generating_signal"), color="#202020", lw=1.35,
-       linestyle="-", marker=None, zorder=2)
+       linestyle="-", marker="", zorder=2)
 a.scatter(x[:n], y[:n], s=10, color="#8b929a", alpha=.55,
           edgecolors="none", zorder=3)
 a.scatter(x[n:], y[n:], s=12, color="#555f6b", alpha=.48,
@@ -105,15 +109,15 @@ for p, row, coef, color in zip(degrees, selected, coeffs, colors):
         float(coef[f"c{j}"]) * future_u**j for j in range(1, 6))
     np.testing.assert_allclose(values[n:], future, rtol=1e-10, atol=1e-10)
     a.plot(x[:n], values[:n], color=color, lw=1.35, alpha=alpha,
-           linestyle="-", marker=None, zorder=4)
+           linestyle="-", marker="", zorder=4)
     a.plot(fx, fy, color=color, lw=1.35, alpha=alpha,
-           linestyle="-", marker=None, zorder=4)
+           linestyle="-", marker="", zorder=4)
     pr = [r for r in profiles if int(r["polynomial_degree"]) == p]
     assert len(pr) == 6001
     s, cv = col(pr, "smoothness"), np.sqrt(col(pr, "CV"))
     assert np.all(np.diff(s) >= 0) and np.all(np.isfinite(cv))
     b.plot(s, cv, color=color, lw=1.35, alpha=alpha,
-           linestyle="-", marker=None)
+           linestyle="-", marker="")
     tr, fr = float(row["trend_rmse"]), float(row["forecast_signal_rmse"])
     np.testing.assert_allclose([tr, fr],
         [np.sqrt(np.mean((values[:n]-truth[:n])**2)),
@@ -124,6 +128,7 @@ for p, row, coef, color in zip(degrees, selected, coeffs, colors):
 a.set(title="(a) CV-selected trends and\npolynomial extrapolation",
       xlabel="$x$", ylabel="Value", xlim=(0, xmax), ylim=(-1.65, 1.7))
 a.set_xticks([0, 2, 4, 6, 7])
+a.set_yticks([-1.5, -1, -.5, 0, .5, 1, 1.5])
 b.set(title="(b) CV profiles by\npolynomial degree",
       xlabel="Normalized smoothness $S_q$", ylabel="CV RMSE", xlim=(0, 1))
 b.set_xticks([0, .25, .5, .75, 1], labels=["0", ".25", ".5", ".75", "1"])
@@ -159,6 +164,7 @@ fig.canvas.draw()
 assert len(fig.axes) == 3
 assert [t.get_text() for t in c.get_xticklabels()] == ["0", "1", "2", "3", "4", "5"]
 assert all(line.get_alpha() == alpha for line in b.lines)
+assert all(line.get_marker() in ("", "None", None, " ") for line in [*a.lines, *b.lines])
 # Direct save avoids helper-side automatic tick recalculation.
 for ext in ("pdf", "svg", "png"):
     fig.savefig(HERE / f"order_forecast.{ext}", dpi=300, facecolor="white")
