@@ -7,3 +7,8 @@ The [exact branch inventory](branch-consolidation-inventory.json) records all 24
 The workflow verifies each tag points at the original SHA before deletion, skips protected/open-PR/active-workflow/changed branches, and deletes using an atomic Git push with an explicit per-ref lease. It cannot delete unlisted new branches. The workflow logs and resulting remote refs, not this plan, establish what was actually removed. To recover a historical branch, use `git fetch origin --tags` followed by `git switch -c restored-name refs/tags/ORIGINAL_NAME`.
 
 Canonical code, latest manuscript PDFs, source and current research documentation remain on main. Historic raw evidence and alternate versions remain reachable in Git, not duplicated into the main checkout. This distinction preserves provenance and avoids replacing more recent results with obsolete versions. No publication submission or author declaration is implied.
+
+
+## Verified cleanup outcome (2026-12-10)
+
+The original one-time cleanup workflow [#46553911436](https://github.com/heri-espino/trendestimation/actions/runs/46553911436) completed successfully. All 242 inventory branch refs are absent; their same-name lightweight tag refs remain. A subsequent inventory captured 70 branches created after the original audit. Cleanup workflow [#48443912239](https://github.com/heri-espino/trendestimation/actions/runs/48443912239) verified all 70 exact branch-tip tags and deleted all 70 refs using the script's atomic SHA-lease procedure. The repository now has only `main`, zero open PRs, and 314 tags. See [the December 10 cleanup report](branch-cleanup-20261210.md) and [the exact follow-up inventory](branch-cleanup-inventory-20261210.json).
