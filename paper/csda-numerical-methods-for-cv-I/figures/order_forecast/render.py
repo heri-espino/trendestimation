@@ -89,9 +89,9 @@ a.axvline(x0, color="#555555", ls=":", lw=.8, alpha=.8)
 a.plot(cx, col(curve, "generating_signal"), color="#202020", lw=1.35,
        linestyle="-", marker="", zorder=2)
 a.scatter(x[:n], y[:n], s=10, color="#8b929a", alpha=.55,
-          edgecolors="none", zorder=3)
+          edgecolors="none", marker="o", zorder=3)
 a.scatter(x[n:], y[n:], s=12, color="#555f6b", alpha=.48,
-          edgecolors="none", zorder=3)
+          edgecolors="none", marker="o", zorder=3)
 trend_errors, forecast_errors = [], []
 for p, row, coef, color in zip(degrees, selected, coeffs, colors):
     values = col(fits, f"p{p}_CV")
@@ -131,7 +131,7 @@ a.set_xticks([0, 2, 4, 6, 7])
 a.set_yticks([-1.5, -1, -.5, 0, .5, 1, 1.5])
 b.set(title="(b) CV profiles by\npolynomial degree",
       xlabel="Normalized smoothness $S_q$", ylabel="CV RMSE", xlim=(0, 1))
-b.set_xticks([0, .25, .5, .75, 1], labels=["0", ".25", ".5", ".75", "1"])
+b.set_xticks([0, .25, .5, .75, 1], labels=["0", "0.25", "0.5", "0.75", "1"])
 c.set(title="(c) Trend recovery and\n7-step forecast error",
       xlabel="Polynomial degree $p$", ylabel="RMSE", xlim=(-.55, 5.55))
 c.bar(degrees-.19, trend_errors, width=.36, color=palette[4], alpha=.82, label="Trend")
