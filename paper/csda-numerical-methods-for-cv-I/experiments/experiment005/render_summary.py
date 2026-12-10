@@ -128,8 +128,17 @@ def main():
 
     for name, content in outputs.items():
         path = OUT / name
-        if path.read_text(encoding="utf-8") != content:
-            raise SystemExit(f"Frozen timing summary differs from raw records: {name}")
+        actual_text = path.read_text(encoding="utf-8")
+        if actual_text != content:
+            limit = min(len(actual_text), len(content))
+            mismatch = next((i for i in range(limit) if actual_text[i] != content[i]), limit)
+            lo, hi = max(0, mismatch - 50), mismatch + 100
+            raise SystemExit(
+                f"Frozen timing summary differs from raw records: {name}; "
+                f"expected_len={len(content)}, actual_len={len(actual_text)}, "
+                f"first_mismatch={mismatch}, expected={content[lo:hi]!r}, "
+                f"actual={actual_text[lo:hi]!r}"
+            )
         digest = hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
         if manifest["hashes"].get(name) != digest:
             raise SystemExit(f"Manifest hash mismatch: {name}")
