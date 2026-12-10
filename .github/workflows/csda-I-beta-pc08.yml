@@ -41,7 +41,16 @@ jobs:
           $m=Get-Content (Join-Path $out 'manifest.json') -Raw | ConvertFrom-Json
           if ($m.source -ne 'e32fc728dcbf0c1f2e40a5f5410ad303d829990a' -or $m.attempted -ne 144 -or $m.valid -ne 114 -or $m.selected_d -ne 3) { throw 'Provenance mismatch' }
           foreach ($prop in $m.hashes.PSObject.Properties) {
-            if ((Get-FileHash (Join-Path $out $prop.Name) -Algorithm SHA256).Hash.ToLower() -ne $prop.Value) { throw "Hash mismatch: $($prop.Name)" }
+            $file = Join-Path $out $prop.Name
+            if ($prop.Name -in @('benchmark_table.tex','benchmark_findings.tex')) {
+              # Normalize checkout-specific CRLF/LF before verifying the canonical UTF-8/LF hash.
+              $content = [System.Text.Encoding]::UTF8.GetString([System.IO.File]::ReadAllBytes($file)).Replace("`r`n","`n")
+              $sha = [System.Security.Cryptography.SHA256]::Create()
+              $actual = ([BitConverter]::ToString($sha.ComputeHash([System.Text.Encoding]::UTF8.GetBytes($content)))).Replace("-","").ToLowerInvariant()
+            } else {
+              $actual = (Get-FileHash $file -Algorithm SHA256).Hash.ToLower()
+            }
+            if ($actual -ne $prop.Value) { throw "Hash mismatch: $($prop.Name)" }
           }
           Write-Host 'Verified frozen Experiment005 outputs; no numerical rerun.'
       - name: Verify timing summary against frozen raw records

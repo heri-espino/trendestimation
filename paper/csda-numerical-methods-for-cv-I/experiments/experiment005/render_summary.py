@@ -117,7 +117,7 @@ def main():
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
 
     for name in ("raw_timings.csv", "pilot.json"):
-        digest = hashlib.sha256((OUT / name).read_bytes()).hexdigest()
+        digest = hashlib.sha256((OUT / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
         if manifest["hashes"].get(name) != digest:
             raise SystemExit(f"Frozen input hash mismatch: {name}")
 
@@ -133,7 +133,7 @@ def main():
         path = OUT / name
         if path.read_text(encoding="utf-8") != content:
             raise SystemExit(f"Frozen timing summary differs from raw records: {name}")
-        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        digest = hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
         if manifest["hashes"].get(name) != digest:
             raise SystemExit(f"Manifest hash mismatch: {name}")
     print("Verified timing table/findings against frozen raw records; no benchmark execution.")
