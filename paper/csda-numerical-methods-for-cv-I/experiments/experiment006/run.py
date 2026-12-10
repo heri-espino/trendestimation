@@ -13,6 +13,7 @@ OLD=HERE.parent/"experiment005"
 sys.path.insert(0,str(OLD))
 import run as old
 import matplotlib.pyplot as plt
+from matplotlib.ticker import NullLocator, NullFormatter, ScalarFormatter
 M=1000
 D=3
 PUBLISH_NS=(64,128,256,512)
@@ -221,16 +222,18 @@ def summary(rows,replays):
                 vals.append(v)
             medians=[med(v) if len(v)==3 else np.nan for v in vals]
             ax.plot(PUBLISH_NS,medians,marker="o",color=col,label=m)
-            if m=="Banded":
+            if m=="Banded" and k=="total_ms":
                 for n in partial_ns:
                     j=PUBLISH_NS.index(n)
                     if np.isfinite(medians[j]):
                         ax.scatter([n],[medians[j]],marker="*",s=105,color=col,zorder=5)
                         ax.annotate("*",(n,medians[j]),xytext=(5,5),textcoords="offset points",fontsize=9)
         ax.set(xscale="log",yscale="log",xticks=PUBLISH_NS,xticklabels=[str(n) for n in PUBLISH_NS],xlabel="$n$",ylabel="Time (ms)",title=c.upper()+(" first score" if k=="first_ms" else " complete/partial search"))
+        ax.xaxis.set_minor_locator(NullLocator())
+        ax.xaxis.set_minor_formatter(NullFormatter())
+        ax.xaxis.set_major_formatter(ScalarFormatter())
         ax.grid(alpha=.18)
     axes[0,0].legend(fontsize=7,frameon=False)
-    fig.text(.99,.005,"* Banded: elapsed time to KKT termination (partial search).",ha="right",fontsize=7)
     save(fig,"timing1000")
 
 def figure_tables(replay40=None):

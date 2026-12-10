@@ -6,6 +6,7 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.ticker import NullLocator, NullFormatter, ScalarFormatter
 HERE=Path(__file__).resolve().parent;OUT=HERE/"outputs"
 OLD=HERE.parent/"experiment005";OLD_OUT=OLD/"outputs"
 EXP7=HERE.parent/"experiment007";EXP7_OUT=EXP7/"outputs"
@@ -48,15 +49,18 @@ def render_old():
             v=[vals(n,c,m,k) for n in PUBLISH_NS]
             medians=[np.median(z) if len(z)==3 else np.nan for z in v]
             ax.plot(PUBLISH_NS,medians,marker="o",label=m,color=col)
-            if m=="Banded":
+            if m=="Banded" and k=="total_ms":
                 for n in (256,512):
                     j=PUBLISH_NS.index(n)
                     if np.isfinite(medians[j]):
                         ax.scatter([n],[medians[j]],marker="*",s=105,color=col,zorder=5)
                         ax.annotate("*",(n,medians[j]),xytext=(5,5),textcoords="offset points",fontsize=9)
-        ax.set(xscale="log",yscale="log",xticks=PUBLISH_NS,xticklabels=[str(n) for n in PUBLISH_NS],xlabel="$n$",ylabel="Time (ms)",title=c.upper()+(" first score" if k=="first_ms" else " complete/partial search"));ax.grid(alpha=.18)
+        ax.set(xscale="log",yscale="log",xticks=PUBLISH_NS,xticklabels=[str(n) for n in PUBLISH_NS],xlabel="$n$",ylabel="Time (ms)",title=c.upper()+(" first score" if k=="first_ms" else " complete/partial search"))
+        ax.xaxis.set_minor_locator(NullLocator())
+        ax.xaxis.set_minor_formatter(NullFormatter())
+        ax.xaxis.set_major_formatter(ScalarFormatter())
+        ax.grid(alpha=.18)
     axes[0,0].legend(fontsize=7,frameon=False)
-    fig.text(.99,.005,"* Banded: elapsed time to KKT termination (partial search).",ha="right",fontsize=7)
     old.save(fig,"timing")
     fig,axes=plt.subplots(2,2,figsize=(7.15,4.55),layout="constrained")
     for n,ax in zip(PUBLISH_NS,axes.flat):
@@ -78,7 +82,6 @@ def render_old():
         ax.yaxis.set_major_formatter(FuncFormatter(lambda t,_:f"{10**t:.3g}"))
     from matplotlib.patches import Patch
     fig.legend(handles=[Patch(color=old.COLORS[0],label="CV"),Patch(color=old.COLORS[3],label="GCV")],loc="outside upper center",ncol=2,frameon=False)
-    fig.text(.99,.005,"* Banded observations are partial elapsed times to KKT termination.",ha="right",fontsize=7)
     old.save(fig,"timing_violin_boxplot")
     m=json.loads((OLD_OUT/"manifest.json").read_text(encoding="utf-8"))
     update(OLD_OUT,m,{"publication_sample_sizes":list(PUBLISH_NS),"publication_excluded_sample_sizes":[1024,2048],
