@@ -1,0 +1,34 @@
+\section{Numerical experiments}
+\label{sec:experiments}
+We use $n=80$, second differences and $\mu=0$, so the effects of weight specification and criterion are isolated from order selection. Two signals on $x_i\in[0,1]$ are $\sin(2\pi x_i)$ and $\sin(2\pi x_i)+0.6\exp[-((x_i-0.72)/0.075)^2]$. Two noise profiles have standard deviation $0.22$ everywhere or $0.10$ on the first half and $0.50$ on the second. Independent Gaussian noise is used. These four scenarios are crossed with 100 independent seed streams each. For each realization, twelve independent calibration measurements per location estimate variance via \eqref{eq:cal}. All policies use the same fitting observations and calibration data. Four fidelity choices are unit weights, known inverse variance, calibrated inverse variance and reversed known variance (a deliberately incorrect stress control). All are normalized to mean one. The known-weight and known-covariance policies use information unavailable in many applications.
+
+We compare raw CV, weighted CV, weighted GCV, raw and weighted known-covariance SURE, raw plug-in SURE using calibration variances, and residual AICc. The realized oracle uses the true training signal and is an unattainable reference. BIC is analyzed theoretically rather than optimized over an arbitrary positive lower bound. A 241-point log-penalty grid centered at the inverse median positive eigenvalue, spanning offsets $[-20,30]$, is followed by bounded refinement of strict sampled valleys and comparison with analytic endpoint candidates. No seed is selected by favorable outcomes. The first heterogeneous peak realization is designated for illustration in advance.
+
+Experiment001 checks the spectral identity against direct solves and all deletion refits, scale invariance, nonzero-reference fits and the exact risk identity at fixed smoothness. Experiment002 records all selections for the paired factorial. Report pooled RMSE as the square root of mean realized MSE, not the mean of individual RMSEs. For the raw-CV policy contrast, report paired mean MSE differences from unit weights and 95\% percentile bootstrap intervals (2,000 resamples of seed indices within each scenario). These are descriptive Monte Carlo uncertainty estimates, not a test of universal superiority.
+
+\input{experiments/experiment002/outputs/results_table}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.98\textwidth]{experiments/experiment001/outputs/weighted_geometry.pdf}
+\caption{Predesignated heterogeneous peak realization. Known and independently calibrated precisions, CV-selected fits, leverage patterns and original-unit CV profiles. The fidelity policy changes the geometry and the selected smoothing level.}
+\label{fig:geometry}
+\end{figure*}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.98\textwidth]{experiments/experiment002/outputs/paired_risk.pdf}
+\caption{Paired simulation: pooled raw-unit RMSE for fidelity-policy and selection-criterion combinations. Panels distinguish the four signal/noise scenarios. Known-covariance SURE and the realized oracle have additional information.}
+\label{fig:risk}
+\end{figure*}
+\input{experiments/experiment002/outputs/findings}
+
+For the heterogeneous sine, weighted CV with known precision reduces pooled original-unit RMSE from 0.1199 to 0.0967; the calibrated precision version gives 0.1077. In contrast, raw CV with calibrated precision gives 0.1212, slightly above unit fidelity. In the heterogeneous peak scenario, raw CV with known precision gives 0.1306 against 0.1299 with unit fidelity, whereas weighted CV gives 0.1239. Reversed precision substantially worsens several selectors, particularly GCV. These point estimates illustrate the interaction between fidelity and selection metric; the raw-CV paired intervals above are the designated uncertainty analysis, not significance tests for all criterion rankings.
+
+\subsection{Fixed-smoothness risk calibration}
+Experiment003 reuses the 200 heterogeneous-noise realizations from Experiment002; no observations are resimulated. For each fidelity policy and each of 58 declared distinct smoothness targets (the precise grid is archived), evaluate raw and weighted SURE, their plug-in versions, realized signal loss and the exact conditional risk \eqref{eq:exact-risk}. The fixed target is mapped separately for every weight vector. We also archive noise-corrected CV, which estimates a deleted-fit risk rather than full-fit risk. Figure~\ref{fig:calibration} shows the peak scenario, focusing on the upper part of the smoothness range for readability. Table~\ref{tab:calibration} gives a predeclared fixed target, $s=0.95$. Monte Carlo standard errors are computed across the 100 independent seed streams; they are not uncertainty intervals for individual fitted trends. Conditional known-covariance SURE is unbiased by the preceding identity, whereas independently calibrated plug-in SURE may be biased. The empirical differences quantify finite-simulation variability and the effect of covariance substitution.
+\input{experiments/experiment003/outputs/calibration_table}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.98\textwidth]{experiments/experiment003/outputs/risk_calibration.pdf}
+\caption{Fixed-smoothness risk calibration, heterogeneous peak signal. Curves average 100 paired realizations; the exact conditional risk averages over the estimated fidelity when applicable. Raw and weighted panels have different loss metrics and should not be directly compared in magnitude.}
+\label{fig:calibration}
+\end{figure*}

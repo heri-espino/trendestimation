@@ -1,0 +1,19 @@
+\section{Constructing the fidelity matrix}
+When $C=\diag(v_i)$ and $v_i>0$, inverse-variance weights are the natural Gaussian precision choice. If the marginal variances are known up to scale, use
+\begin{equation}\label{eq:weight}
+\omega_i=\frac{v_i^{-1}}{n^{-1}\sum_k v_k^{-1}}.
+\end{equation}
+With $c=(n^{-1}\sum_i v_i^{-1})^{-1}$ this gives $C=cW^{-1}$, not necessarily $W^{-1}$. A common multiplier is immaterial for the fit after the penalty rescaling in Proposition~\ref{prop:scale}, but must not be dropped from risk estimation.
+
+For independently repeated measurements $Y_{ij}$ at position $i$, $j=1,\ldots,m$, use the calibration variance
+\[
+\widehat v_i=(m-1)^{-1}\sum_j(Y_{ij}-\bar Y_i)^2.
+\]
+In this paper a prespecified regularization is
+\begin{equation}\label{eq:cal}
+\widetilde v_i=(1-\alpha)\widehat v_i+
+\alpha n^{-1}\sum_k\widehat v_k,\quad \alpha=0.15.
+\end{equation}
+Apply \eqref{eq:weight} to $\widetilde v_i$. This positive shrinkage reduces unstable inverse weights at the cost of bias; it is not asserted optimal. Gaussian calibration errors give $(m-1)\widehat v_i/v_i\sim\chi^2_{m-1}$, explaining why naive inverse estimates may be volatile when $m$ is small. If each $y_i$ is itself an average of $m_i$ independent measurements with common variance, its precision is proportional to $m_i$. Exposure-based weights also arise in actuarial likelihood approximations \citep{biessy2026}. The appropriate variance is that of the statistic being smoothed.
+
+Weights can alternatively express measurement reliability or decision preferences without being true inverse variances. In that case $W$ and $C$ must remain distinct. Estimating weights from the same residuals produces an adaptive estimator; the conditional fixed-weight formulas below do not automatically apply to full adaptive deletion or divergence. Our calibrated weights use independent measurements, not the fitting series.
