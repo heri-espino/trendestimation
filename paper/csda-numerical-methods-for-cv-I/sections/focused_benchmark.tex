@@ -1,17 +1,22 @@
-\subsection{Compact matched computational illustration}
+\subsection{Matched computational comparison}
 \label{sec:matched-benchmark}
-We compare a two-sided reduced SVD of $D_d$, dense symmetric eigendecomposition of $Q_d=D_d^\top D_d$ retaining its $n-d$ positive modes, and banded Cholesky with selected inversion. The two spectral methods use the same projected scoring formulas. The banded implementation uses the repository's existing exact selected-inverse recurrence, written in Python, together with compiled banded factorization and solves. This comparison is implementation-specific; an optimized compiled selected-inverse kernel could change the timing ratios.
+We use the beta-mixture trend in Eq.~\eqref{eq:beta-trend} with independent Gaussian noise of standard deviation 0.5, fixed $\mu=0$ and no seasonality. A separate pilot chooses one difference order from $1,\ldots,6$ by the smallest pooled latent-signal RMSE of CV-selected fits, using three independent pilot seeds at each of $n=64,128,256$. The selected order is fixed for all timing sizes; knowledge of the generating signal is used only in this simulation-design step, not to select a penalty during timing.
 
-The four geometries use second differences at $n=64$, 256 and 1024, and third differences at $n=256$. We use three independent noise realizations per case, and 40 common log-spaced finite penalties from $10^{-2}$ to $10^3$, with $\mu=0$. Each search evaluates all candidates for one criterion (CV or GCV), selects the smallest grid score and reconstructs its fitted trend. We time fresh preparation including the data projection, and the remaining complete grid search including the selected fit, with one BLAS thread and rotated method order. Mapping from a smoothness grid, endpoint evaluation and local refinement are intentionally excluded; this isolates the finite-penalty workload, not the continuous optimizer. Numerical agreement is checked across the entire score vector and selected fit before a run contributes to reported timings. Raw timings, numerical discrepancies and failures are archived.
+The six sizes are $n=64,128,256,512,1024,2048$. We compare two-sided reduced DGESVD of $D_d$, right-only DGESVD (JOBU=N, JOBVT=S), dense Gram eigendecomposition of $D_d^\top D_d$, and banded Cholesky with selected inversion. The banded recurrence is implemented in Python; the measured ranking is implementation-specific. All spectral methods use identical scoring kernels. Three independent timing realizations per size are shared across methods, with one BLAS thread and rotated method order.
 
-\IfFileExists{experiments/experiment004/outputs/benchmark_table.tex}{\input{experiments/experiment004/outputs/benchmark_table}}{The timing table is pending execution of the registered benchmark; no measured comparison is available in this source-only draft.}
-\IfFileExists{experiments/experiment004/outputs/findings.tex}{\input{experiments/experiment004/outputs/findings}}{}
-
-Figure~\ref{fig:matched-timing-distributions} shows the individual timings underlying Table~\ref{tab:matched-timing}. The observed median ordering changes with problem size: SVD is fastest at the smaller geometries, whereas banded Cholesky is fastest at $n=1024$ for both criteria. The violin shapes are descriptive kernel estimates on log-runtime, based on only three observations per group; the points and boxes therefore convey the actual sample and its quartiles more directly. No population distribution or statistical significance is inferred.
+Each method evaluates the same 40 finite penalties, a size-dependent log grid, and reconstructs the fit at the smallest grid score. We record preparation, first-score latency (including preparation), remaining evaluations, selected-fit time, and total elapsed time separately. The first candidate is the smallest positive grid penalty; first-score latency is not the time to an optimized fit. The initial grid and its limits are archived. Continuous optimization and smoothness inversion are excluded. Numerical disagreements and endpoint selections are reported rather than silently discarded.
+\input{experiments/experiment005/outputs/benchmark_findings}
+\input{experiments/experiment005/outputs/benchmark_table}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.95\textwidth]{experiments/experiment005/outputs/timing.pdf}
+\caption{Median first-score latency and complete 40-candidate search time for CV and GCV. Points are medians over matched realizations passing numerical checks; lines guide the eye. Missing points indicate insufficient valid runs.}
+\label{fig:matched-timing-distributions}
+\end{figure*}
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=.94\textwidth]{timing_figure/timing_violin_boxplot.pdf}
-\caption{End-to-end runtime for the 40-penalty searches in Experiment004, by geometry, criterion and method. Each dot is one of three observed timings; boxes show the median and interquartile range, with whiskers at the observed extremes. Violin shapes are illustrative kernel estimates in log-runtime, restricted to the observed range. Panels use independently scaled logarithmic vertical axes.}
-\label{fig:matched-timing-distributions}
+\includegraphics[width=.95\textwidth]{experiments/experiment005/outputs/timing_violin_boxplot.pdf}
+\caption{Individual total runtimes, box summaries and illustrative log-runtime violins for the six sample sizes. Blue indicates CV and orange GCV; each group contains at most three valid measurements.}
+\label{fig:beta-timing-violins}
 \end{figure*}
