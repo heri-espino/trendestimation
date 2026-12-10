@@ -1,0 +1,57 @@
+name: Archive and retire audited current branches
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - notes/branch-cleanup-inventory-20261210.json
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: read
+  actions: read
+
+concurrency:
+  group: branch-cleanup-20261210
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Test inventory-scoped cleanup and exact ref leases
+        run: python -m unittest discover -s scripts -p test_consolidate_branch_refs.py
+
+      - name: Preview audited branch inventory
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: >
+          python scripts/consolidate_branch_refs.py
+          --inventory notes/branch-cleanup-inventory-20261210.json
+          --output build/branch-cleanup-preview-20261210.json
+
+      - name: Archive exact branch tips and delete unchanged refs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: >
+          python scripts/consolidate_branch_refs.py
+          --apply
+          --inventory notes/branch-cleanup-inventory-20261210.json
+          --output build/branch-cleanup-report-20261210.json
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: branch-cleanup-20261210
+          path: build/branch-cleanup-*.json
+          retention-days: 90
+          if-no-files-found: warn
