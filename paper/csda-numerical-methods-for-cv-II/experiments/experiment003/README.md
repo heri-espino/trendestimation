@@ -1,0 +1,2 @@
+# Experiment003 — fixed-s risk calibration
+Read immutable Experiment002 realizations.csv, use 58 fixed smoothness targets and all four policies, both loss metrics, two heterogeneous signals, 100 seeds. Conditional exact risk vs known and plug-in SURE, realized loss and noise-corrected CV. Run ../risk_calibration.py; no Experiment002 rerun. Archive seed-level profiles, summary, table and AwesomeFigures triplet.

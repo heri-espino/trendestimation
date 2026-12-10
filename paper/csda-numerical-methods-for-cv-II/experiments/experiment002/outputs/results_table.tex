@@ -1,0 +1,32 @@
+\begin{table*}[t]
+\centering\footnotesize
+\caption{Pooled original-unit RMSE over 100 paired realizations per scenario. W denotes weighted loss; plug-in SURE uses independently calibrated variance. Oracle uses true signal.}
+\label{tab:results}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lllrrrrrrrr@{}}
+\toprule
+Signal & Noise & Fidelity & CV raw & CV W & GCV & SURE raw & SURE W & Plug-in & AICc & Oracle\\
+\midrule
+Sine & Constant & Unit & 0.0666 & 0.0666 & 0.0680 & 0.0654 & 0.0654 & 0.0653 & 0.0643 & 0.0594\\
+Sine & Constant & Known & 0.0666 & 0.0666 & 0.0680 & 0.0654 & 0.0654 & 0.0653 & 0.0643 & 0.0594\\
+Sine & Constant & Calibrated & 0.0696 & 0.0711 & 0.0760 & 0.0684 & 0.0692 & 0.0704 & 0.0678 & 0.0621\\
+Sine & Constant & Reversed & 0.0666 & 0.0666 & 0.0680 & 0.0654 & 0.0654 & 0.0653 & 0.0643 & 0.0594\\
+\addlinespace[2pt]
+Sine & Heterogeneous & Unit & 0.1199 & 0.1199 & 0.1194 & 0.1050 & 0.1050 & 0.1081 & 0.1010 & 0.0892\\
+Sine & Heterogeneous & Known & 0.1140 & 0.0967 & 0.0969 & 0.0992 & 0.0961 & 0.0963 & 0.0959 & 0.0799\\
+Sine & Heterogeneous & Calibrated & 0.1212 & 0.1077 & 0.1005 & 0.0999 & 0.1029 & 0.1052 & 0.0971 & 0.0827\\
+Sine & Heterogeneous & Reversed & 0.1582 & 0.2208 & 0.3578 & 0.1468 & 0.2141 & 0.1504 & 0.2159 & 0.1369\\
+\addlinespace[2pt]
+Peak & Constant & Unit & 0.0875 & 0.0875 & 0.0885 & 0.0827 & 0.0827 & 0.0839 & 0.0832 & 0.0778\\
+Peak & Constant & Known & 0.0875 & 0.0875 & 0.0885 & 0.0827 & 0.0827 & 0.0839 & 0.0832 & 0.0778\\
+Peak & Constant & Calibrated & 0.0914 & 0.0925 & 0.0991 & 0.0860 & 0.0867 & 0.0883 & 0.0864 & 0.0817\\
+Peak & Constant & Reversed & 0.0875 & 0.0875 & 0.0885 & 0.0827 & 0.0827 & 0.0839 & 0.0832 & 0.0778\\
+\addlinespace[2pt]
+Peak & Heterogeneous & Unit & 0.1299 & 0.1299 & 0.1319 & 0.1310 & 0.1310 & 0.1335 & 0.1208 & 0.1107\\
+Peak & Heterogeneous & Known & 0.1306 & 0.1239 & 0.1237 & 0.1309 & 0.1229 & 0.1319 & 0.1250 & 0.1051\\
+Peak & Heterogeneous & Calibrated & 0.1357 & 0.1337 & 0.1252 & 0.1359 & 0.1366 & 0.1407 & 0.1254 & 0.1108\\
+Peak & Heterogeneous & Reversed & 0.1577 & 0.2228 & 0.3543 & 0.1505 & 0.2295 & 0.1546 & 0.2108 & 0.1383\\
+\addlinespace[2pt]
+\bottomrule
+\end{tabular}
+\end{table*}
