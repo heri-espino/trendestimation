@@ -43,8 +43,8 @@
   "attempted": 144,
   "valid": 114,
   "hashes": {
-    "benchmark_findings.tex": "bfbf9654bb6b251acbbd11782d16c852b969801b17cf524f03f0a3a6a04f30f6",
-    "benchmark_table.tex": "3fe290ff93c18290ba59a480139409f0568135a71cab0ca2e692539c9c50078e",
+    "benchmark_findings.tex": "8bedd344a910aee332fa0bc65f0d9339ecfce07fb86510c63ba36a9d45164e69",
+    "benchmark_table.tex": "a865434feff4bdab4577f1e11155e08be8b35f2fe3791284f9281c64a445950d",
     "beta_forecast.pdf": "1b7cab8b718b16fa4914e0a091bc17d55b7e8d193acd6b7c33fc0b135f8e6bcd",
     "beta_forecast.png": "dc6daf9c56a0c06c9fb9f090bf601f5c5f31692c51a3f9b4b9f14bb301d51878",
     "beta_forecast.svg": "ece72a51a81ab33721e831db72922a86dfdb7cf17fb208e3b496e4d98906fda1",
@@ -61,11 +61,24 @@
     "pilot.json": "fefa36bc0d35088372766cc8b80e02e4594917edede2cd5ab1dcc16b7e60925a",
     "raw_timings.csv": "854f08c9403d43221e0d9c2be12ebc0036d267f462b5612a4b018f4df1d78d90",
     "stationary.csv": "9273d3415d3464bfe5942dcdc63ad0deb995f8b2abeee7cf61b8cb241dc225f8",
-    "timing.pdf": "bac1ec0f3bf6f43cadef64c53519eb8535d71a366a7154a22848277983cb9f6c",
-    "timing.png": "ea6fc3fefa17fcc575c5736b349584a7a9ca3f2e50a250cf96d6fcac7b0cc5ca",
-    "timing.svg": "8c9b80ae39182ef11dc49f03408167e44a359bd4b4088afa60425260cbdfb1d6",
-    "timing_violin_boxplot.pdf": "a9cda4dafb92b743ae6e4cd2f0cafe92fdbcf064ca6f767bc2326d04e8c0cf35",
-    "timing_violin_boxplot.png": "5f7168684f7c5ce7a88e1eb355602608e779d71309e0b5df613a264dea312175",
-    "timing_violin_boxplot.svg": "a76486de28c582b1092cf6f22cf00a81ebfe3200ef92b4fa9659ffedcd02842b"
-  }
+    "timing.pdf": "42a05bb6d59f33fa6b5ab428d45c4b6d8128a1912faa7d1c1261242466cddbc6",
+    "timing.png": "f20ef30c99707f66c77d04d7db5ba19e318d44d06a7e196c433fa9a263c7c742",
+    "timing.svg": "56dbb1823f19d360940c57e24e068aa91dda5ce78be6ada3762e4b208847bd10",
+    "timing_violin_boxplot.pdf": "9cd49982c5ebb0cb2f9991963834dae1ddc72e7802f29b126c6029a3aad01ed7",
+    "timing_violin_boxplot.png": "aab6af9c41b6b28a9567e9e0a5724a5a92c48a867c10aa378b5c79470f220aff",
+    "timing_violin_boxplot.svg": "d8b0e3db2cf41a7e8fc0a1abcd4dca5c991ceb2f66805fdfdb74522258b23d79"
+  },
+  "banded_replay40_timing_sha256": "07ab91a571f5b81a69f02313e30d4b25adf400b6b0475e9ad04e330b69dfb450",
+  "banded_replay40_timing_source": "Experiment007 instrumented replay; partial times to KKT termination.",
+  "publication_sample_sizes": [
+    64,
+    128,
+    256,
+    512
+  ],
+  "publication_excluded_sample_sizes": [
+    1024,
+    2048
+  ],
+  "publication_note": "Paper figures/tables use n<=512; raw experiment records retain all six sizes."
 }
