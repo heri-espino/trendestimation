@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering\small
+\caption{Seed-level Banded KKT termination locations. CV and GCV share the same failure location for each seed; the failed candidate is attempted but not completed.}
+\label{tab:banded-kkt-locations}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$n$ & Seed & 40-point failure & 1000-point failure & Completed / 1000 & KKT backward error\\
+\midrule
+256 & 101 & 40/40 & 984/1000 & 983 & 1.009e-07\\
+256 & 102 & 40/40 & 986/1000 & 985 & 1.010e-07\\
+256 & 103 & 40/40 & 986/1000 & 985 & 1.093e-07\\
+512 & 101 & 35/40 & 857/1000 & 856 & 1.011e-07\\
+512 & 102 & 35/40 & 857/1000 & 856 & 1.058e-07\\
+512 & 103 & 35/40 & 857/1000 & 856 & 1.038e-07\\
+\bottomrule
+\end{tabular}
+\end{table*}

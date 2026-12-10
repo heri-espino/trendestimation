@@ -43,8 +43,8 @@
   "attempted": 144,
   "valid": 114,
   "hashes": {
-    "benchmark_findings.tex": "bfbf9654bb6b251acbbd11782d16c852b969801b17cf524f03f0a3a6a04f30f6",
-    "benchmark_table.tex": "3fe290ff93c18290ba59a480139409f0568135a71cab0ca2e692539c9c50078e",
+    "benchmark_findings.tex": "8bedd344a910aee332fa0bc65f0d9339ecfce07fb86510c63ba36a9d45164e69",
+    "benchmark_table.tex": "1080e0b9e8fb013f9d6a7d011501d4814d35d4397ad8b0bbf1ad8642fb65bfb2",
     "beta_forecast.pdf": "1b7cab8b718b16fa4914e0a091bc17d55b7e8d193acd6b7c33fc0b135f8e6bcd",
     "beta_forecast.png": "dc6daf9c56a0c06c9fb9f090bf601f5c5f31692c51a3f9b4b9f14bb301d51878",
     "beta_forecast.svg": "ece72a51a81ab33721e831db72922a86dfdb7cf17fb208e3b496e4d98906fda1",
@@ -61,11 +61,24 @@
     "pilot.json": "fefa36bc0d35088372766cc8b80e02e4594917edede2cd5ab1dcc16b7e60925a",
     "raw_timings.csv": "854f08c9403d43221e0d9c2be12ebc0036d267f462b5612a4b018f4df1d78d90",
     "stationary.csv": "9273d3415d3464bfe5942dcdc63ad0deb995f8b2abeee7cf61b8cb241dc225f8",
-    "timing.pdf": "bac1ec0f3bf6f43cadef64c53519eb8535d71a366a7154a22848277983cb9f6c",
-    "timing.png": "ea6fc3fefa17fcc575c5736b349584a7a9ca3f2e50a250cf96d6fcac7b0cc5ca",
-    "timing.svg": "8c9b80ae39182ef11dc49f03408167e44a359bd4b4088afa60425260cbdfb1d6",
-    "timing_violin_boxplot.pdf": "a9cda4dafb92b743ae6e4cd2f0cafe92fdbcf064ca6f767bc2326d04e8c0cf35",
-    "timing_violin_boxplot.png": "5f7168684f7c5ce7a88e1eb355602608e779d71309e0b5df613a264dea312175",
-    "timing_violin_boxplot.svg": "a76486de28c582b1092cf6f22cf00a81ebfe3200ef92b4fa9659ffedcd02842b"
-  }
+    "timing.pdf": "e643053cbfbf1c88f7495b5086082ea325db8447f99eae9c6166b13edc082cee",
+    "timing.png": "315f3c5e84b4a67379473e3f90da70fe27050260e6c693b4ae08ac164c630e4e",
+    "timing.svg": "15bc4dbb6c98d991f3295665e7bd1b9851118e36649bb9418d103b36259ea238",
+    "timing_violin_boxplot.pdf": "5f009d1adc2330c204f81b0d5da7c052208ea5c98051b65c0a3239d53e41c034",
+    "timing_violin_boxplot.png": "f80f7dce2ca7d2c0467d6a2a6e05bf7706c3a346b5a01781627890ba5ee354cb",
+    "timing_violin_boxplot.svg": "69f8abe3e35f0f8fdd6a36b89a7db5081ef893ce3abf3ccd9af301e70dc1bfca"
+  },
+  "banded_replay40_timing_sha256": "59677b4d717f6077b675f84a444b3c6d94be71e21c6bdc1740a3e5e12123045b",
+  "banded_replay40_timing_source": "Experiment007 instrumented replay",
+  "publication_sample_sizes": [
+    64,
+    128,
+    256,
+    512
+  ],
+  "publication_excluded_sample_sizes": [
+    1024,
+    2048
+  ],
+  "publication_note": "Paper figures/tables use n<=512; raw experiment records retain all six sizes."
 }
