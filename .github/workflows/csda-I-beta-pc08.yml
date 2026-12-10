@@ -6,6 +6,7 @@ on:
       - 'paper/csda-numerical-methods-for-cv-I/sections/**'
       - 'paper/csda-numerical-methods-for-cv-I/main.tex'
       - 'paper/csda-numerical-methods-for-cv-I/experiments/experiment005/run.py'
+      - 'paper/csda-numerical-methods-for-cv-I/experiments/experiment005/render_summary.py'
       - '.github/workflows/csda-I-beta-pc08.yml'
   workflow_dispatch:
 permissions:
@@ -43,6 +44,11 @@ jobs:
             if ((Get-FileHash (Join-Path $out $prop.Name) -Algorithm SHA256).Hash.ToLower() -ne $prop.Value) { throw "Hash mismatch: $($prop.Name)" }
           }
           Write-Host 'Verified frozen Experiment005 outputs; no numerical rerun.'
+      - name: Verify timing summary against frozen raw records
+        run: |
+          $ErrorActionPreference='Stop'
+          & $env:CONDA_EXE run --no-capture-output -n trendestimation python paper/csda-numerical-methods-for-cv-I/experiments/experiment005/render_summary.py --check
+          if ($LASTEXITCODE -ne 0) { throw 'Frozen timing summary verification failed' }
       - name: Compile manuscript and supplement
         run: |
           $ErrorActionPreference='Stop'

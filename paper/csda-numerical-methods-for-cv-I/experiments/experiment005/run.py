@@ -21,6 +21,7 @@ OUT=HERE/"outputs"
 sys.path.insert(0,str(ROOT/"paper/benchmarks/experiment006"))
 from selected_inverse import BandedTrace
 from trendestimation.core import difference_matrix
+from render_summary import render_text
 METHODS=("SVD","Right","Gram","Banded")
 NS=(64,128,256,512,1024,2048)
 SEEDS=(101,102,103)
@@ -249,17 +250,9 @@ def timing(d):
 def summarize(rows,d,agg):
     def values(n,c,m,k):
         return [r[k] for r in rows if (r["n"],r["criterion"],r["method"],r["status"])==(n,c,m,"ok")]
-    lines=[r"\begin{table*}[t]",r"\centering\small",r"\caption{Median complete-search time in ms (first-score latency in parentheses); each cell has three matched realizations unless marked otherwise. A dash denotes no valid timings.}",r"\label{tab:matched-timing}",r"\begin{tabular}{@{}rrllll@{}}",r"\toprule",r"$n$ & Criterion & SVD & Right-only & Gram & Banded\\",r"\midrule"]
-    for n in NS:
-        for c in ("cv","gcv"):
-            cells=[str(n),c.upper()]
-            for m in METHODS:
-                v=values(n,c,m,"total_ms");u=values(n,c,m,"first_ms")
-                cells.append((f"{np.median(v):.2f} ({np.median(u):.2f})" if v else "--")+(f" [{len(v)}/3]" if len(v)<3 else ""))
-            lines.append(" & ".join(cells)+r"\\")
-    text("benchmark_table.tex","\n".join(lines+[r"\bottomrule",r"\end{tabular}",r"\end{table*}"]))
-    valid=[r for r in rows if r["status"]=="ok"];boundary=sum(r["boundary"] for r in valid)
-    text("benchmark_findings.tex",f"The pilot selects $d={d}$ (pooled signal RMSE {agg[d]:.4f}). {len(valid)} of {len(rows)} searches pass numerical parity checks; {boundary} valid searches select a grid boundary. The timing table uses valid runs only, with counts shown when incomplete. Raw failures and all computed profiles are retained.")
+    table,findings=render_text(rows,d,agg)
+    (OUT/"benchmark_table.tex").write_text(table,encoding="utf-8")
+    (OUT/"benchmark_findings.tex").write_text(findings,encoding="utf-8")
     fig,axes=plt.subplots(2,2,figsize=(7.15,5.2),layout="constrained")
     for ax,(c,k) in zip(axes.flat,[(c,k) for c in ("cv","gcv") for k in ("first_ms","total_ms")]):
         for m,col in zip(METHODS,COLORS):
