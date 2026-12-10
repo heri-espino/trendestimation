@@ -52,9 +52,9 @@
 \let\WriteBookmarks\relax
 \def\floatpagepagefraction{1}
 \def\textpagefraction{.001}
-\shorttitle{Spectral Methods for Smoothing Parameter Selection}
+\shorttitle{Smoothness Parameterization and Spectral Analysis}
 \shortauthors{Espino-Montelongo and Cort\'es-Toto}
-\title[mode=title]{Spectral Methods for Smoothing Parameter Selection in Penalized Least Squares}
+\title[mode=title]{Smoothness Parameterization and Spectral Analysis in Penalized Least Squares}
 % Author identities, ORCID identifiers and corresponding-author status supplied
 % directly by the corresponding author (2026-11-24).
 \author[1]{Heriberto Espino-Montelongo}[orcid=0009-0009-1230-2931]
@@ -74,9 +74,13 @@
 Selecting the penalty in finite-difference Penalized Least Squares (PLS) requires repeated evaluation of statistical criteria. We develop an exact spectral formulation for unweighted smoothing of arbitrary difference order with a prescribed, potentially nonzero difference reference. Rank normalization of the established trace reduction gives a bounded primary smoothness parameter, a strictly monotone inverse mapping to the penalty and exact endpoint fits. One reduced Singular Value Decomposition (SVD) of the rectangular difference operator supplies shift-free reconstruction, residual norms, leverage complements and Effective Degrees of Freedom, allowing repeated Cross-Validation (CV), Generalized Cross-Validation (GCV) and related scores without a new factorization. We derive analytic CV derivatives and an algebraic stationarity characterization, show that convexity in normalized smoothness is not guaranteed, and describe grid-based local refinement. Complete-workload bounds distinguish spectral reuse from structured methods. A reproducible noisy-sine illustration demonstrates multiple local minima and compares selection criteria. A second fixed-realization illustration compares polynomial degrees $p=0,\ldots,5$, paired with PLS difference orders $q=p+1$, using training-only selection and endpoint-anchored, degree-matched local-polynomial extrapolation; forecast errors are descriptive and are not used for selection. The results concern exact finite-sample identities and theoretical costs, rather than a new statistical criterion or measured runtime superiority.
 \end{abstract}
 \begin{keywords}
-Penalized Least Squares \sep smoothness index \sep spectral decomposition
-\sep Whittaker--Henderson smoothing \sep finite differences
-\sep Cross-Validation \sep smoothing-parameter selection \sep difference-order selection
+Penalized least squares \sep
+Whittaker--Henderson smoothing \sep
+Smoothness index \sep
+Smoothing parameter selection \sep
+Cross-validation \sep
+Singular value decomposition \sep
+Nonconvexity 
 \end{keywords}
 \maketitle
 
