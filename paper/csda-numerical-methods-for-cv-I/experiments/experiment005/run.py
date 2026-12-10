@@ -251,8 +251,8 @@ def summarize(rows,d,agg):
     def values(n,c,m,k):
         return [r[k] for r in rows if (r["n"],r["criterion"],r["method"],r["status"])==(n,c,m,"ok")]
     table,findings=render_text(rows,d,agg)
-    (OUT/"benchmark_table.tex").write_text(table,encoding="utf-8")
-    (OUT/"benchmark_findings.tex").write_text(findings,encoding="utf-8")
+    (OUT/"benchmark_table.tex").write_bytes(table.encode("utf-8"))
+    (OUT/"benchmark_findings.tex").write_bytes(findings.encode("utf-8"))
     fig,axes=plt.subplots(2,2,figsize=(7.15,5.2),layout="constrained")
     for ax,(c,k) in zip(axes.flat,[(c,k) for c in ("cv","gcv") for k in ("first_ms","total_ms")]):
         for m,col in zip(METHODS,COLORS):

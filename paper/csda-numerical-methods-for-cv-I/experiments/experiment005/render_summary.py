@@ -123,8 +123,8 @@ def main():
 
     if args.write:
         for name, content in outputs.items():
-            (OUT / name).write_text(content, encoding="utf-8")
-            manifest["hashes"][name] = hashlib.sha256(content.encode("utf-8")).hexdigest()
+            (OUT / name).write_bytes(content.encode("utf-8"))
+            manifest["hashes"][name] = hashlib.sha256((OUT / name).read_bytes()).hexdigest()
         manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
         print("Regenerated timing table/findings from frozen raw records; no benchmark execution.")
         return
@@ -133,7 +133,7 @@ def main():
         path = OUT / name
         if path.read_text(encoding="utf-8") != content:
             raise SystemExit(f"Frozen timing summary differs from raw records: {name}")
-        digest = hashlib.sha256(content.encode("utf-8")).hexdigest()
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
         if manifest["hashes"].get(name) != digest:
             raise SystemExit(f"Manifest hash mismatch: {name}")
     print("Verified timing table/findings against frozen raw records; no benchmark execution.")
