@@ -12,9 +12,8 @@ published distribution until the corresponding service confirms it.
 Review authorship and MIT license. Check package-name availability at PyPI.
 Merge only a reviewed PR after all CI jobs pass, including Linux Python
 3.10–3.13, Windows and macOS smoke/test jobs, strict Sphinx and distributions.
-Inspect the documentation preview and built wheel/source archive. Optional
-CHOLMOD must be tested in a SuiteSparse-enabled environment separately; the
-ordinary test suite covers adapters and absence of the dependency.
+Inspect the documentation preview and built wheel/source archive. The optional CHOLMOD job uses a real SuiteSparse-enabled environment; the
+ordinary test suite also covers both adapters and absence of the dependency.
 
 ## 2. Account configuration
 

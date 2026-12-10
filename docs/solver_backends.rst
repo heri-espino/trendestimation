@@ -122,7 +122,10 @@ polynomial cancellation. FFT/DST preconditioners use surrogate boundary
 conditions and are NOT exact natural-boundary eigenvectors. Failed PCG
 convergence raises rather than silently falling back to another method.
 
-CHOLMOD is an optional external dependency; SciPy ``spsolve`` and
+CHOLMOD is an optional external dependency; after installing SuiteSparse,
+install the package extra with ``python -m pip install "trendestimation[cholmod]"``
+when available on PyPI, or ``python -m pip install -e ".[cholmod]"`` from a clone. 
+SciPy ``spsolve`` and
 ``splu`` do not automatically provide sparse Cholesky. Existing SVD
 smoothness-index inversion, EDF, CV/GCV/AICc/BIC/MLE selection and the
 full-SVD default remain unchanged. Fit-only timings cannot be used as

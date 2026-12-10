@@ -67,3 +67,22 @@ jobs:
           name: validated-distributions
           path: dist/*
           if-no-files-found: error
+
+  cholmod:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          miniforge-version: latest
+          activate-environment: cholmod
+          python-version: "3.12"
+          auto-activate-base: false
+      - name: Install real SuiteSparse/CHOLMOD backend
+        run: conda install -y -c conda-forge numpy scipy scikit-sparse pytest pip
+      - run: python -m pip install --no-deps -e .
+      - run: python -c "import sksparse.cholmod"
+      - run: python -m pytest -q tests/test_experiment005_structured_solvers.py tests/test_solver_backends.py
