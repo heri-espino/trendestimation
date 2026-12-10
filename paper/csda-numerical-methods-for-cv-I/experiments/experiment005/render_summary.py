@@ -80,12 +80,13 @@ def render_text(rows, d, agg):
         row for row in rows
         if row["method"] == "Banded" and "PLS KKT failed" in row.get("error", "")
     ]
+    gram_count = "six" if len(gram_failed) == 6 else str(len(gram_failed))
     findings = (
         f"The pilot selects $d={d}$ (pooled signal RMSE {agg[d]:.4f}). "
         f"{len(valid)} of {len(rows)} searches pass numerical parity checks; "
         f"{boundary} valid searches select a grid boundary. "
         f"The timing table reports medians from validated runs and retains the "
-        f"completed Gram timings at $n=2048$ with an asterisk: all {len(gram_failed)} "
+        f"completed Gram timings at $n=2048$ with an asterisk: all {gram_count} "
         f"CV/GCV runs fail the relative-fit tolerance and are excluded from validated "
         f"comparisons and timing plots. Banded Cholesky at $n\\geq256$ is marked as a "
         f"KKT failure because all {len(banded_kkt)} searches terminate before a "
