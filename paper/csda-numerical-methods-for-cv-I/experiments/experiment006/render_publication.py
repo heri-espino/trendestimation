@@ -15,9 +15,11 @@ exp6=importlib.util.module_from_spec(spec);sys.modules[spec.name]=exp6;spec.load
 def read(path):
     with path.open(newline="",encoding="utf-8") as f:return list(csv.DictReader(f))
 def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
-def verify(folder):
+def verify(folder,names=None):
     m=json.loads((folder/"manifest.json").read_text(encoding="utf-8"))
-    for name,h in m["hashes"].items():
+    selected=names if names is not None else tuple(m["hashes"])
+    for name in selected:
+        h=m["hashes"][name]
         q=folder/name
         if not q.is_file() or digest(q)!=h:raise SystemExit(f"Frozen hash mismatch: {name}")
     return m
@@ -106,7 +108,7 @@ def check():
 def main():
     ap=argparse.ArgumentParser();g=ap.add_mutually_exclusive_group(required=True);g.add_argument("--write",action="store_true");g.add_argument("--check",action="store_true");a=ap.parse_args()
     if a.write:
-        verify(OUT)
+        verify(OUT,('raw_timings.csv','candidate_scores.csv','banded_replay40.csv'))
         if len(read(OLD_OUT/"raw_timings.csv"))!=144:raise SystemExit("Experiment005 raw archive incomplete")
         render_old();render_new()
     check()

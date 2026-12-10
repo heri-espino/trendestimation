@@ -64,10 +64,14 @@ jobs:
           if (-not (Test-Path $manifest)) { throw 'Frozen Experiment006 outputs missing; this editorial workflow will not rerun numerical experiments.' }
           $m=Get-Content $manifest -Raw | ConvertFrom-Json
           if ($m.source -ne '6a790c5f04a4f282a15bb4fd73d6dbc3d7a41bf1' -or $m.candidates -ne 1000 -or $m.attempted_searches -ne 144) { throw 'Experiment006 provenance mismatch' }
-          foreach ($prop in $m.hashes.PSObject.Properties) {
-            if ((Get-FileHash (Join-Path $out $prop.Name) -Algorithm SHA256).Hash.ToLower() -ne $prop.Value) { throw "Experiment006 hash mismatch: $($prop.Name)" }
+          foreach ($name in @('raw_timings.csv','candidate_scores.csv','banded_replay40.csv')) {
+            $expected = $m.hashes.$name
+            if ((Get-FileHash (Join-Path $out $name) -Algorithm SHA256).Hash.ToLower() -ne $expected) { throw "Experiment006 frozen-data hash mismatch: $name" }
           }
-          Write-Host 'Verified frozen six-size Experiment006 records; no numerical rerun.'
+          foreach ($prop in $m.input_hashes.PSObject.Properties) {
+            if ((Get-FileHash (Join-Path $out $prop.Name) -Algorithm SHA256).Hash.ToLower() -ne $prop.Value) { throw "Experiment006 source-input hash mismatch: $($prop.Name)" }
+          }
+          Write-Host 'Verified immutable Experiment006 raw records and source inputs; derived figures/tables will be regenerated.'
       - name: Render publication-only figures and tables from frozen records
         run: |
           $ErrorActionPreference='Stop'
