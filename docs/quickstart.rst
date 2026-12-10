@@ -4,9 +4,15 @@ Getting started
 Installation
 ------------
 
-The current source tree is a pre-release candidate and has not been published
-to PyPI. From a local clone of the canonical repository, install the package
-in editable mode:
+The initial version is an alpha release candidate. Once published to PyPI,
+install the exact alpha with:
+
+.. code-block:: console
+
+   python -m pip install trendestimation==0.1.0a0
+
+Alternatively, from a local clone of the canonical repository, install the
+package in editable mode:
 
 .. code-block:: console
 

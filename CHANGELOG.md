@@ -5,6 +5,8 @@ in the source tree are not evidence of a published PyPI release.
 
 ## [Unreleased]
 
+## [0.1.0a0] — Initial public alpha
+
 ### Added
 - Stable log-domain normalized and Guerrero smoothness evaluation.
 - Safeguarded smoothness inversion using Brent, Newton, secant, and bisection,
@@ -36,8 +38,4 @@ in the source tree are not evidence of a published PyPI release.
 ### Scope
 - Research manuscripts, raw benchmark campaigns, forecast-optimal selection and calibrated forecast intervals remain outside the public package.
 
-## [0.1.0a0] — pre-release candidate
-
-- Initial spectral finite-difference PLS smoother, classical CV/GCV/AICc/BIC,
-  published simulation examples, and optional plotting.
-- This version has not been published to PyPI.
+The initial alpha incorporates the original spectral PLS smoother, classical criteria, simulation examples and plotting.
