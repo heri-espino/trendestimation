@@ -6,3 +6,12 @@ The four geometries use second differences at $n=64$, 256 and 1024, and third di
 
 \IfFileExists{experiments/experiment004/outputs/benchmark_table.tex}{\input{experiments/experiment004/outputs/benchmark_table}}{The timing table is pending execution of the registered benchmark; no measured comparison is available in this source-only draft.}
 \IfFileExists{experiments/experiment004/outputs/findings.tex}{\input{experiments/experiment004/outputs/findings}}{}
+
+Figure~\ref{fig:matched-timing-distributions} shows the individual timings underlying Table~\ref{tab:matched-timing}. The observed median ordering changes with problem size: SVD is fastest at the smaller geometries, whereas banded Cholesky is fastest at $n=1024$ for both criteria. The violin shapes are descriptive kernel estimates on log-runtime, based on only three observations per group; the points and boxes therefore convey the actual sample and its quartiles more directly. No population distribution or statistical significance is inferred.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.94\textwidth]{timing_figure/timing_violin_boxplot.pdf}
+\caption{End-to-end runtime for the 40-penalty searches in Experiment004, by geometry, criterion and method. Each dot is one of three observed timings; boxes show the median and interquartile range, with whiskers at the observed extremes. Violin shapes are illustrative kernel estimates in log-runtime, restricted to the observed range. Panels use independently scaled logarithmic vertical axes.}
+\label{fig:matched-timing-distributions}
+\end{figure*}

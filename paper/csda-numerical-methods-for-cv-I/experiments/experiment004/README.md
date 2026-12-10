@@ -9,3 +9,6 @@ conda run -n trendestimation python paper/csda-numerical-methods-for-cv-I/experi
 ```
 
 Outputs: raw CSV, all candidate scores CSV, numerical validation JSON, environment/hash manifest, generated LaTeX timing table and findings. The PC08 workflow archives the source-matched PDF, supplement and results on a new results branch. Never overwrite the frozen illustrations; no manuscript submission until author declarations confirmed.
+
+## Frozen timing visualization
+From the repository root, run `conda run -n trendestimation python paper/csda-numerical-methods-for-cv-I/render_timing_figure.py`. It verifies the raw CSV SHA-256 against the experiment manifest, checks the 24 groups of three matched observations, and writes PDF/SVG/PNG and a separate figure manifest under `timing_figure/`. It never reruns the benchmark or modifies its frozen outputs. KDEs are computed in log-runtime and clipped to the observed range; points and box statistics describe the actual small samples.

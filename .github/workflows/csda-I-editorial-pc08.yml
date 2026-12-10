@@ -3,7 +3,9 @@ on:
   push:
     branches: [editorial/csda-I-focused-revision]
     paths:
-      - 'paper/csda-numerical-methods-for-cv-I/**'
+      - 'paper/csda-numerical-methods-for-cv-I/sections/**'
+      - 'paper/csda-numerical-methods-for-cv-I/main.tex'
+      - 'paper/csda-numerical-methods-for-cv-I/render_timing_figure.py'
       - '.github/workflows/csda-I-editorial-pc08.yml'
   workflow_dispatch:
 permissions:
@@ -28,13 +30,6 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: true
-      - name: Download immutable completed Experiment004 and figure artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: csda-I-editorial-pc08
-          github-token: ${{ github.token }}
-          run-id: 48467064340
-          path: paper/csda-numerical-methods-for-cv-I
       - name: Validate runner, source and frozen artifact hashes
         run: |
           $ErrorActionPreference='Stop'
@@ -56,6 +51,14 @@ jobs:
             if ((Get-FileHash (Join-Path (Join-Path $p 'editorial_outputs') $prop.Name) -Algorithm SHA256).Hash.ToLower() -ne $prop.Value) { throw "Figure hash mismatch: $($prop.Name)" }
           }
           Write-Host 'Frozen Experiment004 and figure output hashes verified; no numerical rerun.'
+      - name: Render and validate archived timing figure
+        run: |
+          $ErrorActionPreference='Stop'
+          $p='paper/csda-numerical-methods-for-cv-I'
+          & $env:CONDA_EXE run --no-capture-output -n trendestimation python "$p/render_timing_figure.py"
+          if ($LASTEXITCODE -ne 0) { throw 'Timing figure failed' }
+          & pdffonts "$p/timing_figure/timing_violin_boxplot.pdf" | Out-File "$p/timing_figure/fonts.txt" -Encoding utf8
+          if (-not (Select-String -Path "$p/timing_figure/fonts.txt" -Pattern 'STIXGeneral')) { throw 'Timing figure STIX missing' }
       - name: Compile manuscript and supplement
         run: |
           $ErrorActionPreference='Stop'
@@ -78,8 +81,8 @@ jobs:
             & $env:CONDA_EXE run --no-capture-output -n trendestimation python verify_layout.py main.log
             if ($LASTEXITCODE -ne 0) { throw 'Column margin check failed' }
             & $env:CONDA_EXE run --no-capture-output -n trendestimation python verify_layout.py supplement.log
-          if ($LASTEXITCODE -ne 0) { throw 'Supplement margin check failed' }
-          if (Select-String -Path main.log -Pattern 'There were undefined references|There were undefined citations|Citation .* undefined|Reference .* undefined') { throw 'Unresolved references' }
+            if ($LASTEXITCODE -ne 0) { throw 'Supplement margin check failed' }
+            if (Select-String -Path main.log -Pattern 'There were undefined references|There were undefined citations|Citation .* undefined|Reference .* undefined') { throw 'Unresolved references' }
             & pdffonts main.pdf | Out-File editorial-fonts.txt -Encoding utf8
             if (-not (Select-String -Path editorial-fonts.txt -Pattern 'STIX')) { throw 'STIX missing' }
             & pdfinfo main.pdf | Out-File editorial-pdfinfo.txt -Encoding utf8
@@ -93,6 +96,7 @@ jobs:
           path: |
             paper/csda-numerical-methods-for-cv-I/experiments/experiment004/outputs/
             paper/csda-numerical-methods-for-cv-I/editorial_outputs/
+            paper/csda-numerical-methods-for-cv-I/timing_figure/
             paper/csda-numerical-methods-for-cv-I/main.pdf
             paper/csda-numerical-methods-for-cv-I/main.log
             paper/csda-numerical-methods-for-cv-I/supplement.pdf
@@ -109,7 +113,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git switch -c $branch
           if ($LASTEXITCODE -ne 0) { throw 'Branch creation failed' }
-          git add -f -- "$p/experiments/experiment004/outputs" "$p/editorial_outputs" "$p/main.pdf" "$p/main.log" "$p/supplement.pdf" "$p/supplement.log" "$p/editorial-fonts.txt" "$p/editorial-pdfinfo.txt" "$p/editorial-build-sha256.txt"
+          git add -f -- "$p/timing_figure" "$p/experiments/experiment004/outputs" "$p/editorial_outputs" "$p/main.pdf" "$p/main.log" "$p/supplement.pdf" "$p/supplement.log" "$p/editorial-fonts.txt" "$p/editorial-pdfinfo.txt" "$p/editorial-build-sha256.txt"
           if ($LASTEXITCODE -ne 0) { throw 'Staging failed' }
           git commit -m 'paper(csda-I): archive editorial benchmark and compiled supplement'
           if ($LASTEXITCODE -ne 0) { throw 'Commit failed' }
