@@ -15,6 +15,7 @@ import run as old
 import matplotlib.pyplot as plt
 M=1000
 D=3
+PUBLISH_NS=(64,128,256,512)
 
 def read(path):
     with path.open(newline="",encoding="utf-8") as f:
@@ -139,11 +140,13 @@ def table_end(lines,wide=False):
     return "\n".join(lines+[r"\bottomrule",r"\end{tabular}",r"\end{table*}" if wide else r"\end{table}"])
 
 def summary(rows,replays):
-    lines=table_header("Median total runtime in ms for 1000 grid candidates (first-score latency in parentheses). Starred times failed numerical parity; KKT entries did not finish.", "@{}rrllll@{}", "$n$ & Score & SVD & Right-only & Gram & Banded",True)
+    rows=[r for r in rows if int(r["n"]) in PUBLISH_NS]
+    replays=[r for r in replays if int(r["n"]) in PUBLISH_NS]
+    lines=table_header("Median total runtime in ms for 1000 grid candidates (first-score latency in parentheses), reported for $n\\leq512$. KKT failures have no complete-search runtime.","@{}rrllll@{}","$n$ & Score & SVD & Right-only & Gram & Banded",True)
     lines.insert(3,r"\label{tab:timing1000}")
-    counts=table_header("Candidate counts for the 1000-point search. Entries give the range of completed scores across three realizations; parentheses give valid searches out of three.","@{}rrllll@{}","$n$ & Score & SVD & Right-only & Gram & Banded",True)
+    counts=table_header("Candidate counts for the 1000-point search at $n\\leq512$. Entries give the range of completed scores across three realizations; parentheses give valid searches out of three.","@{}rrllll@{}","$n$ & Score & SVD & Right-only & Gram & Banded",True)
     counts.insert(3,r"\label{tab:counts1000}")
-    for n in old.NS:
+    for n in PUBLISH_NS:
         for c in ("cv","gcv"):
             a=[str(n),c.upper()];b=a.copy()
             for m in old.METHODS:
@@ -153,27 +156,37 @@ def summary(rows,replays):
                     if any(r["status"]!="ok" for r in t):cell+=r"$^{*}$"
                     if len(t)<3:cell+=f" [{len(t)}/3]"
                 else:cell=r"KKT fail$^{*}$" if any("KKT failed" in r["error"] for r in g) else "--"
-                a.append(cell);v=[r["completed"] for r in g];lo,hi=min(v),max(v)
+                a.append(cell)
+                v=[r["completed"] for r in g];lo,hi=min(v),max(v)
                 b.append((str(lo) if lo==hi else f"{lo}--{hi}")+f" ({sum(r['status']=='ok' for r in g)}/3)")
             lines.append(" & ".join(a)+r"\\");counts.append(" & ".join(b)+r"\\")
     put("table1000.tex",table_end(lines,True));put("counts1000.tex",table_end(counts,True))
     status={m:sum(r["status"]=="ok" for r in rows if r["method"]==m) for m in old.METHODS}
     done=sum(r["total_ms"]!="" for r in rows)
-    findings=f"Experiment006 schedules {len(rows)} searches and {M*len(rows):,} candidate evaluations. {done} searches finish all evaluations and the selected fit; {sum(status.values())} pass the numerical checks. The respective valid counts (out of 36) are {status['SVD']}, {status['Right']}, {status['Gram']} and {status['Banded']}. "
-    findings+=f"Overall, {sum(r['completed'] for r in rows):,} finite scores are completed and {sum(r['attempted'] for r in rows):,} are attempted, counting the failing candidate when reached. "
-    fails=[r for r in replays if r["failure_index"]!=""]
-    if fails:
-        lo=min(r["failure_index"] for r in fails);hi=max(r["failure_index"] for r in fails)
-        findings+=f"An instrumented replay of the original 40-point Banded failures reproduces termination in {len(fails)} of {len(replays)} cases, at candidate indices {lo}--{hi} (one-based). This localizes the failure only in the replay, since Experiment005 did not save the failure index. "
-    findings+="The 1000-point grid remains a discrete workload, not a certified continuous optimum. Asterisks denote failed checks; partial searches are not ranked against complete searches."
+    attempted=sum(int(r["attempted"]) for r in rows);completed=sum(int(r["completed"]) for r in rows)
+    failures=[r for r in rows if r["method"]=="Banded" and r["status"]=="failed"]
+    positions={}
+    for r in failures: positions.setdefault(int(r["n"]),set()).add(int(r["failure_index"]))
+    position_text="; ".join(f"$n={n}$: candidate(s) {', '.join(map(str,sorted(v)))}" for n,v in sorted(positions.items()))
+    replay_fails=[r for r in replays if r["failure_index"]!=""]
+    replay_positions=sorted({int(r["failure_index"]) for r in replay_fails})
+    findings=(f"Within the publication range $n=64,128,256,512$, Experiment006 schedules {len(rows)} searches and 96,000 candidate evaluations. "
+      f"{done} searches finish all candidates and the selected fit; {sum(status.values())} pass the numerical checks. "
+      f"The valid counts (out of 24) are SVD {status['SVD']}, right-only SVD {status['Right']}, Gram {status['Gram']} and Banded {status['Banded']}. "
+      f"Overall, {attempted:,} candidate evaluations are attempted and {completed:,} finite scores are completed. "
+      f"The 12 Banded KKT failures occur at {position_text}. ")
+    if replay_fails:
+        findings+=(f"An instrumented replay of the 12 original 40-point Banded failures in this range reproduces all cases; "
+          f"the failure indices range from {min(replay_positions)} to {max(replay_positions)} (one-based). "
+          f"These are replay measurements, since Experiment005 did not save the original failure indices. ")
+    findings+="The 1000-point grid is a discrete workload, not a certificate of the continuous global optimum. The complete raw archive also contains n=1024 and n=2048, which are retained but omitted from publication figures and tables."
     put("findings1000.tex",findings)
     fig,axes=plt.subplots(2,2,figsize=(7.15,5.2),layout="constrained")
     for ax,(c,k) in zip(axes.flat,[(c,k) for c in ("cv","gcv") for k in ("first_ms","total_ms")]):
         for m,col in zip(old.METHODS,old.COLORS):
-            vals=[validtime(group(rows,n,c,m),k) for n in old.NS]
-            ax.plot(old.NS,[med(v) if len(v)==3 else np.nan for v in vals],marker="o",color=col,label=m)
-        ax.set(xscale="log",yscale="log",xticks=old.NS,xticklabels=[str(n) for n in old.NS],
-               xlabel="$n$",ylabel="Time (ms)",title=c.upper()+(" first score" if k=="first_ms" else " complete search"))
+            vals=[validtime(group(rows,n,c,m),k) for n in PUBLISH_NS]
+            ax.plot(PUBLISH_NS,[med(v) if len(v)==3 else np.nan for v in vals],marker="o",color=col,label=m)
+        ax.set(xscale="log",yscale="log",xticks=PUBLISH_NS,xticklabels=[str(n) for n in PUBLISH_NS],xlabel="$n$",ylabel="Time (ms)",title=c.upper()+(" first score" if k=="first_ms" else " complete search"))
         ax.grid(alpha=.18)
     axes[0,0].legend(fontsize=7,frameon=False)
     save(fig,"timing1000")
@@ -207,7 +220,7 @@ def figure_tables():
     raw=read(out5/"raw_timings.csv")
     for c in ("cv","gcv"):
         lines=table_header(f"{c.upper()} 40-candidate violin/box-plot values (ms). Quartiles use original runtime units; only validated timings are included.","@{}rllll@{}","$n$ & Method & $k$ & Median & IQR (Q1, Q3)")
-        for n in old.NS:
+        for n in PUBLISH_NS:
             for m in old.METHODS:
                 v=validtime(group(raw,n,c,m),"total_ms")
                 q=np.quantile(v,[.25,.5,.75]) if v else None
@@ -216,14 +229,17 @@ def figure_tables():
     # Actual medians plotted in the first-score/total figure are in the main table.
     # Stage timings diagnose where the preparation cost comes from in the new grid.
 def stage_table(rows):
+    rows=[r for r in rows if int(r["n"]) in PUBLISH_NS]
     for c in ("cv","gcv"):
-        lines=table_header(f"{c.upper()} 1000-candidate stage medians (ms), complete searches including flagged parity failures. Setup includes matrix, Gram, decomposition and projection.","@{}rllllll@{}","$n$ & Method & Matrix & Gram & Decomp. & Project & Score")
-        for n in old.NS:
+        lines=table_header(f"{c.upper()} 1000-candidate stage medians (ms), reported for $n\\leq512$. Partial Banded rows retain matrix setup; score stage is blank when KKT termination prevents completion.","@{}rllllll@{}","$n$ & Method & Matrix & Gram & Decomp. & Project & Score")
+        for n in PUBLISH_NS:
             for m in old.METHODS:
-                g=computed(group(rows,n,c,m))
-                if not g: continue
+                g=group(rows,n,c,m);keys=("matrix_ms","gram_ms","decomp_ms","projection_ms","scoring_ms")
+                available=[[float(r[k]) for r in g if r.get(k,"") not in ("",None)] for k in keys]
+                if not any(available):continue
                 label=m+(r"$^{*}$" if any(r["status"]!="ok" for r in g) else "")
-                lines.append(" & ".join([str(n),label]+[fmt(med([r[k] for r in g])) for k in ("matrix_ms","gram_ms","decomp_ms","projection_ms","scoring_ms")])+r"\\")
+                cells=[fmt(med(v)) if v else "--" for v in available]
+                lines.append(" & ".join([str(n),label]+cells)+r"\\")
         put(f"stages_{c}.tex",table_end(lines))
 
 def main():

@@ -1,4 +1,4 @@
-name: CSDA Part I 1000-candidate Experiment006 PC08
+name: CSDA Part I publication-scope rebuild (n <= 512) PC08
 on:
   push:
     branches: [research/csda-I-beta-experiment005]
@@ -6,8 +6,11 @@ on:
       - 'paper/csda-numerical-methods-for-cv-I/sections/**'
       - 'paper/csda-numerical-methods-for-cv-I/main.tex'
       - 'paper/csda-numerical-methods-for-cv-I/experiments/experiment006/**'
+      - 'paper/csda-numerical-methods-for-cv-I/experiments/experiment005/run.py'
+      - 'paper/csda-numerical-methods-for-cv-I/supplement.tex'
       - 'paper/csda-numerical-methods-for-cv-I/experiments/experiment005/render_summary.py'
-      - '.github/workflows/csda-I-beta-pc08.yml'
+      - 'paper/csda-numerical-methods-for-cv-I/experiments/experiment006/render_publication.py'
+      - '.github/workflows/csda-I-publication-n512-pc08.yml'
   workflow_dispatch:
 permissions:
   contents: write
@@ -53,27 +56,30 @@ jobs:
             if ($actual -ne $prop.Value) { throw "Hash mismatch: $($prop.Name)" }
           }
           Write-Host 'Verified frozen Experiment005 outputs; no numerical rerun.'
-      - name: Verify timing summary against frozen raw records
+      - name: Verify frozen Experiment006 archive
         run: |
           $ErrorActionPreference='Stop'
-          & $env:CONDA_EXE run --no-capture-output -n trendestimation python paper/csda-numerical-methods-for-cv-I/experiments/experiment005/render_summary.py --check
-          if ($LASTEXITCODE -ne 0) { throw 'Frozen timing summary verification failed' }
-      - name: Run Experiment006 or validate archived outputs
-        run: |
-          $ErrorActionPreference='Stop'
-          $env:PYTHONPATH=(Join-Path $pwd 'src')
           $out='paper/csda-numerical-methods-for-cv-I/experiments/experiment006/outputs'
-          if (Test-Path (Join-Path $out 'manifest.json')) {
-            $m=Get-Content (Join-Path $out 'manifest.json') -Raw | ConvertFrom-Json
-            if ($m.candidates -ne 1000 -or $m.attempted_searches -ne 144) { throw 'Experiment006 protocol mismatch' }
-            foreach ($prop in $m.hashes.PSObject.Properties) {
-              if ((Get-FileHash (Join-Path $out $prop.Name) -Algorithm SHA256).Hash.ToLower() -ne $prop.Value) { throw "Experiment006 hash mismatch: $($prop.Name)" }
-            }
-            Write-Host 'Using frozen Experiment006 outputs.'
-          } else {
-            & $env:CONDA_EXE run --no-capture-output -n trendestimation python paper/csda-numerical-methods-for-cv-I/experiments/experiment006/run.py
-            if ($LASTEXITCODE -ne 0) { throw 'Experiment006 failed' }
+          $manifest=Join-Path $out 'manifest.json'
+          if (-not (Test-Path $manifest)) { throw 'Frozen Experiment006 outputs missing; this editorial workflow will not rerun numerical experiments.' }
+          $m=Get-Content $manifest -Raw | ConvertFrom-Json
+          if ($m.source -ne '6a790c5f04a4f282a15bb4fd73d6dbc3d7a41bf1' -or $m.candidates -ne 1000 -or $m.attempted_searches -ne 144) { throw 'Experiment006 provenance mismatch' }
+          foreach ($prop in $m.hashes.PSObject.Properties) {
+            if ((Get-FileHash (Join-Path $out $prop.Name) -Algorithm SHA256).Hash.ToLower() -ne $prop.Value) { throw "Experiment006 hash mismatch: $($prop.Name)" }
           }
+          Write-Host 'Verified frozen six-size Experiment006 records; no numerical rerun.'
+      - name: Render publication-only figures and tables from frozen records
+        run: |
+          $ErrorActionPreference='Stop'
+          & $env:CONDA_EXE run --no-capture-output -n trendestimation python paper/csda-numerical-methods-for-cv-I/experiments/experiment005/render_summary.py --write
+          if ($LASTEXITCODE -ne 0) { throw 'Experiment005 publication summary rendering failed' }
+          & $env:CONDA_EXE run --no-capture-output -n trendestimation python paper/csda-numerical-methods-for-cv-I/experiments/experiment006/render_publication.py --write
+          if ($LASTEXITCODE -ne 0) { throw 'Publication figure/table rendering failed' }
+          & $env:CONDA_EXE run --no-capture-output -n trendestimation python paper/csda-numerical-methods-for-cv-I/experiments/experiment005/render_summary.py --check
+          if ($LASTEXITCODE -ne 0) { throw 'Experiment005 publication summary check failed' }
+          & $env:CONDA_EXE run --no-capture-output -n trendestimation python paper/csda-numerical-methods-for-cv-I/experiments/experiment006/render_publication.py --check
+          if ($LASTEXITCODE -ne 0) { throw 'Publication scope/output hash check failed' }
+
       - name: Compile manuscript and supplement
         run: |
           $ErrorActionPreference='Stop'
@@ -122,14 +128,14 @@ jobs:
         run: |
           $ErrorActionPreference='Stop'
           $p='paper/csda-numerical-methods-for-cv-I'
-          $branch="results/csda-I-grid1000-pc08-$env:GITHUB_RUN_ID-a$env:GITHUB_RUN_ATTEMPT"
+          $branch="results/csda-I-publication-n512-pc08-$env:GITHUB_RUN_ID-a$env:GITHUB_RUN_ATTEMPT"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git switch -c $branch
           if ($LASTEXITCODE -ne 0) { throw 'Branch creation failed' }
           git add -f -- "$p/experiments/experiment006/outputs" "$p/experiments/experiment005/outputs" "$p/main.pdf" "$p/main.log" "$p/supplement.pdf" "$p/supplement.log" "$p/editorial-fonts.txt" "$p/editorial-pdfinfo.txt" "$p/editorial-build-sha256.txt"
           if ($LASTEXITCODE -ne 0) { throw 'Staging failed' }
-          git commit -m 'paper(csda-I): archive 1000-candidate benchmark and compiled supplement'
+          git commit -m 'paper(csda-I): archive n<=512 publication figures, tables and compiled supplement'
           if ($LASTEXITCODE -ne 0) { throw 'Commit failed' }
           git push origin "HEAD:refs/heads/$branch"
           if ($LASTEXITCODE -ne 0) { throw 'Push failed' }

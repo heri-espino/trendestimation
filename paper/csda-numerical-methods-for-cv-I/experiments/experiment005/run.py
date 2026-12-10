@@ -24,6 +24,7 @@ from trendestimation.core import difference_matrix
 from render_summary import render_text
 METHODS=("SVD","Right","Gram","Banded")
 NS=(64,128,256,512,1024,2048)
+PUBLISH_NS=(64,128,256,512)
 SEEDS=(101,102,103)
 COLORS=("#0072B2","#009E73","#CC79A7","#D55E00")
 TOL=2e-6
@@ -256,14 +257,14 @@ def summarize(rows,d,agg):
     fig,axes=plt.subplots(2,2,figsize=(7.15,5.2),layout="constrained")
     for ax,(c,k) in zip(axes.flat,[(c,k) for c in ("cv","gcv") for k in ("first_ms","total_ms")]):
         for m,col in zip(METHODS,COLORS):
-            vals=[values(n,c,m,k) for n in NS];med=[np.median(v) if len(v)==3 else np.nan for v in vals]
-            ax.plot(NS,med,marker="o",label=m,color=col)
-        ax.set(xscale="log",yscale="log",xticks=NS,xticklabels=[str(n) for n in NS],xlabel="$n$",ylabel="Time (ms)",title=c.upper()+(" first score" if k=="first_ms" else " complete search"));ax.grid(alpha=.18)
+            vals=[values(n,c,m,k) for n in PUBLISH_NS];med=[np.median(v) if len(v)==3 else np.nan for v in vals]
+            ax.plot(PUBLISH_NS,med,marker="o",label=m,color=col)
+        ax.set(xscale="log",yscale="log",xticks=PUBLISH_NS,xticklabels=[str(n) for n in PUBLISH_NS],xlabel="$n$",ylabel="Time (ms)",title=c.upper()+(" first score" if k=="first_ms" else " complete search"));ax.grid(alpha=.18)
     axes[0,0].legend(fontsize=7,frameon=False)
     save(fig,"timing")
     # Retain distributions as requested in prior revision: independent per n.
-    fig,axes=plt.subplots(2,3,figsize=(7.15,5.1),layout="constrained")
-    for n,ax in zip(NS,axes.flat):
+    fig,axes=plt.subplots(2,2,figsize=(7.15,4.5),layout="constrained")
+    for n,ax in zip(PUBLISH_NS,axes.flat):
         for j,m in enumerate(METHODS):
             for k,c in enumerate(("cv","gcv")):
                 v=np.array(values(n,c,m,"total_ms"))

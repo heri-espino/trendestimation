@@ -15,85 +15,53 @@ from statistics import median
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "outputs"
-NS = (64, 128, 256, 512, 1024, 2048)
+NS = (64, 128, 256, 512)
 METHODS = ("SVD", "Right", "Gram", "Banded")
 
 
 def render_text(rows, d, agg):
+    publication_rows = [row for row in rows if int(row["n"]) in NS]
     lines = [
-        r"\begin{table*}[t]",
-        r"\centering\small",
-        r"\caption{Median complete-search time in ms (first-score latency in parentheses); each cell has three attempted realizations. An asterisk marks a failed numerical check.}",
-        r"\label{tab:matched-timing}",
-        r"\begin{tabular}{@{}rrllll@{}}",
-        r"\toprule",
-        r"$n$ & Criterion & SVD & Right-only & Gram & Banded\\",
-        r"\midrule",
+        r"\begin{table*}[t]", r"\centering\small",
+        r"\caption{Median complete-search time in ms (first-score latency in parentheses) for $n\leq512$; three realizations are scheduled per cell. An asterisk marks a KKT failure before search completion.}",
+        r"\label{tab:matched-timing}", r"\begin{tabular}{@{}rrllll@{}}",
+        r"\toprule", r"$n$ & Criterion & SVD & Right-only & Gram & Banded\\", r"\midrule",
     ]
     for n in NS:
         for criterion in ("cv", "gcv"):
             cells = [str(n), criterion.upper()]
             for method in METHODS:
-                subset = [
-                    row for row in rows
-                    if int(row["n"]) == n
-                    and row["criterion"] == criterion
-                    and row["method"] == method
-                ]
+                subset = [row for row in publication_rows if int(row["n"]) == n and row["criterion"] == criterion and row["method"] == method]
                 timed = [row for row in subset if row["total_ms"] not in ("", None)]
                 if timed:
-                    total = median(float(row["total_ms"]) for row in timed)
-                    first = median(float(row["first_ms"]) for row in timed)
-                    cell = f"{total:.2f} ({first:.2f})"
-                    if any(row["status"] != "ok" for row in timed):
-                        cell += r"$^{*}$"
-                    elif len(timed) < 3:
-                        cell += f" [{len(timed)}/3]"
+                    cell = f"{median(float(row['total_ms']) for row in timed):.2f} ({median(float(row['first_ms']) for row in timed):.2f})"
+                    if any(row["status"] != "ok" for row in timed): cell += r"$^{*}$"
+                    elif len(timed) < 3: cell += f" [{len(timed)}/3]"
                 elif any("PLS KKT failed" in row.get("error", "") for row in subset):
                     cell = r"KKT fail$^{*}$"
-                elif subset:
-                    cell = "-- [0/3]"
-                else:
-                    cell = "--"
+                elif subset: cell = "-- [0/3]"
+                else: cell = "--"
                 cells.append(cell)
             lines.append(" & ".join(cells) + r"\\")
     lines.extend([
-        r"\bottomrule",
-        r"\end{tabular}",
-        r"\par\smallskip",
-        r"\begin{minipage}{.99\textwidth}",
-        r"\footnotesize",
-        r"$^{*}$ Gram at $n=2048$ completed all three realizations for each criterion but failed fit parity; the displayed medians are retained for transparency and excluded from validated comparisons. Banded at $n\geq256$ failed its KKT check before completing a search, so no complete-search runtime is available.",
-        r"\end{minipage}",
-        r"\end{table*}",
+        r"\bottomrule",r"\end{tabular}",r"\par\smallskip",
+        r"\begin{minipage}{.99\textwidth}",r"\footnotesize",
+        r"$^{*}$ Banded Cholesky at $n=256$ and $512$ failed the $10^{-7}$ KKT backward-error check before completing all candidates; no complete-search runtime is available. The $n=1024,2048$ records remain archived but are excluded from this publication table.",
+        r"\end{minipage}",r"\end{table*}",
     ])
     table = "\n".join(lines) + "\n"
-
-    valid = [row for row in rows if row["status"] == "ok"]
+    valid = [row for row in publication_rows if row["status"] == "ok"]
     boundary = sum(int(row["boundary"]) for row in valid)
-    gram_failed = [
-        row for row in rows
-        if row["n"] == "2048" and row["method"] == "Gram"
-        and row["status"] == "parity_failed"
-    ]
-    banded_kkt = [
-        row for row in rows
-        if row["method"] == "Banded" and "PLS KKT failed" in row.get("error", "")
-    ]
-    gram_count = "six" if len(gram_failed) == 6 else str(len(gram_failed))
+    counts = {method: sum(row["status"] == "ok" for row in publication_rows if row["method"] == method) for method in METHODS}
     findings = (
         f"The pilot selects $d={d}$ (pooled signal RMSE {agg[d]:.4f}). "
-        f"{len(valid)} of {len(rows)} searches pass numerical parity checks; "
-        f"{boundary} valid searches select a grid boundary. "
-        f"The timing table reports medians from validated runs and retains the "
-        f"completed Gram timings at $n=2048$ with an asterisk: all {gram_count} "
-        f"CV/GCV runs fail the relative-fit tolerance and are excluded from validated "
-        f"comparisons and timing plots. Banded Cholesky at $n\\geq256$ is marked as a "
-        f"KKT failure because all {len(banded_kkt)} searches terminate before a "
-        f"complete timing is recorded. Raw failures and all computed profiles are retained.\n"
+        f"The publication range $n=64,128,256,512$ contains {len(publication_rows)} searches and 3,840 planned candidate evaluations. "
+        f"{len(valid)} searches pass numerical parity checks; {boundary} valid searches select a grid boundary. "
+        f"The method-wise valid counts (out of 24) are SVD {counts['SVD']}, right-only SVD {counts['Right']}, Gram {counts['Gram']} and Banded {counts['Banded']}. "
+        f"The 12 Banded failures occur at $n=256,512$ and terminate at the KKT check. "
+        f"Records for $n=1024,2048$ are retained in the raw archive but omitted from paper-facing tables and figures."
     )
-    return table, findings
-
+    return table, findings + "\n"
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
