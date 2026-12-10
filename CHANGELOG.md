@@ -27,9 +27,14 @@ in the source tree are not evidence of a published PyPI release.
 - Package metadata and project links now point to the canonical upstream
   repository.
 
+### Added in the full-library follow-up
+- Seven fit-only solvers, optional CHOLMOD support, PCG preconditioners and reusable direct factors.
+- Conditional trend extrapolation and six plotting functions, with no claim of forecast optimality.
+- Direct spectral-weight experimental module and internal documentation helpers.
+- Corresponding solver, extrapolation and spectral-weight regression tests.
+
 ### Scope
-- No forecasting extensions, research manuscripts, or experimental
-  solver backends are included in the package contribution.
+- Research manuscripts, raw benchmark campaigns, forecast-optimal selection and calibrated forecast intervals remain outside the public package.
 
 ## [0.1.0a0] — pre-release candidate
 

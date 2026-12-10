@@ -28,7 +28,7 @@ The package estimates an in-sample trend by minimizing
    \|y-\tau\|_2^2+
    \lambda\|D_d\tau-\mu\mathbf{1}\|_2^2.
 
-A reusable :class:`trendestimation.TrendSmoother` constructs the spectral
+A reusable :class:`trendestimation.core.TrendSmoother` constructs the spectral
 factorization once and reuses it across penalties.
 
 .. code-block:: python
@@ -150,4 +150,6 @@ Next steps
 - :doc:`smoothness_coordinate` — normalized smoothness and effective degrees of freedom.
 - :doc:`smoothness_optimization` — CV derivatives and safeguarded root solvers.
 - :doc:`likelihood` — Gaussian marginal likelihood and variance components.
+- :doc:`solver_backends` — seven alternative fit-only numerical methods.
+- :doc:`forecasting` — conditional trend extrapolation.
 - :doc:`api` — public Python API.

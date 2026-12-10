@@ -15,7 +15,11 @@ A small scientific Python package implementing established PLS trend-smoothing m
 - Gaussian marginal-likelihood selection and conditional Gaussian variance-component estimates.
 - Reproducible simulations from Cortés-Toto, Guerrero, and Reyes (2017), plus optional Matplotlib plots.
 
-**Not included:** forecast-optimal smoothing, rolling-origin or horizon-specific time-series cross-validation, forecast intervals, or experimental forecasting estimators. Classical LOOCV is an in-sample smoothing criterion, not chronological forecast validation.
+- Seven fit-only numerical backends: SVD, symmetric eigendecomposition, banded Cholesky, banded LU, sparse LU, optional CHOLMOD sparse Cholesky, and preconditioned conjugate gradients (PCG).
+- Explicit conditional trend extrapolation (local linear, last value, damped linear) and six visualization helpers.
+- Experimental direct spectral-weight fitting in `trendestimation.smoothness_weights`, with its own validation tests.
+
+**Not included:** forecast-optimal smoothing, rolling-origin or horizon-specific time-series cross-validation, forecast intervals, or claims of forecast-optimal extrapolation. Classical LOOCV is an in-sample smoothing criterion, not chronological forecast validation.
 
 ## Installation
 
@@ -82,6 +86,8 @@ The inverse smoothness map supports Brent, safeguarded Newton, safeguarded secan
 - [Smoothness coordinate](docs/smoothness_coordinate.rst)
 - [Selection and numerical optimization](docs/smoothness_optimization.rst)
 - [Gaussian likelihood and variance components](docs/likelihood.rst)
+- [Solver backends](docs/solver_backends.rst)
+- [Conditional trend extrapolation](docs/forecasting.rst)
 - [API reference](docs/api.rst)
 
 ## Development and validation
