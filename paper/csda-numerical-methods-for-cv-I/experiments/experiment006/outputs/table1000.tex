@@ -1,6 +1,6 @@
 \begin{table*}[t]
 \centering\small
-\caption{Median total runtime in ms for 1000 grid candidates (first-score latency in parentheses). Starred times failed numerical parity; KKT entries did not finish.}
+\caption{Median total runtime in ms for 1000 grid candidates (first-score latency in parentheses), reported for $n\leq512$. KKT failures have no complete-search runtime.}
 \label{tab:timing1000}
 \begin{tabular}{@{}rrllll@{}}
 \toprule
@@ -14,10 +14,6 @@ $n$ & Score & SVD & Right-only & Gram & Banded\\
 256 & GCV & 11.43 (7.50) & 9.63 (5.70) & 19.54 (15.56) & KKT fail$^{*}$\\
 512 & CV & 105.44 (51.51) & 95.22 (38.89) & 124.67 (73.15) & KKT fail$^{*}$\\
 512 & GCV & 56.10 (51.56) & 42.95 (38.35) & 75.79 (71.18) & KKT fail$^{*}$\\
-1024 & CV & 763.22 (561.16) & 618.20 (411.16) & 597.67 (401.77) & KKT fail$^{*}$\\
-1024 & GCV & 550.47 (545.22) & 410.60 (405.39) & 406.16 (400.96) & KKT fail$^{*}$\\
-2048 & CV & 6417.53 (4723.67) & 4984.56 (3318.54) & 4672.11 (3013.37)$^{*}$ & KKT fail$^{*}$\\
-2048 & GCV & 4736.48 (4729.40) & 3323.46 (3316.52) & 3035.70 (3027.85)$^{*}$ & KKT fail$^{*}$\\
 \bottomrule
 \end{tabular}
 \end{table*}

@@ -52,22 +52,41 @@
   },
   "hashes": {
     "banded_replay40.csv": "b95aef9a0271b0432f421571380b52a12ef69e8cb75b2198cddc9051d4e8922b",
-    "beta_forecast_zoom.pdf": "33b2518d5382e4b3fb7c0023b81d07176253ab04e92df0645eba8bdae196197a",
+    "banded_replay40_publication.csv": "64a6fcbb2971defba460a2ad1384ddeed63c8785e62683224df964565e025832",
+    "beta_forecast_zoom.pdf": "714257ea7fa5dda23a7c8f7fa6c184636749610c4ea061c30a6badb1b9b54eb9",
     "beta_forecast_zoom.png": "b8639242638b2b437ceacd47c60c08b15b156de3e095e4f08a639a588c916f7b",
-    "beta_forecast_zoom.svg": "621aac4b4888554eb6775f1455f20efa44353185f7547744c7a205193300c1ed",
+    "beta_forecast_zoom.svg": "73d6d112e2c0dbe0b0156392cbec7a910e7c456350c2864a38a71574a3f73c7d",
     "candidate_scores.csv": "82fc5bcaa93631151b85acab6087d234b97b105b3a1d1aceec15d66c518da49f",
-    "counts1000.tex": "42fbc848abf775a53a38d3c500e3bdf484313b9ff98b031a2aa048adf8e591c0",
-    "findings1000.tex": "5a6d95ad5ab736a387846e089bead3898a04d277cd6df6ae6d969be11aaa109b",
+    "counts1000.tex": "bf5f2af4df907e8126554aab23caf4f094a8293be3d52bdd862482dfc6c92f26",
+    "findings1000.tex": "c8c1944a2c604fa24ac54f1718db1463ac3a871787f1eb4dbd09efd7c9ae670a",
     "forecast_table.tex": "2c35d5ed0693a1482c426c895bcdd17a2fa54f94de95b9e9f9b0bd99a139c5e7",
+    "kkt_failures.tex": "4b53d7d5a04b6c6c2dafc59c6bfc6111a0b0e84f0e4f6fbe8c3b6bb14bfcf224",
     "raw_timings.csv": "077f48ad8e7f04082ab104fb1ba16c07aa368e97b2e222f1745a409ed5cb5a7f",
-    "stages_cv.tex": "0281323192ad439c6515f4d1d78bd3de0e61bc53fdb059ed8e0b0e4569570a0b",
-    "stages_gcv.tex": "ea5f7d23f8401f546f1ef100432ade9668509543788c8d7dc9b231b241b2a498",
+    "stages_cv.tex": "4137984a8a5b3666ae6cd5b407aab917d372f14cd22efc64ec707773350564de",
+    "stages_gcv.tex": "17600dd4de4f0473fd324ca9dda411b4a170ab08495a6a88474dc3836cfffaae",
     "stationary_table.tex": "6bee2609e554c061204da8d6c303820718a06eb6c043cd4513603311cdae7900",
-    "table1000.tex": "1301504914963466efd8d5bd55914c13bc383c07c2692dcdd104653864569b50",
-    "timing1000.pdf": "1233940a78dc02d80f7b64317909f28732caf9671281644b381255f1c01fa3dd",
-    "timing1000.png": "472c18bf37c1d35f997cdfc20e68b3107fb78deefe4635e7a6aaecfa0bc144f4",
-    "timing1000.svg": "8e1a9e18f5cb201bee729613fb7575274ad294d0bd2bba10ba5f4cb3e686451b",
-    "violin_cv.tex": "833db50698c9e51a59f0dcf6fb359800180854b2d5c0c5ed1f015e6cbb4139fb",
-    "violin_gcv.tex": "db928d6f4efa95e638631d671c7261652233b5659a494036236dc63fedf43eab"
-  }
+    "table1000.tex": "935b8571af0b6e3482b19f120765f643a044b80a4f8d02ded0e322eff503a105",
+    "timing1000.pdf": "f465922628bfd0b16ac1a3c624036b29f4b6adc13916bed090cf7a00ce0bfb1f",
+    "timing1000.png": "3c358cd73496d459c1530197c5575c5a8c01c9adfa0aad48623fdd9745aed319",
+    "timing1000.svg": "7cfcbcf45463ab61b253b86924d07230fed1bdb884a79efba3e945ffc0f1fea1",
+    "violin_cv.tex": "d41ced40974387be71be59777dd4b50aa9d138380ce643456486e5d08aa77e5c",
+    "violin_gcv.tex": "4f208c7f100045eb74ad50bf7f988982356b866d9947b270f2b3e6a79977e7db"
+  },
+  "publication_sample_sizes": [
+    64,
+    128,
+    256,
+    512
+  ],
+  "publication_excluded_sample_sizes": [
+    1024,
+    2048
+  ],
+  "publication_searches": 96,
+  "publication_planned_candidate_evaluations": 96000,
+  "publication_attempted_candidate_evaluations": 95054,
+  "publication_completed_candidate_evaluations": 95042,
+  "publication_completed_searches": 84,
+  "publication_valid_searches": 84,
+  "publication_note": "All six sizes remain in raw CSV files; paper-facing figures and tables use n<=512."
 }

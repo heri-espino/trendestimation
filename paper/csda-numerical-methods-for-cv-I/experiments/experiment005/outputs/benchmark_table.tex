@@ -1,6 +1,6 @@
 \begin{table*}[t]
 \centering\small
-\caption{Median complete-search time in ms (first-score latency in parentheses); each cell has three attempted realizations. An asterisk marks a failed numerical check.}
+\caption{Median complete-search time in ms (first-score latency in parentheses) for $n\leq512$; three realizations are scheduled per cell. An asterisk marks a KKT failure before search completion.}
 \label{tab:matched-timing}
 \begin{tabular}{@{}rrllll@{}}
 \toprule
@@ -14,15 +14,11 @@ $n$ & Criterion & SVD & Right-only & Gram & Banded\\
 256 & GCV & 7.71 (7.53) & 5.61 (5.44) & 15.56 (15.38) & KKT fail$^{*}$\\
 512 & CV & 55.21 (53.15) & 40.48 (38.46) & 71.55 (69.51) & KKT fail$^{*}$\\
 512 & GCV & 51.19 (50.97) & 38.29 (38.07) & 70.14 (69.86) & KKT fail$^{*}$\\
-1024 & CV & 547.57 (540.40) & 415.02 (405.13) & 395.14 (387.70) & KKT fail$^{*}$\\
-1024 & GCV & 545.80 (545.45) & 403.48 (403.13) & 392.56 (392.20) & KKT fail$^{*}$\\
-2048 & CV & 4796.42 (4721.30) & 3444.60 (3375.60) & 2999.08 (2936.79)$^{*}$ & KKT fail$^{*}$\\
-2048 & GCV & 4657.67 (4656.64) & 3305.95 (3304.78) & 2959.79 (2958.57)$^{*}$ & KKT fail$^{*}$\\
 \bottomrule
 \end{tabular}
 \par\smallskip
 \begin{minipage}{.99\textwidth}
 \footnotesize
-$^{*}$ Gram at $n=2048$ completed all three realizations for each criterion but failed fit parity; the displayed medians are retained for transparency and excluded from validated comparisons. Banded at $n\geq256$ failed its KKT check before completing a search, so no complete-search runtime is available.
+$^{*}$ Banded Cholesky at $n=256$ and $512$ failed the $10^{-7}$ KKT backward-error check before completing all candidates; no complete-search runtime is available. The $n=1024,2048$ records remain archived but are excluded from this publication table.
 \end{minipage}
 \end{table*}
