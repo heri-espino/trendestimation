@@ -47,3 +47,16 @@ The renderer updates output hashes in both manifests. Raw CSV files are retained
 - README.md and manifest.json: protocol, provenance and checksums.
 
 The main manuscript and Supplement compile on PCAG103A-08 using the source-matched workflow. PR #176 remains open; do not merge or submit without author authorization.
+
+
+## Banded partial elapsed times in publication outputs
+
+The 1000-candidate raw records already contain elapsed_until_failure_ms for all 12 publication-scope Banded KKT failures. Experiment007 separately recovers elapsed-to-failure times for the 12 corresponding 40-candidate cases without rerunning either full experiment. The renderer includes both sets of partial times in the main timing plots, the violin/box plot, and the timing tables, with asterisks. The Supplement reports each failed run's partial elapsed time, failure index, completed candidate count, and dimensionless KKT backward error. The 40-point replay values are explicitly distinguished from original Experiment005 wall times.
+
+The exact replay command is:
+
+~~~powershell
+conda run -n trendestimation python paper/csda-numerical-methods-for-cv-I/experiments/experiment007/run.py
+~~~
+
+This targeted diagnostic executes only 12 Banded searches (n=256,512; seeds 101–103; CV/GCV). It preserves the original $10^{-7}$ KKT threshold and verifies the previous failure index and error before recording timings.

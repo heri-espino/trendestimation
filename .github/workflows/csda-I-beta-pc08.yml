@@ -6,6 +6,7 @@ on:
       - 'paper/csda-numerical-methods-for-cv-I/sections/**'
       - 'paper/csda-numerical-methods-for-cv-I/main.tex'
       - 'paper/csda-numerical-methods-for-cv-I/experiments/experiment006/**'
+      - 'paper/csda-numerical-methods-for-cv-I/experiments/experiment007/**'
       - 'paper/csda-numerical-methods-for-cv-I/experiments/experiment005/run.py'
       - 'paper/csda-numerical-methods-for-cv-I/supplement.tex'
       - 'paper/csda-numerical-methods-for-cv-I/experiments/experiment005/render_summary.py'
@@ -73,6 +74,13 @@ jobs:
             if ((Get-FileHash (Join-Path $out5 $prop.Name) -Algorithm SHA256).Hash.ToLower() -ne $prop.Value) { throw "Experiment006 source-input hash mismatch: $($prop.Name)" }
           }
           Write-Host 'Verified immutable Experiment006 raw records and source inputs; derived figures/tables will be regenerated.'
+      - name: Run targeted Experiment007 Banded 40-point timing replay
+        run: |
+          $ErrorActionPreference='Stop'
+          $env:PYTHONPATH=(Join-Path $pwd 'src')
+          & $env:CONDA_EXE run --no-capture-output -n trendestimation python paper/csda-numerical-methods-for-cv-I/experiments/experiment007/run.py
+          if ($LASTEXITCODE -ne 0) { throw 'Experiment007 targeted Banded replay failed' }
+
       - name: Render publication-only figures and tables from frozen records
         run: |
           $ErrorActionPreference='Stop'
@@ -118,7 +126,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: csda-I-publication-n512-pc08
+          name: csda-I-publication-n512-banded-partial-pc08
           path: |
             paper/csda-numerical-methods-for-cv-I/experiments/experiment005/outputs/
             paper/csda-numerical-methods-for-cv-I/experiments/experiment006/outputs/
@@ -138,7 +146,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git switch -c $branch
           if ($LASTEXITCODE -ne 0) { throw 'Branch creation failed' }
-          git add -f -- "$p/experiments/experiment006/outputs" "$p/experiments/experiment005/outputs" "$p/main.pdf" "$p/main.log" "$p/supplement.pdf" "$p/supplement.log" "$p/editorial-fonts.txt" "$p/editorial-pdfinfo.txt" "$p/editorial-build-sha256.txt"
+          git add -f -- "$p/experiments/experiment006/outputs" "$p/experiments/experiment007/outputs" "$p/experiments/experiment005/outputs" "$p/main.pdf" "$p/main.log" "$p/supplement.pdf" "$p/supplement.log" "$p/editorial-fonts.txt" "$p/editorial-pdfinfo.txt" "$p/editorial-build-sha256.txt"
           if ($LASTEXITCODE -ne 0) { throw 'Staging failed' }
           git commit -m 'paper(csda-I): archive n<=512 publication figures, tables and compiled supplement'
           if ($LASTEXITCODE -ne 0) { throw 'Commit failed' }
