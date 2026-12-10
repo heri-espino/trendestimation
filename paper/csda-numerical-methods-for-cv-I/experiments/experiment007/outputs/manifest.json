@@ -1,0 +1,71 @@
+{
+  "experiment": "Experiment007",
+  "purpose": "Targeted elapsed-time replay of the 12 publication-scope 40-candidate Banded KKT failures",
+  "source_commit": "95cd3925364296c2cb17e4a75bb62e5bd560c168",
+  "runner_name": "PCAG103A-08",
+  "platform": "Windows-10-10.0.26100-SP0",
+  "python": "3.11.17 | packaged by conda-forge | (main, Oct 13 2026, 16:36:10) [MSC v.1944 64 bit (AMD64)]",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "threadpools": [
+    {
+      "user_api": "blas",
+      "internal_api": "mkl",
+      "num_threads": 1,
+      "prefix": "mkl_rt",
+      "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\trendestimation\\Library\\bin\\mkl_rt.3.dll",
+      "version": "2026.1-Product",
+      "threading_layer": "intel"
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "vcomp",
+      "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\trendestimation\\vcomp140.dll",
+      "version": null
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "libiomp",
+      "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\trendestimation\\Library\\bin\\libiomp5md.dll",
+      "version": null
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "libomp",
+      "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\trendestimation\\Library\\bin\\libomp.dll",
+      "version": null
+    }
+  ],
+  "difference_order": 3,
+  "sample_sizes": [
+    256,
+    512
+  ],
+  "seeds": [
+    101,
+    102,
+    103
+  ],
+  "criteria": [
+    "cv",
+    "gcv"
+  ],
+  "candidate_count": 40,
+  "searches": 12,
+  "kkt_tolerance": 1e-07,
+  "input_hashes": {
+    "experiment005_raw_timings.csv": "854f08c9403d43221e0d9c2be12ebc0036d267f462b5612a4b018f4df1d78d90",
+    "experiment006_raw_timings.csv": "077f48ad8e7f04082ab104fb1ba16c07aa368e97b2e222f1745a409ed5cb5a7f",
+    "experiment006_banded_replay40.csv": "b95aef9a0271b0432f421571380b52a12ef69e8cb75b2198cddc9051d4e8922b"
+  },
+  "hashes": {
+    "banded_failures40.csv": "99ac83947e97a2d60aa39a7f4c1948d83809f00be9487de19f33c3be09eaac5c"
+  },
+  "interpretation": "Elapsed time includes Banded setup and all completed scores up to KKT termination. These are instrumented replay timings, not the unrecorded wall times from Experiment005."
+}
