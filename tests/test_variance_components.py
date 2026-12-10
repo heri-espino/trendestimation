@@ -2,7 +2,6 @@
 
 import numpy as np
 import pytest
-from scipy.special import binom
 
 from trendestimation import (
     TrendSmoother, estimate_variance_components, score_lambda, select_lambda,
@@ -11,7 +10,7 @@ from trendestimation import (
 
 @pytest.mark.parametrize("order", [1, 2, 3])
 @pytest.mark.parametrize("mu", [0.0, 0.27])
-def test_variances_match_direct_eigendecomposition(order, mu):
+def test_variances_match_direct_difference_covariance(order, mu):
     rng = np.random.default_rng(150 + order)
     n = 29
     y = np.linspace(-1, 2, n) + rng.normal(scale=0.45, size=n)
@@ -19,14 +18,16 @@ def test_variances_match_direct_eigendecomposition(order, mu):
     smoother = TrendSmoother(n, order=order)
     result = estimate_variance_components(smoother, y, lambda_=lam, mu=mu)
 
-    # Independent eigendecomposition from the normal-equation penalty.
-    eigenvalues, eigenvectors = np.linalg.eigh(smoother.D.T @ smoother.D)
-    mask = eigenvalues > 1e-8
-    assert mask.sum() == n - order
-    reference = mu * binom(np.arange(n), order)
-    residual_coordinates = eigenvectors[:, mask].T @ (y - reference)
-    c = 1 + 1 / (lam * eigenvalues[mask])
-    expected_noise = float(np.sum(residual_coordinates**2 / c) / (n - order))
+    # Independent Gaussian contrast covariance: z = D y - mu has
+    # covariance sigma_difference^2 * (I + lambda D D.T).
+    # This avoids a large polynomial reference and the numerically
+    # sensitive eigenvectors of D.T @ D, particularly across BLAS vendors.
+    D = np.diff(np.eye(n), n=order, axis=0)
+    rank = n - order
+    z = D @ y - mu
+    gram = D @ D.T
+    covariance = np.eye(rank) + lam * gram
+    expected_noise = float(lam * (z @ np.linalg.solve(covariance, z)) / rank)
     expected_differences = expected_noise / lam
 
     assert result.observation_variance == pytest.approx(expected_noise, rel=1e-9)
@@ -40,7 +41,11 @@ def test_variances_match_direct_eigendecomposition(order, mu):
         result.observation_variance / result.difference_variance
         == pytest.approx(lam)
     )
-    expected_score = (n - order) * np.log(expected_noise) + np.log(c).sum()
+    sign_b, logdet_b = np.linalg.slogdet(covariance)
+    sign_q, logdet_q = np.linalg.slogdet(gram)
+    assert sign_b == sign_q == 1
+    logdet_c = logdet_b - rank * np.log(lam) - logdet_q
+    expected_score = rank * np.log(expected_noise) + logdet_c
     assert score_lambda(
         smoother, y, lambda_=lam, mu=mu, criterion="mle"
     ) == pytest.approx(expected_score, rel=1e-9)
