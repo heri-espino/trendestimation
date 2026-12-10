@@ -22,3 +22,8 @@ will compile the manuscript from these archived outputs and update the PDF,
 LaTeX log, font inventory, PDF metadata and SHA-256 record. The two experiment
 workflows are manual-dispatch only to prevent accidental reruns on branch
 integration. This remains a research draft, not a journal submission.
+
+
+## Verified source-matched manuscript build (2026-12-10)
+
+The compile-only PCAG103A-08 workflow [#48442721438](https://github.com/heri-espino/trendestimation/actions/runs/48442721438) compiled the updated manuscript from frozen Experiment001–003 outputs. Build source: `c05af1f1df06a3c51fa9a52c9c7412567f604171`. PDF: 7 pages, 346,677 bytes. SHA-256: `3603DA04BC2AE7D3CF3D2B7775FE0E6CDA209993B37358EC6D6845126973BA7B`. STIXGeneral and STIXMath are embedded; the hard column-margin audit passed, and cross-references stabilized after five TeX passes. The only remaining overfull-box log entry is attached to the CAS frontmatter command `\\maketitle`, not a body paragraph. No simulation or calibration experiment was rerun.
