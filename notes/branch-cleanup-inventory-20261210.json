@@ -1,0 +1,358 @@
+{
+  "repository": "heri-espino/trendestimation",
+  "main_at_audit": "5dbbf70d5c3380ef43ace6db181cbf967f5abbbd",
+  "date": "2026-12-10",
+  "policy": "Preserve every exact audited non-main branch tip under an identically named lightweight tag. Delete only unchanged, unprotected branches without an open PR or active workflow. The cleanup script rechecks each SHA and uses atomic per-ref force-with-lease deletion. Never merge historical snapshots over main.",
+  "branches": [
+    {
+      "branch": "analysis/csda-selector-comparison",
+      "sha": "4ce633ec0094351c095029d57bfc186b5fa71707",
+      "kind": "analysis branch"
+    },
+    {
+      "branch": "archive/pre-cleanup/csda-II-weighted-69143a7b7462",
+      "sha": "69143a7b7462990587a496ba691d4cfec07943bf",
+      "kind": "explicit pre-cleanup recovery checkpoint"
+    },
+    {
+      "branch": "docs/pls-mathematical-derivations-stix-a4",
+      "sha": "2270831d0ede6e3d24a1ea5200a15adf576946c0",
+      "kind": "historical documentation branch"
+    },
+    {
+      "branch": "docs/recover-csda-unweighted-I",
+      "sha": "75763266591203f10dffad612947f5b136bcd9ea",
+      "kind": "historical documentation branch"
+    },
+    {
+      "branch": "docs/spectral-pls-explanation",
+      "sha": "c18747c3502d5a8e63da89a1d146f06bd18d1132",
+      "kind": "historical documentation branch"
+    },
+    {
+      "branch": "editorial/csda-algebra-first",
+      "sha": "805dd538cd7a5a9546e80fcad87d40a1c64fe215",
+      "kind": "historical editorial draft"
+    },
+    {
+      "branch": "editorial/csda-factorization-targets",
+      "sha": "f0a4d482d34387e5dcea406e1e2ec8ebc9840849",
+      "kind": "historical editorial draft"
+    },
+    {
+      "branch": "editorial/csda-forecasting",
+      "sha": "6f635ca890266ae462c9ea90b072e7a2eb206b6c",
+      "kind": "historical editorial draft"
+    },
+    {
+      "branch": "editorial/csda-I-author-declarations",
+      "sha": "34294d82c32bd6b3e566155cf45ec6c42c2a3cda",
+      "kind": "historical editorial draft"
+    },
+    {
+      "branch": "editorial/csda-I-compact-refinement",
+      "sha": "3a32d743777cd8889730d7d48504297c6bfb989f",
+      "kind": "historical editorial draft"
+    },
+    {
+      "branch": "editorial/csda-I-right-only-note",
+      "sha": "76d27e9e11a41b71813cf5d1b10f273e6bdc2edb",
+      "kind": "historical editorial draft"
+    },
+    {
+      "branch": "editorial/csda-independent-manuscripts-build",
+      "sha": "218e5ca4aeced500f5caf2e7673317cf20dda8e8",
+      "kind": "historical editorial draft"
+    },
+    {
+      "branch": "editorial/csda-noisy-sine-cv",
+      "sha": "fdf2350b4ed539521d427ca7cf9d6553fe6046b6",
+      "kind": "historical editorial draft"
+    },
+    {
+      "branch": "editorial/csda-nonconvex-cv",
+      "sha": "9d3556cb9ae37e0479a01df120a3f48534dccea2",
+      "kind": "historical editorial draft"
+    },
+    {
+      "branch": "editorial/csda-numerical-theory-restored",
+      "sha": "aeab921fcf455668313e108a40ec890910d943e4",
+      "kind": "historical editorial draft"
+    },
+    {
+      "branch": "editorial/csda-selector-comparison",
+      "sha": "68864be61df2eeff28737ffc7fd86ff3eab2135f",
+      "kind": "historical editorial draft"
+    },
+    {
+      "branch": "editorial/csda-smoothness-right-svd",
+      "sha": "2a5ef32d017f1d999c33e10e19c1cc10f1e60f9d",
+      "kind": "historical editorial draft"
+    },
+    {
+      "branch": "editorial/csda-spectral-lineage",
+      "sha": "0f655fb52f8a979d72d37b569e6be820b921132d",
+      "kind": "historical editorial draft"
+    },
+    {
+      "branch": "editorial/csda-weighted-pls",
+      "sha": "33f0c27b204fb7cbac030f3b5141483abfaea09e",
+      "kind": "historical editorial draft"
+    },
+    {
+      "branch": "editorial/csda-weighted-sine",
+      "sha": "e5cdc4c6b1f777de9ea0989830d604d10604afaf",
+      "kind": "historical editorial draft"
+    },
+    {
+      "branch": "editorial/gaussian-experiment001-interpretation",
+      "sha": "577f7328d71b4eaf61e69fc8c5581572edfd2329",
+      "kind": "historical editorial draft"
+    },
+    {
+      "branch": "experiment/csda-I-polynomial-forecast-x7",
+      "sha": "4c685f08077d33c5811f20e41cc2de5fb8fa5dbc",
+      "kind": "experiment development branch"
+    },
+    {
+      "branch": "feature/cv-refinement-methods",
+      "sha": "f170eb48f80822609ef1ec946e85dfc6e3ae6d42",
+      "kind": "feature development branch"
+    },
+    {
+      "branch": "paper/csda-II-weighted",
+      "sha": "69143a7b7462990587a496ba691d4cfec07943bf",
+      "kind": "merged manuscript PR branch"
+    },
+    {
+      "branch": "publication/csda-I-author-declarations-pc08-48437984903",
+      "sha": "b7357a1defc96278282940936effeebc3029b3f2",
+      "kind": "historical publication-build branch"
+    },
+    {
+      "branch": "publication/csda-I-author-declarations-pc08-48438932637",
+      "sha": "7d3c0dccbe854e99a14b71669859c563d37f64d4",
+      "kind": "historical publication-build branch"
+    },
+    {
+      "branch": "publication/csda-independent-46556765285-a1",
+      "sha": "6ec125ad955b549e135db12218ca8166d6f4b790",
+      "kind": "historical publication-build branch"
+    },
+    {
+      "branch": "research/gaussian-manuscript-experiment001",
+      "sha": "850264b3c271ec57d2fa010fe1561f4acb7c4c75",
+      "kind": "research development branch"
+    },
+    {
+      "branch": "research/gaussian-mse-method",
+      "sha": "077153129220870a9171142ae9a81973ecd3897f",
+      "kind": "research development branch"
+    },
+    {
+      "branch": "results/csda-algebra-first-46593068577-a1",
+      "sha": "ca933db4b2ea1ead4e3f803b2cbb45944281f8c0",
+      "kind": "historical experiment or build-output branch"
+    },
+    {
+      "branch": "results/csda-algebra-first-hosted-46593436586-a1",
+      "sha": "f2d0071ab657d95bf728959a0aa3ec7f323788fd",
+      "kind": "historical experiment or build-output branch"
+    },
+    {
+      "branch": "results/csda-factorization-targets-hosted-46948021072-a1",
+      "sha": "84b7247cb9619263ec104f43e2c518ce343cbe93",
+      "kind": "historical experiment or build-output branch"
+    },
+    {
+      "branch": "results/csda-forecasting-hosted-46953608382-a1",
+      "sha": "0fff9648de27af8cbe88efd8f613a9879cd2904d",
+      "kind": "historical experiment or build-output branch"
+    },
+    {
+      "branch": "results/csda-forecasting-hosted-46976424795-a1",
+      "sha": "14a8f371000ea10d31c63dea5147d6ac559ecdef",
+      "kind": "historical experiment or build-output branch"
+    },
+    {
+      "branch": "results/csda-I-experiment001-pc08-48353264078-a1",
+      "sha": "3a32d743777cd8889730d7d48504297c6bfb989f",
+      "kind": "historical experiment or build-output branch"
+    },
+    {
+      "branch": "results/csda-I-experiment002-pc08-48420377309-a1",
+      "sha": "e56c991e376476093f6b6ac3a539f0d62ad34faa",
+      "kind": "historical experiment or build-output branch"
+    },
+    {
+      "branch": "results/csda-I-experiment002-pc08-48421114898-a1",
+      "sha": "544fb69e247b4034bf2d21bba9ae5bf290fb8203",
+      "kind": "historical experiment or build-output branch"
+    },
+    {
+      "branch": "results/csda-I-experiment002-pc08-48421330229-a1",
+      "sha": "cccfb548b99f18d388abb1d5a1177fc7d9700efe",
+      "kind": "historical experiment or build-output branch"
+    },
+    {
+      "branch": "results/csda-I-experiment002-pc08-48421929942-a1",
+      "sha": "6f87998c08ef7bf5c16e3bf6a5f8cac43505b2bc",
+      "kind": "historical experiment or build-output branch"
+    },
+    {
+      "branch": "results/csda-I-experiment002-pc08-48423092653-a1",
+      "sha": "afd07cb0e839e5f4029a9d49db97bed265ced0bb",
+      "kind": "historical experiment or build-output branch"
+    },
+    {
+      "branch": "results/csda-I-experiment003-pc08-48430380052-a1",
+      "sha": "77b6b0af1560dab96202a62c8d4ed59ba48fc878",
+      "kind": "historical experiment or build-output branch"
+    },
+    {
+      "branch": "results/csda-I-experiment003-pc08-48430715066-a1",
+      "sha": "9c827f6caaa2968c01b22354e57f49229b783874",
+      "kind": "historical experiment or build-output branch"
+    },
+    {
+      "branch": "results/csda-I-experiment003-pc08-48431175153-a1",
+      "sha": "352446871cc350de27a4d2912292b39889f79bce",
+      "kind": "historical experiment or build-output branch"
+    },
+    {
+      "branch": "results/csda-I-right-only-pc08-48395985526-a1",
+      "sha": "22536bfb1c228aeb0828dc0a0fe60b2e08f157f8",
+      "kind": "historical experiment or build-output branch"
+    },
+    {
+      "branch": "results/csda-I-right-only-pc08-48396107795-a1",
+      "sha": "0f48affc999e2c5af455870d155eb2accead914b",
+      "kind": "historical experiment or build-output branch"
+    },
+    {
+      "branch": "results/csda-I-right-only-pc08-48398316474-a1",
+      "sha": "4005d11a11569af405b2715e0913b40e14043c47",
+      "kind": "historical experiment or build-output branch"
+    },
+    {
+      "branch": "results/csda-I-right-only-pc08-48399509689-a1",
+      "sha": "6d15d3bc25291b74f7229292ad702a493cd51019",
+      "kind": "historical experiment or build-output branch"
+    },
+    {
+      "branch": "results/csda-I-right-only-pc08-48400005734-a1",
+      "sha": "957518eff50ae65b2b984d303276940ec5f56f3d",
+      "kind": "historical experiment or build-output branch"
+    },
+    {
+      "branch": "results/csda-I-right-only-pc08-48402405104-a1",
+      "sha": "7ae308cbf7001adb57d058cfc033eca9360add6d",
+      "kind": "historical experiment or build-output branch"
+    },
+    {
+      "branch": "results/csda-I-right-only-pc08-48423311607-a1",
+      "sha": "7a055844f65691a7731a19b4b6464abf7acafc2b",
+      "kind": "historical experiment or build-output branch"
+    },
+    {
+      "branch": "results/csda-I-right-only-pc08-48433185260-a1",
+      "sha": "77f02825810afc422373003902dbf4d93b470986",
+      "kind": "historical experiment or build-output branch"
+    },
+    {
+      "branch": "results/csda-I-right-only-pc08-48437737505-a1",
+      "sha": "dcea16ea9da3288173cae67adacd72914b5828fe",
+      "kind": "historical experiment or build-output branch"
+    },
+    {
+      "branch": "results/csda-I-right-only-pc08-48437893294-a1",
+      "sha": "80020ca06005e74f19867ee7d18271fd1b877edd",
+      "kind": "historical experiment or build-output branch"
+    },
+    {
+      "branch": "results/csda-I-right-only-pc08-48437984903-a1",
+      "sha": "b96f3a82faa2895b1ef4b2569dd921f7390e0828",
+      "kind": "historical experiment or build-output branch"
+    },
+    {
+      "branch": "results/csda-I-right-only-pc08-48438932637-a1",
+      "sha": "cd01db1549fd07faa39db84f90ee165d02bc255b",
+      "kind": "historical experiment or build-output branch"
+    },
+    {
+      "branch": "results/csda-II-calibration-pc08-48361826475-a1",
+      "sha": "28505a2e77541472dd8222ff2b2698b104b63a89",
+      "kind": "historical experiment or build-output branch"
+    },
+    {
+      "branch": "results/csda-II-pc08-48361159783-a1",
+      "sha": "9556860fe7713715b7d2d6842de89c0b281661d6",
+      "kind": "historical experiment or build-output branch"
+    },
+    {
+      "branch": "results/csda-noisy-sine-cv-46588633690-a1",
+      "sha": "7fef4cb06ec7834702ed3944d2aa62d095a7e721",
+      "kind": "historical experiment or build-output branch"
+    },
+    {
+      "branch": "results/csda-nonconvex-cv-46582233175-a1",
+      "sha": "ab646901ede2d33ffadd04889f6e06d2b51b3d8b",
+      "kind": "historical experiment or build-output branch"
+    },
+    {
+      "branch": "results/csda-numerical-theory-46566414168-a1",
+      "sha": "37eea071a157404ee8a0a6be718fc6cb2fc06b5a",
+      "kind": "historical experiment or build-output branch"
+    },
+    {
+      "branch": "results/csda-selector-comparison-hosted-46625384022-a1",
+      "sha": "58e384fb66d6786959bdb85c5ddfe6806805f5e8",
+      "kind": "historical experiment or build-output branch"
+    },
+    {
+      "branch": "results/csda-smoothness-right-svd-hosted-46803444091-a1",
+      "sha": "fc5e93b499e167a758c7e7733c475b7115588556",
+      "kind": "historical experiment or build-output branch"
+    },
+    {
+      "branch": "results/csda-spectral-lineage-hosted-46629393061-a1",
+      "sha": "afbd41fdce9a605c25e53e646bcc81dd10b16f74",
+      "kind": "historical experiment or build-output branch"
+    },
+    {
+      "branch": "results/csda-weighted-pls-hosted-46769058877-a1",
+      "sha": "4bfcaae9e7e317e50510d513d22f58a5d44089ad",
+      "kind": "historical experiment or build-output branch"
+    },
+    {
+      "branch": "results/csda-weighted-sine-hosted-46804145946-a1",
+      "sha": "9983eb56b9a8a2b35e683ce001ef1269fa572dc0",
+      "kind": "historical experiment or build-output branch"
+    },
+    {
+      "branch": "results/gaussian-experiment001-46600545623-a1",
+      "sha": "0e4e242de80d7acf1d3ead4a9e32e70ad8191852",
+      "kind": "historical experiment or build-output branch"
+    },
+    {
+      "branch": "results/gaussian-interpretation-46601316500-a1",
+      "sha": "beb61c06baf5901e662dae429d8c8b8c2201d444",
+      "kind": "historical experiment or build-output branch"
+    },
+    {
+      "branch": "results/gaussian-manuscript-46600545623-a1",
+      "sha": "2fa6411f667df28032957888d30e552a51e7cc37",
+      "kind": "historical experiment or build-output branch"
+    },
+    {
+      "branch": "results/gaussian-mse-build-46625395498-a1",
+      "sha": "51f9250412875dbad8a8d41b3786bea96ad4f47c",
+      "kind": "historical experiment or build-output branch"
+    },
+    {
+      "branch": "results/gaussian-mse-method-46625395498-a1",
+      "sha": "d0fbd7d98eab47755eafb05fb14d84e025d09ac1",
+      "kind": "historical experiment or build-output branch"
+    }
+  ]
+}
