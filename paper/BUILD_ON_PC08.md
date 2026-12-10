@@ -145,3 +145,10 @@ The scoped workflow .github/workflows/csda-part-I-experiment003-pc08.yml runs on
 ## Final CSDA Part I build after abstract correction (2026-12-09)
 
 The final 13-page Part I PDF was compiled on PCAG103A-08 from frozen Experiment003 outputs, without rerunning the experiment, in [Actions #48433185260](https://github.com/heri-espino/trendestimation/actions/runs/48433185260). Source commit: `a772875ccd5a9353abad5fc1c1eb682d50067fdd`. Result archive: `results/csda-I-right-only-pc08-48433185260-a1`. PDF SHA-256: `338233513aecdbad46f4cebeda2f581cac5e99fc4dc1941f70a9954dd5db9615`. The build verified the column margin and embedded STIXGeneral/STIXMath fonts. Experiment003 itself was generated separately in [Actions #48431175153](https://github.com/heri-espino/trendestimation/actions/runs/48431175153); eight numerical/output tests passed.
+
+
+## CSDA Part I author-declaration and AI-method disclosure build (2026-12-09)
+
+The end-matter uses the Elsevier headings for CRediT, Funding, Declaration of competing interest, Data availability, and the generative-AI declaration. Because historical project records document AI-assisted development of selected reproducibility notebooks, numerical benchmark scripts and tests, a corresponding disclosure was added to `sections/focused_spectral.tex` as well as the end-matter statement. The model versions for those historical coding interactions were not consistently retained and are identified as such.
+
+PCAG103A-08 compile-only run [#48438932637](https://github.com/heri-espino/trendestimation/actions/runs/48438932637) succeeded from source commit `76d27e9e11a41b71813cf5d1b10f273e6bdc2edb`: 13 pages, 502,987 bytes, PDF SHA-256 `b5bf981ab38091fd3a8228786167c3c455e026b853e87debb6878e364fed6581`. STIXGeneral/STIXMath are embedded and the hard column-margin check passed. The immutable PDF/log/font/PDF-info archive is `results/csda-I-right-only-pc08-48438932637-a1`. No experiments or figure renderers were run. Funding, CRediT roles and competing-interest content remain pending confirmation by both authors.
