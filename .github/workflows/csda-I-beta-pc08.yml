@@ -68,8 +68,9 @@ jobs:
             $expected = $m.hashes.$name
             if ((Get-FileHash (Join-Path $out $name) -Algorithm SHA256).Hash.ToLower() -ne $expected) { throw "Experiment006 frozen-data hash mismatch: $name" }
           }
+          $out5='paper/csda-numerical-methods-for-cv-I/experiments/experiment005/outputs'
           foreach ($prop in $m.input_hashes.PSObject.Properties) {
-            if ((Get-FileHash (Join-Path $out $prop.Name) -Algorithm SHA256).Hash.ToLower() -ne $prop.Value) { throw "Experiment006 source-input hash mismatch: $($prop.Name)" }
+            if ((Get-FileHash (Join-Path $out5 $prop.Name) -Algorithm SHA256).Hash.ToLower() -ne $prop.Value) { throw "Experiment006 source-input hash mismatch: $($prop.Name)" }
           }
           Write-Host 'Verified immutable Experiment006 raw records and source inputs; derived figures/tables will be regenerated.'
       - name: Render publication-only figures and tables from frozen records
