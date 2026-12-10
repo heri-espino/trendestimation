@@ -1,81 +1,108 @@
-# trendestimation — publication-scope package (candidate v0.1)
+# trendestimation
 
-A standalone Python distribution dedicated to published finite-difference
-penalized least-squares (PLS) trend smoothing. The **distribution name** and
-**import name** are both **trendestimation**. This subproject is distinct from
-the existing research distribution, which also exposes experimental forecasting
-methods.
+**Finite-difference penalized least-squares trend estimation in Python.**
 
-## What is included
+A small scientific Python package implementing established PLS trend-smoothing methods for equally spaced observations. The implementation emphasizes reusable spectral computation, stable smoothness inversion, transparent selection criteria, and independent numerical validation.
 
-- Arbitrary admissible integer difference orders 0 <= d < n. Very high orders
-  can be numerically ill-conditioned.
-- Zero, fixed nonzero, and Guerrero (2007) observed-difference plug-in mean
-  (mu="data").
-- Reusable spectral solver, exact infinite-penalty limit, and smoothness/EDF.
-- Classical **in-sample** CV, GCV, AICc, BIC for **fixed numeric mu** as in
-  Cortés-Toto, Guerrero, and Reyes (2017).
-- Reproducible linear/nonlinear synthetic examples from that 2017 article.
-- Optional Matplotlib plots of fitted trends and classical selection curves.
+## Scope
 
-**Not included:** forecast-optimal smoothing, horizon-h/rolling TSCV,
-time-dependent local-minimum tracking, Sturm methods for forecast losses,
-or prototype estimation of a forecast-optimal mean.
+- Arbitrary admissible integer difference orders, `0 <= d < n`.
+- Zero, fixed nonzero, and Guerrero observed-difference plug-in reference means.
+- Reusable full-SVD trend smoothing, conditional effective degrees of freedom, and the exact infinite-penalty limit.
+- Normalized smoothness on `[0, 1]` and Guerrero's original n-denominator index.
+- CV, GCV, AICc, and BIC for a fixed numeric reference mean.
+- Analytical classical-LOOCV derivatives and safeguarded derivative-guided candidate refinement.
+- Gaussian marginal-likelihood selection and conditional Gaussian variance-component estimates.
+- Reproducible simulations from Cortés-Toto, Guerrero, and Reyes (2017), plus optional Matplotlib plots.
 
-For mu="data", classical selector formulas are intentionally not exposed as
-exact leave-one-out methods, because the plug-in itself changes under deletion.
-Conditional EDF is not the EDF of a jointly data-selected mu procedure.
+**Not included:** forecast-optimal smoothing, rolling-origin or horizon-specific time-series cross-validation, forecast intervals, or experimental forecasting estimators. Classical LOOCV is an in-sample smoothing criterion, not chronological forecast validation.
 
-## Local installation
+## Installation
 
-From the root of the existing Trend-Estimation repository:
+The current `0.1.0a0` version is a source-tree pre-release candidate; it has not been published to PyPI. Install from the canonical repository:
 
-    python -m pip install -e "packages/trendestimation[dev,docs,plot]"
-    python -m pytest packages/trendestimation/tests -q
-    python -m sphinx -b html packages/trendestimation/docs packages/trendestimation/docs/_build/html
+```bash
+git clone https://github.com/trendestimation/trendestimation.git
+cd trendestimation
+python -m pip install -e .
+```
 
-After scientific review, a wheel can be built with:
+For plotting, tests, documentation, and package validation:
 
-    python -m build packages/trendestimation
+```bash
+python -m pip install -e '.[dev,docs,plot]'
+```
 
-**No PyPI publication or documentation-site deployment has been performed.**
-Package-name reservation/availability and release credentials require review.
+## Quick example
 
-## Example
+```python
+import numpy as np
+from trendestimation import TrendSmoother, select_lambda
 
-    import numpy as np
-    from trendestimation import TrendSmoother, select_lambda, plot_trend
+rng = np.random.default_rng(42)
+t = np.arange(100, dtype=float)
+y = 0.03 * t + np.sin(t / 12) + rng.normal(0, 0.25, t.size)
 
-    y = 0.03 * np.arange(100) + np.random.default_rng(42).normal(0, 0.25, 100)
-    solver = TrendSmoother(len(y), order=2)
-    choice = select_lambda(solver, y, criterion="gcv", mu=0.0)
-    fit = solver.fit(y, lambda_=choice.lambda_, mu=0.0)
-    print(choice.lambda_, choice.smoothness)
-    ax = plot_trend(y, fit)
+smoother = TrendSmoother(len(y), order=2)
+choice = select_lambda(smoother, y, criterion='gcv', mu=0.0)
+fit = smoother.fit(y, lambda_=choice.lambda_, mu=0.0)
 
-    # Published Guerrero observed-difference plug-in:
-    fit_with_mean = solver.fit(y, lambda_=choice.lambda_, mu="data")
+print('lambda:', choice.lambda_)
+print('normalized smoothness:', fit.smoothness)
+print('conditional EDF:', fit.edf_conditional)
+trend = fit.trend
+```
 
-## Computation and claims
+The same criterion can be searched in normalized smoothness coordinates:
 
-For D_d the order-d forward-difference matrix, we solve the penalized
-objective ||y-tau||^2 + lambda ||D_d tau - mu*1||^2.
+```python
+choice_s = select_lambda(
+    smoother, y, criterion='cv', mu=0.0, search_space='smoothness'
+)
+print(choice_s.smoothness, choice_s.lambda_)
+```
 
-A reusable full SVD costs O(n^3) once and O(n^2) memory. For a fixed n, d,
-and projected series, the spectral trace, normalized smoothness, GCV, AICc,
-and BIC evaluations require O(n) operations per candidate lambda. A full
-trend fit and exact CV leverage scoring require O(n^2) operations each.
-Banded solvers may be faster for a single fit or very long series; the
-forthcoming SMCCA paper must include measured, fair comparisons rather
-than claim unconditional performance superiority.
+## Reference mean and criterion semantics
 
-## Literature
+Passing `mu='data'` to a fit uses the arithmetic mean of the observed order-d differences, `mean(D_d @ y)`. This is Guerrero's observed-difference plug-in. The reported EDF remains conditional on that plug-in.
 
-1. Guerrero (2007), Time series smoothing by penalized least squares,
-   Statistics & Probability Letters 77, 1225-1234.
-2. Cortés-Toto, Guerrero, and Reyes (2017), Trend smoothness achieved by
-   penalized least squares with the smoothing parameter chosen by optimality
-   criteria, Communications in Statistics - Simulation and Computation
-   46(2), 1492-1507. DOI 10.1080/03610918.2015.1005236.
-3. Weinert (2007), Efficient computation for Whittaker-Henderson smoothing,
-   Computational Statistics & Data Analysis 52, 959-974.
+The classical CV, GCV, AICc, and BIC selectors require a fixed numeric `mu`. In particular, ordinary CV is not an exact leave-one-out refit of a mean that is re-estimated after each deletion. The Gaussian MLE selector accepts `mu='data'`, but then uses a conditional plug-in likelihood rather than joint estimation of `mu` and `lambda`.
+
+## Numerical selection
+
+For classical CV, `method='auto'` uses a deterministic multi-start derivative-guided search and compares sampled candidates, refined stationary points, and admissible boundaries. This is a numerical search, **not a certificate of global optimality**. Use `method='grid'` to retain grid-only selection or supply an explicit candidate grid. GCV, AICc, BIC, and MLE use grid selection.
+
+The inverse smoothness map supports Brent, safeguarded Newton, safeguarded secant, and bisection methods. The exact endpoints are `S=0 -> lambda=0` and `S=1 -> lambda=infinity`; extreme interior targets can exceed float64 representability.
+
+## Documentation
+
+- [Documentation website](https://trendestimation.github.io/trendestimation/) — source and preview workflow are maintained in this repository.
+- [Quickstart](docs/quickstart.rst)
+- [Mathematical formulation](docs/mathematics.rst)
+- [Smoothness coordinate](docs/smoothness_coordinate.rst)
+- [Selection and numerical optimization](docs/smoothness_optimization.rst)
+- [Gaussian likelihood and variance components](docs/likelihood.rst)
+- [API reference](docs/api.rst)
+
+## Development and validation
+
+```bash
+python -m pip install -e '.[dev,docs,plot]'
+python -m ruff check src tests
+python -m pytest -q
+python -m sphinx -b html -W --keep-going docs build/site
+python -m build
+python -m twine check dist/*
+```
+
+The lightweight CI runs on pull requests and pushes to `main`. Package builds and documentation previews are validated separately. PyPI publication and public documentation deployment are manually approved release steps; this contribution does not publish a distribution or deploy the public site.
+
+## Scientific references
+
+1. Guerrero, V. M. (2007). Time series smoothing by penalized least squares. *Statistics & Probability Letters*, 77, 1225–1234. https://doi.org/10.1016/j.spl.2007.03.006
+2. Cortés-Toto, D., Guerrero, V. M., and Reyes, H. J. (2017). Trend smoothness achieved by penalized least squares with the smoothing parameter chosen by optimality criteria. *Communications in Statistics – Simulation and Computation*, 46(2), 1492–1507. https://doi.org/10.1080/03610918.2015.1005236
+3. Weinert, H. L. (2007). Efficient computation for Whittaker-Henderson smoothing. *Computational Statistics & Data Analysis*, 52, 959–974.
+
+## License
+
+MIT. See [LICENSE](LICENSE). Software citation metadata are provided in [CITATION.cff](CITATION.cff).
