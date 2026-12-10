@@ -63,7 +63,7 @@ def render_text(rows, d, agg):
         r"\par\smallskip",
         r"\begin{minipage}{.99\textwidth}",
         r"\footnotesize",
-        r"$^{*}$ Gram at $n=2048$ completed all three searches but failed fit parity; the displayed medians are retained for transparency and excluded from validated comparisons. Banded at $n\geq256$ failed its KKT check before completing a search, so no complete-search runtime is available.",
+        r"$^{*}$ Gram at $n=2048$ completed all three realizations for each criterion but failed fit parity; the displayed medians are retained for transparency and excluded from validated comparisons. Banded at $n\geq256$ failed its KKT check before completing a search, so no complete-search runtime is available.",
         r"\end{minipage}",
         r"\end{table*}",
     ])
