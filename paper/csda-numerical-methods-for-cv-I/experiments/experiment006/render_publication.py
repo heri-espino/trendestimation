@@ -70,7 +70,7 @@ def render_kkt():
       r"\caption{Seed-level Banded KKT termination locations. CV and GCV share the same failure location for each seed; the failed candidate is attempted but not completed.}",
       r"\label{tab:banded-kkt-locations}",r"\begin{tabular}{@{}rrrrrr@{}}",r"\toprule",
       r"$n$ & Seed & 40-point failure & 1000-point failure & Completed / 1000 & KKT backward error\\",r"\midrule"]
-    for n in PUBLISH_NS:
+    for n in (256,512):
         for seed in (101,102,103):
             r40=next(r for r in replay if int(r["n"])==n and int(r["seed"])==seed and r["criterion"]=="cv")
             r1=next(r for r in failures if int(r["n"])==n and int(r["seed"])==seed and r["criterion"]=="cv")
