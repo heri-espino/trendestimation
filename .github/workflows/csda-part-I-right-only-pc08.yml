@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - editorial/csda-I-right-only-note
+      - editorial/csda-I-author-declarations
       - experiment/csda-I-polynomial-forecast-x7
     paths:
       - 'paper/csda-numerical-methods-for-cv-I/main.tex'
@@ -35,7 +36,7 @@ jobs:
         run: |
           $ErrorActionPreference='Stop'
           if ($env:RUNNER_NAME -ne 'PCAG103A-08') { throw 'Wrong runner' }
-          $allowedBranches = @('editorial/csda-I-right-only-note', 'experiment/csda-I-polynomial-forecast-x7')
+          $allowedBranches = @('editorial/csda-I-right-only-note', 'editorial/csda-I-author-declarations', 'experiment/csda-I-polynomial-forecast-x7')
           if ($allowedBranches -notcontains $env:GITHUB_REF_NAME) { throw 'Unexpected branch' }
           if ((git rev-parse HEAD).Trim() -ne $env:GITHUB_SHA) { throw 'Source SHA mismatch' }
           $p='paper/csda-numerical-methods-for-cv-I'
