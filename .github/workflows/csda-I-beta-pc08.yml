@@ -113,7 +113,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: csda-I-beta-pc08
+          name: csda-I-publication-n512-pc08
           path: |
             paper/csda-numerical-methods-for-cv-I/experiments/experiment005/outputs/
             paper/csda-numerical-methods-for-cv-I/experiments/experiment006/outputs/

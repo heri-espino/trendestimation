@@ -81,6 +81,11 @@ def render_kkt():
 def render_new():
     rows=read(OUT/"raw_timings.csv");replays=read(OUT/"banded_replay40.csv")
     if len(rows)!=144 or {int(r["n"]) for r in rows}!=set(ALL_NS):raise SystemExit("Experiment006 raw archive mismatch")
+    # CSV fields are strings; convert timed quantities before median aggregation.
+    for row in rows:
+        for key in ("matrix_ms","gram_ms","decomp_ms","projection_ms","setup_ms","first_ms","scoring_ms","fit_ms","total_ms","elapsed_until_failure_ms","max_score_error","fit_error"):
+            if row.get(key,"") not in ("",None):
+                row[key]=float(row[key])
     exp6.old.style();exp6.summary(rows,replays);exp6.figure_tables();exp6.stage_table(rows);render_kkt()
     m=json.loads((OUT/"manifest.json").read_text(encoding="utf-8"));pub=[r for r in rows if int(r["n"]) in PUBLISH_NS]
     update(OUT,m,{"publication_sample_sizes":list(PUBLISH_NS),"publication_excluded_sample_sizes":[1024,2048],
