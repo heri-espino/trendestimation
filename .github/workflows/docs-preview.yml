@@ -1,0 +1,35 @@
+name: Documentation preview
+
+on:
+  pull_request:
+    paths:
+      - "docs/**"
+      - "src/**"
+      - "pyproject.toml"
+      - ".github/workflows/docs-preview.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install package and documentation dependencies
+        run: python -m pip install -e ".[docs,plot]"
+      - name: Build website
+        run: python -m sphinx -n -W --keep-going -b html docs build/site
+      - name: Upload preview artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: trendestimation-docs-preview
+          path: build/site
+          if-no-files-found: error
+          retention-days: 14
