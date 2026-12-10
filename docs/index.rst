@@ -70,6 +70,16 @@ trendestimation
            <p>Profile a Gaussian marginal likelihood and report observation-noise and latent-difference variance estimates under explicit assumptions.</p>
            <span class="te-feature-link">Explore the likelihood <span aria-hidden="true">→</span></span>
          </a>
+         <a class="te-feature" href="solver_backends.html">
+           <span class="te-feature-number">05 / SOLVERS</span>
+           <h3>Seven numerical backends</h3>
+           <p>Compare spectral, banded, sparse, and iterative trend reconstruction.</p>
+         </a>
+         <a class="te-feature" href="forecasting.html">
+           <span class="te-feature-number">06 / EXTRAPOLATION</span>
+           <h3>Conditional trend extrapolation</h3>
+           <p>Explore explicit continuation rules without claiming forecast optimality.</p>
+         </a>
        </div>
      </section>
 
@@ -83,21 +93,21 @@ trendestimation
        <div class="te-code-window">
          <div class="te-code-header"><span class="te-code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>example.py</span><span>PYTHON</span></div>
          <pre class="te-code"><code><span class="te-code-keyword">import</span> numpy <span class="te-code-keyword">as</span> np
-<span class="te-code-keyword">from</span> trendestimation <span class="te-code-keyword">import</span> TrendSmoother, select_lambda
-
-rng = np.random.default_rng(<span class="te-code-number">7</span>)
-t = np.arange(<span class="te-code-number">120</span>)
-y = np.sin(t / <span class="te-code-number">14</span>) + rng.normal(<span class="te-code-number">0</span>, <span class="te-code-number">.25</span>, len(t))
-
-solver = TrendSmoother(len(y), order=<span class="te-code-number">2</span>)
-best = select_lambda(solver, y, criterion=<span class="te-code-string">"gcv"</span>)
-fit = solver.fit(y, lambda_=best.lambda_)
-trend = fit.trend</code></pre>
+         <span class="te-code-keyword">from</span> trendestimation <span class="te-code-keyword">import</span> TrendSmoother, select_lambda
+         
+         rng = np.random.default_rng(<span class="te-code-number">7</span>)
+         t = np.arange(<span class="te-code-number">120</span>)
+         y = np.sin(t / <span class="te-code-number">14</span>) + rng.normal(<span class="te-code-number">0</span>, <span class="te-code-number">.25</span>, len(t))
+         
+         solver = TrendSmoother(len(y), order=<span class="te-code-number">2</span>)
+         best = select_lambda(solver, y, criterion=<span class="te-code-string">"gcv"</span>)
+         fit = solver.fit(y, lambda_=best.lambda_)
+         trend = fit.trend</code></pre>
        </div>
      </section>
 
      <section class="te-footer-panel" aria-labelledby="te-scope-heading">
-       <div><p class="te-overline">SCIENTIFIC SCOPE</p><h2 id="te-scope-heading">In-sample smoothing, not forecasting</h2><p>The package implements published finite-difference penalized least-squares trend estimators and classical smoothing-parameter criteria. It does not claim forecast-optimal tuning, rolling-origin validation, or calibrated prediction intervals.</p></div>
+       <div><p class="te-overline">SCIENTIFIC SCOPE</p><h2 id="te-scope-heading">Smoothing and conditional extrapolation</h2><p>The package implements finite-difference PLS estimation, seven fit-only solver backends, classical smoothing-parameter criteria, and explicit conditional extrapolation rules. It does not claim forecast-optimal tuning, rolling-origin validation, or calibrated prediction intervals.</p></div>
        <a class="te-button te-button-outline" href="mathematics.html">Methods and assumptions <span aria-hidden="true">→</span></a>
      </section>
    </div>
@@ -112,4 +122,6 @@ trend = fit.trend</code></pre>
    smoothness_coordinate
    smoothness_optimization
    likelihood
+   solver_backends
+   forecasting
    api

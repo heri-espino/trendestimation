@@ -34,3 +34,27 @@ Visualization
 
 .. automodule:: trendestimation.plotting
    :members: plot_trend, plot_selection
+
+
+Fit-only numerical backends
+---------------------------
+
+.. automodule:: trendestimation.solvers
+   :members: PreparedPLSSolver, fit_penalized
+
+Conditional trend extrapolation
+-------------------------------
+
+.. automodule:: trendestimation.forecasting
+   :members: TrendForecast, forecast_trend
+
+.. automodule:: trendestimation.forecast_plots
+   :members: plot_forecast, plot_forecast_dashboard, plot_forecast_methods, plot_residual_diagnostics, plot_smoothness_comparison, plot_smoothness_path
+
+Experimental direct spectral weights
+------------------------------------
+
+This separate module is included for reproducibility; its interface is experimental.
+
+.. automodule:: trendestimation.smoothness_weights
+   :members: SpectralSmoothnessFit, fit_spectral_smoothness

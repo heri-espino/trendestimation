@@ -34,3 +34,12 @@ autodoc_typehints = "description"
 autodoc_member_order = "bysource"
 napoleon_google_docstring = True
 napoleon_numpy_docstring = True
+
+# NumPy-style docstrings contain external types and literal option/default
+# descriptions, which are not local Python-domain cross-reference targets.
+# Keep nitpicky checking for local API references and document links.
+nitpick_ignore_regex = [
+    (r"py:class", r"(numpy|matplotlib|scipy)\..+"),
+    (r"py:class", r"(array_like|optional|default\s*=.*)"),
+    (r"py:class", r'\{?["\x27].*'),
+]
