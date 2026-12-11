@@ -35,7 +35,7 @@ jobs:
           ref: research/csda-I-beta-experiment005
           fetch-depth: 0
       - name: Verify checkout and runner
-        shell: pwsh
+        shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
           $env:PYTHONPATH = (Join-Path $pwd 'src')
@@ -44,21 +44,21 @@ jobs:
           Write-Host "Source commit: $head"
           Write-Host "Runner: $env:COMPUTERNAME"
       - name: Test analytical CV optimizers
-        shell: pwsh
+        shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
           $env:PYTHONPATH = (Join-Path $pwd 'src')
           & $env:CONDA_EXE run --no-capture-output -n $env:CONDA_ENV python -m pytest tests/test_cv_derivative_optimizer.py tests/test_cv_refinement_methods.py tests/test_smoothness_search_space.py tests/test_csda_i_experiment008.py -q
           if ($LASTEXITCODE -ne 0) { throw 'CV optimizer tests failed' }
       - name: Run Experiment008 on PCAG103A-08
-        shell: pwsh
+        shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
           $env:PYTHONPATH = (Join-Path $pwd 'src')
           & $env:CONDA_EXE run --no-capture-output -n $env:CONDA_ENV python paper/csda-numerical-methods-for-cv-I/experiments/experiment008/run.py
           if ($LASTEXITCODE -ne 0) { throw 'Experiment008 numerical run failed' }
       - name: Render and verify figures and tables
-        shell: pwsh
+        shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
           $env:PYTHONPATH = (Join-Path $pwd 'src')
@@ -68,7 +68,7 @@ jobs:
           & $env:CONDA_EXE run --no-capture-output -n $env:CONDA_ENV python $script --check
           if ($LASTEXITCODE -ne 0) { throw 'Experiment008 output verification failed' }
       - name: Compile main manuscript and Supplement
-        shell: pwsh
+        shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
           $paper = Join-Path $pwd 'paper/csda-numerical-methods-for-cv-I'
@@ -101,7 +101,7 @@ jobs:
           retention-days: 90
       - name: Commit outputs to source PR branch without overwriting concurrent work
         if: success()
-        shell: pwsh
+        shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
           $expected = $env:GITHUB_SHA
@@ -116,7 +116,7 @@ jobs:
           git push origin "HEAD:refs/heads/$env:SOURCE_BRANCH"
       - name: Archive immutable source-matched results branch
         if: success()
-        shell: pwsh
+        shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
           $resultBranch = "results/csda-I-experiment008-pc08-$env:GITHUB_RUN_ID-a$env:GITHUB_RUN_ATTEMPT"
