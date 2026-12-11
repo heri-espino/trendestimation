@@ -57,6 +57,8 @@ jobs:
             & $env:CONDA_EXE run --no-capture-output -n trendestimation python $script
           }
           if ($LASTEXITCODE -ne 0) { throw 'Experiment011 failed' }
+          & $env:CONDA_EXE run --no-capture-output -n trendestimation python $script --render-only
+          if ($LASTEXITCODE -ne 0) { throw 'Experiment011 figure rendering failed' }
       - name: Compile main manuscript only
         run: |
           $ErrorActionPreference='Stop'

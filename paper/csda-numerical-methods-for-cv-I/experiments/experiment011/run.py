@@ -75,6 +75,14 @@ def main():
         findings.append(f"{c.upper()} selects $d={best['d']}$ (future signal RMSE {best['future_rmse']:.4g}); "
                         f"the smallest observed future RMSE is {future['future_rmse']:.4g} at $d={future['d']}$." )
     put("forecast_findings.tex"," ".join(findings)+" These are single-realization diagnostics, not a general forecast-risk ranking.")
+    log_future=render(x,f,y,n,rows,paths)
+    put("manifest.json",json.dumps(dict(experiment="Experiment011",source=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
+        runner=os.getenv("RUNNER_NAME","local"),total_points=N,training_points=n,future_points=k,cutoff=CUTOFF,
+        last_training_x=float(x[n-1]),first_future_x=float(x[n]),seed=SEED,window=WINDOW,
+        orders=list(ORDERS),criteria=CRITERIA,log_future_axis=log_future,figure_revision=2,holdout_invariance_verified=True,
+        hashes={p.name:digest(p) for p in OUT.iterdir() if p.is_file() and p.name!="manifest.json"}),indent=2))
+def render(x,f,y,n,rows,paths):
+    train=y[:n]
     old.style()
     fig=plt.figure(figsize=(7.15,3.6),layout="constrained")
     gs=fig.add_gridspec(2,2,width_ratios=[1.42,1])
@@ -98,16 +106,32 @@ def main():
     log_future=bool(np.min(future)>0 and np.max(future)/np.min(future)>50)
     if log_future:
         cax.set_yscale("log");cax.set_ylabel("Signal RMSE (log scale)")
-    b.legend(frameon=False,ncol=2,fontsize=7)
+    b.set_ylim(0,1.28*max(r["trend_rmse"] for r in rows))
+    b.legend(frameon=False,ncol=2,fontsize=7,loc="upper center")
     cax.set_xlabel("Difference order $d$")
     for ext in ("pdf","png","svg"):fig.savefig(OUT/f"beta_forecast.{ext}",dpi=240)
     plt.close(fig)
     put("plot_note.tex",("Panel (c) uses a logarithmic vertical scale." if log_future else "Both RMSE panels use linear vertical scales."))
-    put("manifest.json",json.dumps(dict(experiment="Experiment011",source=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
-        runner=os.getenv("RUNNER_NAME","local"),total_points=N,training_points=n,future_points=k,cutoff=CUTOFF,
-        last_training_x=float(x[n-1]),first_future_x=float(x[n]),seed=SEED,window=WINDOW,
-        orders=list(ORDERS),criteria=CRITERIA,log_future_axis=log_future,holdout_invariance_verified=True,
-        hashes={p.name:digest(p) for p in OUT.iterdir() if p.is_file() and p.name!="manifest.json"}),indent=2))
+    return log_future
+def render_frozen():
+    verify()
+    m=json.loads((OUT/"manifest.json").read_text(encoding="utf-8"))
+    if m.get("figure_revision")==2:return
+    with (OUT/"forecast.csv").open(newline="",encoding="utf-8") as f:
+        rows=list(csv.DictReader(f))
+    for row in rows:
+        for key in ("trend_rmse","future_rmse"):row[key]=float(row[key])
+    with (OUT/"forecast_series.csv").open(newline="",encoding="utf-8") as f:
+        series=list(csv.DictReader(f))
+    x,y,f=(np.asarray([float(r[k]) for r in series]) for k in ("x","observation","signal"))
+    paths={(d,c):np.asarray([float(r[f"d{d}_{c}"]) for r in series]) for d in ORDERS for c in CRITERIA}
+    m["log_future_axis"]=render(x,f,y,m["training_points"],rows,paths)
+    m["figure_revision"]=2
+    m["render_source"]=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
+    for name in ("beta_forecast.pdf","beta_forecast.png","beta_forecast.svg","plot_note.tex"):
+        m["hashes"][name]=digest(OUT/name)
+    put("manifest.json",json.dumps(m,indent=2))
+    verify()
 def verify():
     m=json.loads((OUT/"manifest.json").read_text(encoding="utf-8"))
     assert (m["total_points"],m["training_points"],m["future_points"])==(128,89,39)
@@ -115,8 +139,9 @@ def verify():
     for name,h in m["hashes"].items():assert digest(OUT/name)==h,name
     print("Experiment011 verified",flush=True)
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--verify-only",action="store_true");a=p.parse_args()
-    if not a.verify_only:
+    p=argparse.ArgumentParser();p.add_argument("--verify-only",action="store_true");p.add_argument("--render-only",action="store_true");a=p.parse_args()
+    if a.render_only:render_frozen()
+    elif not a.verify_only:
         if (OUT/"manifest.json").exists():raise RuntimeError("Frozen output exists; use --verify-only")
         with threadpool_limits(limits=1):main()
     verify()
