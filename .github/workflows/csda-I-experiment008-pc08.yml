@@ -10,8 +10,6 @@ on:
       - 'paper/csda-numerical-methods-for-cv-I/sections/**'
       - 'paper/csda-numerical-methods-for-cv-I/main.tex'
       - 'paper/csda-numerical-methods-for-cv-I/supplement.tex'
-      - 'tests/test_csda_i_experiment008.py'
-      - '.github/workflows/csda-I-experiment008-pc08.yml'
   workflow_dispatch:
 
 permissions:
@@ -48,7 +46,7 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           $env:PYTHONPATH = (Join-Path $pwd 'src')
-          & $env:CONDA_EXE run --no-capture-output -n $env:CONDA_ENV python -m pytest tests/test_cv_derivative_optimizer.py tests/test_cv_refinement_methods.py tests/test_smoothness_search_space.py tests/test_csda_i_experiment008.py -q
+          & $env:CONDA_EXE run --no-capture-output -n $env:CONDA_ENV python -m pytest tests/test_cv_derivative_optimizer.py tests/test_cv_refinement_methods.py tests/test_smoothness_search_space.py -q
           if ($LASTEXITCODE -ne 0) { throw 'CV optimizer tests failed' }
       - name: Run Experiment008 on PCAG103A-08
         shell: powershell

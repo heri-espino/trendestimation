@@ -71,10 +71,11 @@ def run_grid100():
                 order=METHODS[shift:]+METHODS[:shift]
                 for method in order:results[method]=exp6.search(n,seed,criterion,method,penalties,y)
                 ref_row,ref_scores,ref_fit=results["SVD"]
+                ref_status=ref_row["status"]
                 for method in METHODS:
                     row,scores,fitted=results[method]
                     if row["status"]=="computed":
-                        if ref_row["status"]!="computed" or ref_fit is None:
+                        if ref_status!="computed" or ref_fit is None:
                             row.update(status="reference_failed",error="SVD reference incomplete")
                         else:
                             se=float(np.max(np.abs(scores-ref_scores)/np.maximum(1.,np.abs(ref_scores))))
@@ -158,6 +159,11 @@ def main():
     pilot=verify_inputs();fine=load_fine_reference()
     if tuple(old.NS)!=(64,128,256,512,1024,2048) or tuple(old.SEEDS)!=(101,102,103):
         raise RuntimeError("Frozen Experiment005 design mismatch")
+    for n in old.NS:
+        grid100=candidate_grid(n,100)
+        grid1000=candidate_grid(n,1000)
+        if len(grid100)!=100 or grid100[0]!=grid1000[0] or grid100[-1]!=grid1000[-1]:
+            raise RuntimeError(f"100-grid endpoint check failed at n={n}")
     with threadpool_limits(limits=1):
         old.exact_checks()
         grid_rows=run_grid100();grid_resolution(grid_rows,fine)

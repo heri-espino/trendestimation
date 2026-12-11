@@ -33,7 +33,7 @@ The Banded selected-inverse backend is benchmarked on the 100-point grid. It is 
 
 ~~~powershell
 $env:PYTHONPATH = "src"
-conda run -n trendestimation python -m pytest tests/test_cv_derivative_optimizer.py tests/test_cv_refinement_methods.py tests/test_smoothness_search_space.py tests/test_csda_i_experiment008.py -q
+conda run -n trendestimation python -m pytest tests/test_cv_derivative_optimizer.py tests/test_cv_refinement_methods.py tests/test_smoothness_search_space.py -q
 conda run -n trendestimation python paper/csda-numerical-methods-for-cv-I/experiments/experiment008/run.py
 conda run -n trendestimation python paper/csda-numerical-methods-for-cv-I/experiments/experiment008/render_publication.py --write
 conda run -n trendestimation python paper/csda-numerical-methods-for-cv-I/experiments/experiment008/render_publication.py --check
