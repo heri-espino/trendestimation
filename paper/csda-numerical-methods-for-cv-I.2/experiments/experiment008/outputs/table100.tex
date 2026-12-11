@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering\small
+\caption{Median 100-candidate search runtime in ms (first-score latency in parentheses). Asterisks mark groups containing Banded KKT terminations.}
+\label{tab:timing100}
+\begin{tabular}{@{}rrllll@{}}
+\toprule
+$n$ & Criterion & SVD & Right-only & Gram & Banded\\
+\midrule
+64 & CV & 1.18 (0.46) & 1.02 (0.35) & 1.59 (0.93) & 40.47 (0.73)\\
+64 & GCV & 0.82 (0.45) & 0.67 (0.31) & 1.30 (0.92) & 30.31 (0.62)\\
+128 & CV & 2.85 (1.99) & 2.10 (1.24) & 4.47 (3.61) & 74.99 (1.20)\\
+128 & GCV & 2.35 (1.97) & 1.61 (1.23) & 4.00 (3.63) & 55.37 (0.99)\\
+256 & CV & 8.85 (7.33) & 6.82 (5.41) & 16.77 (15.34) & 139.26$^{*}$ (2.19) [0/3]\\
+256 & GCV & 7.75 (7.34) & 5.78 (5.38) & 15.92 (15.39) & 104.46$^{*}$ (1.83) [0/3]\\
+512 & CV & 56.63 (51.54) & 44.96 (38.76) & 75.12 (69.94) & 244.27$^{*}$ (4.18) [0/3]\\
+512 & GCV & 52.53 (52.04) & 40.09 (39.59) & 70.65 (70.16) & 181.84$^{*}$ (3.47) [0/3]\\
+\bottomrule
+\end{tabular}
+\end{table*}
