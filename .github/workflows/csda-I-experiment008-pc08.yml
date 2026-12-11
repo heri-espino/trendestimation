@@ -1,0 +1,127 @@
+name: CSDA Part I Experiment008 — 100-grid and CV optimizers (PCAG103A-08)
+
+on:
+  push:
+    branches:
+      - research/csda-I-beta-experiment005
+    paths:
+      - 'paper/csda-numerical-methods-for-cv-I/experiments/experiment008/run.py'
+      - 'paper/csda-numerical-methods-for-cv-I/experiments/experiment008/render_publication.py'
+      - 'paper/csda-numerical-methods-for-cv-I/sections/**'
+      - 'paper/csda-numerical-methods-for-cv-I/main.tex'
+      - 'paper/csda-numerical-methods-for-cv-I/supplement.tex'
+      - 'tests/test_csda_i_experiment008.py'
+      - '.github/workflows/csda-I-experiment008-pc08.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: csda-I-experiment008-pc08
+  cancel-in-progress: false
+
+jobs:
+  experiment-and-build:
+    runs-on: [self-hosted, Windows, X64]
+    timeout-minutes: 180
+    env:
+      CONDA_ENV: trendestimation
+      SOURCE_BRANCH: research/csda-I-beta-experiment005
+      RESULT_BRANCH: results/csda-I-experiment008-pc08-\${{ github.run_id }}-a\${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: \${{ github.ref }}
+          fetch-depth: 0
+      - name: Verify checkout and runner
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:PYTHONPATH = (Join-Path $pwd 'src')
+          $head = (git rev-parse HEAD).Trim()
+          if ($head -ne '\${{ github.sha }}') { throw "Checkout SHA mismatch: $head" }
+          Write-Host "Source commit: $head"
+          Write-Host "Runner: $env:COMPUTERNAME"
+      - name: Test analytical CV optimizers
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:PYTHONPATH = (Join-Path $pwd 'src')
+          & $env:CONDA_EXE run --no-capture-output -n $env:CONDA_ENV python -m pytest tests/test_cv_derivative_optimizer.py tests/test_cv_refinement_methods.py tests/test_smoothness_search_space.py tests/test_csda_i_experiment008.py -q
+          if ($LASTEXITCODE -ne 0) { throw 'CV optimizer tests failed' }
+      - name: Run Experiment008 on PCAG103A-08
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:PYTHONPATH = (Join-Path $pwd 'src')
+          & $env:CONDA_EXE run --no-capture-output -n $env:CONDA_ENV python paper/csda-numerical-methods-for-cv-I/experiments/experiment008/run.py
+          if ($LASTEXITCODE -ne 0) { throw 'Experiment008 numerical run failed' }
+      - name: Render and verify figures and tables
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:PYTHONPATH = (Join-Path $pwd 'src')
+          $script = 'paper/csda-numerical-methods-for-cv-I/experiments/experiment008/render_publication.py'
+          & $env:CONDA_EXE run --no-capture-output -n $env:CONDA_ENV python $script --write
+          if ($LASTEXITCODE -ne 0) { throw 'Experiment008 rendering failed' }
+          & $env:CONDA_EXE run --no-capture-output -n $env:CONDA_ENV python $script --check
+          if ($LASTEXITCODE -ne 0) { throw 'Experiment008 output verification failed' }
+      - name: Compile main manuscript and Supplement
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $paper = Join-Path $pwd 'paper/csda-numerical-methods-for-cv-I'
+          Push-Location $paper
+          try {
+            & latexmk -pdf -interaction=nonstopmode -file-line-error -halt-on-error main.tex
+            if ($LASTEXITCODE -ne 0) { throw 'Main manuscript compilation failed' }
+            & latexmk -pdf -interaction=nonstopmode -file-line-error -halt-on-error supplement.tex
+            if ($LASTEXITCODE -ne 0) { throw 'Supplement compilation failed' }
+            & python verify_layout.py main.log
+            if ($LASTEXITCODE -ne 0) { throw 'Main layout verification failed' }
+            & python verify_layout.py supplement.log
+            if ($LASTEXITCODE -ne 0) { throw 'Supplement layout verification failed' }
+            & pdffonts main.pdf
+            & pdffonts supplement.pdf
+          }
+          finally { Pop-Location }
+      - name: Upload experiment and paper artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: csda-I-experiment008-pc08-\${{ github.run_id }}-a\${{ github.run_attempt }}
+          path: |
+            paper/csda-numerical-methods-for-cv-I/experiments/experiment008/outputs/
+            paper/csda-numerical-methods-for-cv-I/main.pdf
+            paper/csda-numerical-methods-for-cv-I/supplement.pdf
+            paper/csda-numerical-methods-for-cv-I/main.log
+            paper/csda-numerical-methods-for-cv-I/supplement.log
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Commit outputs to source PR branch without overwriting concurrent work
+        if: success()
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $expected = '\${{ github.sha }}'
+          git fetch origin $env:SOURCE_BRANCH
+          $remote = (git rev-parse "origin/$env:SOURCE_BRANCH").Trim()
+          if ($remote -ne $expected) { throw "Source branch moved; refusing to push outputs." }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f -- paper/csda-numerical-methods-for-cv-I/experiments/experiment008/outputs
+          git add -f -- paper/csda-numerical-methods-for-cv-I/main.pdf paper/csda-numerical-methods-for-cv-I/supplement.pdf paper/csda-numerical-methods-for-cv-I/main.log paper/csda-numerical-methods-for-cv-I/supplement.log
+          git commit -m "experiment008: archive 100-grid and CV optimizer results"
+          git push origin "HEAD:refs/heads/$env:SOURCE_BRANCH"
+      - name: Archive immutable source-matched results branch
+        if: success()
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          git switch -c $env:RESULT_BRANCH
+          git add -f -- paper/csda-numerical-methods-for-cv-I/experiments/experiment008/outputs
+          git add -f -- paper/csda-numerical-methods-for-cv-I/main.pdf paper/csda-numerical-methods-for-cv-I/supplement.pdf paper/csda-numerical-methods-for-cv-I/main.log paper/csda-numerical-methods-for-cv-I/supplement.log
+          git commit -m "archive: CSDA Part I Experiment008 and compiled paper"
+          git push origin "HEAD:refs/heads/$env:RESULT_BRANCH"
