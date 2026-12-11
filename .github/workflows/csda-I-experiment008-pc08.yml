@@ -29,11 +29,10 @@ jobs:
     env:
       CONDA_ENV: trendestimation
       SOURCE_BRANCH: research/csda-I-beta-experiment005
-      RESULT_BRANCH: results/csda-I-experiment008-pc08-\${{ github.run_id }}-a\${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: \${{ github.ref }}
+          ref: research/csda-I-beta-experiment005
           fetch-depth: 0
       - name: Verify checkout and runner
         shell: pwsh
@@ -41,7 +40,7 @@ jobs:
           $ErrorActionPreference = 'Stop'
           $env:PYTHONPATH = (Join-Path $pwd 'src')
           $head = (git rev-parse HEAD).Trim()
-          if ($head -ne '\${{ github.sha }}') { throw "Checkout SHA mismatch: $head" }
+          if ($head -ne $env:GITHUB_SHA) { throw "Checkout SHA mismatch: $head vs $env:GITHUB_SHA" }
           Write-Host "Source commit: $head"
           Write-Host "Runner: $env:COMPUTERNAME"
       - name: Test analytical CV optimizers
@@ -91,7 +90,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: csda-I-experiment008-pc08-\${{ github.run_id }}-a\${{ github.run_attempt }}
+          name: csda-I-experiment008-pc08
           path: |
             paper/csda-numerical-methods-for-cv-I/experiments/experiment008/outputs/
             paper/csda-numerical-methods-for-cv-I/main.pdf
@@ -105,7 +104,7 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $expected = '\${{ github.sha }}'
+          $expected = $env:GITHUB_SHA
           git fetch origin $env:SOURCE_BRANCH
           $remote = (git rev-parse "origin/$env:SOURCE_BRANCH").Trim()
           if ($remote -ne $expected) { throw "Source branch moved; refusing to push outputs." }
@@ -120,8 +119,9 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          git switch -c $env:RESULT_BRANCH
+          $resultBranch = "results/csda-I-experiment008-pc08-$env:GITHUB_RUN_ID-a$env:GITHUB_RUN_ATTEMPT"
+          git switch -c $resultBranch
           git add -f -- paper/csda-numerical-methods-for-cv-I/experiments/experiment008/outputs
           git add -f -- paper/csda-numerical-methods-for-cv-I/main.pdf paper/csda-numerical-methods-for-cv-I/supplement.pdf paper/csda-numerical-methods-for-cv-I/main.log paper/csda-numerical-methods-for-cv-I/supplement.log
           git commit -m "archive: CSDA Part I Experiment008 and compiled paper"
-          git push origin "HEAD:refs/heads/$env:RESULT_BRANCH"
+          git push origin "HEAD:refs/heads/$resultBranch"
