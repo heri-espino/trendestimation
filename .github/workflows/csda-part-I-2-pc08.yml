@@ -74,7 +74,7 @@ jobs:
           $p='paper/csda-numerical-methods-for-cv-I.2'
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -f -- "$p/main.pdf" "$p/main.log" "$p/generated/adaptive_table.tex" "$p/fonts.txt" "$p/pdfinfo.txt" "$p/build_sha256.txt"
+          git add -f -- "$p/main.pdf" "$p/main.log" "$p/generated/adaptive_table.tex" "$p/generated/benchmark_series.pdf" "$p/generated/benchmark_series.svg" "$p/generated/benchmark_series.png" "$p/generated/benchmark_series.csv" "$p/generated/benchmark_series_manifest.json" "$p/fonts.txt" "$p/pdfinfo.txt" "$p/build_sha256.txt"
           git commit -m 'paper(csda-I.2): archive source-matched compiled manuscript'
           if ($LASTEXITCODE -ne 0) { throw 'Commit failed' }
           git push origin 'HEAD:refs/heads/paper/csda-I-2-optimization'
