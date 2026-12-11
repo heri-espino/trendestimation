@@ -11,6 +11,12 @@ on:
       - 'paper/csda-numerical-methods-for-cv-I/main.tex'
       - 'paper/csda-numerical-methods-for-cv-I/supplement.tex'
   workflow_dispatch:
+    inputs:
+      rerun_experiment:
+        description: "Force a fresh 100-grid and optimizer numerical run"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -48,13 +54,25 @@ jobs:
           $env:PYTHONPATH = (Join-Path $pwd 'src')
           & $env:CONDA_EXE run --no-capture-output -n $env:CONDA_ENV python -m pytest tests/test_cv_derivative_optimizer.py tests/test_cv_refinement_methods.py tests/test_smoothness_search_space.py -q
           if ($LASTEXITCODE -ne 0) { throw 'CV optimizer tests failed' }
-      - name: Run Experiment008 on PCAG103A-08
+      - name: Verify archived Experiment008 or run fresh numerical searches
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
           $env:PYTHONPATH = (Join-Path $pwd 'src')
-          & $env:CONDA_EXE run --no-capture-output -n $env:CONDA_ENV python paper/csda-numerical-methods-for-cv-I/experiments/experiment008/run.py
-          if ($LASTEXITCODE -ne 0) { throw 'Experiment008 numerical run failed' }
+          $force = $false
+          if ($env:GITHUB_EVENT_NAME -eq 'workflow_dispatch') {
+            $event = Get-Content $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
+            $force = [bool]$event.inputs.rerun_experiment
+          }
+          $script = 'paper/csda-numerical-methods-for-cv-I/experiments/experiment008/run.py'
+          $manifest = 'paper/csda-numerical-methods-for-cv-I/experiments/experiment008/outputs/manifest.json'
+          if ((Test-Path $manifest) -and -not $force) {
+            & $env:CONDA_EXE run --no-capture-output -n $env:CONDA_ENV python $script --verify-only
+            if ($LASTEXITCODE -ne 0) { throw 'Frozen Experiment008 verification failed' }
+          } else {
+            & $env:CONDA_EXE run --no-capture-output -n $env:CONDA_ENV python $script
+            if ($LASTEXITCODE -ne 0) { throw 'Experiment008 numerical run failed' }
+          }
       - name: Render and verify figures and tables
         shell: powershell
         run: |

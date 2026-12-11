@@ -7,8 +7,13 @@ The publication comparison covers $n=64,128,256,512$. We compare two-sided reduc
 \paragraph{A 100-candidate grid.}
 The primary matched benchmark uses $M=100$ logarithmically spaced finite penalties,
 \[
-\lambda_j=\exp\{a+(j-1)(b-a)/(M-1)\},\quad
-a=-12,\quad b=\min\{\log(10^{10}),\,2d\log(n/(4\pi))\}.
+\begin{aligned}
+\lambda_j&=\exp\!\left(a+\frac{j-1}{M-1}(b-a)\right),
+\qquad j=1,\ldots,M,\\
+a&=-12,\\
+b&=\min\!\left\{\log(10^{10}),\,
+2d\log\!\left(\frac{n}{4\pi}\right)\right\}.
+\end{aligned}
 \]
 The 100-point design preserves the endpoints of the earlier 40- and 1,000-point exploratory grids. Each method evaluates the same ordered candidates and reconstructs the fitted trend at the smallest grid score. In the four-size publication range, the design contains $4\times3\times2\times4=96$ searches and 9,600 planned candidate evaluations. Preparation, first-score latency (including preparation), remaining score time, selected-fit time and total elapsed time are recorded separately. Numerical disagreements, incomplete searches and endpoint selections are retained.
 

@@ -1,6 +1,6 @@
 """Experiment008: 100-candidate grid and CV optimizer comparison."""
 from __future__ import annotations
-import csv,hashlib,importlib.util,json,os,platform,subprocess,sys
+import argparse,csv,hashlib,importlib.util,json,os,platform,subprocess,sys
 from pathlib import Path
 from time import perf_counter
 import numpy as np,scipy
@@ -154,16 +154,46 @@ def optimizer_study(fine):
     return rows
 
 
+def verify_frozen_outputs():
+    manifest=json.loads((OUT/"manifest.json").read_text(encoding="utf-8"))
+    inputs={
+      "experiment005_manifest.json":EXP5_OUT/"manifest.json",
+      "experiment005_raw_timings.csv":EXP5_OUT/"raw_timings.csv",
+      "experiment005_pilot.json":EXP5_OUT/"pilot.json",
+      "experiment006_manifest.json":EXP6_OUT/"manifest.json",
+      "experiment006_raw_timings.csv":EXP6_OUT/"raw_timings.csv",
+      "experiment006_candidate_scores.csv":EXP6_OUT/"candidate_scores.csv"}
+    for name,path in inputs.items():
+        if manifest["input_hashes"].get(name)!=sha256(path):
+            raise RuntimeError(f"Frozen Experiment008 input mismatch: {name}")
+    for name in ("raw_timings.csv","candidate_scores.csv","grid_resolution.csv","optimizer_raw.csv","optimizer_candidates.csv"):
+        if manifest["hashes"].get(name)!=sha256(OUT/name):
+            raise RuntimeError(f"Frozen Experiment008 output mismatch: {name}")
+    grid_rows=read_csv(OUT/"raw_timings.csv")
+    optimizer_rows=read_csv(OUT/"optimizer_raw.csv")
+    if len(grid_rows)!=144 or len(optimizer_rows)!=216:
+        raise RuntimeError("Frozen Experiment008 archive has incomplete row counts")
+    if len(read_csv(OUT/"candidate_scores.csv"))!=144*M:
+        raise RuntimeError("Frozen 100-grid candidate-score archive is incomplete")
+    print("Frozen Experiment008 inputs and 100-grid/optimizer records verified; no numerical rerun.",flush=True)
+
+
 def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--verify-only",action="store_true",
+                        help="verify the archived Experiment008 records without rerunning numerical searches")
+    args=parser.parse_args()
     OUT.mkdir(parents=True,exist_ok=True)
     pilot=verify_inputs();fine=load_fine_reference()
     if tuple(old.NS)!=(64,128,256,512,1024,2048) or tuple(old.SEEDS)!=(101,102,103):
         raise RuntimeError("Frozen Experiment005 design mismatch")
     for n in old.NS:
-        grid100=candidate_grid(n,100)
-        grid1000=candidate_grid(n,1000)
+        grid100=candidate_grid(n,100);grid1000=candidate_grid(n,1000)
         if len(grid100)!=100 or grid100[0]!=grid1000[0] or grid100[-1]!=grid1000[-1]:
             raise RuntimeError(f"100-grid endpoint check failed at n={n}")
+    if args.verify_only:
+        verify_frozen_outputs()
+        return
     with threadpool_limits(limits=1):
         old.exact_checks()
         grid_rows=run_grid100();grid_resolution(grid_rows,fine)
