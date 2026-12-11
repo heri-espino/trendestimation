@@ -24,12 +24,12 @@ The purpose-selected realization uses $n=64$, $x_i=(i-1)/63$, $d=3$ and NumPy se
 
 \subsection{Difference order and extrapolation}
 \label{sec:selector-comparison}
-For a separate extrapolation example, use 64 training points and seven future points on the grid $x_i=(i-1)/70$. All points are inside the original domain $[0,1]$. For each $d=1,\ldots,6$, select a penalty by CV and GCV over a broad log-penalty grid, refining sampled local minima and including endpoint limits. The maximum-smoothness nullspace has polynomial degree at most $d-1$; a finite-penalty fitted trend need not be polynomial. Forecasts are constructed separately by fitting an endpoint-anchored polynomial of degree $d-1$ to the final eight fitted trend values. The future observations and latent signal are withheld during selection. We report historical signal RMSE and seven-step future signal RMSE separately; the latter is evaluation-only.
-\input{experiments/experiment005/outputs/forecast_findings}
-Higher-degree continuation can amplify small historical fit errors near the boundary. In this realization the degree-five continuation exhibits substantial instability, even though the historical fit remains close to the signal. This reinforces the distinction between retrospective deletion risk and future prediction loss.
+For a separate extrapolation example, generate 128 equally spaced points $x_i=(i-1)/127$ on $[0,1]$. Fit only the 89 observations with $x_i\leq0.7$; the remaining 39 points form the held-out future region. For each $d=1,\ldots,6$, select a penalty by CV and GCV on the observed prefix over a broad log-penalty grid, refining sampled local minima and including endpoint limits. The maximum-smoothness nullspace has polynomial degree at most $d-1$; a finite-penalty fitted trend need not be polynomial. Forecasts are constructed separately by fitting an endpoint-anchored polynomial of degree $d-1$ to the final eight fitted trend values. We report historical and future signal RMSE separately; neither the future observations nor the latent signal enter selection or fitting.
+\input{experiments/experiment011/outputs/forecast_findings}
+Higher-degree continuation can amplify small historical fit errors over a long forecast horizon, reinforcing the distinction between retrospective deletion risk and future prediction loss. \input{experiments/experiment011/outputs/plot_note}
 \begin{figure*}[t]
 \centering
-\includegraphics[width=.95\textwidth]{experiments/experiment006/outputs/beta_forecast_zoom.pdf}
-\caption{Beta-mixture trend and degree-matched continuation. The left panel shows CV-selected historical fits and continuations; the right panel reports historical and future signal RMSE for CV and GCV. The shaded region is held out. Panel (a) is displayed on the vertical range $[-1,6]$; continuations outside this range are clipped visually, not numerically. Full errors are retained in panel (b) and archived with the figure.}
+\includegraphics[width=.95\textwidth]{experiments/experiment011/outputs/beta_forecast.pdf}
+\caption{Beta-mixture trend and degree-matched continuation. (a) CV-selected fits and continuations, with $x>0.7$ held out (shaded); open circles are withheld observations. Panel (a) is clipped visually to $[-1,6]$. (b) Historical and (c) future signal RMSE for CV and GCV, computed without clipping. All numerical values are archived with the figure.}
 \label{fig:selector-comparison}
 \end{figure*}

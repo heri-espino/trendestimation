@@ -1,0 +1,5 @@
+# Experiment011 — longer prefix-only extrapolation illustration
+
+128 equally spaced points over [0,1], seed 32 and the same beta-mixture/noise law as Experiment005. Fit only x <= 0.7 (89 points); evaluate on the remaining 39 points. Keep the original CV/GCV search, endpoint limits and endpoint-anchored continuation from the final eight fitted values, with polynomial degree d-1 for d=1,...,6. No future values enter selection or fitting. A perturbation test checks invariance to future observations. This is one illustrative realization, not an order-selection experiment or general forecast-risk comparison. The three-panel figure separates historical and future RMSE bars; the future axis is logarithmic if the ratio of largest to smallest future RMSE exceeds 50. Panel (a) retains [-1,6] and clips visually only. CSVs retain all values. No Experiment010 benchmark rerun or supplement build.
+
+Reproduce on PC08: conda run -n trendestimation python paper/csda-numerical-methods-for-cv-I/experiments/experiment011/run.py (with PYTHONPATH=src). Verify archived files with --verify-only.
