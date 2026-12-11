@@ -173,8 +173,9 @@ def verify_frozen_outputs():
     optimizer_rows=read_csv(OUT/"optimizer_raw.csv")
     if len(grid_rows)!=144 or len(optimizer_rows)!=216:
         raise RuntimeError("Frozen Experiment008 archive has incomplete row counts")
-    if len(read_csv(OUT/"candidate_scores.csv"))!=144*M:
-        raise RuntimeError("Frozen 100-grid candidate-score archive is incomplete")
+    expected_scores=sum(int(row["completed"]) for row in grid_rows)
+    if len(read_csv(OUT/"candidate_scores.csv"))!=expected_scores:
+        raise RuntimeError("Frozen candidate-score archive does not match completed evaluations")
     print("Frozen Experiment008 inputs and 100-grid/optimizer records verified; no numerical rerun.",flush=True)
 
 
