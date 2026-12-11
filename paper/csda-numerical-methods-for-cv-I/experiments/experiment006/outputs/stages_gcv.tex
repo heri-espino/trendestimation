@@ -1,6 +1,6 @@
 \begin{table}[htbp]
 \centering\small
-\caption{GCV 1000-candidate stage medians (ms), complete searches including flagged parity failures. Setup includes matrix, Gram, decomposition and projection.}
+\caption{GCV 1000-candidate stage medians (ms), reported for $n\leq512$. Partial Banded rows retain matrix setup; score stage is blank when KKT termination prevents completion.}
 \begin{tabular}{@{}rllllll@{}}
 \toprule
 $n$ & Method & Matrix & Gram & Decomp. & Project & Score\\
@@ -16,15 +16,11 @@ $n$ & Method & Matrix & Gram & Decomp. & Project & Score\\
 256 & SVD & 0.04 & 0.00 & 7.41 & 0.02 & 3.91\\
 256 & Right & 0.03 & 0.00 & 5.52 & 0.02 & 3.91\\
 256 & Gram & 0.03 & 0.38 & 15.01 & 0.05 & 3.91\\
+256 & Banded$^{*}$ & 0.76 & 0.00 & 0.00 & 0.00 & --\\
 512 & SVD & 0.31 & 0.00 & 50.76 & 0.38 & 4.52\\
 512 & Right & 0.29 & 0.00 & 37.59 & 0.39 & 4.56\\
 512 & Gram & 0.30 & 2.36 & 67.59 & 0.96 & 4.58\\
-1024 & SVD & 0.75 & 0.00 & 542.43 & 1.64 & 5.17\\
-1024 & Right & 0.72 & 0.00 & 402.65 & 1.55 & 5.13\\
-1024 & Gram & 0.71 & 17.19 & 377.12 & 5.46 & 5.09\\
-2048 & SVD & 1.48 & 0.00 & 4718.09 & 6.80 & 6.40\\
-2048 & Right & 1.41 & 0.00 & 3306.14 & 6.60 & 6.22\\
-2048 & Gram$^{*}$ & 1.46 & 119.64 & 2848.07 & 50.32 & 7.15\\
+512 & Banded$^{*}$ & 1.33 & 0.00 & 0.00 & 0.00 & --\\
 \bottomrule
 \end{tabular}
 \end{table}

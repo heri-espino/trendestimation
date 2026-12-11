@@ -1,6 +1,6 @@
 \begin{table*}[t]
 \centering\small
-\caption{Median total runtime in ms for 1000 grid candidates (first-score latency in parentheses). Starred times failed numerical parity; KKT entries did not finish.}
+\caption{Median complete-search runtime in ms for 1000 grid candidates (first-score latency in parentheses), reported for $n\leq512$. Starred Banded entries are elapsed times to KKT termination, not complete searches.}
 \label{tab:timing1000}
 \begin{tabular}{@{}rrllll@{}}
 \toprule
@@ -10,14 +10,10 @@ $n$ & Score & SVD & Right-only & Gram & Banded\\
 64 & GCV & 4.09 (0.52) & 3.90 (0.32) & 4.55 (0.94) & 304.59 (0.66)\\
 128 & CV & 10.67 (2.12) & 9.73 (1.31) & 12.00 (3.69) & 745.30 (1.26)\\
 128 & GCV & 5.72 (2.03) & 4.91 (1.28) & 7.33 (3.63) & 554.34 (1.04)\\
-256 & CV & 21.73 (7.62) & 19.70 (5.64) & 30.82 (15.56) & KKT fail$^{*}$\\
-256 & GCV & 11.43 (7.50) & 9.63 (5.70) & 19.54 (15.56) & KKT fail$^{*}$\\
-512 & CV & 105.44 (51.51) & 95.22 (38.89) & 124.67 (73.15) & KKT fail$^{*}$\\
-512 & GCV & 56.10 (51.56) & 42.95 (38.35) & 75.79 (71.18) & KKT fail$^{*}$\\
-1024 & CV & 763.22 (561.16) & 618.20 (411.16) & 597.67 (401.77) & KKT fail$^{*}$\\
-1024 & GCV & 550.47 (545.22) & 410.60 (405.39) & 406.16 (400.96) & KKT fail$^{*}$\\
-2048 & CV & 6417.53 (4723.67) & 4984.56 (3318.54) & 4672.11 (3013.37)$^{*}$ & KKT fail$^{*}$\\
-2048 & GCV & 4736.48 (4729.40) & 3323.46 (3316.52) & 3035.70 (3027.85)$^{*}$ & KKT fail$^{*}$\\
+256 & CV & 21.73 (7.62) & 19.70 (5.64) & 30.82 (15.56) & 1411.45 (2.21)$^{*}$ [0/3]\\
+256 & GCV & 11.43 (7.50) & 9.63 (5.70) & 19.54 (15.56) & 1044.35 (1.83)$^{*}$ [0/3]\\
+512 & CV & 105.44 (51.51) & 95.22 (38.89) & 124.67 (73.15) & 2447.09 (4.24)$^{*}$ [0/3]\\
+512 & GCV & 56.10 (51.56) & 42.95 (38.35) & 75.79 (71.18) & 1793.00 (3.46)$^{*}$ [0/3]\\
 \bottomrule
 \end{tabular}
 \end{table*}

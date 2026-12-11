@@ -1,6 +1,6 @@
 \begin{table}[htbp]
 \centering\small
-\caption{CV 40-candidate violin/box-plot values (ms). Quartiles use original runtime units; only validated timings are included.}
+\caption{CV 40-candidate runtime distributions (ms). Banded starred values at n=256,512 are partial replay times to KKT termination.}
 \begin{tabular}{@{}rllll@{}}
 \toprule
 $n$ & Method & $k$ & Median & IQR (Q1, Q3)\\
@@ -16,19 +16,11 @@ $n$ & Method & $k$ & Median & IQR (Q1, Q3)\\
 256 & SVD & 3 & 7.99 & (7.97, 8.01)\\
 256 & Right & 3 & 6.23 & (6.13, 6.85)\\
 256 & Gram & 3 & 16.08 & (16.00, 16.75)\\
-256 & Banded & 0 & -- & --\\
+256 & Banded$^{*}$ & 3 & 56.45 & (56.34, 57.51)\\
 512 & SVD & 3 & 55.21 & (55.17, 56.25)\\
 512 & Right & 3 & 40.48 & (40.39, 41.22)\\
 512 & Gram & 3 & 71.55 & (71.50, 71.57)\\
-512 & Banded & 0 & -- & --\\
-1024 & SVD & 3 & 547.57 & (544.40, 550.00)\\
-1024 & Right & 3 & 415.02 & (413.74, 420.97)\\
-1024 & Gram & 3 & 395.14 & (395.11, 397.62)\\
-1024 & Banded & 0 & -- & --\\
-2048 & SVD & 3 & 4796.42 & (4776.30, 4810.45)\\
-2048 & Right & 3 & 3444.60 & (3427.18, 3451.48)\\
-2048 & Gram & 0 & -- & --\\
-2048 & Banded & 0 & -- & --\\
+512 & Banded$^{*}$ & 3 & 97.34 & (97.23, 98.19)\\
 \bottomrule
 \end{tabular}
 \end{table}
