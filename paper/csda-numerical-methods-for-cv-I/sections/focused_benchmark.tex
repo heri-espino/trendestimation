@@ -18,6 +18,8 @@ e_{\rm KKT}=
 We retain the strict cutoff $10^{-7}$ for the timing comparison and examine $10^{-6},10^{-3},10^{-2}$ in a separate sensitivity analysis. This residual is not a forward-error certificate. All complete searches additionally require agreement with two-sided SVD in the score profile, selected grid index and fitted trend, with scaled score and relative fit tolerances $2\times10^{-6}$. A failed search is stopped and its elapsed time to termination retained; it is not a completed-search measurement.
 
 \input{experiments/experiment010/outputs/findings}
+
+The right-only SVD has the smallest median complete-search time in each of the eight size--criterion cells. Under the $10^{-6}$ cutoff, all 24 Banded smoothness-grid searches finish and pass independent parity; the maximum scaled score discrepancy is $8.76\times10^{-8}$ and the maximum relative selected-fit discrepancy is $1.08\times10^{-8}$. At $n=512$ their complete-search medians are 288.23 ms (CV) and 213.49 ms (GCV), compared with 44.73 and 38.70 ms for right-only SVD. Thus the strict residual rejection at the final candidate does not imply an inaccurate selected fit under the tested relaxation, and raising the cutoff further is unnecessary for this grid. The auxiliary logarithmic grid reaches different penalties and is not a controlled comparison of search-coordinate efficiency.
 \input{experiments/experiment010/outputs/timing_table}
 \begin{figure*}[t]
 \centering
