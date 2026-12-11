@@ -1,0 +1,58 @@
+name: CSDA Part I Experiment009 adaptive backends PC08
+on:
+  push:
+    branches: [research/csda-I-beta-experiment005]
+    paths:
+      - 'paper/csda-numerical-methods-for-cv-I/experiments/experiment009/run.py'
+      - '.github/workflows/csda-I-experiment009-pc08.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: manuscript-compile-pc08
+  cancel-in-progress: false
+jobs:
+  adaptive-backends:
+    runs-on: [self-hosted, Windows, X64]
+    timeout-minutes: 35
+    env:
+      CONDA_EXE: 'C:\Users\175199\AppData\Local\miniconda3\Scripts\conda.exe'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Verify runner and execute
+        run: |
+          $ErrorActionPreference='Stop'
+          if ($env:RUNNER_NAME -ne 'PCAG103A-08') { throw 'Wrong runner' }
+          if ((git rev-parse HEAD).Trim() -ne $env:GITHUB_SHA) { throw 'Source SHA mismatch' }
+          $env:PYTHONPATH=(Join-Path $pwd 'src')
+          & $env:CONDA_EXE run --no-capture-output -n trendestimation python paper/csda-numerical-methods-for-cv-I/experiments/experiment009/run.py
+          if ($LASTEXITCODE -ne 0) { throw 'Experiment009 failed' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: csda-I-experiment009-pc08
+          path: paper/csda-numerical-methods-for-cv-I/experiments/experiment009/outputs/
+          if-no-files-found: warn
+      - name: Archive results on immutable source-matched branch
+        if: success()
+        run: |
+          $ErrorActionPreference='Stop'
+          $branch="results/csda-I-experiment009-pc08-$env:GITHUB_RUN_ID-a$env:GITHUB_RUN_ATTEMPT"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c $branch
+          if ($LASTEXITCODE -ne 0) { throw 'Branch creation failed' }
+          git add -f -- paper/csda-numerical-methods-for-cv-I/experiments/experiment009/outputs
+          git commit -m 'experiment009: archive matched adaptive backend diagnostic'
+          if ($LASTEXITCODE -ne 0) { throw 'Commit failed' }
+          git push origin "HEAD:refs/heads/$branch"
+          if ($LASTEXITCODE -ne 0) { throw 'Push failed' }
+          Write-Host "RESULT_BRANCH=$branch"
