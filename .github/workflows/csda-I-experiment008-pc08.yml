@@ -118,8 +118,4 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           $resultBranch = "results/csda-I-experiment008-pc08-$env:GITHUB_RUN_ID-a$env:GITHUB_RUN_ATTEMPT"
-          git switch -c $resultBranch
-          git add -f -- paper/csda-numerical-methods-for-cv-I/experiments/experiment008/outputs
-          git add -f -- paper/csda-numerical-methods-for-cv-I/main.pdf paper/csda-numerical-methods-for-cv-I/supplement.pdf paper/csda-numerical-methods-for-cv-I/main.log paper/csda-numerical-methods-for-cv-I/supplement.log
-          git commit -m "archive: CSDA Part I Experiment008 and compiled paper"
           git push origin "HEAD:refs/heads/$resultBranch"

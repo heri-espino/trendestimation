@@ -230,7 +230,7 @@ def render_optimizer():
       v=[float(r["relative_score_gap_pct"]) for r in pub if r["method"]==m and
         r["search_space"]==s and r["status"]=="ok" and r.get("relative_score_gap_pct","") not in ("",None)]
       box.append(v if v else [np.nan]);labels.append(f"{m}\n{'λ' if s=='lambda' else 'S'}")
-    ax.boxplot(box,labels=labels,showfliers=True);ax.axhline(0,linestyle="--",linewidth=1)
+    ax.boxplot(box,tick_labels=labels,showfliers=True);ax.axhline(0,linestyle="--",linewidth=1)
     ax.set_ylabel("Relative CV-score difference vs 1,000-grid (%)")
     ax.set_title("CV optimizer score relative to the dense-grid diagnostic")
     ax.tick_params(axis="x",labelsize=7);ax.grid(axis="y",alpha=.2)
