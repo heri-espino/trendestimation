@@ -140,6 +140,8 @@ The 192 searches record 7,746 unique score attempts, of which 48 fail the KKT ch
 \end{figure*}
 Right-only bounded Brent has the lowest median elapsed time in every displayed size--criterion cell. At $n=512$, median CV times are 40.40 ms for right-only Brent and 45.77 ms for right-only Newton. Banded times are 117.22 and 331.46 ms, respectively, for partial-domain searches. The right-only CV Newton search at this size uses 21 median score attempts and 33 derivative calls, compared with 31 score attempts for Brent. The corresponding Banded Newton search uses 117 score attempts and 33 derivative calls; Banded Brent uses 43 score attempts. This distinction explains why fewer Newton iterations do not necessarily reduce the total workload. These counts describe the tested implementations, not an inherent complexity lower bound for banded Newton.
 
+\input{experiments/experiment010/outputs/findings}
+
 \section{Discussion and conclusions}
 The evidence supports three restricted conclusions. First, the 100-point grid attains close scores relative to the dense diagnostic in the studied cases, but candidate-count reduction does not eliminate numerical rejection. Second, normalized smoothness improves interpretability and provides a bounded coordinate; its present inverse implementation and search policy can be more expensive than direct log-penalty selection. Third, a shared spectral representation is advantageous for these small repeated-score workloads, particularly when left singular vectors are unnecessary. Adaptive derivative-free refinement is a practical alternative to analytical or numerical Newton, not a replacement for a numerical backend.
 
