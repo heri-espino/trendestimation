@@ -1,17 +1,11 @@
-name: CSDA Part I publication-scope rebuild (n <= 512) PC08
+name: CSDA Part I Experiment010 smoothness-grid single manuscript PC08
 on:
   push:
     branches: [research/csda-I-beta-experiment005]
     paths:
+      - 'paper/csda-numerical-methods-for-cv-I/experiments/experiment010/run.py'
       - 'paper/csda-numerical-methods-for-cv-I/sections/**'
       - 'paper/csda-numerical-methods-for-cv-I/main.tex'
-      - 'paper/csda-numerical-methods-for-cv-I/experiments/experiment006/run.py'
-      - 'paper/csda-numerical-methods-for-cv-I/experiments/experiment006/render_publication.py'
-      - 'paper/csda-numerical-methods-for-cv-I/experiments/experiment007/run.py'
-      - 'paper/csda-numerical-methods-for-cv-I/experiments/experiment005/run.py'
-      - 'paper/csda-numerical-methods-for-cv-I/supplement.tex'
-      - 'paper/csda-numerical-methods-for-cv-I/experiments/experiment005/render_summary.py'
-      - 'paper/csda-numerical-methods-for-cv-I/experiments/experiment006/render_publication.py'
       - '.github/workflows/csda-I-beta-pc08.yml'
   workflow_dispatch:
 permissions:
@@ -36,65 +30,22 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: true
-      - name: Verify completed frozen Experiment005
+      - name: Verify source and execute Experiment010
         run: |
           $ErrorActionPreference='Stop'
           if ($env:RUNNER_NAME -ne 'PCAG103A-08') { throw 'Wrong runner' }
           if ($env:GITHUB_REF_NAME -ne 'research/csda-I-beta-experiment005') { throw 'Wrong branch' }
           if ((git rev-parse HEAD).Trim() -ne $env:GITHUB_SHA) { throw 'Source SHA mismatch' }
-          $out='paper/csda-numerical-methods-for-cv-I/experiments/experiment005/outputs'
-          $m=Get-Content (Join-Path $out 'manifest.json') -Raw | ConvertFrom-Json
-          if ($m.source -ne 'e32fc728dcbf0c1f2e40a5f5410ad303d829990a' -or $m.attempted -ne 144 -or $m.valid -ne 114 -or $m.selected_d -ne 3) { throw 'Provenance mismatch' }
-          foreach ($prop in $m.hashes.PSObject.Properties) {
-            $file = Join-Path $out $prop.Name
-            if ($prop.Name -in @('benchmark_table.tex','benchmark_findings.tex')) {
-              # Normalize checkout-specific CRLF/LF before verifying the canonical UTF-8/LF hash.
-              $content = [System.Text.Encoding]::UTF8.GetString([System.IO.File]::ReadAllBytes($file)).Replace("`r`n","`n")
-              $sha = [System.Security.Cryptography.SHA256]::Create()
-              $actual = ([BitConverter]::ToString($sha.ComputeHash([System.Text.Encoding]::UTF8.GetBytes($content)))).Replace("-","").ToLowerInvariant()
-            } else {
-              $actual = (Get-FileHash $file -Algorithm SHA256).Hash.ToLower()
-            }
-            if ($actual -ne $prop.Value) { throw "Hash mismatch: $($prop.Name)" }
-          }
-          Write-Host 'Verified frozen Experiment005 outputs; no numerical rerun.'
-      - name: Verify frozen Experiment006 archive
-        run: |
-          $ErrorActionPreference='Stop'
-          $out='paper/csda-numerical-methods-for-cv-I/experiments/experiment006/outputs'
-          $manifest=Join-Path $out 'manifest.json'
-          if (-not (Test-Path $manifest)) { throw 'Frozen Experiment006 outputs missing; this editorial workflow will not rerun numerical experiments.' }
-          $m=Get-Content $manifest -Raw | ConvertFrom-Json
-          if ($m.source -ne '6a790c5f04a4f282a15bb4fd73d6dbc3d7a41bf1' -or $m.candidates -ne 1000 -or $m.attempted_searches -ne 144) { throw 'Experiment006 provenance mismatch' }
-          foreach ($name in @('raw_timings.csv','candidate_scores.csv','banded_replay40.csv')) {
-            $expected = $m.hashes.$name
-            if ((Get-FileHash (Join-Path $out $name) -Algorithm SHA256).Hash.ToLower() -ne $expected) { throw "Experiment006 frozen-data hash mismatch: $name" }
-          }
-          $out5='paper/csda-numerical-methods-for-cv-I/experiments/experiment005/outputs'
-          foreach ($prop in $m.input_hashes.PSObject.Properties) {
-            if ((Get-FileHash (Join-Path $out5 $prop.Name) -Algorithm SHA256).Hash.ToLower() -ne $prop.Value) { throw "Experiment006 source-input hash mismatch: $($prop.Name)" }
-          }
-          Write-Host 'Verified immutable Experiment006 raw records and source inputs; derived figures/tables will be regenerated.'
-      - name: Run targeted Experiment007 Banded 40-point timing replay
-        run: |
-          $ErrorActionPreference='Stop'
           $env:PYTHONPATH=(Join-Path $pwd 'src')
-          & $env:CONDA_EXE run --no-capture-output -n trendestimation python paper/csda-numerical-methods-for-cv-I/experiments/experiment007/run.py
-          if ($LASTEXITCODE -ne 0) { throw 'Experiment007 targeted Banded replay failed' }
-
-      - name: Render publication-only figures and tables from frozen records
-        run: |
-          $ErrorActionPreference='Stop'
-          & $env:CONDA_EXE run --no-capture-output -n trendestimation python paper/csda-numerical-methods-for-cv-I/experiments/experiment005/render_summary.py --write
-          if ($LASTEXITCODE -ne 0) { throw 'Experiment005 publication summary rendering failed' }
-          & $env:CONDA_EXE run --no-capture-output -n trendestimation python paper/csda-numerical-methods-for-cv-I/experiments/experiment006/render_publication.py --write
-          if ($LASTEXITCODE -ne 0) { throw 'Publication figure/table rendering failed' }
-          & $env:CONDA_EXE run --no-capture-output -n trendestimation python paper/csda-numerical-methods-for-cv-I/experiments/experiment005/render_summary.py --check
-          if ($LASTEXITCODE -ne 0) { throw 'Experiment005 publication summary check failed' }
-          & $env:CONDA_EXE run --no-capture-output -n trendestimation python paper/csda-numerical-methods-for-cv-I/experiments/experiment006/render_publication.py --check
-          if ($LASTEXITCODE -ne 0) { throw 'Publication scope/output hash check failed' }
-
-      - name: Compile manuscript and supplement
+          $script='paper/csda-numerical-methods-for-cv-I/experiments/experiment010/run.py'
+          $manifest='paper/csda-numerical-methods-for-cv-I/experiments/experiment010/outputs/manifest.json'
+          if (Test-Path $manifest) {
+            & $env:CONDA_EXE run --no-capture-output -n trendestimation python $script --verify-only
+          } else {
+            & $env:CONDA_EXE run --no-capture-output -n trendestimation python $script
+          }
+          if ($LASTEXITCODE -ne 0) { throw 'Experiment010 failed' }
+      - name: Compile main manuscript only
         run: |
           $ErrorActionPreference='Stop'
           $p='paper/csda-numerical-methods-for-cv-I'
@@ -109,33 +60,23 @@ jobs:
               & pdflatex -interaction=nonstopmode -file-line-error -halt-on-error main.tex
               if ($LASTEXITCODE -ne 0) { throw "TeX pass $pass failed" }
             }
-            foreach($pass in @(1,2)) {
-              & pdflatex -interaction=nonstopmode -file-line-error -halt-on-error supplement.tex
-              if ($LASTEXITCODE -ne 0) { throw "Supplement TeX pass $pass failed" }
-            }
             & $env:CONDA_EXE run --no-capture-output -n trendestimation python verify_layout.py main.log
             if ($LASTEXITCODE -ne 0) { throw 'Column margin check failed' }
-            & $env:CONDA_EXE run --no-capture-output -n trendestimation python verify_layout.py supplement.log
-            if ($LASTEXITCODE -ne 0) { throw 'Supplement margin check failed' }
             if (Select-String -Path main.log -Pattern 'There were undefined references|There were undefined citations|Citation .* undefined|Reference .* undefined') { throw 'Unresolved references' }
             & pdffonts main.pdf | Out-File editorial-fonts.txt -Encoding utf8
             if (-not (Select-String -Path editorial-fonts.txt -Pattern 'STIX')) { throw 'STIX missing' }
             & pdfinfo main.pdf | Out-File editorial-pdfinfo.txt -Encoding utf8
             "source=$env:GITHUB_SHA" | Out-File editorial-build-sha256.txt -Encoding ascii
-            Get-FileHash main.pdf,supplement.pdf -Algorithm SHA256 | Format-Table -AutoSize | Out-File editorial-build-sha256.txt -Append -Encoding ascii
+            Get-FileHash main.pdf -Algorithm SHA256 | Format-Table -AutoSize | Out-File editorial-build-sha256.txt -Append -Encoding ascii
           } finally { Pop-Location }
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: csda-I-publication-n512-banded-partial-pc08
+          name: csda-I-experiment010-single-manuscript
           path: |
-            paper/csda-numerical-methods-for-cv-I/experiments/experiment005/outputs/
-            paper/csda-numerical-methods-for-cv-I/experiments/experiment006/outputs/
-            paper/csda-numerical-methods-for-cv-I/experiments/experiment007/outputs/
+            paper/csda-numerical-methods-for-cv-I/experiments/experiment010/outputs/
             paper/csda-numerical-methods-for-cv-I/main.pdf
             paper/csda-numerical-methods-for-cv-I/main.log
-            paper/csda-numerical-methods-for-cv-I/supplement.pdf
-            paper/csda-numerical-methods-for-cv-I/supplement.log
             paper/csda-numerical-methods-for-cv-I/editorial-*.txt
           if-no-files-found: warn
       - name: Archive source-matched results
@@ -143,14 +84,14 @@ jobs:
         run: |
           $ErrorActionPreference='Stop'
           $p='paper/csda-numerical-methods-for-cv-I'
-          $branch="results/csda-I-publication-n512-pc08-$env:GITHUB_RUN_ID-a$env:GITHUB_RUN_ATTEMPT"
+          $branch="results/csda-I-experiment010-pc08-$env:GITHUB_RUN_ID-a$env:GITHUB_RUN_ATTEMPT"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git switch -c $branch
           if ($LASTEXITCODE -ne 0) { throw 'Branch creation failed' }
-          git add -f -- "$p/experiments/experiment006/outputs" "$p/experiments/experiment007/outputs" "$p/experiments/experiment005/outputs" "$p/main.pdf" "$p/main.log" "$p/supplement.pdf" "$p/supplement.log" "$p/editorial-fonts.txt" "$p/editorial-pdfinfo.txt" "$p/editorial-build-sha256.txt"
+          git add -f -- "$p/experiments/experiment010/outputs" "$p/main.pdf" "$p/main.log" "$p/editorial-fonts.txt" "$p/editorial-pdfinfo.txt" "$p/editorial-build-sha256.txt"
           if ($LASTEXITCODE -ne 0) { throw 'Staging failed' }
-          git commit -m 'paper(csda-I): archive n<=512 publication figures, tables and compiled supplement'
+          git commit -m 'paper(csda-I): archive Experiment010 and single manuscript'
           if ($LASTEXITCODE -ne 0) { throw 'Commit failed' }
           git push origin "HEAD:refs/heads/$branch"
           if ($LASTEXITCODE -ne 0) { throw 'Push failed' }

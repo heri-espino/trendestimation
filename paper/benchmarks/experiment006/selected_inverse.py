@@ -173,7 +173,7 @@ class BandedTrace:
         return b
 
     def fit_stats(self,y:np.ndarray,lam:float,mu:float,criterion:str,*,
-                  factor=None,selected=None):
+                  factor=None,selected=None,kkt_tolerance:float=1e-7):
         """Calculate actual criterion, including necessary fit and traces.
 
         Timing of the method-specific fit is separate in the experiment
@@ -205,7 +205,7 @@ class BandedTrace:
         diff=y-tau
         back=float(np.linalg.norm(diff-residual)/
                    max(1.,np.linalg.norm(y),np.linalg.norm(rhs)))
-        if not np.all(np.isfinite(tau)) or not np.isfinite(back) or back>1e-7:
+        if not np.all(np.isfinite(tau)) or not np.isfinite(back) or back>kkt_tolerance:
             raise ArithmeticError(f"PLS KKT failed: backward_error={back}")
         z=selected_inverse(L) if selected is None else selected
         if selected is None:

@@ -7,9 +7,6 @@ on:
     paths:
       - 'paper/csda-numerical-methods-for-cv-I/experiments/experiment008/run.py'
       - 'paper/csda-numerical-methods-for-cv-I/experiments/experiment008/render_publication.py'
-      - 'paper/csda-numerical-methods-for-cv-I/sections/**'
-      - 'paper/csda-numerical-methods-for-cv-I/main.tex'
-      - 'paper/csda-numerical-methods-for-cv-I/supplement.tex'
   workflow_dispatch:
     inputs:
       rerun_experiment:

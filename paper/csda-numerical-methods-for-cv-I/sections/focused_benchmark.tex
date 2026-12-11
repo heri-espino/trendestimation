@@ -1,55 +1,28 @@
-\subsection{Matched computational comparison}
+\subsection{Computational performance on a fixed penalty grid}
 \label{sec:matched-benchmark}
-We use the beta-mixture trend in Eq.~\eqref{eq:beta-trend} with independent Gaussian noise of standard deviation $0.5$, fixed $\mu=0$ and no seasonality. A separate pilot chooses the difference order from $1,\ldots,6$ by pooled latent-signal RMSE of CV-selected fits, using three independent pilot seeds at $n=64,128,256$. The frozen pilot selects $d=3$; the order is held fixed throughout the timing study. Knowledge of the generating signal is used only for this simulation-design step, not to select a penalty during timing.
+We use the beta-mixture signal in Eq.~\eqref{eq:beta-trend} with independent Gaussian errors (standard deviation $0.5$), $\mu=0$, and no seasonality. An independent pilot over orders $1,\ldots,6$ selects $d=3$ by pooled latent-signal RMSE of CV-selected fits. We hold the order fixed and use $n=64,128,256,512$, three independent realizations per size, and one BLAS thread. The four backends are two-sided reduced DGESVD, right-only DGESVD (JOBU=N, JOBVT=S), dense Gram eigendecomposition, and banded Cholesky with selected inversion. The banded recurrence is implemented in Python; rankings are implementation-specific.
 
-The publication comparison covers $n=64,128,256,512$. We compare two-sided reduced DGESVD of $D_d$, right-only DGESVD (JOBU=N, JOBVT=S), dense Gram eigendecomposition of $D_d^\top D_d$, and banded Cholesky with selected inversion. The banded recurrence is implemented in Python, so measured rankings are implementation-specific. All methods evaluate the same fixed-reference CV/GCV criteria. Three independent timing realizations per size are shared across methods, with one BLAS thread and rotated method order. Raw records for $n=1024,2048$ are retained in the repository but excluded from publication figures and tables.
-
-\paragraph{A 100-candidate grid.}
-The primary matched benchmark uses $M=100$ logarithmically spaced finite penalties,
+The primary workload uses $M=100$ equally spaced interior smoothness targets,
 \[
-\begin{aligned}
-\lambda_j&=\exp\!\left(a+\frac{j-1}{M-1}(b-a)\right),
-\qquad j=1,\ldots,M,\\
-a&=-12,\\
-b&=\min\!\left\{\log(10^{10}),\,
-2d\log\!\left(\frac{n}{4\pi}\right)\right\}.
-\end{aligned}
+s_j=\frac{j}{M+1},\qquad
+\lambda_j=\Lambda_{n,d}(s_j),\quad j=1,\ldots,M.
 \]
-The 100-point design preserves the endpoints of the earlier 40- and 1,000-point exploratory grids. Each method evaluates the same ordered candidates and reconstructs the fitted trend at the smallest grid score. In the four-size publication range, the design contains $4\times3\times2\times4=96$ searches and 9,600 planned candidate evaluations. Preparation, first-score latency (including preparation), remaining score time, selected-fit time and total elapsed time are recorded separately. Numerical disagreements, incomplete searches and endpoint selections are retained.
+Neither endpoint is sampled. A common singular-value-only decomposition and bracketed inversion in log-penalty produce the same finite penalties for all backends. The one-time spectrum and inverse-map costs are measured separately because the mapping depends only on $(n,d)$ and can be reused across criteria, series and backends. Each backend starts its own preparation from scratch, evaluates the common ordered penalties and reconstructs the fit at the smallest grid score. The primary design comprises $4\times3\times2\times4=96$ searches; the grid is not a continuous optimum certificate.
 
-The 1,000-point exploratory run completed its spectral comparisons, but the Banded selected-inverse implementation encountered KKT backward-error failures near the upper penalty range. It is therefore not used as the primary timing workload: it requires ten times as many candidate evaluations, without making the Banded KKT check reliable. Reducing the candidate count does not itself guarantee that Banded Cholesky will pass, because the penalty endpoints are unchanged. The KKT threshold remains $10^{-7}$; no tolerance is relaxed. The original 40- and 1,000-point records remain archived unchanged. The 1,000-point SVD score profile is used below only as a dense-grid diagnostic reference, not as a certificate of the continuous global minimum.
+First-score latency includes backend preparation; total elapsed time includes the grid and selected fit, but excludes the separately measured common mapping. The scaled KKT residual for Banded is
+\[
+e_{\rm KKT}=
+\frac{\|y-\widetilde\tau-\lambda Q_d\widetilde\tau\|_2}
+     {\max(1,\|y\|_2)}.
+\]
+We retain the strict cutoff $10^{-7}$ for the timing comparison and examine $10^{-6},10^{-3},10^{-2}$ in a separate sensitivity analysis. This residual is not a forward-error certificate. All complete searches additionally require agreement with two-sided SVD in the score profile, selected grid index and fitted trend, with scaled score and relative fit tolerances $2\times10^{-6}$. A failed search is stopped and its elapsed time to termination retained; it is not a completed-search measurement.
 
-\input{experiments/experiment008/outputs/findings100}
-\input{experiments/experiment008/outputs/table100}
+\input{experiments/experiment010/outputs/findings}
+\input{experiments/experiment010/outputs/timing_table}
 \begin{figure*}[t]
 \centering
-\includegraphics[width=.95\textwidth]{experiments/experiment008/outputs/timing100.pdf}
-\caption{First-score latency and complete/partial elapsed time for the 100-candidate grid, for CV and GCV at $n=64,128,256,512$. Asterisks identify Banded elapsed times to KKT termination, not completed-search runtimes.}
+\includegraphics[width=.95\textwidth]{experiments/experiment010/outputs/timing.pdf}
+\caption{Median first-score latency and total elapsed time on the 100-point smoothness grid at the strict cutoff. Stars denote partial times to termination; crosses denote completed searches failing numerical parity. Complete and partial timings are not pooled. The shared inverse-map cost is reported separately.}
 \label{fig:timing100}
 \end{figure*}
-\begin{figure*}[t]
-\centering
-\includegraphics[width=.95\textwidth]{experiments/experiment008/outputs/timing100_violin_boxplot.pdf}
-\caption{Runtime distributions for the 100-candidate grid. Asterisks identify Banded observations that are partial elapsed times to KKT termination.}
-\label{fig:timing100-violin}
-\end{figure*}
-
-\paragraph{Grid selection and local CV refinement.}
-Grid resolution and optimization are separate from the numerical solver used to evaluate a criterion. The repository already implements Brent root refinement, safeguarded Newton, safeguarded secant, bisection and L-BFGS-B, using analytical derivatives of ordinary fixed-reference CV. Experiment008 compares these methods with 100-point grids in both log-penalty and normalized-smoothness coordinates. The comparison uses the same synthetic series and difference order as the backend benchmark. It records the selected penalty and smoothness, CV score, elapsed time, one-shot time including the shared SVD setup, and the number of unique evaluated penalties. The frozen 1,000-point SVD profile is used as a finite-grid diagnostic reference; it is not a global-optimality certificate.
-
-The derivative-based optimizers use the spectral SVD representation. We do not claim that Banded Cholesky can be substituted into those optimizers without further work: a banded Newton method would require corresponding derivative and curvature formulas, plus independent numerical validation. Here, Banded Cholesky is compared as a complete criterion-evaluation backend on the 100-point grid, while the optimizer comparison uses the existing spectral CV derivatives.
-
-\input{experiments/experiment008/outputs/optimizer_findings}
-\input{experiments/experiment008/outputs/optimizer_summary}
-\begin{figure*}[t]
-\centering
-\includegraphics[width=.95\textwidth]{experiments/experiment008/outputs/optimizer_runtime.pdf}
-\caption{Median one-shot CV selection time by refinement method and search coordinate. One-shot time includes the shared SVD setup for each series.}
-\label{fig:optimizer-runtime}
-\end{figure*}
-\begin{figure*}[t]
-\centering
-\includegraphics[width=.95\textwidth]{experiments/experiment008/outputs/optimizer_gap.pdf}
-\caption{Selected CV score relative to the minimum on the frozen 1,000-point SVD grid. Negative values indicate a lower score than that finite-grid reference; the reference is not a global certificate.}
-\label{fig:optimizer-gap}
-\end{figure*}
+The timing comparison tests criterion evaluation under a matched finite workload, not adaptive optimization. Full candidate-level records, the tolerance sensitivity and the additional logarithmic-grid diagnostic are preserved in the reproducibility archive.
