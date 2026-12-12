@@ -17,15 +17,21 @@ e_{\rm KKT}=
 \]
 We retain the strict cutoff $10^{-7}$ for the primary comparison, and repeat only the banded searches with $10^{-6}$ (60 additional searches); the prior Experiment010 also examined looser cutoffs. This residual is not a forward-error certificate. All complete searches additionally require agreement with two-sided SVD in the score profile, selected grid index and fitted trend, with scaled score and relative fit tolerances $2\times10^{-6}$. A failed search is stopped and its elapsed time to termination retained; it is not a completed-search measurement.
 
-Table~\ref{tab:matched-timing} and Fig.~\ref{fig:timing-combined} compare the two workloads directly. First-score latency is meaningful even for a subsequently terminated search; total times are separated by validation status.
+Table~\ref{tab:matched-timing} and Figs.~\ref{fig:timing100-clean} and~\ref{fig:timing400-clean} compare the two workloads directly. First-score latency is meaningful even for a subsequently terminated search; total times are separated by validation status.
 \input{experiments/experiment014/presentation/findings}
 
 \input{experiments/experiment014/presentation/timing_table}
 \begin{figure*}[pos=!tbp]
 \centering
-\includegraphics[width=.95\textwidth]{experiments/experiment014/presentation/timing_combined.pdf}
-\caption{Median first-score latency and total elapsed time for the two smoothness grids at the strict cutoff. Color identifies the backend; circles and solid lines denote $M=100$, hollow squares and translucent dashed lines denote $M=400$. Stars mark partial times to termination and crosses mark completed searches failing numerical parity. Lines do not connect different validation states. The vertical axes are logarithmic (base 2); shared inverse-map costs are excluded.}
-\label{fig:timing-combined}
+\includegraphics[width=.95\textwidth]{experiments/experiment014/presentation_small_multiples/timing_100_clean.pdf}
+\caption{Median first-score latency and total elapsed time for the $M=100$ smoothness grid at the strict cutoff. Colors and marker shapes identify backends; stars denote partial times to termination and crosses denote completed searches failing numerical parity. Only validated total times are joined by lines. The vertical axes are logarithmic (base 2); shared inverse-map costs are excluded.}
+\label{fig:timing100-clean}
+\end{figure*}
+\begin{figure*}[pos=!tbp]
+\centering
+\includegraphics[width=.95\textwidth]{experiments/experiment014/presentation_small_multiples/timing_400_clean.pdf}
+\caption{Median first-score latency and total elapsed time for the $M=400$ smoothness grid, using the same methods, symbols, and corresponding vertical limits as Fig.~\ref{fig:timing100-clean}.}
+\label{fig:timing400-clean}
 \end{figure*}
 
 These timings characterize matched finite grids rather than adaptive or end-to-end search. Larger samples, other orders and compiled structured recurrences are needed for broader claims. The earlier tolerance study (Experiment010), mapping costs and all candidate-level records remain in the reproducibility archive.
