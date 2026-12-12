@@ -1,12 +1,12 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage{stix2}
-\usepackage[margin=25mm]{geometry}
-\usepackage{amsmath,amsthm,booktabs,microtype}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amsthm,booktabs,microtype,xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black,citecolor=blue!45!black]{hyperref}
 \newtheorem{proposition}{Proposition}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
+\setlength{\parskip}{4pt}
 \allowdisplaybreaks[1]
 \title{On the inversion of the normalized smoothness index in penalized least squares}
 \author{Heriberto Espino-Montelongo\\Universidad de las Am\'ericas Puebla}
@@ -409,7 +409,7 @@ Thus
 Newton iterates increase and are bounded above by the root, so have a limit.
 Continuity and positivity of the derivative imply the limit solves $S_d(\lambda)=s$, hence is $\lambda_*$. This exact-arithmetic argument does not eliminate finite-precision safeguards.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{9}\small\setlength{\itemsep}{0pt}
 \bibitem{guerrero} Guerrero, V. M. (2007). Time series smoothing by penalized least squares. \emph{Statistics \& Probability Letters}, 77, 1225--1234. \href{https://doi.org/10.1016/j.spl.2007.03.006}{doi:10.1016/j.spl.2007.03.006}.
 \bibitem{cortes} Cort\'es-Toto, D., Guerrero, V. M., \& Reyes, H. J. (2017). Trend smoothness achieved by penalized least squares with the smoothing parameter chosen by optimality criteria. \emph{Communications in Statistics -- Simulation and Computation}, 46(2), 1492--1507. \href{https://doi.org/10.1080/03610918.2015.1005236}{doi:10.1080/03610918.2015.1005236}.
 \bibitem{weinert} Weinert, H. L. (2007). Efficient computation for Whittaker--Henderson smoothing. \emph{Computational Statistics \& Data Analysis}, 52, 959--974. \href{https://doi.org/10.1016/j.csda.2006.11.038}{doi:10.1016/j.csda.2006.11.038}.
