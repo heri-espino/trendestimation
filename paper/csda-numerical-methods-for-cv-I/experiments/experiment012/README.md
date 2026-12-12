@@ -1,6 +1,6 @@
 # Experiment012 — naïve dense trace versus spectral smoothness inversion
 
-**Status: preliminary local Linux pilot, not publication-ready or measured on PC08.** Separate branch from the existing Part I manuscript; no prior data, manuscript or library changes. The next official benchmark should run on PC08 with a tighter matched bracket and a banded selected-inverse competitor.
+**Status: completed PC08 publication extension; the initial Linux pilot below remains preliminary.** Separate branch from the existing Part I manuscript; no prior data, manuscript or library changes. The next official benchmark should run on PC08 with a tighter matched bracket and a banded selected-inverse competitor.
 
 ## Design
 
@@ -24,3 +24,11 @@ Dense maximum absolute recovery errors against the spectral reference by n: 1.20
 From repo root: conda run -n trendestimation python paper/csda-numerical-methods-for-cv-I/experiments/experiment012/run.py
 
 Use a fresh output location/copy if needed; the script refuses to overwrite an existing outputs directory. The numerical loop reproduces the pilot; elapsed times vary by host. Before any publication comparison, benchmark dense and banded selected inversion and spectral values under a common tighter bracket (report separately any shared preparation), record explicit accuracy gates, all failures, runtime and memory. Also consider a separate naïve full-smoother CV/GCV backend at the common Experiment010 penalties. Do not merge, rerun previous experiments, or modify the manuscript without author authorization.
+
+## Publication extension
+
+`publication.py` runs a new five-backend matched comparison (120 searches) using the Experiment010 design, with an additional paired dense/spectral inverse-map comparison. This is a new experiment, not an overwrite of Experiment010 or Experiment011. The dense score/fit backend uses explicit scipy.linalg.inv, H@y, diagonal/trace. Retain the original 2e-6 parity and selected-index checks; banded strict cutoff 1e-7. Shared spectral brackets are charged separately; each inverse map attempts all targets and checks recovered smoothness against the retained spectrum (absolute tolerance 1e-8). The local pilot remains historical. Run on PC08, output directory `publication/` must not already exist. The new main manuscript uses the generated tables and vector figures; do not publish or merge until the build and results are verified.
+
+## Completed PC08 extension
+
+Run [48930036678](https://github.com/heri-espino/trendestimation/actions/runs/48930036678) succeeded. Exact source `d1ae72d2f859188e49df094d1fee7523b9613601`; original results and compiled PDF archive `5413258a42c832435b1d893a16a28a95f451868c`. See `publication/manifest.json` and `publication/findings.tex`. The original pilot and all publication output files are preserved. The unrelated linear forecasting study originally submitted as Experiment012 is now Experiment013.
