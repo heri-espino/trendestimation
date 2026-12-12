@@ -1,0 +1,157 @@
+name: CSDA Part I.2 Experiment011 paired landscapes PC08
+on:
+  push:
+    branches: [paper/csda-I-2-paired-landscapes]
+    paths:
+      - 'paper/csda-numerical-methods-for-cv-I.2/experiments/experiment011/run.py'
+      - 'paper/csda-numerical-methods-for-cv-I.2/experiments/experiment011/engine.py'
+      - 'paper/csda-numerical-methods-for-cv-I.2/experiments/experiment011/render.py'
+      - '.github/workflows/csda-part-I-2-experiment011-pc08.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: manuscript-compile-pc08
+  cancel-in-progress: false
+jobs:
+  crossed:
+    runs-on: [self-hosted, Windows, X64]
+    timeout-minutes: 240
+    defaults:
+      run:
+        shell: powershell
+    env:
+      CONDA_EXE: 'C:\Users\175199\AppData\Local\miniconda3\Scripts\conda.exe'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkout frozen numerical implementation
+        uses: actions/checkout@v4
+        with:
+          ref: faf955051fa7377e07aebd3f7c4e51e1e1ecb923
+          path: _exp010_reference
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            paper/benchmarks/experiment006
+            paper/csda-numerical-methods-for-cv-I/experiments/experiment005
+            paper/csda-numerical-methods-for-cv-I/experiments/experiment006
+            paper/csda-numerical-methods-for-cv-I/experiments/experiment008
+            paper/csda-numerical-methods-for-cv-I/experiments/experiment009
+      - name: Render and archive frozen paired comparisons
+        run: |
+          $ErrorActionPreference='Stop'
+          if ($env:RUNNER_NAME -ne 'PCAG103A-08') { throw 'Wrong runner' }
+          if ($env:GITHUB_REF_NAME -ne 'paper/csda-I-2-paired-landscapes') { throw 'Wrong branch' }
+          if ((git rev-parse HEAD).Trim() -ne $env:GITHUB_SHA) { throw 'Source SHA mismatch' }
+          $p='paper/csda-numerical-methods-for-cv-I.2'
+          & $env:CONDA_EXE run --no-capture-output -n trendestimation python "$p/experiments/experiment011/render.py" --frozen
+          if ($LASTEXITCODE -ne 0) { throw 'Frozen gallery failed' }
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "$p/experiments/experiment011/frozen_gallery"
+          git commit -m 'experiment011: archive frozen paired visualizations'
+          if ($LASTEXITCODE -ne 0) { throw 'Gallery commit failed' }
+          git push origin 'HEAD:refs/heads/paper/csda-I-2-paired-landscapes'
+          if ($LASTEXITCODE -ne 0) { throw 'Gallery push failed' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: experiment011-frozen-gallery
+          path: paper/csda-numerical-methods-for-cv-I.2/experiments/experiment011/frozen_gallery/
+      - name: Execute bounded development pilot only
+        run: |
+          $ErrorActionPreference='Stop'
+          $env:EXP010_REFERENCE=(Join-Path $pwd '_exp010_reference')
+          $env:PYTHONPATH=(Join-Path $env:EXP010_REFERENCE 'src')
+          $p='paper/csda-numerical-methods-for-cv-I.2'
+          & $env:CONDA_EXE run --no-capture-output -n trendestimation python "$p/experiments/experiment011/run.py"
+          if ($LASTEXITCODE -ne 0) { throw 'Pilot failed' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: experiment011-pilot-raw
+          path: paper/csda-numerical-methods-for-cv-I.2/experiments/experiment011/outputs/
+          if-no-files-found: warn
+      - name: Generate measured landscapes and publish evidence
+        run: |
+          $ErrorActionPreference='Stop'
+          $p='paper/csda-numerical-methods-for-cv-I.2'
+          & $env:CONDA_EXE run --no-capture-output -n trendestimation python "$p/experiments/experiment011/render.py"
+          if ($LASTEXITCODE -ne 0) { throw 'Pilot gallery failed' }
+          git add -f -- "$p/experiments/experiment011/outputs" "$p/experiments/experiment011/figures"
+          git commit -m 'experiment011: archive development timing pilot and landscapes'
+          if ($LASTEXITCODE -ne 0) { throw 'Evidence commit failed' }
+          git push origin 'HEAD:refs/heads/paper/csda-I-2-paired-landscapes'
+          if ($LASTEXITCODE -ne 0) { throw 'Evidence push failed; see artifact' }
+      - name: Integrate pilot figures into manuscript
+        run: |
+          $ErrorActionPreference='Stop'
+          $p='paper/csda-numerical-methods-for-cv-I.2'
+          $path=Join-Path $pwd "$p/main.tex"
+          $s=[IO.File]::ReadAllText($path)
+          $marker='\section{Discussion and conclusions}'
+          $include='\input{experiments/experiment011/figures/findings}'
+          if (-not $s.Contains($marker)) { throw 'Section not found' }
+          if (-not $s.Contains($include)) {
+            $s=$s.Replace($marker,$include + [Environment]::NewLine + [Environment]::NewLine + $marker)
+            $s=$s.Replace("Such a design is proposed, not evaluated here.","The development pilot now evaluates two trend families and five noise levels, but broader confirmation, difference-order sensitivity and alternative error laws remain pending.")
+            [IO.File]::WriteAllText($path,$s,(New-Object Text.UTF8Encoding($false)))
+          }
+          git add -- "$p/main.tex"
+          git commit -m 'paper(csda-I.2): integrate paired computational landscape pilot'
+          if ($LASTEXITCODE -ne 0) { throw 'Source commit failed' }
+          git push origin 'HEAD:refs/heads/paper/csda-I-2-paired-landscapes'
+          if ($LASTEXITCODE -ne 0) { throw 'Source push failed' }
+      - name: Compile updated manuscript
+        run: |
+          $ErrorActionPreference='Stop'
+          Set-Location 'paper/csda-numerical-methods-for-cv-I.2'
+          $source=(git rev-parse HEAD).Trim()
+          Remove-Item main.aux,main.bbl,main.blg,main.out,main.log,main.pdf -ErrorAction SilentlyContinue
+          & pdflatex -interaction=nonstopmode -file-line-error -halt-on-error main.tex
+          if ($LASTEXITCODE -ne 0) { throw 'TeX pass failed' }
+          & bibtex main
+          if ($LASTEXITCODE -ne 0) { throw 'BibTeX failed' }
+          foreach ($pass in 2..5) {
+            & pdflatex -interaction=nonstopmode -file-line-error -halt-on-error main.tex
+            if ($LASTEXITCODE -ne 0) { throw "TeX pass $pass failed" }
+          }
+          & $env:CONDA_EXE run --no-capture-output -n trendestimation python verify_layout.py main.log
+          if ($LASTEXITCODE -ne 0) { throw 'Margin audit failed' }
+          if (Select-String -Path main.log -Pattern 'There were undefined references|There were undefined citations|Citation .* undefined|Reference .* undefined|Label\(s\) may have changed') { throw 'Unresolved references' }
+          & pdffonts main.pdf | Out-File fonts.txt -Encoding utf8
+          if ($LASTEXITCODE -ne 0) { throw 'Font audit failed' }
+          $fonts=Get-Content fonts.txt -Raw
+          if ($fonts -notmatch 'STIXGeneral' -or $fonts -notmatch 'STIXMath') { throw 'STIX fonts missing' }
+          & pdfinfo main.pdf | Out-File pdfinfo.txt -Encoding utf8
+          if ($LASTEXITCODE -ne 0) { throw 'pdfinfo failed' }
+          New-Item -ItemType Directory page_review -Force | Out-Null
+          & pdftoppm -r 100 -png main.pdf page_review/page
+          if ($LASTEXITCODE -ne 0) { throw 'Page rendering failed' }
+          "source=$source" | Out-File build_sha256.txt -Encoding ascii
+          (Get-FileHash main.pdf -Algorithm SHA256).Hash | Out-File build_sha256.txt -Append -Encoding ascii
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: csda-I-2-experiment011-paper
+          path: |
+            paper/csda-numerical-methods-for-cv-I.2/experiments/experiment011/outputs/
+            paper/csda-numerical-methods-for-cv-I.2/main.pdf
+            paper/csda-numerical-methods-for-cv-I.2/main.log
+            paper/csda-numerical-methods-for-cv-I.2/fonts.txt
+            paper/csda-numerical-methods-for-cv-I.2/pdfinfo.txt
+            paper/csda-numerical-methods-for-cv-I.2/build_sha256.txt
+            paper/csda-numerical-methods-for-cv-I.2/page_review/
+          if-no-files-found: warn
+      - name: Publish source-matched PDF
+        if: success()
+        run: |
+          $ErrorActionPreference='Stop'
+          $p='paper/csda-numerical-methods-for-cv-I.2'
+          git add -f -- "$p/main.pdf" "$p/main.log" "$p/fonts.txt" "$p/pdfinfo.txt" "$p/build_sha256.txt"
+          git commit -m 'paper(csda-I.2): compile experiment011 manuscript'
+          if ($LASTEXITCODE -ne 0) { throw 'PDF commit failed' }
+          git push origin 'HEAD:refs/heads/paper/csda-I-2-paired-landscapes'
+          if ($LASTEXITCODE -ne 0) { throw 'PDF push failed' }

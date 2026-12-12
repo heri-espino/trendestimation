@@ -14,3 +14,6 @@ See [crossed protocol](experiments/experiment010/README.md). Experiment010 compl
 
 ## Prospective research campaign
 [Full research protocol](RESEARCH_PROTOCOL.md) and [machine-readable factor plan](research_plan.json) declare Experiment011 onward before additional implementation or computation. Experiments008–010 are preliminary frozen evidence. No new jobs are triggered; the author must approve each pilot/full stage. All declared counts are planned, not results.
+
+## Authorized visualization pilot
+See [Experiment011](experiments/experiment011/README.md). Bounded 7,680-search pilot on 80 development series, 800-input registry, no full campaign or confirmation timing.
