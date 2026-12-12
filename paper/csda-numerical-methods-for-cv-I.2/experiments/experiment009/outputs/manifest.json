@@ -1,0 +1,71 @@
+{
+  "experiment": "Experiment009",
+  "source": "faf955051fa7377e07aebd3f7c4e51e1e1ecb923",
+  "runner": "PCAG103A-08",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "threadpools": [
+    {
+      "user_api": "blas",
+      "internal_api": "mkl",
+      "num_threads": 1,
+      "prefix": "mkl_rt",
+      "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\trendestimation\\Library\\bin\\mkl_rt.3.dll",
+      "version": "2026.1-Product",
+      "threading_layer": "intel"
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "vcomp",
+      "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\trendestimation\\vcomp140.dll",
+      "version": null
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "libiomp",
+      "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\trendestimation\\Library\\bin\\libiomp5md.dll",
+      "version": null
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "libomp",
+      "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\trendestimation\\Library\\bin\\libomp.dll",
+      "version": null
+    }
+  ],
+  "n": [
+    64,
+    128,
+    256,
+    512
+  ],
+  "d": 3,
+  "seeds": [
+    101,
+    102,
+    103
+  ],
+  "scan": 20,
+  "fd_step": 0.001,
+  "searches": 192,
+  "score_attempts": 7746,
+  "score_failures": 48,
+  "kkt_threshold": 1e-07,
+  "parity_threshold": 2e-06,
+  "exp008_manifest_sha256": "8d1ae63929558be3c96e5d4a4cb039ebb12f6610b5e3d34522a70f678917cd48",
+  "hashes": {
+    "adaptive_runtime.pdf": "5ce7c8d8a39b7b8293ab01f1e739b52cbd7e51027916b8bc55435901ab59adba",
+    "adaptive_runtime.png": "6786ea727762ab615e5f6edb07a2caad85db739d641c65b44bb1d3c9e4a39d0d",
+    "adaptive_runtime.svg": "f51bc0a7232100a8db27c154a5a8456d909d72bb86585e39005cc0e78c2a8b12",
+    "evaluations.csv": "49aaf550da39ae8df64a59ba1f72ded2911928f67cd4c0a42e246db90e4292cd",
+    "failed_evaluations.csv": "48e059b284e4958713769d8e2aac75f74eb82e0d78092322cf78cba6ed525f9f",
+    "raw.csv": "b8017db43ce96f32fb80ce238a9975d747c80078bbafd985ef6021874b66911a",
+    "summary.csv": "ea1eb9738800403cb3e50ce05d1c776a69f0e31d28bcc554b4fa525522442dd0"
+  }
+}

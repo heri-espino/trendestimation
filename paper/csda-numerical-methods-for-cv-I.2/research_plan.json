@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "status": "proposed_not_authorized_to_execute",
+  "paper": "CSDA Part I.2",
+  "historical_experiments": [
+    8,
+    9,
+    10
+  ],
+  "primary": {
+    "trend": [
+      "linear_4i_over_n",
+      "beta_mixture_30_17_3_11"
+    ],
+    "noise_sd": [
+      0.125,
+      0.25,
+      0.5,
+      1,
+      2
+    ],
+    "noise": "iid_standard_normal",
+    "seasonality": [
+      false
+    ],
+    "n": [
+      64,
+      128,
+      256,
+      512
+    ],
+    "d": [
+      2,
+      3
+    ],
+    "mu": 0,
+    "replicate_ids": {
+      "development": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "confirmation": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    "rng": {
+      "algorithm": "PCG64",
+      "seed_sequence": [
+        20261211,
+        "n",
+        "replicate_id"
+      ],
+      "common_random_numbers": [
+        "trend",
+        "noise_sd",
+        "d",
+        "backend",
+        "criterion",
+        "coordinate",
+        "optimizer"
+      ]
+    },
+    "series": 800,
+    "series_order_blocks": 1600,
+    "criterion_profiles": 3200
+  },
+  "backends": [
+    "Right",
+    "SVD",
+    "Gram",
+    "Banded"
+  ],
+  "criteria": [
+    "cv",
+    "gcv"
+  ],
+  "coordinates": [
+    "log-lambda",
+    "smoothness"
+  ],
+  "grid_sizes": [
+    10,
+    20,
+    50,
+    100,
+    1000
+  ],
+  "refiners": [
+    "Brent-bounded",
+    "Brent-root",
+    "Newton",
+    "Secant",
+    "Bisection",
+    "L-BFGS-B"
+  ],
+  "confirmation_methods": [
+    "Grid-100",
+    "Brent-bounded",
+    "Brent-root"
+  ],
+  "scan_sensitivity": [
+    10,
+    20,
+    50,
+    100
+  ],
+  "stages": [
+    {
+      "id": "experiment011",
+      "status": "proposed",
+      "series": 800,
+      "reference_profiles": 3200
+    },
+    {
+      "id": "experiment012",
+      "blocks": 400,
+      "combinations_per_block": 80,
+      "planned_trials": 32000
+    },
+    {
+      "id": "experiment013",
+      "blocks": 400,
+      "combinations_per_block": 96,
+      "planned_trials": 38400
+    },
+    {
+      "id": "experiment014",
+      "blocks": 80,
+      "combinations_per_block": 128,
+      "planned_trials": 10240
+    },
+    {
+      "id": "experiment015",
+      "blocks": 1200,
+      "combinations_per_block": 48,
+      "planned_trials": 57600
+    },
+    {
+      "id": "experiment016",
+      "blocks": 640,
+      "combinations_per_block": 48,
+      "planned_trials": 30720
+    },
+    {
+      "id": "experiment017",
+      "blocks": 240,
+      "combinations_per_block": 48,
+      "planned_trials": 11520,
+      "resource_mask_required": true
+    }
+  ],
+  "auxiliary": [
+    "014a",
+    "017b",
+    "018",
+    "019",
+    "020",
+    "021"
+  ],
+  "planned_trials_012_017": 180480,
+  "launch_policy": "pilot_then_explicit_author_stage_approval",
+  "numerical": {
+    "parity_tolerance": 0.000002,
+    "banded_kkt_tolerance": 1e-7,
+    "smoothness_inversion_tolerance": 5e-7,
+    "primary_relative_gap": 0.0001,
+    "secondary_relative_gaps": [
+      0.001,
+      0.000001
+    ],
+    "root_tolerance": 1e-8
+  },
+  "runner": "PCAG103A-08",
+  "merge_authorized": false
+}

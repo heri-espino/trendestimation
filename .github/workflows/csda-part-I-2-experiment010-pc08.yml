@@ -1,0 +1,123 @@
+name: CSDA Part I.2 Experiment010 crossed backends PC08
+on:
+  push:
+    branches: [paper/csda-I-2-optimization]
+    paths:
+      - 'paper/csda-numerical-methods-for-cv-I.2/experiments/experiment010/**'
+      - '.github/workflows/csda-part-I-2-experiment010-pc08.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: manuscript-compile-pc08
+  cancel-in-progress: false
+jobs:
+  crossed:
+    runs-on: [self-hosted, Windows, X64]
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: powershell
+    env:
+      CONDA_EXE: 'C:\Users\175199\AppData\Local\miniconda3\Scripts\conda.exe'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkout frozen numerical implementation
+        uses: actions/checkout@v4
+        with:
+          ref: faf955051fa7377e07aebd3f7c4e51e1e1ecb923
+          path: _exp010_reference
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            paper/benchmarks/experiment006
+            paper/csda-numerical-methods-for-cv-I/experiments/experiment005
+            paper/csda-numerical-methods-for-cv-I/experiments/experiment006
+            paper/csda-numerical-methods-for-cv-I/experiments/experiment008
+            paper/csda-numerical-methods-for-cv-I/experiments/experiment009
+      - name: Validate frozen inputs and execute Experiment010
+        run: |
+          $ErrorActionPreference='Stop'
+          if ($env:RUNNER_NAME -ne 'PCAG103A-08') { throw 'Wrong runner' }
+          if ($env:GITHUB_REF_NAME -ne 'paper/csda-I-2-optimization') { throw 'Wrong branch' }
+          if ((git rev-parse HEAD).Trim() -ne $env:GITHUB_SHA) { throw 'Source SHA mismatch' }
+          $env:EXP010_REFERENCE=(Join-Path $pwd '_exp010_reference')
+          $env:PYTHONPATH=(Join-Path $env:EXP010_REFERENCE 'src')
+          $p='paper/csda-numerical-methods-for-cv-I.2'
+          & $env:CONDA_EXE run --no-capture-output -n trendestimation python "$p/render_results.py"
+          if ($LASTEXITCODE -ne 0) { throw 'Frozen inputs failed' }
+          & $env:CONDA_EXE run --no-capture-output -n trendestimation python "$p/experiments/experiment010/run.py"
+          if ($LASTEXITCODE -ne 0) { throw 'Experiment010 failed' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: csda-I-2-experiment010-raw
+          path: paper/csda-numerical-methods-for-cv-I.2/experiments/experiment010/outputs/
+          if-no-files-found: warn
+      - name: Render verified results and publish before compilation
+        run: |
+          $ErrorActionPreference='Stop'
+          $p='paper/csda-numerical-methods-for-cv-I.2'
+          & $env:CONDA_EXE run --no-capture-output -n trendestimation python "$p/experiments/experiment010/render.py"
+          if ($LASTEXITCODE -ne 0) { throw 'Rendering failed' }
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "$p/experiments/experiment010/outputs" "$p/main.tex"
+          git commit -m 'experiment010: archive crossed results and manuscript figures'
+          if ($LASTEXITCODE -ne 0) { throw 'Results commit failed' }
+          git push origin 'HEAD:refs/heads/paper/csda-I-2-optimization'
+          if ($LASTEXITCODE -ne 0) { throw 'Results push failed; see artifact' }
+      - name: Compile updated manuscript
+        run: |
+          $ErrorActionPreference='Stop'
+          Set-Location 'paper/csda-numerical-methods-for-cv-I.2'
+          $source=(git rev-parse HEAD).Trim()
+          Remove-Item main.aux,main.bbl,main.blg,main.out,main.log,main.pdf -ErrorAction SilentlyContinue
+          & pdflatex -interaction=nonstopmode -file-line-error -halt-on-error main.tex
+          if ($LASTEXITCODE -ne 0) { throw 'TeX pass failed' }
+          & bibtex main
+          if ($LASTEXITCODE -ne 0) { throw 'BibTeX failed' }
+          foreach ($pass in 2..5) {
+            & pdflatex -interaction=nonstopmode -file-line-error -halt-on-error main.tex
+            if ($LASTEXITCODE -ne 0) { throw "TeX pass $pass failed" }
+          }
+          & $env:CONDA_EXE run --no-capture-output -n trendestimation python verify_layout.py main.log
+          if ($LASTEXITCODE -ne 0) { throw 'Margin audit failed' }
+          if (Select-String -Path main.log -Pattern 'There were undefined references|There were undefined citations|Citation .* undefined|Reference .* undefined|Label\(s\) may have changed') { throw 'Unresolved references' }
+          & pdffonts main.pdf | Out-File fonts.txt -Encoding utf8
+          if ($LASTEXITCODE -ne 0) { throw 'Font audit failed' }
+          $fonts=Get-Content fonts.txt -Raw
+          if ($fonts -notmatch 'STIXGeneral' -or $fonts -notmatch 'STIXMath') { throw 'STIX fonts missing' }
+          & pdfinfo main.pdf | Out-File pdfinfo.txt -Encoding utf8
+          if ($LASTEXITCODE -ne 0) { throw 'pdfinfo failed' }
+          New-Item -ItemType Directory page_review -Force | Out-Null
+          & pdftoppm -r 100 -png main.pdf page_review/page
+          if ($LASTEXITCODE -ne 0) { throw 'Page rendering failed' }
+          "source=$source" | Out-File build_sha256.txt -Encoding ascii
+          (Get-FileHash main.pdf -Algorithm SHA256).Hash | Out-File build_sha256.txt -Append -Encoding ascii
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: csda-I-2-experiment010-paper
+          path: |
+            paper/csda-numerical-methods-for-cv-I.2/experiments/experiment010/outputs/
+            paper/csda-numerical-methods-for-cv-I.2/main.pdf
+            paper/csda-numerical-methods-for-cv-I.2/main.log
+            paper/csda-numerical-methods-for-cv-I.2/fonts.txt
+            paper/csda-numerical-methods-for-cv-I.2/pdfinfo.txt
+            paper/csda-numerical-methods-for-cv-I.2/build_sha256.txt
+            paper/csda-numerical-methods-for-cv-I.2/page_review/
+          if-no-files-found: warn
+      - name: Publish source-matched PDF
+        if: success()
+        run: |
+          $ErrorActionPreference='Stop'
+          $p='paper/csda-numerical-methods-for-cv-I.2'
+          git add -f -- "$p/main.pdf" "$p/main.log" "$p/fonts.txt" "$p/pdfinfo.txt" "$p/build_sha256.txt"
+          git commit -m 'paper(csda-I.2): compile experiment010 manuscript'
+          if ($LASTEXITCODE -ne 0) { throw 'PDF commit failed' }
+          git push origin 'HEAD:refs/heads/paper/csda-I-2-optimization'
+          if ($LASTEXITCODE -ne 0) { throw 'PDF push failed' }
