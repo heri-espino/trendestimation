@@ -61,7 +61,7 @@
 \let\WriteBookmarks\relax
 \shorttitle{Spectral Methods for Smoothing Parameter Selection}
 \shortauthors{Espino-Montelongo and Cort\'es-Toto}
-\title[mode=title]{Spectral Methods for Smoothing Parameter Selection in Penalized Least Squares}
+\title[mode=title]{Spectral Methods for Smoothing Parameter Selection in Finite-Difference Penalized Least Squares}
 % Author identities, ORCID identifiers and corresponding-author status supplied
 % directly by the corresponding author (2026-11-24).
 \author[1]{Heriberto Espino-Montelongo}[orcid=0009-0009-1230-2931]
@@ -78,12 +78,12 @@
  country={Mexico}}
 \cortext[cor1]{Corresponding author}
 \begin{abstract}
-Smoothing-parameter selection in finite-difference Penalized Least Squares (PLS) requires repeated computation of statistical scores, not merely repeated trend fits. For unweighted observations and a fixed, possibly nonzero difference reference, we organize exact criterion evaluation around one reduced Singular Value Decomposition (SVD) of the rectangular difference operator. Rank normalization of the established trace reduction yields a bounded smoothness coordinate with a unique inverse and analytic endpoint fits. The retained spectrum supplies residual norms, leverage complements and Effective Degrees of Freedom, and permits analytic differentiation of ordinary Cross-Validation (CV). An exact counterexample proves that CV and its root-mean-square form need not be convex in normalized smoothness; a rational stationarity characterization separates exact certification from practical grid-based local refinement. Workload bounds and a matched computational comparison distinguish spectral reuse, Gram eigendecomposition, right-only SVD, banded Cholesky and naive dense inversion. A beta-mixture test signal illustrates multiple CV minima and provides the common setting for a sample-size timing comparison; a linear-trend example illustrates degree-matched extrapolation. The contribution is a unified criterion-computation and search framework, not a new smoother or a guarantee of global numerical optimization.
+Smoothing parameter selection in finite-difference penalized least squares requires repeated evaluation of statistical criteria rather than merely repeated trend estimation. For equally spaced observations and a fixed, possibly nonzero difference reference, we develop a computational framework based on a reduced singular value decomposition of the difference operator. A rank-normalized smoothness index gives a bounded parameterization with a unique inverse and analytically defined endpoint fits. The spectral factors yield exact expressions for cross-validation, generalized cross-validation and residual-based criteria without explicitly constructing the smoothing matrix. We derive the curvature of ordinary cross-validation in normalized smoothness, establish by an exact counterexample that it need not be convex, and characterize stationary points algebraically. A beta-mixture example illustrates multiple local minima and motivates grid-based search with local refinement. After spectral preparation, generalized cross-validation requires linear work in the positive spectral rank, whereas ordinary cross-validation requires observation-level matrix-vector products. In a matched 100-candidate timing study at sample size 512, right-only singular value decomposition yields median speedup factors of 12.7 and 15.2 over explicit dense inversion for the respective criteria, excluding shared smoothness-inversion costs. A separate linear-trend example illustrates degree-matched extrapolation. The framework integrates interpretable smoothness control, exact criterion evaluation and numerical search for penalized trend estimation.
 \end{abstract}
 \begin{keywords}
-Penalized Least Squares \sep smoothness index \sep spectral decomposition
-\sep Whittaker--Henderson smoothing \sep finite differences
-\sep Cross-Validation \sep smoothing-parameter selection \sep difference-order selection
+Penalized least squares \sep Whittaker--Henderson smoothing
+\sep Smoothing parameter selection \sep Cross-validation
+\sep Smoothness index \sep Spectral decomposition \sep Finite differences
 \end{keywords}
 \maketitle
 

@@ -1,9 +1,9 @@
-\subsection{Penalized Least Squares and spectral solution}\label{sec:model}
+\subsection{penalized least squares and spectral solution}\label{sec:model}
 For equally spaced observations $y\in\R^n$, let $1\le d<n$, $r=n-d$, and define the forward difference operator by
 \begin{equation}\label{eq:difference}
 (D_dx)_i=\sum_{k=0}^d(-1)^{d-k}{d\choose k}x_{i+k}.
 \end{equation}
-For a fixed numeric reference $\mu$ and prescribed normalized smoothness $s\in[0,1)$, the PLS estimator is
+For a fixed reference value $\mu$ and prescribed normalized smoothness $s\in[0,1)$, the PLS estimator is
 \begin{equation}\label{eq:pls}
 \begin{aligned}
 \widehat\tau_{s,\mu}=\arg\min_{\tau\in\R^n}\bigl\{
