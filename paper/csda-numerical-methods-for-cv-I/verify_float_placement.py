@@ -29,7 +29,8 @@ def audit(pdf):
     pos["illustration"]=locate(r"5\.\s+Reproducible illustration")
     pos["linear"]=locate(r"5\.2\.\s+Difference order")
     pos["discussion"]=locate(r"6\.\s+Discussion and conclusions")
-    pos["references"]=locate(r"^\s*References\s*$")
+    pos["references"]=locate(r"\bReferences\b")
+    print(json.dumps({"pages":n,"positions":pos},indent=2),flush=True)
     assert pos["benchmark"]<=pos["table1"]<=pos["illustration"]
     assert pos["benchmark"]<=pos["figure1"]<=pos["illustration"]
     assert pos["table1"]<=pos["table2"]<=pos["illustration"]
