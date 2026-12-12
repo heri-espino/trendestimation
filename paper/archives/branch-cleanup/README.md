@@ -51,3 +51,22 @@ PR #180 merged at [5cb1aa5cceaab2374eea834eb9c038a2f3bcea9c](https://github.com/
 | `results/csda-I-experiment012-pc08-48930036678-a1` | [5413258a42c832435b1d893a16a28a95f451868c](https://github.com/heri-espino/trendestimation/tree/5413258a42c832435b1d893a16a28a95f451868c) |
 
 Main CI for the merge passed ([48933511551](https://github.com/heri-espino/trendestimation/actions/runs/48933511551)). Two exact-SHA, ancestry-checked cleanup runs succeeded: [48933658044](https://github.com/heri-espino/trendestimation/actions/runs/48933658044) deleted 33 branches, and [48933717922](https://github.com/heri-espino/trendestimation/actions/runs/48933717922) deleted the final branch after its CI and build finished. The temporary workflow was removed in `34e06678e2f045880eb91fe6e5819cbe40b02d5e`. The verified remote inventory was one branch (`main`) and zero open PRs. Older branch-name URLs may no longer resolve; use the immutable snapshots above and in the original inventory. No experiments were rerun in the cleanup, and the linear illustration still requires its full generated outputs before manuscript integration.
+
+## Second consolidation — PRs #182 and #184 (2026-12-12)
+
+Author requested another merge and branch cleanup. PR #182 (numerical narrative and float placement) merged at `a71623ca7e6f97654283cd52e05d7d2d0614419a`; PR #184 (Part I.2 development pilot) merged at `b602fb99622adf818f9f4ec6f1e29156123e9288`. Neither required conflict edits. The standalone Experiment012 technical note and historical float-review images were imported verbatim at `47689368a576f0a1c42cdd29f37a8d62a0ace248`. The Part I.2 pilot is developmental only; the full campaign and confirmation remain pending, and no new searches are authorized by consolidation. Part I's latest 14-page source-matched build was retained; removed display material remains in frozen experiment archives. No numerical reruns or submissions were undertaken.
+
+Reviewed branch snapshots (immutable, preserved in main ancestry):
+
+| Branch | Commit |
+|---|---|
+| `editorial/csda-I-float-placement` | [`d7e04709a96f2739342ff270ec795f1c847470bd`](https://github.com/heri-espino/trendestimation/tree/d7e04709a96f2739342ff270ec795f1c847470bd) |
+| `editorial/csda-I-linear-final-figure` | [`2ba56c34a430b3394f6c4f38025d2e3b0528fb2f`](https://github.com/heri-espino/trendestimation/tree/2ba56c34a430b3394f6c4f38025d2e3b0528fb2f) |
+| `notes/csda-I-experiment012` | [`79eea8b7bc290487eb3542c1270f635f5f0088a8`](https://github.com/heri-espino/trendestimation/tree/79eea8b7bc290487eb3542c1270f635f5f0088a8) |
+| `notes/smoothness-inverse-rank-cases` | [`74b33c20714589b1cc1b92464f440e2397e8e871`](https://github.com/heri-espino/trendestimation/tree/74b33c20714589b1cc1b92464f440e2397e8e871) |
+| `paper/csda-I-2-paired-landscapes` | [`924c6eb37253e746731452918df709f55adf4483`](https://github.com/heri-espino/trendestimation/tree/924c6eb37253e746731452918df709f55adf4483) |
+| `results/csda-I-experiment013-pc08-48936446683-a1` | [`20670b45f7d9d67ddc486c78dec3305327e3ed97`](https://github.com/heri-espino/trendestimation/tree/20670b45f7d9d67ddc486c78dec3305327e3ed97) |
+| `results/csda-I-float-placement-pc08-48942548925-a1` | [`29247a9f585fa3221bb32d31eefd487cd38954bb`](https://github.com/heri-espino/trendestimation/tree/29247a9f585fa3221bb32d31eefd487cd38954bb) |
+| `results/csda-I-float-placement-pc08-48942902969-a1` | [`f90244a1c2f497ee417dc09dac1e9b88994e03bb`](https://github.com/heri-espino/trendestimation/tree/f90244a1c2f497ee417dc09dac1e9b88994e03bb) |
+| `results/csda-I-float-placement-pc08-48945043820-a1` | [`9ca9ef6c4facb9327af65e9d3ad00403049c0b81`](https://github.com/heri-espino/trendestimation/tree/9ca9ef6c4facb9327af65e9d3ad00403049c0b81) |
+| `results/csda-I-float-review-pc08-48942669609-a1` | [`ea4ff70071dd17bc8d5684c5cbae3f07b0a21be0`](https://github.com/heri-espino/trendestimation/tree/ea4ff70071dd17bc8d5684c5cbae3f07b0a21be0) |
