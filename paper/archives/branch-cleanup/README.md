@@ -39,3 +39,15 @@ Every branch tip at this inventory is preserved through the main commit graph, e
 | `results/csda-I-right-only-pc08-48459411227-a1` | [`697f378e47c2871982a7420f124ae9ed47a7e37a`](https://github.com/heri-espino/trendestimation/tree/697f378e47c2871982a7420f124ae9ed47a7e37a) | Archival merge parent |
 | `upstream/library-release-doi` | [`dab4aa085303ec88daa3d8447a02bb62d11c2bde`](https://github.com/heri-espino/trendestimation/tree/dab4aa085303ec88daa3d8447a02bb62d11c2bde) | Archival merge parent |
 | `upstream/library-sync-002` | [`ce8b6ef85f62bc71e5916ebd7c1d323bc26bb90a`](https://github.com/heri-espino/trendestimation/tree/ce8b6ef85f62bc71e5916ebd7c1d323bc26bb90a) | Archival merge parent |
+
+## Final consolidation — PR #180
+
+PR #180 merged at [5cb1aa5cceaab2374eea834eb9c038a2f3bcea9c](https://github.com/heri-espino/trendestimation/commit/5cb1aa5cceaab2374eea834eb9c038a2f3bcea9c). The linear forecasting illustration was renumbered Experiment013, leaving Experiment012 for the inversion pilot and the completed five-backend PC08 benchmark. Source-matched PC08 publication files and PDF were retained verbatim. The latest additional branch tips (including the final PR resolution) are now ancestors of main:
+
+| Former branch | Immutable snapshot |
+|---|---|
+| `research/csda-I-beta-experiment005` | [3826e392d1d65bb85da966470e78f1ff8ede29ec](https://github.com/heri-espino/trendestimation/tree/3826e392d1d65bb85da966470e78f1ff8ede29ec) |
+| `research/csda-I-linear-experiment012` | [7f29fe6a946398c9f67f794a0718a3a049a7b52c](https://github.com/heri-espino/trendestimation/tree/7f29fe6a946398c9f67f794a0718a3a049a7b52c) |
+| `results/csda-I-experiment012-pc08-48930036678-a1` | [5413258a42c832435b1d893a16a28a95f451868c](https://github.com/heri-espino/trendestimation/tree/5413258a42c832435b1d893a16a28a95f451868c) |
+
+Main CI for the merge passed ([48933511551](https://github.com/heri-espino/trendestimation/actions/runs/48933511551)). Two exact-SHA, ancestry-checked cleanup runs succeeded: [48933658044](https://github.com/heri-espino/trendestimation/actions/runs/48933658044) deleted 33 branches, and [48933717922](https://github.com/heri-espino/trendestimation/actions/runs/48933717922) deleted the final branch after its CI and build finished. The temporary workflow was removed in `34e06678e2f045880eb91fe6e5819cbe40b02d5e`. The verified remote inventory was one branch (`main`) and zero open PRs. Older branch-name URLs may no longer resolve; use the immutable snapshots above and in the original inventory. No experiments were rerun in the cleanup, and the linear illustration still requires its full generated outputs before manuscript integration.
