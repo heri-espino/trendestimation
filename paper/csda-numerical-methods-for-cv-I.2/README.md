@@ -20,3 +20,6 @@ See [Experiment011](experiments/experiment011/README.md). Bounded 7,680-search p
 
 ## Crossover visualization revision
 Experiment011 completed 7,680 searches, 6,521 fully valid, 4,632 quality-qualified. Run 48943843364 produced the 14-page archived PDF. The new crossover postprocessor uses frozen raw.csv only; equality plots, near-parity band, locally interpolated zero contours restricted to fully qualifying rectangles, and qualification dashboard. No new numerical searches or confirmation. See experiments/experiment011/crossover_figures after successful PC08 render. No merge.
+
+## Integrated figure interpretation
+Author requested figures interleaved with substantive results discussion. `sections/interpreted_crossed_results.tex` and `sections/interpreted_pilot_results.tex` interpret all main figure families; original generated findings and raw outputs remain immutable. Methods contain data-generation figure, results proceed validity, objective geometry, resolution/quality, workload, pairing, coordinates and crossovers. CAS float fractions and local barriers control placement. `audit_figure_placement.py` checks caption-to-narrative distance and key raw counts. Compile-only PC08; no experiment rerun or merge.

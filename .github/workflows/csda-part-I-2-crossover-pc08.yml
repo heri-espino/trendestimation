@@ -1,11 +1,5 @@
 name: CSDA Part I.2 crossover figures PC08
 on:
-  push:
-    branches: [paper/csda-I-2-crossover-figures]
-    paths:
-      - 'paper/csda-numerical-methods-for-cv-I.2/main.tex'
-      - 'paper/csda-numerical-methods-for-cv-I.2/experiments/experiment011/crossover.py'
-      - '.github/workflows/csda-part-I-2-crossover-pc08.yml'
   workflow_dispatch:
 permissions:
   contents: write

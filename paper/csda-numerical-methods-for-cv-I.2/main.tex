@@ -3,6 +3,14 @@
 \documentclass[a4paper,fleqn]{cas-dc}
 \usepackage[authoryear,longnamesfirst]{natbib}
 \usepackage{amsmath,amssymb,mathtools,graphicx,booktabs,tabularx,url}
+\usepackage{placeins}
+% Permit mixed text/figure pages; retain CAS two-column geometry.
+\renewcommand{\floatpagefraction}{.55}
+\renewcommand{\dblfloatpagefraction}{.55}
+\renewcommand{\textfraction}{.10}
+\renewcommand{\topfraction}{.90}
+\renewcommand{\bottomfraction}{.90}
+\renewcommand{\dbltopfraction}{.90}
 \usepackage[scaled=0.95]{helvet}
 \usepackage[expansion=false]{microtype}
 \setlength{\emergencystretch}{2.5em}
@@ -15,8 +23,6 @@
 \newcommand{\tr}{\operatorname{tr}}
 \begin{document}
 \let\WriteBookmarks\relax
-\def\floatpagepagefraction{1}
-\def\textpagefraction{.001}
 \shorttitle{Adaptive Smoothing Parameter Selection}
 \shortauthors{Espino-Montelongo and Cort\'es-Toto}
 \title[mode=title]{Adaptive Smoothing Parameter Selection in Penalized Least Squares: Numerical Backends, Search Coordinates and Refinement}
@@ -39,7 +45,7 @@ Penalized Least Squares \sep Cross-Validation \sep Generalized Cross-Validation 
 \section{Introduction}
 Whittaker--Henderson smoothing combines quadratic fidelity with a finite-difference penalty \citep{whittaker1923,guerrero2007}. The statistical selection of its smoothing parameter by Cross-Validation (CV) or Generalized Cross-Validation (GCV) has a long history in smoothing and regularization \citep{craven1979,golub1979,cortes2017}. Efficient banded factorization and selected-inverse algorithms are established alternatives to dense linear algebra \citep{weinert2007,biessy2026}. Spectral decompositions provide a different opportunity: expensive preparation can be shared across penalties. Neither representation alone specifies how the parameter should be selected.
  
-This companion to the project's Part I numerical framework studies the interaction of these choices rather than introducing a new smoother. Its questions are whether a moderate common grid preserves score resolution, how native CV refiners compare in alternative coordinates, and how adaptive searches behave when the evaluation backend changes. The distinction between a numerical backend and a search algorithm is essential: Brent or Newton can call different criterion evaluators; the cost and reliability of their derivatives need not be the same. A local minimum or a finite scan is not a global certificate. The analysis is deliberately limited to the frozen experiment design, not to forecasting accuracy.
+This companion to the project's Part I numerical framework studies the interaction of these choices rather than introducing a new smoother. Its questions are whether a moderate common grid preserves score resolution, how native CV refiners compare in alternative coordinates, and how adaptive searches behave when the evaluation backend changes. The distinction between a numerical backend and a search algorithm is essential: Brent or Newton can call different criterion evaluators; the cost and reliability of their derivatives need not be the same. A local minimum or a finite scan is not a global certificate. The analysis distinguishes fixed-candidate evaluation, adaptive optimization, and an expanded development study of signal and noise sensitivity. The objective is computational reliability and efficiency, not forecasting accuracy.
 
 \section{Criterion evaluation and optimization}
 \subsection{Model and stable spectral representation}
@@ -103,19 +109,20 @@ Thus $\operatorname{Cov}(y\mid x)=0.25I_n$. Noise is additive, homoscedastic and
 
 A separate pilot (seeds 201--203 at $n=64,128,256$) selects $d=3$ from orders 1--6 by pooled latent-signal RMSE of CV-selected fits, using 200 finite log-spaced candidate penalties per order and size. The pilot knows the latent signal; it is a design-selection exercise, not an independent assessment of optimal difference order. All timed selections hold $d=3$ and $\mu=0$ fixed. They receive only the noisy observations, not $f$ or the generating noise variance. The latter is not used in CV/GCV. The publication range is $n=64,128,256,512$; Experiment008 additionally archives $n=1024,2048$.
 
-\begin{figure*}[t]
+\begin{figure*}[pos=tbp,width=\textwidth]
 \centering
 \includegraphics[width=.94\textwidth]{generated/benchmark_series.pdf}
 \caption{Synthetic benchmark inputs regenerated from the frozen data-generating rule: latent beta-mixture curve and noisy observations for seed 101 at each publication size. The other seeds use the same signal and noise law; all twelve generated series are archived in the accompanying CSV.}
 \label{fig:benchmark-series}
 \end{figure*}
 
+\FloatBarrier
 \subsection{Controls and scope of computational fairness}
 A paired design fixes $n$, $d$, $\mu$, the observed vector, the objective and finite penalty interval before comparing algorithms. No backend receives a different realization or a more favorable data-generating process. Experiment010 times one-shot selection including backend construction, inversion where required, score evaluation, refinement and reconstruction. The independent SVD parity reference and dense-grid diagnostic are outside the timed region. Spectral setup is not silently supplied to the banded implementation. The common finite interval is mapped to smoothness before timing, and each backend pays for its own inverse mapping; the endpoints are shared by design. Within each coordinate the coarse scan and stopping tolerances are matched. Uniform grids in different coordinates intentionally sample different penalties, and finite-difference probes and analytic derivative work are charged to their respective algorithms. The KKT check is banded-specific; the same reference-score and fit parity thresholds apply across backends. Invalid searches are retained, not discarded in favor of fast successful cases.
 
 Runs use PCAG103A-08, NumPy 2.4.6 and SciPy 1.17.1, with one BLAS thread and rotated method order. Experiment008 records threadpool metadata outside its limiting context; those metadata are not a measurement of active benchmark threads. Experiment010 records the active one-thread pools. Rotation mitigates but does not eliminate timing-order or system-load effects. The two-sided SVD is an independent computational control for the direct right-only implementation; the benchmark is not a comparison of different statistical estimators at a common penalty.
 
-The fixed-design control does not imply data-independent optimization cost. For a fixed $n,d,\lambda$, the penalty spectrum and leverage complement depend on $D$ and not on $y$. However, the projected observations $a=V^\top(y-p)$ enter both criterion profiles and their derivatives. Under the generating model, $a=V^\top(f-p)+0.5 V^\top\epsilon$, where $V^\top\epsilon\sim N(0,I_m)$. The signal's spectral content and noise realization can therefore change the minima, curvature, basin count, chosen penalty and number of score or derivative evaluations. Numerical residual checks can also depend on $y$. The present experiment controls the observations across methods but cannot identify interactions with other signal families or noise laws.
+The fixed-design control does not imply data-independent optimization cost. For a fixed $n,d,\lambda$, the penalty spectrum and leverage complement depend on $D$ and not on $y$. However, the projected observations $a=V^\top(y-p)$ enter both criterion profiles and their derivatives. Under the generating model, $a=V^\top(f-p)+0.5 V^\top\epsilon$, where $V^\top\epsilon\sim N(0,I_m)$. The signal's spectral content and noise realization can therefore change the minima, curvature, basin count, chosen penalty and number of score or derivative evaluations. Numerical residual checks can also depend on $y$. The initial experiments control observations across methods; the expanded development pilot below varies signal and noise amplitude while retaining the independent Gaussian error law.
 
 \subsection{Common grid and spectral refiners}
 Experiment008 evaluates 100 finite penalties evenly spaced in $t$ between $a=-12$ and
@@ -128,11 +135,24 @@ A separate CV-only comparison evaluates Grid-100, Brent root refinement, safegua
 \subsection{Adaptive backend comparison}
 Experiment009 uses a 20-point log-penalty scan on the same finite interval for all four backends and both criteria. Each three-point finite score valley defines a local refinement bracket. Bounded Brent minimizes the criterion without derivatives; safeguarded Newton uses analytical spectral derivatives or central finite-difference derivatives (log-penalty step $10^{-3}$) for Banded. Newton can fall back to bounded scalar minimization. All finite evaluated scores and admissible finite boundaries compete for the final choice. Cached score attempts include finite-difference probes; derivative calls are counted separately. The numerical reference is an independent SVD evaluation of the returned fit and score at its selected penalty, outside the timed region, with parity tolerance $2\times10^{-6}$. Invalid candidate evaluations are retained and a search affected by rejected scores is classified as partial-domain even when its selected fit passes parity. Dense-grid score comparisons use the frozen 1,000-point SVD minimum as a diagnostic only. The 20-point scan can miss narrow minima; neither strategy certifies global optimality.
 
+\subsection{Expanded paired development design}
+\label{narr:pilot-data}
+Experiment011 extends the single beta-mixture setting following the linear and nonlinear signals in \citet{cortes2017}. The linear signal is $f_i=4i/n$; the nonlinear signal remains the beta mixture. The observations are $y_i=f_i+\sigma\epsilon_i$, with $\sigma\in\{0.125,0.25,0.5,1,2\}$. Figure~\ref{fig:pilot-data-noise} shows a fixed development stream at $n=256$. The horizontal axis is normalized time, the blue curve is the known latent signal, and the grey points are observations. The same standardized noise vector is scaled at each noise level and used for both signals. Consequently changing $\sigma$ changes noise amplitude without replacing the random realization. Independent streams across sizes avoid the shared-prefix dependence of the original design. The linear signal lies in the null space of $D_3$, whereas the two beta features have nonzero penalized components. This distinction is central to the objective geometry considered below.
+
+\begin{figure*}[pos=tbp,width=\textwidth]
+\centering
+\includegraphics[width=.94\textwidth]{experiments/experiment011/figures/data_noise.pdf}
+\caption{Fixed development stream at $n=256$: two latent trends and five noise levels. The latent signal is not supplied to the timed selector.}\label{fig:pilot-data-noise}
+\end{figure*}
+
+The full registry contains 800 series, but only 80 series (two development streams at each of four sizes, crossed with both trends and five noise levels) are timed here. With $d=3$, $\mu=0$, four backends, both criteria, both coordinates, three fixed grids (10, 50, 100) and three refiners (bounded Brent, Brent root and Newton), this gives 7,680 one-shot searches. Each refiner starts from a 20-point scan. The finite reference is computed from 4,097 log-spaced penalties and bounded local refinement outside the timer, with separate analytical endpoint diagnostics. Define the relative gap $g=(C_{\rm selected}-C_{\rm ref})/\max(|C_{\rm ref}|,\epsilon)$, where $\epsilon$ is machine epsilon for the reported diagnostic; the primary quality threshold is $g\le10^{-4}$. Qualification additionally requires the full numerical validity status. The high-resolution finite reference is not a certified global optimum. Confirmation streams and other difference orders are not timed. All observations, reference profiles, candidate traces and raw results are archived.
+
+\FloatBarrier
 \section{Results}
 \subsection{Common 100-candidate workload}
 \input{experiments/experiment008/outputs/findings100}
 \input{experiments/experiment008/outputs/counts100}
-\begin{figure*}[t]
+\begin{figure*}[pos=tbp,width=\textwidth]
 \centering
 \includegraphics[width=.94\textwidth]{experiments/experiment008/outputs/timing100.pdf}
 \caption{First-score latency and complete/partial 100-candidate search times. Asterisks are elapsed times to KKT termination, not complete searches.}
@@ -140,9 +160,10 @@ Experiment009 uses a 20-point log-penalty scan on the same finite interval for a
 \end{figure*}
 Figure~\ref{fig:grid} separates initial latency from the repeated-score workload. The right-only implementation has lower median elapsed time than the two-sided implementation across the displayed cells; the small-size first-score comparison need not have the same ordering as full selection. The 12 failed Banded searches cannot be used to calculate complete-search speedups. The resolution result supports use of the moderate grid for this design, not a general guarantee of adequate resolution.
 
+\FloatBarrier
 \subsection{Native spectral CV refiners}
 \input{experiments/experiment008/outputs/optimizer_summary}
-\begin{figure*}[t]
+\begin{figure*}[pos=tbp,width=\textwidth]
 \centering
 \includegraphics[width=.91\textwidth]{experiments/experiment008/outputs/optimizer_runtime.pdf}
 \caption{Median one-shot CV selection times, including shared spectral preparation, by optimizer and search coordinate.}
@@ -150,10 +171,11 @@ Figure~\ref{fig:grid} separates initial latency from the repeated-score workload
 \end{figure*}
 All five refiners finish all 12 publication series in both coordinates. Table~\ref{tab:optimizer-comparison} reports medians; evaluation counts count unique cached penalties, not iterations. The median CV RMSE is 0.536880 for each refiner to the displayed precision, compared with 0.536893 for Grid-100 in log-penalty. Brent has the smallest median selection-only time among the refiners in both coordinates: 3.39 and 30.66 ms, respectively. Grid-100 in smoothness is faster than smoothness refinement but selects a slightly higher median score. The near-identical log-penalty grid and Brent elapsed times do not establish a statistically significant ordering. Figure~\ref{fig:coordinate} includes preparation, unlike the selection-only column. Inversion of $S$ contributes to the longer times, and the initial grids and numbers of score attempts also differ; the timing difference cannot be attributed entirely to inversion without a controlled ablation.
 
+\FloatBarrier
 \subsection{Adaptive searches across backends}
 The 192 searches record 7,746 unique score attempts, of which 48 fail the KKT check. All 192 returned scores and fitted vectors pass same-penalty SVD parity: maximum scaled score discrepancy $4.018\times10^{-9}$ and relative fit error $2.362\times10^{-8}$. However, 24 Banded searches at $n=256,512$ have partial-domain status, leaving 168 fully valid searches. Rejected backward errors range from $1.318\times10^{-7}$ to $1.221\times10^{-5}$. The returned scores are at least as low as the frozen 1,000-point diagnostic to the recorded precision, with maximum absolute relative gap 0.00026793\%. A better finite-grid score does not establish a globally optimal penalty.
 \input{generated/adaptive_table}
-\begin{figure*}[t]
+\begin{figure*}[pos=tbp,width=\textwidth]
 \centering
 \includegraphics[width=.94\textwidth]{experiments/experiment009/outputs/adaptive_runtime.pdf}
 \caption{Adaptive search elapsed times by criterion, numerical backend and optimizer. Asterisks indicate searches with rejected penalties; their returned fits pass same-penalty validation, but complete-domain comparisons are not valid.}
@@ -161,13 +183,17 @@ The 192 searches record 7,746 unique score attempts, of which 48 fail the KKT ch
 \end{figure*}
 Right-only bounded Brent has the lowest median elapsed time in every displayed size--criterion cell. At $n=512$, median CV times are 40.40 ms for right-only Brent and 45.77 ms for right-only Newton. Banded times are 117.22 and 331.46 ms, respectively, for partial-domain searches. The right-only CV Newton search at this size uses 21 median score attempts and 33 derivative calls, compared with 31 score attempts for Brent. The corresponding Banded Newton search uses 117 score attempts and 33 derivative calls; Banded Brent uses 43 score attempts. This distinction explains why fewer Newton iterations do not necessarily reduce the total workload. These counts describe the tested implementations, not an inherent complexity lower bound for banded Newton.
 
-\input{experiments/experiment010/outputs/findings}
+\FloatBarrier
+\input{sections/interpreted_crossed_results}
 
-\input{experiments/experiment011/figures/findings}
-\input{experiments/experiment011/crossover_figures/findings}
+\FloatBarrier
+\input{sections/interpreted_pilot_results}
+\FloatBarrier
 
-\section{Discussion and conclusions}
+\section{Discussion and conclusions}\label{sec:discussion}
 The evidence supports three restricted conclusions. In the fully crossed Experiment010, all 1,008 spectral searches are fully valid; 168 of 336 banded searches are partial-domain, all at $n=256,512$. All 336 rejected score attempts are KKT failures (96 at $n=256$ and 240 at $n=512$). The right-only representation wins all 16 fully valid median size--criterion--coordinate comparisons: bounded Brent wins eight, Brent root seven, and L-BFGS-B one. These are descriptive comparisons, not inferential rankings. First, the 100-point grid attains close scores relative to the dense diagnostic in the studied cases, but candidate-count reduction does not eliminate numerical rejection. Second, normalized smoothness improves interpretability and provides a bounded coordinate; its present inverse implementation and search policy can be more expensive than direct log-penalty selection. Third, a shared spectral representation is advantageous for these small repeated-score workloads, particularly when left singular vectors are unnecessary. Adaptive derivative-free refinement is a practical alternative to analytical or numerical Newton, not a replacement for a numerical backend.
+
+The expanded pilot refines these conclusions. Grid size must be evaluated jointly with accuracy: Grid-10 qualifies in only 30.0\% of attempts, whereas the three tested refiners each qualify in 76.2\%. The two signal families also expose distinct boundary behavior. The paired coordinate maps reveal an additional nuance: all 239 doubly qualified cells in the bounded-Brent coordinate landscape favor log-penalty, although the difference becomes small in selected large-size examples. The optimizer maps, in contrast, contain observed changes in ranking. The appropriate computational recommendation is therefore conditional on the criterion, backend, coordinate, domain and required quality, rather than a single speed ranking.
 
 The study does not compare optimized compiled selected inversion, analytical banded derivatives, all difference orders, different noise structures, large-scale streaming or multi-series amortization. The initial three paired seeds and two development streams per size in the expanded pilot are insufficient for broad inferential timing claims; observed ranges are not confidence intervals and no hypothesis tests are asserted. The finite interval excludes exact endpoint limits outside it, and local refinement cannot guarantee detection of all stationary points. The synthetic data model and pilot-selected order are not evidence of forecasting superiority. In particular, the original difference-order pilot was tuned to the beta-mixture family, and the subsequent two-stream development study cannot establish robustness to different spectral alignments, alternative error laws or correlated errors. An independent sensitivity design should cross signal families (including polynomials, oscillatory and localized signals), noise levels and error laws, with fixed orders or a separately prespecified order-selection rule, independent seeds across sizes, and identical inputs across algorithms. The development pilot now evaluates two trend families and five noise levels, but broader confirmation, difference-order sensitivity and alternative error laws remain pending. A subsequent independent study could compare compiled banded derivatives and spectral evaluators under matched tolerances, additional sizes and repeated series, preserving the distinction between numerical validity and speed.
 
