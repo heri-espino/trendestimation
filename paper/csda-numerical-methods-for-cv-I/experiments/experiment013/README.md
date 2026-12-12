@@ -1,3 +1,5 @@
+**Experiment013 final-figure build completed (2026-12-11):** PC08 [run #48936446683](https://github.com/heri-espino/trendestimation/actions/runs/48936446683) succeeded from source a6e5d1525f179ca5426fb2d52fab56f9aefb6e37; immutable archive commit 20670b45f7d9d67ddc486c78dec3305327e3ed97, branch `results/csda-I-experiment013-pc08-48936446683-a1`. Main PDF: 15 pages, 528626 bytes, SHA-256 FF167E94C0DC90E7642F2575D9D2A84B4374782477525C17364184AC9E94E8F1. STIX embedded, margin/reference and replacement-caption checks passed; generated figure visually inspected, not every PDF page. All 12 results match local reference within verification tolerances; shared noise, OLS equivalence, holdout invariance and hashes verified. Both criteria select d=2, s=1; historical/future RMSE .0607001/.1645497. Only final forecast figure replaced; earlier beta CV-minima figure and all benchmark/Experiment011 outputs unchanged. No supplement or journal submission. PR #181.
+
 # Experiment013 — paired linear-trend extrapolation
 
 ## Purpose and design
