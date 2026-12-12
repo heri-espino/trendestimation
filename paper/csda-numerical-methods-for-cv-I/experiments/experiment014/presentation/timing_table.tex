@@ -1,10 +1,9 @@
 \begin{table*}[pos=!tbp]
-\centering\small
+\centering\footnotesize
 \setlength{\tabcolsep}{2.5pt}
 \caption{Median total elapsed time (top) and first-score latency (in parentheses below), in ms. Each method has adjacent columns for $M=100$ and $M=400$; three realizations per cell.}
 \label{tab:matched-timing}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}rrrrrrrrrrrr@{}}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}rrrrrrrrrrrr@{}}
 \toprule
 $n$ & Score & \multicolumn{2}{c}{SVD} & \multicolumn{2}{c}{Right-only} & \multicolumn{2}{c}{Gram} & \multicolumn{2}{c}{Banded} & \multicolumn{2}{c}{Naive dense}\\
 \cmidrule(lr){3-4} \cmidrule(lr){5-6} \cmidrule(lr){7-8} \cmidrule(lr){9-10} \cmidrule(lr){11-12}
@@ -12,20 +11,20 @@ $n$ & Score & \multicolumn{2}{c}{SVD} & \multicolumn{2}{c}{Right-only} & \multic
 \midrule
 32 & CV & \shortstack[r]{2.41\\(0.30)} & \shortstack[r]{8.85\\(0.29)} & \shortstack[r]{2.28\\(0.21)} & \shortstack[r]{10.08\\(0.22)} & \shortstack[r]{2.60\\(0.52)} & \shortstack[r]{8.84\\(0.51)} & \shortstack[r]{49.32\\(0.93)} & \shortstack[r]{188.44\\(0.90)} & \shortstack[r]{6.68\\(0.15)} & \shortstack[r]{29.68\\(0.16)}\\
 32 & GCV & \shortstack[r]{1.75\\(0.34)} & \shortstack[r]{5.00\\(0.29)} & \shortstack[r]{1.65\\(0.28)} & \shortstack[r]{5.11\\(0.20)} & \shortstack[r]{1.68\\(0.50)} & \shortstack[r]{5.08\\(0.49)} & \shortstack[r]{39.44\\(0.84)} & \shortstack[r]{145.41\\(0.86)} & \shortstack[r]{9.47\\(0.18)} & \shortstack[r]{22.30\\(0.16)}\\
-\addlinespace[2pt]
+\addlinespace[1pt]
 64 & CV & \shortstack[r]{3.20\\(0.99)} & \shortstack[r]{9.92\\(1.03)} & \shortstack[r]{2.89\\(0.67)} & \shortstack[r]{9.51\\(0.68)} & \shortstack[r]{3.57\\(1.47)} & \shortstack[r]{10.55\\(1.63)} & \shortstack[r]{83.12\\(1.39)} & \shortstack[r]{318.40\\(1.39)} & \shortstack[r]{11.51\\(0.24)} & \shortstack[r]{52.11\\(0.27)}\\
 64 & GCV & \shortstack[r]{2.37\\(0.99)} & \shortstack[r]{5.62\\(1.01)} & \shortstack[r]{1.85\\(0.65)} & \shortstack[r]{5.46\\(0.67)} & \shortstack[r]{2.84\\(1.53)} & \shortstack[r]{6.43\\(1.54)} & \shortstack[r]{59.21\\(1.16)} & \shortstack[r]{249.16\\(1.16)} & \shortstack[r]{12.67\\(0.22)} & \shortstack[r]{48.61\\(0.26)}\\
-\addlinespace[2pt]
+\addlinespace[1pt]
 128 & CV & \shortstack[r]{7.57\\(4.57)} & \shortstack[r]{15.39\\(4.70)} & \shortstack[r]{5.57\\(2.83)} & \shortstack[r]{14.30\\(2.97)} & \shortstack[r]{8.74\\(6.03)} & \shortstack[r]{17.13\\(5.96)} & \shortstack[r]{139.36\\(2.15)} & \shortstack[r]{565.82$^{*}$\\(2.32)} & \shortstack[r]{35.59\\(0.64)} & \shortstack[r]{153.86\\(0.68)}\\
 128 & GCV & \shortstack[r]{5.77\\(4.45)} & \shortstack[r]{9.37\\(4.57)} & \shortstack[r]{4.07\\(2.84)} & \shortstack[r]{8.37\\(2.94)} & \shortstack[r]{8.09\\(6.70)} & \shortstack[r]{11.87\\(5.85)} & \shortstack[r]{113.05\\(1.85)} & \shortstack[r]{418.92$^{*}$\\(1.81)} & \shortstack[r]{36.33\\(0.58)} & \shortstack[r]{151.40\\(0.69)}\\
-\addlinespace[2pt]
+\addlinespace[1pt]
 256 & CV & \shortstack[r]{23.11\\(19.11)} & \shortstack[r]{39.88\\(19.25)} & \shortstack[r]{17.34\\(13.10)} & \shortstack[r]{29.95\\(13.26)} & \shortstack[r]{29.80\\(25.35)} & \shortstack[r]{43.93\\(24.79)} & \shortstack[r]{268.82$^{*}$\\(3.85)} & \shortstack[r]{1064.20$^{*}$\\(3.74)} & \shortstack[r]{215.40\\(5.26)} & \shortstack[r]{881.67\\(11.96)}\\
 256 & GCV & \shortstack[r]{21.97\\(20.63)} & \shortstack[r]{24.04\\(18.85)} & \shortstack[r]{14.85\\(13.49)} & \shortstack[r]{18.12\\(12.84)} & \shortstack[r]{28.44\\(27.10)} & \shortstack[r]{32.44\\(26.46)} & \shortstack[r]{199.32$^{*}$\\(3.30)} & \shortstack[r]{789.09$^{*}$\\(3.22)} & \shortstack[r]{214.58\\(5.11)} & \shortstack[r]{789.89\\(11.69)}\\
-\addlinespace[2pt]
+\addlinespace[1pt]
 512 & CV & \shortstack[r]{164.99\\(152.88)} & \shortstack[r]{203.34\\(151.08)} & \shortstack[r]{121.19\\(108.82)} & \shortstack[r]{162.82\\(111.02)} & \shortstack[r]{156.00\\(132.06)} & \shortstack[r]{187.30$^{\dagger}$\\(134.88)} & \shortstack[r]{534.41$^{*}$\\(7.45)} & \shortstack[r]{2144.22$^{*}$\\(7.29)} & \shortstack[r]{5212.76\\(213.22)} & \shortstack[r]{20505.22\\(144.95)}\\
 512 & GCV & \shortstack[r]{150.26\\(148.23)} & \shortstack[r]{164.52\\(158.12)} & \shortstack[r]{113.05\\(111.08)} & \shortstack[r]{121.19\\(113.62)} & \shortstack[r]{130.43\\(128.81)} & \shortstack[r]{150.36$^{\dagger}$\\(144.06)} & \shortstack[r]{413.56$^{*}$\\(6.85)} & \shortstack[r]{1639.11$^{*}$\\(6.08)} & \shortstack[r]{5231.32\\(199.76)} & \shortstack[r]{20478.38\\(147.12)}\\
 \bottomrule
-\end{tabular}}
+\end{tabular*}
 \par\smallskip
 \begin{minipage}{.98\textwidth}\footnotesize
 $^{*}$ Time to termination; $^{\dagger}$ completed but failed numerical parity. Status groups are not pooled. First-score latency includes preparation; shared inverse-map costs are excluded.
