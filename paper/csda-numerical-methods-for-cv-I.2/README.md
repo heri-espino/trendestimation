@@ -17,3 +17,6 @@ See [crossed protocol](experiments/experiment010/README.md). Experiment010 compl
 
 ## Authorized visualization pilot
 See [Experiment011](experiments/experiment011/README.md). Bounded 7,680-search pilot on 80 development series, 800-input registry, no full campaign or confirmation timing.
+
+## Crossover visualization revision
+Experiment011 completed 7,680 searches, 6,521 fully valid, 4,632 quality-qualified. Run 48943843364 produced the 14-page archived PDF. The new crossover postprocessor uses frozen raw.csv only; equality plots, near-parity band, locally interpolated zero contours restricted to fully qualifying rectangles, and qualification dashboard. No new numerical searches or confirmation. See experiments/experiment011/crossover_figures after successful PC08 render. No merge.
