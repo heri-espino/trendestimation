@@ -1,0 +1,113 @@
+{
+  "experiment": "Experiment011 visualization development pilot",
+  "source": "b3d74f2e9a80d4438f034240f7209741dda06158",
+  "historical_reference": "faf955051fa7377e07aebd3f7c4e51e1e1ecb923",
+  "runner": "PCAG103A-08",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "platform": "Windows-10-10.0.26100-SP0",
+  "threadpools": [
+    {
+      "user_api": "blas",
+      "internal_api": "mkl",
+      "num_threads": 1,
+      "prefix": "mkl_rt",
+      "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\trendestimation\\Library\\bin\\mkl_rt.3.dll",
+      "version": "2026.1-Product",
+      "threading_layer": "intel"
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "vcomp",
+      "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\trendestimation\\vcomp140.dll",
+      "version": null
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "libiomp",
+      "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\trendestimation\\Library\\bin\\libiomp5md.dll",
+      "version": null
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "libomp",
+      "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\trendestimation\\Library\\bin\\libomp.dll",
+      "version": null
+    }
+  ],
+  "registry_series": 800,
+  "timed_series": 80,
+  "reference_profiles": 160,
+  "n": [
+    64,
+    128,
+    256,
+    512
+  ],
+  "d": 3,
+  "sigma": [
+    0.125,
+    0.25,
+    0.5,
+    1.0,
+    2.0
+  ],
+  "trends": [
+    "linear",
+    "beta"
+  ],
+  "replicates": [
+    1,
+    2
+  ],
+  "criteria": [
+    "cv",
+    "gcv"
+  ],
+  "backends": [
+    "Right",
+    "Gram",
+    "Banded",
+    "SVD"
+  ],
+  "coordinates": [
+    "log-lambda",
+    "smoothness"
+  ],
+  "methods": [
+    "Grid-10",
+    "Grid-50",
+    "Grid-100",
+    "Brent-bounded",
+    "Brent-root",
+    "Newton"
+  ],
+  "searches": 7680,
+  "score_attempts": 310648,
+  "status_counts": {
+    "ok": 6521,
+    "partial_domain": 912,
+    "parity_failed": 247
+  },
+  "quality_pass": 4632,
+  "reference_grid": 4097,
+  "quality_gap_pct": 0.01,
+  "wall_s": 648.1102958000265,
+  "hashes": {
+    "evaluations_n128.csv.gz": "cc1f9fb90812b641264334a7145cc027951e809c90fd5767cf56e729fe390306",
+    "evaluations_n256.csv.gz": "81ce7bbd7252a487c19ad94b6ce3b87577365ee540eb95caac0432dc9bebd54b",
+    "evaluations_n512.csv.gz": "2f3a8ec2c2a0ca1caaa77120622e841a3f9fc4d9c967809da63b401810722ff2",
+    "evaluations_n64.csv.gz": "0f3bc7d413e2327fde8a60cea65d4ddfc1847f96fd489b0d951a0768431aa5f6",
+    "profiles.csv.gz": "1288e846328b3cfcd00a193957b6c519b06c3f41486969f5683180675742b1bb",
+    "raw.csv": "9413e5475739526a8a9b077b0af12b0d48c07c53e92e75e153ff983b807827f6",
+    "reference.csv": "a577211633a0f80d1e9e46769093aedfe3dca2b909a9cda9cdbad21faaaa1bba",
+    "series.csv.gz": "dbe1f6a28466e78e03c1ae292c3eae1b6777d54213b1d580e029e11efe04bdf3",
+    "series_registry.csv": "ac863d17e636501cf95410cb829245938fc6b4d903963c6d26d062cfe610f545"
+  }
+}

@@ -1,3 +1,5 @@
+**Authorized Experiment011 visualization pilot:** read experiments/experiment011/README.md. New bounded development pilot and frozen gallery on PC08. No confirmation searches, no full campaign, no historical rerun or merge.
+
 **Prospective campaign (author requests design first):** read RESEARCH_PROTOCOL.md and research_plan.json. Experiment011 onward are proposed, no launch authorized. Implement and validate the input/oracle registry before any further timing stage, obtain stage-specific author approval, keep frozen Experiments008–010 unchanged, and preserve unrelated manuscripts and branches. Do not silently promote proposed counts into observations.
 
 **Experiment010 completed**: run 48771418330; 1,344 searches, 1,176 fully valid, 168 Banded partial, 336 KKT rejected attempts. Preserve the frozen raw and derived results. Fairness editorial revision uses exact archived generator and compile-only workflow, no numerical search rerun. Do not infer robustness to other noise laws or signal shapes. No merge.
