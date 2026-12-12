@@ -1,0 +1,85 @@
+{
+  "experiment": "Experiment014",
+  "source_commit": "ebe6e092bcc65cb85e0e9d244a4e5979e78e554f",
+  "runner": "PCAG103A-08",
+  "platform": "Windows-10-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "python": "3.11.17 | packaged by conda-forge | (main, Oct 13 2026, 16:36:10) [MSC v.1944 64 bit (AMD64)]",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "matplotlib": "3.11.2",
+  "threadpools": [
+    {
+      "user_api": "blas",
+      "internal_api": "mkl",
+      "num_threads": 1,
+      "prefix": "mkl_rt",
+      "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\trendestimation\\Library\\bin\\mkl_rt.3.dll",
+      "version": "2026.1-Product",
+      "threading_layer": "intel"
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "vcomp",
+      "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\trendestimation\\vcomp140.dll",
+      "version": null
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "libiomp",
+      "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\trendestimation\\Library\\bin\\libiomp5md.dll",
+      "version": null
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "libomp",
+      "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\trendestimation\\Library\\bin\\libomp.dll",
+      "version": null
+    }
+  ],
+  "sample_sizes": [
+    32,
+    64,
+    128,
+    256,
+    512
+  ],
+  "grid_sizes": [
+    100,
+    400
+  ],
+  "d": 3,
+  "seeds": [
+    101,
+    102,
+    103
+  ],
+  "strict_cutoff": 1e-07,
+  "relaxed_cutoff": 1e-06,
+  "parity_tolerance": 2e-06,
+  "searches": 360,
+  "hashes": {
+    "abstract_result.tex": "cf4070ba8042de02e8123ab56c7c05720769380347c9d40c0c00a49b9f187499",
+    "candidate_scores.csv": "17008b55a730b288950e9e5ff5e497c378efb97db557f42bcd1110e0cdfa9dc0",
+    "environment.tex": "40c5dc893dbc3f9fa02599c1d3d10e7fc4161838b172fd7e0030b4addc4ebffe",
+    "findings.tex": "e781165dd7089dd48e2efa28a72fbf533075c3b4be1331f8428a6eeca6e3ea1b",
+    "grid_comparisons.csv": "ee317ed66116d7868dd549417a2bbbf62de8517220a83b44a420677bf527f8b8",
+    "inverse_points.csv": "b24f78d7ab5398deccc846c68052236b0e9cb059e35ee01f24627b5c5fa46bee",
+    "inverse_timings.csv": "6b9adbb78a28aeaffdcfa5676ce4e13f292b4a5a7d0b76c65ced5c649ed1fbab",
+    "raw_timings.csv": "ee42f837d19d917c790143ad3a1640cff2fe5bf1347e962c6d2564151be48110",
+    "selected.csv": "9be840e0e444432042aca8b86611ee3d9be1b2ba6b72b49b8fc4bb2687a6d4e7",
+    "timing_100.pdf": "90567eca97a51511534ef881b5db11172370109599638c3751bcdd1836bcfd28",
+    "timing_100.png": "79cc729d689f2ee213b94feac2ad7a69e5833fbd013ba103ac71718e302b5eee",
+    "timing_100.svg": "449a971ff8ae8ae68ef7f153e24511147d1b1ebaf191666fb4d09b9be2030b17",
+    "timing_400.pdf": "6e36462dfa0ada2d488cf277668f1aaf2e15d889adf210bbb135e12f0778c8e2",
+    "timing_400.png": "e8052df0ff1d3e48f5706b449581141392bacffead2bbaa87900a30fb0438aea",
+    "timing_400.svg": "16ed2c3e705e6441557e5c32c6ee397bb4746dfdfbf5213d8a6bfcf643ccf904",
+    "timing_table.tex": "ef874b1ef664dc9680bfb3e6e5ef96ac77639727c934089c11a760e34d9f470c"
+  }
+}
