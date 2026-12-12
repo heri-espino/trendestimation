@@ -17,7 +17,7 @@ e_{\rm KKT}=
 \]
 We retain the strict cutoff $10^{-7}$ for the primary comparison, and repeat only the banded searches with $10^{-6}$ (60 CV/GCV and 30 SURE additional searches); the prior Experiment010 also examined looser cutoffs. This residual is not a forward-error certificate. All complete searches additionally require agreement with two-sided SVD in the score profile, selected grid index and fitted trend, with scaled score and relative fit tolerances $2\times10^{-6}$. A failed search is stopped and its elapsed time to termination retained; it is not a completed-search measurement.
 
-Tables~\ref{tab:timing-cv}--\ref{tab:timing-sure} and Figs.~\ref{fig:timing100-clean} --\ref{fig:timing-sure} compare the two workloads directly. First-score latency is meaningful even for a subsequently terminated search; total times are separated by validation status.
+Tables~\ref{tab:timing-cv}--\ref{tab:timing-sure} report exact timings by criterion, with the fastest eligible total and first-score medians highlighted independently for each sample size and grid. Figures~\ref{fig:timing-first} and~\ref{fig:timing-total} compare latency and total time, respectively, across the three criteria. First-score latency remains meaningful for a subsequently terminated search; total times are separated by validation status.
 \input{experiments/experiment014/presentation/findings}
 
 \input{experiments/experiment015/presentation/findings}
@@ -26,21 +26,15 @@ Tables~\ref{tab:timing-cv}--\ref{tab:timing-sure} and Figs.~\ref{fig:timing100-c
 \input{experiments/experiment015/presentation/timing_sure}
 \begin{figure*}[pos=!tbp]
 \centering
-\includegraphics[width=.95\textwidth]{experiments/experiment014/presentation_small_multiples/timing_100_clean.pdf}
-\caption{Median first-score latency and total elapsed time for the $M=100$ smoothness grid at the strict cutoff. Colors and marker shapes identify backends; stars denote partial times to termination and crosses denote completed searches failing numerical parity. Only validated total times are joined by lines. The vertical axes are logarithmic (base 2); shared inverse-map costs are excluded.}
-\label{fig:timing100-clean}
+\includegraphics[width=.98\textwidth]{experiments/experiment015/presentation_dashboards/first_score.pdf}
+\caption{Median first-score latency, including backend preparation. Rows distinguish the two smoothness grids and columns distinguish CV, GCV and known-variance SURE. Each panel uses a common base-2 logarithmic vertical scale. Colors and marker shapes identify the five backends. SURE timings come from a separate execution; common inverse-map costs are excluded.}
+\label{fig:timing-first}
 \end{figure*}
 \begin{figure*}[pos=!tbp]
 \centering
-\includegraphics[width=.95\textwidth]{experiments/experiment014/presentation_small_multiples/timing_400_clean.pdf}
-\caption{Median first-score latency and total elapsed time for the $M=400$ smoothness grid, using the same methods, symbols, and corresponding vertical limits as Fig.~\ref{fig:timing100-clean}.}
-\label{fig:timing400-clean}
-\end{figure*}
-\begin{figure*}[pos=!tbp]
-\centering
-\includegraphics[width=.95\textwidth]{experiments/experiment015/presentation/timing_sure.pdf}
-\caption{Known-variance SURE timing for both smoothness grids. Columns distinguish grid sizes; rows distinguish first-score latency and total elapsed time. The backend colors, marker shapes, validation symbols and base-2 ordinate convention match the CV/GCV figures.}
-\label{fig:timing-sure}
+\includegraphics[width=.98\textwidth]{experiments/experiment015/presentation_dashboards/total_elapsed.pdf}
+\caption{Median total elapsed time, using the same layout and backend symbols as Fig.~\ref{fig:timing-first}. Stars denote partial times to termination; crosses denote completed searches failing numerical parity. Only validated total times are joined by lines. A common base-2 logarithmic vertical scale is used across all six panels.}
+\label{fig:timing-total}
 \end{figure*}
 
 
