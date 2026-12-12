@@ -1,0 +1,74 @@
+{
+  "experiment": "Experiment015",
+  "criterion": "sure",
+  "sigma2": 0.25,
+  "source_commit": "0237f04210663ea0f39815d0470408748f687734",
+  "input_experiment": "Experiment014",
+  "input_penalties_sha256": "b24f78d7ab5398deccc846c68052236b0e9cb059e35ee01f24627b5c5fa46bee",
+  "runner": "PCAG103A-08",
+  "platform": "Windows-10-10.0.26100-SP0",
+  "python": "3.11.17 | packaged by conda-forge | (main, Oct 13 2026, 16:36:10) [MSC v.1944 64 bit (AMD64)]",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "threadpools": [
+    {
+      "user_api": "blas",
+      "internal_api": "mkl",
+      "num_threads": 1,
+      "prefix": "mkl_rt",
+      "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\trendestimation\\Library\\bin\\mkl_rt.3.dll",
+      "version": "2026.1-Product",
+      "threading_layer": "intel"
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "vcomp",
+      "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\trendestimation\\vcomp140.dll",
+      "version": null
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "libiomp",
+      "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\trendestimation\\Library\\bin\\libiomp5md.dll",
+      "version": null
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "libomp",
+      "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\trendestimation\\Library\\bin\\libomp.dll",
+      "version": null
+    }
+  ],
+  "d": 3,
+  "seeds": [
+    101,
+    102,
+    103
+  ],
+  "sample_sizes": [
+    32,
+    64,
+    128,
+    256,
+    512
+  ],
+  "grid_sizes": [
+    100,
+    400
+  ],
+  "strict_cutoff": 1e-07,
+  "relaxed_cutoff": 1e-06,
+  "parity_tolerance": 2e-06,
+  "hashes": {
+    "candidate_scores.csv": "5a429825a4205d815f60acd80ed22568dea2803a726381b96370d4e9855aac36",
+    "exact_checks.csv": "520221798e94097e63f7c708132870bcc01cdc1066e3d4fe6ae17c8e9b7243bd",
+    "raw_timings.csv": "46cb555544c1c6366281c449386ef1d06e76986587c999793b106c96cee29faf",
+    "selected.csv": "ee8e2ce201232e9e59e07f9c5b48ad040cc9b713b6395e28e8be25fec595b586"
+  }
+}
