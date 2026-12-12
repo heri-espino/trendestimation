@@ -19,7 +19,6 @@ We retain the strict cutoff $10^{-7}$ for the timing comparison and examine $10^
 
 The 120 searches attempt 12,000 scores, of which 11,988 are completed. Validated searches are 24/24 for each of SVD, Right-only, Gram and Naive dense, and 12/24 for Banded. Table~\ref{tab:matched-timing} and Fig.~\ref{fig:timing100} report first-score latency and total elapsed time across sample sizes; partial times are kept distinct from complete searches.
 
-In the earlier four-backend Experiment010 sensitivity study, under the $10^{-6}$ cutoff, all 24 Banded smoothness-grid searches finish and pass independent parity; the maximum scaled score discrepancy is $8.76\times10^{-8}$ and the maximum relative selected-fit discrepancy is $1.08\times10^{-8}$. At $n=512$ their complete-search medians are 288.23 ms (CV) and 213.49 ms (GCV), compared with 44.73 and 38.70 ms for right-only SVD in that earlier experiment. Thus the strict residual rejection at the final candidate does not imply an inaccurate selected fit under the tested relaxation, and raising the cutoff further is unnecessary for this grid. The auxiliary logarithmic grid reaches different penalties and is not a controlled comparison of search-coordinate efficiency.
 \input{experiments/experiment012/publication/timing_table}
 \begin{figure*}[pos=!tbp]
 \centering
@@ -27,4 +26,7 @@ In the earlier four-backend Experiment010 sensitivity study, under the $10^{-6}$
 \caption{Median first-score latency and total elapsed time on the 100-point smoothness grid at the strict cutoff. Stars denote partial times to termination; crosses denote completed searches failing numerical parity. Complete and partial timings are not pooled. Common inverse-map costs are excluded and archived separately.}
 \label{fig:timing100}
 \end{figure*}
+
+In the earlier four-backend Experiment010 sensitivity study, under the $10^{-6}$ cutoff, all 24 Banded smoothness-grid searches finish and pass independent parity; the maximum scaled score discrepancy is $8.76\times10^{-8}$ and the maximum relative selected-fit discrepancy is $1.08\times10^{-8}$. At $n=512$ their complete-search medians are 288.23 ms (CV) and 213.49 ms (GCV), compared with 44.73 and 38.70 ms for right-only SVD in that earlier experiment. Thus the strict residual rejection at the final candidate does not imply an inaccurate selected fit under the tested relaxation, and raising the cutoff further is unnecessary for this grid. The auxiliary logarithmic grid reaches different penalties and is not a controlled comparison of search-coordinate efficiency.
+
 The comparison measures criterion evaluation on a matched finite grid, not adaptive optimization or end-to-end inversion time. The separately measured common inverse-map costs, dense-versus-spectral inversion benchmark, tolerance sensitivity, and all candidate-level records remain in the reproducibility archive.
