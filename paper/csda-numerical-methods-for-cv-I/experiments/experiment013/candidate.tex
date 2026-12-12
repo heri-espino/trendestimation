@@ -4,7 +4,7 @@ To contrast the beta mixture with a polynomial signal, we adapt the linear trend
 Both CV and GCV select $d=2$ and the constrained endpoint $s=1$, yielding a linear trend and continuation. The historical and future signal RMSEs are $0.06070$ and $0.16455$, respectively, and are the smallest among the six orders for both criteria in this realization. The fitted line agrees with training-only Ordinary Least Squares. Unlike the beta-mixture case, the selected continuation degree matches the true signal's degree. These paired illustrations do not establish general order-selection consistency or forecasting superiority.
 \begin{figure*}[t]
 \centering
-\includegraphics[width=.95\textwidth]{experiments/experiment012/outputs/linear_forecast.pdf}
+\includegraphics[width=.95\textwidth]{experiments/experiment013/outputs/linear_forecast.pdf}
 \caption{Linear trend and degree-matched continuation, with the same design as the beta-mixture example. (a) CV-selected fits; the shaded region is held out and open circles denote withheld observations. The vertical display range is $[-1,6]$. (b) Historical and (c) future signal RMSE for CV and GCV, computed without clipping. Panel (c) uses a logarithmic vertical scale.}
 \label{fig:linear-forecast}
 \end{figure*}

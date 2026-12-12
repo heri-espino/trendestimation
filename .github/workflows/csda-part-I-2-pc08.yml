@@ -1,0 +1,81 @@
+name: CSDA Part I.2 compile-only PC08
+on:
+  push:
+    branches: [paper/csda-I-2-optimization]
+    paths:
+      - 'paper/csda-numerical-methods-for-cv-I.2/main.tex'
+      - 'paper/csda-numerical-methods-for-cv-I.2/render_results.py'
+      - '.github/workflows/csda-part-I-2-pc08.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: manuscript-compile-pc08
+  cancel-in-progress: false
+jobs:
+  compile:
+    runs-on: [self-hosted, Windows, X64]
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: powershell
+    env:
+      CONDA_EXE: 'C:\Users\175199\AppData\Local\miniconda3\Scripts\conda.exe'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify runner and compile from frozen results
+        run: |
+          $ErrorActionPreference='Stop'
+          if ($env:RUNNER_NAME -ne 'PCAG103A-08') { throw 'Wrong runner' }
+          if ($env:GITHUB_REF_NAME -ne 'paper/csda-I-2-optimization') { throw 'Wrong branch' }
+          if ((git rev-parse HEAD).Trim() -ne $env:GITHUB_SHA) { throw 'Source SHA mismatch' }
+          Set-Location 'paper/csda-numerical-methods-for-cv-I.2'
+          & $env:CONDA_EXE run --no-capture-output -n trendestimation python render_results.py
+          if ($LASTEXITCODE -ne 0) { throw 'Frozen results validation failed' }
+          & pdflatex -interaction=nonstopmode -file-line-error -halt-on-error main.tex
+          if ($LASTEXITCODE -ne 0) { throw 'First pass failed' }
+          & bibtex main
+          if ($LASTEXITCODE -ne 0) { throw 'BibTeX failed' }
+          foreach ($pass in 2..5) {
+            & pdflatex -interaction=nonstopmode -file-line-error -halt-on-error main.tex
+            if ($LASTEXITCODE -ne 0) { throw "TeX pass $pass failed" }
+          }
+          & $env:CONDA_EXE run --no-capture-output -n trendestimation python verify_layout.py main.log
+          if ($LASTEXITCODE -ne 0) { throw 'Margin check failed' }
+          if (Select-String -Path main.log -Pattern 'There were undefined references|There were undefined citations|Citation .* undefined|Reference .* undefined|Label\(s\) may have changed') { throw 'Unresolved citations or labels' }
+          & pdffonts main.pdf | Out-File fonts.txt -Encoding utf8
+          if ($LASTEXITCODE -ne 0) { throw 'Font audit failed' }
+          $fonts=Get-Content fonts.txt -Raw
+          if ($fonts -notmatch 'STIXGeneral' -or $fonts -notmatch 'STIXMath') { throw 'STIX fonts missing' }
+          & pdfinfo main.pdf | Out-File pdfinfo.txt -Encoding utf8
+          if ($LASTEXITCODE -ne 0) { throw 'pdfinfo failed' }
+          New-Item -ItemType Directory page_review -Force | Out-Null
+          & pdftoppm -r 100 -png main.pdf page_review/page
+          if ($LASTEXITCODE -ne 0) { throw 'Page render failed' }
+          "source=$env:GITHUB_SHA" | Out-File build_sha256.txt -Encoding ascii
+          (Get-FileHash main.pdf -Algorithm SHA256).Hash | Out-File build_sha256.txt -Append -Encoding ascii
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: csda-I-2-pc08
+          path: |
+            paper/csda-numerical-methods-for-cv-I.2/main.pdf
+            paper/csda-numerical-methods-for-cv-I.2/main.log
+            paper/csda-numerical-methods-for-cv-I.2/generated/
+            paper/csda-numerical-methods-for-cv-I.2/fonts.txt
+            paper/csda-numerical-methods-for-cv-I.2/pdfinfo.txt
+            paper/csda-numerical-methods-for-cv-I.2/build_sha256.txt
+            paper/csda-numerical-methods-for-cv-I.2/page_review/
+          if-no-files-found: warn
+      - name: Publish scoped source-matched build
+        if: success()
+        run: |
+          $ErrorActionPreference='Stop'
+          $p='paper/csda-numerical-methods-for-cv-I.2'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "$p/main.pdf" "$p/main.log" "$p/generated/adaptive_table.tex" "$p/generated/benchmark_series.pdf" "$p/generated/benchmark_series.svg" "$p/generated/benchmark_series.png" "$p/generated/benchmark_series.csv" "$p/generated/benchmark_series_manifest.json" "$p/fonts.txt" "$p/pdfinfo.txt" "$p/build_sha256.txt"
+          git commit -m 'paper(csda-I.2): archive source-matched compiled manuscript'
+          if ($LASTEXITCODE -ne 0) { throw 'Commit failed' }
+          git push origin 'HEAD:refs/heads/paper/csda-I-2-optimization'
+          if ($LASTEXITCODE -ne 0) { throw 'Push failed; preserve build artifact' }

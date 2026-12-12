@@ -1,13 +1,34 @@
-# Experiment012 — paired linear-trend extrapolation
+# Experiment012 — naïve dense trace versus spectral smoothness inversion
 
-## Purpose and design
-Complement Experiment011 with Cortés-Toto, Guerrero and Reyes (2017), Eq. (23), DOI 10.1080/03610918.2015.1005236. The source uses 4t/N for t=1,...,N; this adaptation uses f(x)=4x on x=i/127, i=0,...,127, matching Experiment011's grid. Same NumPy seed 32, independent Gaussian errors with sigma=.5, no seasonality, mu=0, 89 training/39 future, eight-point endpoint-anchored degree d-1 polynomial, d=1,...,6, CV and GCV, log-penalty [-25,35] with 6001 candidates, sampled local refinement and analytic endpoint limits. Independent reduced scipy.linalg.svd with gesvd implements the same spectral formulas as Experiment011; not a rerun of the frozen beta experiment. Future perturbation invariance checked for all twelve fits. No global certification.
+**Status: completed PC08 publication extension; the initial Linux pilot below remains preliminary.** Separate branch from the existing Part I manuscript; no prior data, manuscript or library changes. The next official benchmark should run on PC08 with a tighter matched bracket and a banded selected-inverse competitor.
 
-## Results
-The local execution (Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0, Matplotlib 3.10.8, one BLAS thread) selects d=2, s=1 for both criteria. Historical signal RMSE 0.06070011398869518; future RMSE 0.16454965295566015. Training-only OLS baseline agrees to rounding: 0.060700113988695854, 0.16454965295556473. Both historical and future signal RMSE are smallest at d=2 for both criteria in this realization. Higher degrees magnify endpoint estimation error. This does not establish consistent order recovery or general forecast superiority. Compare frozen Experiment011, where both criteria select d=6 but d=1 has lowest realized future error.
+## Design
 
-## Reproduction
-From repository root: `python paper/csda-numerical-methods-for-cv-I/experiments/experiment012/run.py`. Dependencies numpy, scipy, matplotlib, threadpoolctl. Run in fresh copy without outputs/manifest.json. The committed reference CSV is a transcription of the local full-precision numerical summary; generated outputs include all fitted/predicted series, OLS baseline, PDF/PNG/SVG, findings and SHA-256 manifest. The full local output bundle has not been transferred through the text-only connector; reproduce and archive generated outputs before incorporating candidate.tex into the paper. The current main.pdf, previous experiments, and main branch remain untouched. Panel (a) clips visually to [-1,6]; panel (c) uses log scale; numerical scores are unclipped. No PC08 build or merge has been performed.
+Use d=3, n=64,128,256,512, 100 targets j/101, j=1,...,100. Three timing repeats, one BLAS thread, alternate method order. Compare dense scipy.linalg.inv plus trace (precompute Gram) with scipy.linalg.svdvals plus expit (precompute positive spectrum). Brent in log-penalty coordinates, xtol=1e-12, rtol=1e-14. Both methods use the same conservative analytical bracket, based on ||D||<=2^d and a repeated cumulative-sum right inverse with norm <=n^d. Time preparation and all 100 attempted targets, including error handling and self-check. Spectral recheck outside timing; the spectral calculation is a numerical reference, not an independent exact-arithmetic certificate. Root return does not itself certify accuracy.
 
-## Next
-Verify generated series against the paired Experiment011 noise and reproduce on PC08. Archive vector figure and raw series; integrate candidate.tex and compile main only if author approves. For population claims, use preregistered multiple seeds rather than interpreting this illustration as a general risk ranking.
+## Local pilot findings
+
+Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0, OpenBLAS 0.3.30, Linux x86_64, one thread. See pilot_timings.csv (all 24 runs, rounded to 6 decimal places in milliseconds). Median total milliseconds:
+
+| n | Dense | Spectral | Returned roots per dense repeat | Spectral returned roots |
+|---:|---:|---:|---:|---:|
+|64|106.771718|8.107371|100|100|
+|128|376.009323|8.585569|98|100|
+|256|1911.333425|13.574457|100|100|
+|512|12229.078674|36.782523|93|100|
+
+Dense maximum absolute recovery errors against the spectral reference by n: 1.2021716955e-11, 1.4604477627e-9, 1.7883339254e-9, 1.6715965279e-9. Spectral maxima: 2.8976820943e-14, 1.6653345369e-14, 2.8810287489e-14, 1.8762769116e-14. The dense method fails identically across repeats: n=128, targets j=96,97 (sign bracket failure); n=512, j=9,15,37,38,49,78,86 (singular matrix exception). No returned-root failures for spectral. Dense ill-conditioning warnings occurred at extreme bracket endpoints; the common wide bracket is a confound, so do not describe these incomplete dense runtimes as complete-search speedups. The full per-target local pilot archive is supplied separately in the chat; this repository stores raw repetition timings and reproducible code.
+
+## Reproduce and next steps
+
+From repo root: conda run -n trendestimation python paper/csda-numerical-methods-for-cv-I/experiments/experiment012/run.py
+
+Use a fresh output location/copy if needed; the script refuses to overwrite an existing outputs directory. The numerical loop reproduces the pilot; elapsed times vary by host. Before any publication comparison, benchmark dense and banded selected inversion and spectral values under a common tighter bracket (report separately any shared preparation), record explicit accuracy gates, all failures, runtime and memory. Also consider a separate naïve full-smoother CV/GCV backend at the common Experiment010 penalties. Do not merge, rerun previous experiments, or modify the manuscript without author authorization.
+
+## Publication extension
+
+`publication.py` runs a new five-backend matched comparison (120 searches) using the Experiment010 design, with an additional paired dense/spectral inverse-map comparison. This is a new experiment, not an overwrite of Experiment010 or Experiment011. The dense score/fit backend uses explicit scipy.linalg.inv, H@y, diagonal/trace. Retain the original 2e-6 parity and selected-index checks; banded strict cutoff 1e-7. Shared spectral brackets are charged separately; each inverse map attempts all targets and checks recovered smoothness against the retained spectrum (absolute tolerance 1e-8). The local pilot remains historical. Run on PC08, output directory `publication/` must not already exist. The new main manuscript uses the generated tables and vector figures; do not publish or merge until the build and results are verified.
+
+## Completed PC08 extension
+
+Run [48930036678](https://github.com/heri-espino/trendestimation/actions/runs/48930036678) succeeded. Exact source `d1ae72d2f859188e49df094d1fee7523b9613601`; original results and compiled PDF archive `5413258a42c832435b1d893a16a28a95f451868c`. See `publication/manifest.json` and `publication/findings.tex`. The original pilot and all publication output files are preserved. The unrelated linear forecasting study originally submitted as Experiment012 is now Experiment013.

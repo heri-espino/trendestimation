@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering\small
+\caption{Median adaptive elapsed times (ms), three paired seeds per cell. B denotes bounded Brent; N denotes safeguarded Newton. Asterisks indicate partial-domain searches, not validated complete-domain runtimes.}
+\label{tab:adaptive}
+\begin{tabular}{@{}rlrrrrrrrr@{}}
+\toprule
+$n$ & Criterion & \multicolumn{2}{c}{SVD} & \multicolumn{2}{c}{Right-only} & \multicolumn{2}{c}{Gram} & \multicolumn{2}{c}{Banded}\\
+ & & B & N & B & N & B & N & B & N\\
+\midrule
+64 & CV & 0.90 & 1.32 & 0.66 & 1.16 & 1.31 & 1.78 & 14.95 & 47.15\\
+64 & GCV & 0.81 & 1.18 & 0.61 & 1.06 & 1.24 & 1.61 & 11.08 & 34.58\\
+128 & CV & 2.45 & 3.15 & 1.67 & 2.36 & 4.07 & 4.71 & 29.76 & 78.49\\
+128 & GCV & 2.37 & 2.74 & 1.60 & 2.02 & 3.99 & 4.68 & 22.42 & 65.45\\
+256 & CV & 9.45 & 9.25 & 6.02 & 7.39 & 15.89 & 17.69 & 66.32$^*$ & 165.61$^*$\\
+256 & GCV & 7.91 & 8.37 & 5.68 & 6.18 & 15.53 & 16.06 & 44.97$^*$ & 108.67$^*$\\
+512 & CV & 52.97 & 57.18 & 40.40 & 45.77 & 72.88 & 79.22 & 117.22$^*$ & 331.46$^*$\\
+512 & GCV & 55.09 & 52.37 & 38.89 & 39.42 & 75.69 & 73.57 & 99.12$^*$ & 273.59$^*$\\
+\bottomrule
+\end{tabular}
+\end{table*}
