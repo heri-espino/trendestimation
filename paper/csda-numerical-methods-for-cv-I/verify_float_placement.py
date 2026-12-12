@@ -34,7 +34,9 @@ def audit(pdf):
     assert pos["benchmark"]<=pos["figure1"]<=pos["illustration"]
     assert pos["table1"]<=pos["table2"]<=pos["illustration"]
     assert pos["figure1"]<=pos["figure2"]<=pos["illustration"]
-    assert pos["illustration"]<=pos["figure3"]<=pos["linear"]
+    assert pos["illustration"]<=pos["figure3"]<=pos["figure4"]
+    assert pos["figure3"]-pos["illustration"]<=2
+    assert pos["figure4"]-pos["linear"]<=2
     assert pos["linear"]<=pos["figure4"]<=pos["discussion"]
     assert max(pos[f"figure{i}"] for i in range(1,5))<pos["references"]
     assert abs(pos["table1"]-pos["figure1"])<=1

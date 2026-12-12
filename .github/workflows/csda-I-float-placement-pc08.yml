@@ -60,6 +60,10 @@ jobs:
             if (Select-String -Path main-build-text.txt -Pattern 'Beta-mixture trend and degree-matched continuation') { throw 'Old forecast caption remains' }
             & $env:CONDA_EXE run --no-capture-output -n trendestimation python verify_float_placement.py
             if ($LASTEXITCODE -ne 0) { throw 'Float placement audit failed' }
+            $d='provenance/float-placement-final-review'
+            New-Item -ItemType Directory -Force $d | Out-Null
+            & pdftoppm -f 9 -r 100 -png main.pdf "$d/page"
+            if ($LASTEXITCODE -ne 0) { throw 'PDF rendering failed' }
             $env:GITHUB_SHA | Out-File SOURCE_COMMIT.txt -Encoding ascii
             "source=$env:GITHUB_SHA" | Out-File editorial-build-sha256.txt -Encoding ascii
             Get-FileHash main.pdf -Algorithm SHA256 | Format-Table -AutoSize | Out-File editorial-build-sha256.txt -Append -Encoding ascii
@@ -69,6 +73,7 @@ jobs:
         with:
           name: csda-I-float-placement
           path: |
+            paper/csda-numerical-methods-for-cv-I/provenance/float-placement-final-review/
             paper/csda-numerical-methods-for-cv-I/float-placement-audit.json
             paper/csda-numerical-methods-for-cv-I/main.pdf
             paper/csda-numerical-methods-for-cv-I/main.log
@@ -85,7 +90,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git switch -c $archive
           if ($LASTEXITCODE -ne 0) { throw 'Branch creation failed' }
-          git add -f -- "$p/float-placement-audit.json" "$p/main.pdf" "$p/main.log" "$p/editorial-fonts.txt" "$p/editorial-pdfinfo.txt" "$p/editorial-build-sha256.txt" "$p/SOURCE_COMMIT.txt"
+          git add -f -- "$p/provenance/float-placement-final-review" "$p/float-placement-audit.json" "$p/main.pdf" "$p/main.log" "$p/editorial-fonts.txt" "$p/editorial-pdfinfo.txt" "$p/editorial-build-sha256.txt" "$p/SOURCE_COMMIT.txt"
           if ($LASTEXITCODE -ne 0) { throw 'Staging failed' }
           git commit -m 'paper: archive float-placement audit and source-matched manuscript'
           if ($LASTEXITCODE -ne 0) { throw 'Commit failed' }
