@@ -1,5 +1,10 @@
 # Mathematical research notes
 
+- [Inversion of the normalized smoothness index](smoothness_inverse/README.md):
+  rank-by-rank rational and polynomial derivations, worked second-order examples,
+  Cardano/Ferrari reductions, scope of Abel–Ruffini, Jensen bounds and safeguarded Newton.
+  Standalone professor-facing note; no solver, benchmark or manuscript changes.
+
 - [Experiment003 Windows findings (28 October 2026)](experiment003_windows_findings_20261028.md):
   archived quick/full/large observations, matched-grid timing tables,
   banded-eigenvalues versus full-SVD crossover, grid/factor reuse,
