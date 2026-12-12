@@ -172,7 +172,7 @@ also avoids subtracting a leverage numerically close to one.
 
 \subsection{Known-variance risk estimation}
 \label{sec:sure}
-As a theoretical extension beyond CV and GCV, suppose $y=\tau+\varepsilon$
+For risk estimation with known variance, suppose $y=\tau+\varepsilon$
 with deterministic $\tau$, $\mathbb E\varepsilon=0$ and
 $\operatorname{Cov}(\varepsilon)=\sigma^2 I$.
 For fixed $\lambda,\mu$, the estimator is affine with
@@ -200,7 +200,7 @@ suffice; the Gaussian case is the classical SURE setting.
 Given $\sigma^2$, the score requires $O(r)$ work after
 spectral preparation, like GCV. Unbiasedness holds for
 a fixed penalty, not automatically for the minimum of
-the estimated risk over penalties. If the noise variance is unknown, it must be estimated. SURE is included as a theoretical extension; the numerical comparisons below use CV and GCV.
+the estimated risk over penalties. If the noise variance is unknown, it must be estimated. The numerical SURE comparison uses the known generating variance; it is not an equally informed data-only selection criterion when the variance is unknown.
 
 \subsection{Boundary conventions and local optimization}
 Both CV and GCV are homogeneous of degree zero in $w$.
