@@ -70,3 +70,5 @@ Reviewed branch snapshots (immutable, preserved in main ancestry):
 | `results/csda-I-float-placement-pc08-48942902969-a1` | [`f90244a1c2f497ee417dc09dac1e9b88994e03bb`](https://github.com/heri-espino/trendestimation/tree/f90244a1c2f497ee417dc09dac1e9b88994e03bb) |
 | `results/csda-I-float-placement-pc08-48945043820-a1` | [`9ca9ef6c4facb9327af65e9d3ad00403049c0b81`](https://github.com/heri-espino/trendestimation/tree/9ca9ef6c4facb9327af65e9d3ad00403049c0b81) |
 | `results/csda-I-float-review-pc08-48942669609-a1` | [`ea4ff70071dd17bc8d5684c5cbae3f07b0a21be0`](https://github.com/heri-espino/trendestimation/tree/ea4ff70071dd17bc8d5684c5cbae3f07b0a21be0) |
+
+Cleanup run [48945818844](https://github.com/heri-espino/trendestimation/actions/runs/48945818844) succeeded; all ten reviewed secondary branches were removed using exact-SHA leases, ancestry and active-work checks. The temporary workflow was removed at `e1b5fbb8d4dfca80aa25599a4e7e388ed3982f54`.
