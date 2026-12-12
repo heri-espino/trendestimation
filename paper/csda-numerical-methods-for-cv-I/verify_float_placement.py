@@ -39,7 +39,8 @@ def audit(pdf):
     assert pos["benchmark"]<=pos["table1"]<=pos["linear"]
     assert pos["table1"]<=pos["figure3"]
     assert pos["benchmark"]<=pos["figure2"]<=pos["linear"]
-    assert pos["linear"]<=pos["figure3"]<=pos["discussion"]
+    assert pos["benchmark"]<=pos["figure3"]<=pos["linear"]
+    assert pos["linear"]<=pos["figure4"]<=pos["discussion"]
     assert pos["figure4"]<pos["references"]
     assert abs(pos["table1"]-pos["figure2"])<=2
     assert pos["figure1"]-pos["illustration"]<=2
