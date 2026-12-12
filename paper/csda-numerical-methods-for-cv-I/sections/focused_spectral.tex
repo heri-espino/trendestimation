@@ -11,11 +11,7 @@ Since $D_d^\top D_d=V\diag(\rho)V^\top$, the identity
 \[
 H_\lambda=I-V\diag(w)V^\top
 \]
-requires only the positive eigenpairs $(\rho_j,v_j)$ of $Q_d$, equivalently the positive singular values and right singular vectors of $D_d$. These can be obtained directly with the Linear Algebra Package (LAPACK) routine \texttt{DGESVD} (\texttt{JOBU=N}, \texttt{JOBVT=S}) \citep{lapack_dgesvd_docs}, without truncating any positive mode. Compared with a two-sided reduced SVD, singular-vector output storage decreases from $r^2+nr$ to $nr$ entries, a reduction factor $1+r/n=2-d/n$. In an idealized additive cost model with shared work $T_0>0$ and equal work $T_v$ per singular-vector side, the preparation speedup is
-\[
-\frac{T_0+2T_v}{T_0+T_v}<2,
-\]
-approaching two only when shared work is negligible. Both dense SVD variants retain $O(nr^2)$ preparation complexity. The right-only route is implemented in the independent timing experiment using LAPACK DGESVD with left vectors disabled; it is not the default library backend. This is a conditional cost model, not a measured runtime ratio; for $\mu\ne0$, forming the reference projection in \eqref{eq:right-reference} also incurs work and numerical sensitivity.
+requires only the positive eigenpairs $(\rho_j,v_j)$ of $Q_d$, equivalently the positive singular values and right singular vectors of $D_d$. These can be obtained directly with the Linear Algebra Package (LAPACK) routine \texttt{DGESVD} (\texttt{JOBU=N}, \texttt{JOBVT=S}) \citep{lapack_dgesvd_docs}, without truncating any positive mode. Compared with a two-sided reduced SVD, singular-vector output storage decreases from $r^2+nr$ to $nr$ entries, a reduction factor $1+r/n=2-d/n$. Both dense SVD variants retain $O(nr^2)$ preparation complexity. The right-only route is implemented in the independent timing experiment using LAPACK DGESVD with left vectors disabled; it is not the default library backend. Actual preparation speedups depend on the implementation; for $\mu\ne0$, forming the reference projection in \eqref{eq:right-reference} also incurs work and numerical sensitivity.
 
 Alternatively, one can compute the positive eigenpairs of the symmetric banded $Q_d$. This gives the same exact $H_\lambda$ and criteria, without computing $U$. The distinction is numerical: writing $\kappa_+$ for the ratio of largest to smallest positive singular values,
 \begin{equation}\label{eq:gram-conditioning}

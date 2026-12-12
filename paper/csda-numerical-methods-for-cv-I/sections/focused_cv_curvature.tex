@@ -31,7 +31,7 @@ matrix-vector products, with the same $O(nr)$
 arithmetic order as the CV score.
 
 Let $F(s)=C(\Lambda_{n,d}(s))$ and
-$G(s)=\sqrt{F(s)}$, the Cross-Validation Root Mean Squared Error (RMSE). The smoothness map satisfies
+$G(s)=\sqrt{F(s)}$, the cross-validation root mean squared error (RMSE). The smoothness map satisfies
 $S_d'>0$ and $S_d''<0$ on the interior.
 By the inverse-function and chain rules,
 \begin{equation}\label{eq:s-cv-curvature}
@@ -62,8 +62,8 @@ convexity guarantee for either $F$ or $G$.
 
 \begin{proposition}[CV is not generally convex in $S$]
 \label{prop:cv-nonconvex}
-There exist finite-difference PLS problems with fixed
-numeric reference for which both $F$ and $G$ have
+There exist finite-difference PLS problems with a fixed
+reference value for which both $F$ and $G$ have
 strictly negative curvature on a nonempty open interval
 of $(0,1)$.
 \end{proposition}
@@ -94,7 +94,7 @@ nonconvexity alone imply multiple minima. Strict
 monotonicity of $S_d$ preserves local and global minima;
 taking a square root also preserves minimizers. The
 noisy beta-mixture illustration in Section~\ref{sec:cv-beta}
-shows why local refinement may require several starts.
+shows why local refinement may require several starts. This finite-dimensional example complements the distinct bandwidth-selection setting of \citet{hallmarron1991}.
 
 
 \subsection{Algebraic characterization of stationary points}\label{sec:cv-sturm}

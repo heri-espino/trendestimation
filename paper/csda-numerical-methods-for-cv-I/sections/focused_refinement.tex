@@ -1,2 +1,10 @@
 \subsection{Grid search and local refinement}\label{sec:grid-refinement}
-Let $F(s)=C(\Lambda_{n,d}(s))$. A broad grid in normalized smoothness or log-penalty can identify sampled valleys and derivative sign changes. Comparing candidate scores with admissible boundary candidates yields the best detected grid minimum, not a certificate of the continuous global optimum. Local refinements can reuse the spectral factors and analytic derivatives; their empirical comparison is outside the fixed-grid benchmark. The algebraic characterization in Section~\ref{sec:cv-sturm} provides a separate exact alternative for suitable small instances.
+Let $F(s)=C(\Lambda_{n,d}(s))$. Grid-based exploration of smoothing criteria is also advocated for penalized splines by \citet{licao2023}. For the present fixed-grid difference model, a practical search is as follows.
+\begin{enumerate}[leftmargin=*,nosep,label=\arabic*.]
+\item Given $y,d,\mu,C$, prepare the spectral factors and projected data needed by $C$.
+\item Choose an interior grid in $s$ or $\log\lambda$ and map to penalties if needed.
+\item Evaluate admissible scores and, where available, derivatives; retain sampled valleys and bracketed stationary points.
+\item Refine candidate minima locally, retaining the original grid candidates if refinement fails or increases the score.
+\item Include admissible boundary limits, compare all retained scores, and reconstruct the trend at the best detected candidate. Report the selected penalty, smoothness, score and fit.
+\end{enumerate}
+The grid range, resolution, tolerances and endpoint conventions are inputs, not guarantees of global coverage. Derivative sign changes can miss tangential roots or closely spaced stationary points. The algebraic characterization in Section~\ref{sec:cv-sturm} provides an exact alternative for suitable rational instances. The timing study below isolates fixed-grid evaluation rather than comparing local optimizers.
