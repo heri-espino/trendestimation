@@ -36,8 +36,9 @@ def audit(pdf):
     assert "Median elapsed inverse-map time excluding" not in text
     assert pos["illustration"]<=pos["benchmark"]<=pos["linear"]<=pos["discussion"]
     assert pos["illustration"]<=pos["figure1"]<=pos["figure2"]<=pos["figure3"]<=pos["discussion"]
-    assert pos["benchmark"]<=pos["table1"]<=pos["discussion"]
-    assert pos["benchmark"]<=pos["figure2"]<=pos["discussion"]
+    assert pos["benchmark"]<=pos["table1"]<=pos["linear"]
+    assert pos["table1"]<=pos["figure3"]
+    assert pos["benchmark"]<=pos["figure2"]<=pos["linear"]
     assert pos["linear"]<=pos["figure3"]<=pos["discussion"]
     assert pos["figure3"]<pos["references"]
     assert abs(pos["table1"]-pos["figure2"])<=1

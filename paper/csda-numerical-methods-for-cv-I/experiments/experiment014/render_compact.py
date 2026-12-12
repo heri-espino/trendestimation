@@ -52,20 +52,19 @@ def cell(g):
         parts.extend([f"{elapsed(sub):.2f}"+symbol+count,"("+f"{first:.2f}"+")" if math.isfinite(first) else "(--)" ])
     return r"\shortstack[r]{"+r"\\".join(parts)+"}"
 def table(rows):
-    lines=[r"\begin{table*}[pos=!tbp]",r"\centering\small",
+    lines=[r"\begin{table*}[pos=!tbp]",r"\centering\footnotesize",
         r"\setlength{\tabcolsep}{2.5pt}",
         r"\caption{Median total elapsed time (top) and first-score latency (in parentheses below), in ms. Each method has adjacent columns for $M=100$ and $M=400$; three realizations per cell.}",
         r"\label{tab:matched-timing}",
-        r"\resizebox{\textwidth}{!}{%",
-        r"\begin{tabular}{@{}rr"+"rr"*5+r"@{}}",r"\toprule",
+        r"\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}rr"+"rr"*5+r"@{}}",r"\toprule",
         r"$n$ & Score & "+" & ".join(r"\multicolumn{2}{c}{"+l+"}" for l in LABELS)+r"\\",
         " ".join(r"\cmidrule(lr){"+f"{3+2*i}-{4+2*i}"+"}" for i in range(5)),
         r" & & "+" & ".join(str(M) for _ in METHODS for M in MS)+r"\\",r"\midrule"]
     for n in NS:
         for c in ("cv","gcv"):
             lines.append(" & ".join([str(n),c.upper()]+[cell(group(rows,M,n,c,m)) for m in METHODS for M in MS])+r"\\")
-        if n!=NS[-1]:lines.append(r"\addlinespace[2pt]")
-    lines += [r"\bottomrule",r"\end{tabular}}",r"\par\smallskip",
+        if n!=NS[-1]:lines.append(r"\addlinespace[1pt]")
+    lines += [r"\bottomrule",r"\end{tabular*}",r"\par\smallskip",
         r"\begin{minipage}{.98\textwidth}\footnotesize",
         r"$^{*}$ Time to termination; $^{\dagger}$ completed but failed numerical parity. Status groups are not pooled. First-score latency includes preparation; shared inverse-map costs are excluded.",
         r"\end{minipage}",r"\end{table*}"]
@@ -73,7 +72,7 @@ def table(rows):
 def figure(rows):
     plt.rcParams.update({"font.family":"STIXGeneral","mathtext.fontset":"stix","font.size":9,
         "axes.spines.top":False,"axes.spines.right":False,"pdf.fonttype":42,"svg.fonttype":"none"})
-    fig,axes=plt.subplots(2,2,figsize=(7.15,4.65))
+    fig,axes=plt.subplots(2,2,figsize=(7.15,4.35))
     fig.subplots_adjust(left=.10,right=.98,bottom=.09,top=.79,hspace=.48,wspace=.28)
     settings={}
     for key in ("first_ms","elapsed"):
@@ -112,7 +111,7 @@ def figure(rows):
                         markeredgewidth=.9,**style)
                     if flag!="valid":
                         ax.plot(NS,y,color=color,linestyle="none",marker="*" if flag=="partial" else "x",
-                            ms=4.5,alpha=style["alpha"],markeredgewidth=1.0)
+                            ms=5.5,alpha=1.0,markeredgewidth=1.1,zorder=7)
         low,high,ticks=settings[key]
         ax.set_yscale("log",base=2);ax.set_ylim(low,high)
         ax.yaxis.set_major_locator(FixedLocator(ticks))

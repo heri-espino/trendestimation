@@ -35,7 +35,7 @@ jobs:
           $p='paper/csda-numerical-methods-for-cv-I'
           & $env:CONDA_EXE run --no-capture-output -n trendestimation python "$p/verify_float_placement.py" --frozen-only
           if ($LASTEXITCODE -ne 0) { throw 'Frozen input verification failed' }
-      - name: Regenerate presentation only from frozen results
+      - name: Regenerate compact presentation and validate layout
         run: |
           $ErrorActionPreference='Stop'
           $p='paper/csda-numerical-methods-for-cv-I'
