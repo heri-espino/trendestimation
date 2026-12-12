@@ -17,22 +17,15 @@ e_{\rm KKT}=
 \]
 We retain the strict cutoff $10^{-7}$ for the primary comparison, and repeat only the banded searches with $10^{-6}$ (60 additional searches); the prior Experiment010 also examined looser cutoffs. This residual is not a forward-error certificate. All complete searches additionally require agreement with two-sided SVD in the score profile, selected grid index and fitted trend, with scaled score and relative fit tolerances $2\times10^{-6}$. A failed search is stopped and its elapsed time to termination retained; it is not a completed-search measurement.
 
-Table~\ref{tab:matched-timing} and Figs.~\ref{fig:timing100}--\ref{fig:timing400} report the primary timings. First-score latencies remain meaningful even if the search subsequently terminates. Complete, partial and parity-failed total times are distinguished. The paired SVD selections also quantify how the selected smoothness and fitted trend change when the grid is refined.
-\input{experiments/experiment014/outputs/findings}
-\input{experiments/experiment014/outputs/timing_table}
+Table~\ref{tab:matched-timing} and Fig.~\ref{fig:timing-combined} compare the two workloads directly. First-score latency is meaningful even for a subsequently terminated search; total times are separated by validation status.
+\input{experiments/experiment014/presentation/findings}
+
+\input{experiments/experiment014/presentation/timing_table}
 \begin{figure*}[pos=!tbp]
 \centering
-\includegraphics[width=.95\textwidth]{experiments/experiment014/outputs/timing_100.pdf}
-\caption{Median first-score latency and total elapsed time for $M=100$ at the strict cutoff. Stars denote partial times to termination; crosses denote completed searches failing numerical parity. Common inverse-map costs are excluded. The ordinate is logarithmic (base 2); corresponding panels in Fig.~\ref{fig:timing400} share the same limits.}
-\label{fig:timing100}
-\end{figure*}
-\begin{figure*}[pos=!tbp]
-\centering
-\includegraphics[width=.95\textwidth]{experiments/experiment014/outputs/timing_400.pdf}
-\caption{Median first-score latency and total elapsed time for $M=400$, using the same axes, methods, and status symbols as Fig.~\ref{fig:timing100}.}
-\label{fig:timing400}
+\includegraphics[width=.98\textwidth]{experiments/experiment014/presentation/timing_combined.pdf}
+\caption{Median first-score latency and total elapsed time for the two smoothness grids at the strict cutoff. Color identifies the backend; circles and solid lines denote $M=100$, hollow squares and translucent dashed lines denote $M=400$. Stars mark partial times to termination and crosses mark completed searches failing numerical parity. Lines do not connect different validation states. The vertical axes are logarithmic (base 2); shared inverse-map costs are excluded.}
+\label{fig:timing-combined}
 \end{figure*}
 
-In the earlier four-backend Experiment010 sensitivity study, under the $10^{-6}$ cutoff, all 24 Banded smoothness-grid searches finish and pass independent parity; the maximum scaled score discrepancy is $8.76\times10^{-8}$ and the maximum relative selected-fit discrepancy is $1.08\times10^{-8}$. At $n=512$ their complete-search medians are 288.23 ms (CV) and 213.49 ms (GCV), compared with 44.73 and 38.70 ms for right-only SVD in that earlier experiment. These historical results illustrate why a strict residual rejection does not alone establish an inaccurate selected fit under a tested relaxation; the current sensitivity results are reported separately above. The auxiliary logarithmic grid reaches different penalties and is not a controlled comparison of search-coordinate efficiency.
-
-These timings characterize a small matched workload, not adaptive optimization or end-to-end inversion time. Larger samples, other orders and compiled structured recurrences are needed for broader performance claims. The separately measured common inverse-map costs, dense-versus-spectral inversion benchmark, tolerance sensitivity, and all candidate-level records remain in the reproducibility archive.
+These timings characterize matched finite grids rather than adaptive or end-to-end search. Larger samples, other orders and compiled structured recurrences are needed for broader claims. The earlier tolerance study (Experiment010), mapping costs and all candidate-level records remain in the reproducibility archive.
