@@ -6,6 +6,15 @@
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{graphicx,booktabs,tabularx,enumitem,url,capt-of}
 \usepackage{xcolor}
+\usepackage{placeins} % Keep floats within their scientific discussion.
+% CAS uses a very high float-page threshold; allow mixed text/float pages
+% and ordinary float pages when genuinely needed, without changing geometry.
+\renewcommand{\floatpagefraction}{.55}
+\renewcommand{\dblfloatpagefraction}{.55}
+\renewcommand{\textfraction}{.10}
+\renewcommand{\topfraction}{.90}
+\renewcommand{\bottomfraction}{.90}
+\renewcommand{\dbltopfraction}{.90}
 % Journal-compatible, scalable caption type and double-stroke real-number symbol.
 \usepackage[scaled=0.95]{helvet}
 \usepackage{dsfont}
@@ -50,8 +59,6 @@
 \newtheorem{remark}[theorem]{Remark}
 \begin{document}
 \let\WriteBookmarks\relax
-\def\floatpagepagefraction{1}
-\def\textpagefraction{.001}
 \shorttitle{Spectral Methods for Smoothing Parameter Selection}
 \shortauthors{Espino-Montelongo and Cort\'es-Toto}
 \title[mode=title]{Spectral Methods for Smoothing Parameter Selection in Penalized Least Squares}
@@ -71,7 +78,7 @@
  country={Mexico}}
 \cortext[cor1]{Corresponding author}
 \begin{abstract}
-Smoothing-parameter selection in finite-difference Penalized Least Squares (PLS) requires repeated computation of statistical scores, not merely repeated trend fits. For unweighted observations and a fixed, possibly nonzero difference reference, we organize exact criterion evaluation around one reduced Singular Value Decomposition (SVD) of the rectangular difference operator. Rank normalization of the established trace reduction yields a bounded smoothness coordinate with a unique inverse and analytic endpoint fits. The retained spectrum supplies residual norms, leverage complements and Effective Degrees of Freedom, and permits analytic differentiation of ordinary Cross-Validation (CV). An exact counterexample proves that CV and its root-mean-square form need not be convex in normalized smoothness; a rational stationarity characterization separates exact certification from practical grid-based local refinement. Workload bounds and a small matched computational comparison distinguish spectral reuse, Gram eigendecomposition, right-only SVD, banded Cholesky and naive dense inversion. A beta-mixture example illustrates multiple CV minima, and a linear-trend example illustrates degree-matched extrapolation. The contribution is a unified criterion-computation and search framework, not a new smoother or a guarantee of global numerical optimization.
+Smoothing-parameter selection in finite-difference Penalized Least Squares (PLS) requires repeated computation of statistical scores, not merely repeated trend fits. For unweighted observations and a fixed, possibly nonzero difference reference, we organize exact criterion evaluation around one reduced Singular Value Decomposition (SVD) of the rectangular difference operator. Rank normalization of the established trace reduction yields a bounded smoothness coordinate with a unique inverse and analytic endpoint fits. The retained spectrum supplies residual norms, leverage complements and Effective Degrees of Freedom, and permits analytic differentiation of ordinary Cross-Validation (CV). An exact counterexample proves that CV and its root-mean-square form need not be convex in normalized smoothness; a rational stationarity characterization separates exact certification from practical grid-based local refinement. Workload bounds and a matched computational comparison distinguish spectral reuse, Gram eigendecomposition, right-only SVD, banded Cholesky and naive dense inversion. A beta-mixture test signal illustrates multiple CV minima and provides the common setting for a sample-size timing comparison; a linear-trend example illustrates degree-matched extrapolation. The contribution is a unified criterion-computation and search framework, not a new smoother or a guarantee of global numerical optimization.
 \end{abstract}
 \begin{keywords}
 Penalized Least Squares \sep smoothness index \sep spectral decomposition
@@ -96,17 +103,21 @@ Penalized Least Squares \sep smoothness index \sep spectral decomposition
 \input{sections/focused_spectral}
 \input{sections/focused_cost}
 \input{sections/focused_refinement}
-\input{sections/focused_benchmark}
-
-% V. One compact, reproducible example after the theory.
-\section{Reproducible illustration}\label{sec:software}
+% IV. One numerical study, from search geometry to scaling and extrapolation.
+\section{Numerical experiments}\label{sec:software}
 \input{sections/focused_beta}
+\input{sections/focused_benchmark}
+% Close the common beta-mixture study before the separate linear illustration.
+\FloatBarrier
+\input{sections/focused_linear}
+\FloatBarrier
 
 % VI. Implications and open questions.
 \input{sections/compact_conclusion}
 
 \input{sections/focused_reproducibility}
 \input{sections/focused_declarations}
+\FloatBarrier
 \bibliographystyle{cas-model2-names}
 % References are reused without duplicating/diverging the existing BibTeX source.
 \bibliography{references,algorithmic_references}

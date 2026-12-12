@@ -1,4 +1,4 @@
-\subsection{A beta-mixture trend with multiple CV minima}
+\subsection{Beta-mixture test signal and CV stationary points}
 \label{sec:cv-beta}
 Following the nonlinear test function in \citet[Eq.~(24)]{cortes2017}, also attributed there to \citet{wahba1985} and \citet{krivobokova2013}, define
 \begin{equation}\label{eq:beta-trend}
@@ -11,25 +11,15 @@ where
 \frac{\Gamma(a+b)}{\Gamma(a)\Gamma(b)}
 x^{a-1}(1-x)^{b-1}.
 \]
-The two peaks have different widths and heights. We use $y_i=f(x_i)+0.5\varepsilon_i$, independent standard-normal errors, $\mu=0$, and no seasonality. This is an adaptation of the low-noise setting of \citet{cortes2017}, not a replication of their factorial experiment.
+The two peaks have different widths and heights. Both the stationary-point illustration and the timing study below use $x_i=(i-1)/(n-1)$ and $y_i=f(x_i)+0.5\varepsilon_i$, with independent standard-normal errors, $\mu=0$, and no seasonality. This is an adaptation of the low-noise setting of \citet{cortes2017}, not a replication of their factorial experiment.
 
-The purpose-selected realization uses $n=64$, $x_i=(i-1)/63$, $d=3$ and NumPy seed 32. We scan the analytic derivative on 6001 log-penalties in $[-15,35]$, refine sign-changing brackets and independently check the detected minima by explicit deletion. This example illustrates existence, not prevalence; the exact nonconvexity witness remains independent of the simulation.
+We first examine a purpose-selected realization with $n=64$, $d=3$ and NumPy seed 32. We scan the analytic derivative on 6001 log-penalties in $[-15,35]$, refine sign-changing brackets and independently check the detected minima by explicit deletion. This example illustrates existence, not prevalence; the exact nonconvexity witness remains independent of the simulation.
 \input{experiments/experiment005/outputs/illustration_findings}
-\begin{figure*}[t]
+Figure~\ref{fig:beta-minima} shows the competing fits and CV profile. The two minima motivate scanning a grid before local refinement. We next examine the computational cost of repeated criterion evaluation on the same test signal as the sample size increases.
+\begin{figure*}[pos=!tbp]
 \centering
 \includegraphics[width=.95\textwidth]{experiments/experiment005/outputs/beta_illustration.pdf}
 \caption{Selected beta-mixture realization: observed series and competing local-minimum fits (left), and CV RMSE versus normalized smoothness (right). Stationary points are numerically detected, not globally certified; numerical values are archived with the figure.}
 \label{fig:beta-minima}
 \end{figure*}
 
-\subsection{Difference order and extrapolation of a linear trend}
-\label{sec:selector-comparison}
-For a separate extrapolation example, adapt the linear trend of \citet[Eq.~(23)]{cortes2017} to $f(x)=4x$ on 128 equally spaced points $x_i=(i-1)/127$ in $[0,1]$. We use independent Gaussian errors with standard deviation $0.5$, NumPy seed 32, $\mu=0$, and no seasonality. Fit only the 89 observations with $x_i\leq0.7$; the remaining 39 points form the held-out future region. For each $d=1,\ldots,6$, select a penalty by CV and GCV on the observed prefix using 6001 equally spaced log-penalties in $[-25,35]$, refining sampled local minima and including endpoint limits. The maximum-smoothness nullspace has polynomial degree at most $d-1$; a finite-penalty fitted trend need not be polynomial. Forecasts are constructed separately by fitting an endpoint-anchored polynomial of degree $d-1$ to the final eight fitted trend values. Neither the future observations nor the latent signal enters selection or fitting.
-
-Both CV and GCV select $d=2$ and the constrained endpoint $s=1$ (equivalently, $\lambda\to\infty$). The fitted trend and its linear continuation agree with training-only Ordinary Least Squares. The historical and future signal RMSEs are $0.06070$ and $0.16455$, respectively, the smallest among the six orders for both criteria in this realization. Higher-degree continuation can amplify small endpoint errors over the forecast horizon. This example does not establish general order-selection consistency or forecast optimality of retrospective CV. The matched beta-mixture extrapolation remains available in Experiment011 of the research archive.
-\begin{figure*}[t]
-\centering
-\includegraphics[width=.95\textwidth]{experiments/experiment013/outputs/linear_forecast.pdf}
-\caption{Linear trend and degree-matched continuation. (a) CV-selected fits and continuations, with $x>0.7$ held out (shaded); open circles are withheld observations. Panel (a) is clipped visually to $[-1,6]$. (b) Historical and (c) future signal RMSE for CV and GCV, computed without clipping; panel (c) uses a logarithmic vertical scale. All numerical values are archived with the figure.}
-\label{fig:selector-comparison}
-\end{figure*}
