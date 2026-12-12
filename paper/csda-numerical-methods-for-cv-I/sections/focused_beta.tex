@@ -13,7 +13,7 @@ x^{a-1}(1-x)^{b-1}.
 \]
 The two peaks have different widths and heights. Both the stationary-point illustration and the timing study below use $x_i=(i-1)/(n-1)$ and $y_i=f(x_i)+0.5\varepsilon_i$, with independent standard-normal errors, $\mu=0$, and no seasonality. This is an adaptation of the low-noise setting of \citet{cortes2017}, not a replication of their factorial experiment.
 
-We first examine a purpose-selected realization with $n=64$, $d=3$ and NumPy seed 32. We scan the analytic derivative on 6001 log-penalties in $[-15,35]$, refine sign-changing brackets and independently check the detected minima by explicit deletion. This example illustrates existence, not prevalence; the exact nonconvexity witness remains independent of the simulation.
+We first examine a purpose-selected realization with $n=64$, $d=3$ and NumPy seed 32. We scan the analytic derivative on 6001 log-penalties in $[-15,35]$, refine sign-changing brackets, retain roots with $0.001<s<0.99999$ for this interior illustration, and independently check the detected minima by explicit deletion. This example illustrates existence, not prevalence; the exact nonconvexity witness remains independent of the simulation.
 \input{experiments/experiment005/outputs/illustration_findings}
 Figure~\ref{fig:beta-minima} shows the competing fits and CV profile. The two minima motivate scanning a grid before local refinement. We next examine the computational cost of repeated criterion evaluation on the same test signal as the sample size increases.
 \begin{figure*}[pos=!tbp]
