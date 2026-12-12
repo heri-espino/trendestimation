@@ -1,0 +1,417 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{stix2}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amsthm,booktabs,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black,citecolor=blue!45!black]{hyperref}
+\newtheorem{proposition}{Proposition}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\allowdisplaybreaks[1]
+\title{On the inversion of the normalized smoothness index in penalized least squares}
+\author{Heriberto Espino-Montelongo\\Universidad de las Am\'ericas Puebla}
+\date{December 2026 --- Research note for discussion}
+\begin{document}
+\maketitle
+\begin{abstract}
+We derive the inverse of the rank-normalized smoothness index as the unique nonnegative solution of a scalar rational equation. Clearing its denominators gives a polynomial whose degree is controlled by the positive penalty spectrum. We develop the linear, quadratic, cubic and quartic cases explicitly, discuss the scope of Abel--Ruffini, and illustrate the theory with second-order difference matrices of ranks one through five. Guaranteed spectral-mean bounds, endpoint expansions and a monotone Newton iteration follow. This is a working mathematical note, not a claim of novelty or empirical superiority.
+\end{abstract}
+
+\section{Problem and spectral representation}
+Let $n>d\ge1$, $r=n-d$, and $D_d\in\mathbb R^{r\times n}$ be the unscaled forward difference matrix:
+\[
+ (D_dt)_i=\sum_{j=0}^d(-1)^{d-j}\binom dj t_{i+j}.
+\]
+For observations $y$ and a fixed reference $\mu$, the penalized least-squares estimate minimizes
+\[
+ \|y-t\|_2^2+\lambda\|D_dt-\mu\mathbf1_r\|_2^2,\qquad\lambda\ge0.
+\]
+The linear part of the affine estimate is
+$H_\lambda=(I_n+\lambda D_d^\top D_d)^{-1}$.
+Define the normalized smoothness and its inverse by
+\begin{equation}\label{def}
+ S_d(\lambda)=\frac{n-\operatorname{tr}(H_\lambda)}{r},
+ \qquad\Lambda_{n,d}(s)=S_d^{-1}(s).
+\end{equation}
+The index depends on $n,d,\lambda$, not on $y$ or the fixed $\mu$.
+The original $n$-normalized index of Guerrero (2007) and Cort\'es-Toto et al.\ (2017) has upper limit $r/n$; the present index rescales it by $n/r$.
+
+The first $r$ columns of $D_d$ form an upper triangular matrix with nonzero diagonal, so its rank is $r$. Write a full singular value decomposition
+\[
+ D_d=U[\operatorname{diag}(\rho_1,\ldots,\rho_r)\ \ 0]V^\top,
+ \qquad \rho_i>0.
+\]
+With $\delta_i=\rho_i^2$ we obtain
+\[
+ D_d^\top D_d=V\operatorname{diag}(\delta_1,\ldots,\delta_r,
+ \underbrace{0,\ldots,0}_{d})V^\top.
+\]
+The $r$ positive eigenvalues are also precisely the eigenvalues of the smaller positive definite matrix $B=D_dD_d^\top$. Therefore
+\begin{align*}
+ H_\lambda&=V\operatorname{diag}\left(
+ \frac1{1+\lambda\delta_1},\ldots,\frac1{1+\lambda\delta_r},
+ \underbrace{1,\ldots,1}_{d}\right)V^\top,\\
+ \operatorname{tr}(H_\lambda)&=d+\sum_{i=1}^r\frac1{1+\lambda\delta_i}.
+\end{align*}
+The last equality uses cyclic invariance of the trace. Substitution into \eqref{def} cancels the null-space contribution:
+\begin{equation}\label{spectral}
+ \boxed{S_d(\lambda)=1-\frac1r\sum_{i=1}^r\frac1{1+\lambda\delta_i}
+ =\frac1r\sum_{i=1}^r\frac{\lambda\delta_i}{1+\lambda\delta_i}.}
+\end{equation}
+No eigenvectors or matrix inverses are needed once the positive eigenvalues are known. There are $r$ positive spectral directions, counted with multiplicity, rather than merely $r$ eigenvectors of the full matrix.
+
+\section{Why the inverse exists}
+Differentiating the finite sum gives
+\[
+ S_d'(\lambda)=\frac1r\sum_i\frac{\delta_i}{(1+\lambda\delta_i)^2}>0,
+ \qquad
+ S_d''(\lambda)=-\frac2r\sum_i\frac{\delta_i^2}{(1+\lambda\delta_i)^3}<0.
+\]
+Since $S_d(0)=0$ and $S_d(\lambda)\to1$ as $\lambda\to\infty$, continuity and strict monotonicity show that $S_d:[0,\infty)\to[0,1)$ is a bijection. Every $0<s<1$ has exactly one positive solution. The endpoints are $\Lambda_{n,d}(0)=0$ and, by extension, $\Lambda_{n,d}(1)=+\infty$ (not a finite root).
+Differentiating $S_d(\Lambda_{n,d}(s))=s$ proves
+\[
+ \Lambda_{n,d}'(s)=\frac1{S_d'(\lambda)},\qquad
+ \Lambda_{n,d}''(s)=-\frac{S_d''(\lambda)}{[S_d'(\lambda)]^3}>0,
+ \quad \lambda=\Lambda_{n,d}(s).
+\]
+Thus the inverse is increasing and strictly convex.
+
+\section{Inversion rank by rank}
+Prescribe $0<s<1$. The problem is to isolate $\lambda$ from
+\begin{equation}\label{sum}
+ \sum_{i=1}^r\frac1{1+\lambda\delta_i}=r(1-s).
+\end{equation}
+All denominators are positive for $\lambda\ge0$, so multiplying them out preserves equivalence on the admissible domain.
+
+\subsection{Rank one: one positive eigenvalue}
+If $r=1$, then
+\[
+ s=\frac{\lambda\delta_1}{1+\lambda\delta_1}
+ \ \Longleftrightarrow\ s+s\lambda\delta_1=\lambda\delta_1
+ \ \Longleftrightarrow\ \boxed{\lambda=\frac{s}{(1-s)\delta_1}.}
+\]
+The denominator disappears after one multiplication; the resulting equation is linear.
+
+\subsection{Rank two: two positive eigenvalues}
+For $r=2$, equation \eqref{sum} reads
+\[
+ \frac1{1+\lambda\delta_1}+\frac1{1+\lambda\delta_2}=2(1-s).
+\]
+Adding fractions gives
+\[
+ \frac{2+\lambda(\delta_1+\delta_2)}
+ {1+\lambda(\delta_1+\delta_2)+\lambda^2\delta_1\delta_2}=2(1-s).
+\]
+Multiplying and collecting powers, then dividing by two, yields
+\begin{equation}\label{quad}
+ (1-s)\delta_1\delta_2\lambda^2+
+ (\tfrac12-s)(\delta_1+\delta_2)\lambda-s=0.
+\end{equation}
+Let $a=(1-s)\delta_1\delta_2>0$ and
+$b=(\tfrac12-s)(\delta_1+\delta_2)$. The roots have opposite signs because their product is $-s/a<0$. Hence the unique admissible root is
+\[
+ \boxed{\Lambda_{n,d}(s)=\frac{-b+\sqrt{b^2+4as}}{2a}.}
+\]
+For $b\ge0$, the equivalent form $2s/(b+\sqrt{b^2+4as})$ avoids cancellation near $s=0$.
+
+\subsection{Rank three: three positive eigenvalues}
+Define the elementary symmetric sums
+\[
+ e_1=\delta_1+\delta_2+\delta_3,\quad
+ e_2=\delta_1\delta_2+\delta_1\delta_3+\delta_2\delta_3,\quad
+ e_3=\delta_1\delta_2\delta_3.
+\]
+The common denominator is $1+e_1\lambda+e_2\lambda^2+e_3\lambda^3$.
+For example, the numerator contributed by the first fraction is
+$(1+\lambda\delta_2)(1+\lambda\delta_3)$.
+Adding all three such numerators gives $3+2e_1\lambda+e_2\lambda^2$:
+each eigenvalue occurs twice, while each pair occurs once. Hence
+\[
+ \frac{3+2e_1\lambda+e_2\lambda^2}
+ {1+e_1\lambda+e_2\lambda^2+e_3\lambda^3}=3(1-s).
+\]
+After multiplying by the denominator and collecting terms,
+\begin{equation}\label{cubic}
+ \boxed{3(1-s)e_3\lambda^3+(2-3s)e_2\lambda^2+
+ (1-3s)e_1\lambda-3s=0.}
+\end{equation}
+This cubic is solvable by radicals using Cardano's method. The polynomial may have other roots, but only one is positive. Appendix~\ref{cardano} explains the reduction and root choice.
+
+\subsection{Rank four: four positive eigenvalues}
+Now let $e_k$ be the sum of all products of $k$ distinct indexed eigenvalues. In particular,
+\[
+\begin{aligned}
+ e_1&=\delta_1+\delta_2+\delta_3+\delta_4,\\
+ e_2&=\delta_1\delta_2+\delta_1\delta_3+\delta_1\delta_4+
+ \delta_2\delta_3+\delta_2\delta_4+\delta_3\delta_4,\\
+ e_3&=\delta_1\delta_2\delta_3+\delta_1\delta_2\delta_4+
+ \delta_1\delta_3\delta_4+\delta_2\delta_3\delta_4,\\
+ e_4&=\delta_1\delta_2\delta_3\delta_4.
+\end{aligned}
+\]
+The common denominator is $P=1+e_1\lambda+e_2\lambda^2+e_3\lambda^3+e_4\lambda^4$.
+The numerator of the sum in \eqref{sum} is
+$4+3e_1\lambda+2e_2\lambda^2+e_3\lambda^3$,
+because a product of $k$ indexed eigenvalues occurs in $4-k$ of the four summands. Equating the ratio to $4(1-s)$ gives
+\begin{equation}\label{quartic}
+\begin{split}
+ 4(1-s)e_4\lambda^4+(3-4s)e_3\lambda^3
+ &+(2-4s)e_2\lambda^2\\
+ &+(1-4s)e_1\lambda-4s=0.
+\end{split}
+\end{equation}
+This quartic can be solved by Ferrari's method, which reduces it to a cubic resolvent and two quadratic equations (Appendix~\ref{ferrari}). Again, select the unique positive root.
+
+\section{General rank and the Abel--Ruffini theorem}
+For arbitrary $r$, set
+\[
+ P(\lambda)=\prod_{i=1}^r(1+\lambda\delta_i)
+ =\det(I_r+\lambda B)=\sum_{k=0}^r e_k\lambda^k,\qquad e_0=1.
+\]
+By the product rule,
+\[
+ \frac{P'(\lambda)}{P(\lambda)}=
+ \sum_{i=1}^r\frac{\delta_i}{1+\lambda\delta_i},
+ \qquad S_d(\lambda)=\frac{\lambda P'(\lambda)}{rP(\lambda)}.
+\]
+Thus the inverse is characterized by
+\begin{equation}\label{general}
+ \boxed{\lambda P'(\lambda)-rsP(\lambda)
+ =\sum_{k=0}^r(k-rs)e_k\lambda^k=0.}
+\end{equation}
+Equivalently, the numerator of the reciprocal sum in \eqref{sum} is
+$rP-\lambda P'=\sum_{k=0}^r(r-k)e_k\lambda^k$.
+For $0<s<1$, the degree is exactly $r$ before cancellation because the leading coefficient is $r(1-s)e_r>0$. The constant is $-rs<0$. The coefficient sequence changes sign exactly once, ignoring zeros, so Descartes' rule of signs independently gives exactly one positive root.
+
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+Rank $r$ & Polynomial before cancellation & General radical formula\\
+\midrule
+1 & Linear & Yes\\
+2 & Quadratic & Yes\\
+3 & Cubic & Yes (Cardano)\\
+4 & Quartic & Yes (Ferrari)\\
+5 & Quintic & Not in general\\
+6 or more & Higher degree & Not in general\\
+\bottomrule
+\end{tabular}
+\end{center}
+The Abel--Ruffini theorem states that there is no general formula using a finite number of arithmetic operations and radicals for arbitrary polynomials of degree five or greater. Galois theory explains this through the nonsolvability of the generic symmetric group $S_r$ for $r\ge5$. This theorem does \emph{not} prove that every quintic is unsolvable by radicals, nor that the structured family \eqref{general} is generically unsolvable. Such a claim would require a separate Galois-group analysis. A unique positive real root need not be expressible by radicals, and the absence of a radical formula never prevents numerical inversion.
+
+\textbf{Multiplicity matters.} Suppose the distinct positive eigenvalues are $\eta_1,\ldots,\eta_m$ with multiplicities $w_j$ summing to $r$. Equation \eqref{sum} becomes
+\[
+ \sum_{j=1}^m\frac{w_j}{1+\lambda\eta_j}=r(1-s).
+\]
+Clearing only distinct denominators yields a degree-$m$ polynomial: the leading coefficient on the right is $r(1-s)\prod_j\eta_j$, whereas the left numerator has degree at most $m-1$. Thus the relevant reduced degree is the number of distinct positive eigenvalues, not necessarily rank. If all eigenvalues are equal to $\eta$, the inverse is simply $s/[(1-s)\eta]$ for every rank. For $d=0$, $D_0=I_n$ and this gives $s/(1-s)$.
+
+\section{Worked second-order difference examples}
+Fix $d=2$ and increase $n$ from three to seven. Each row of $D_2$ contains the stencil $(1,-2,1)$; the Gram matrix $B$ has diagonal $6$, first off-diagonal $-4$, and second off-diagonal $1$. Increasing $n$ increases the rank $r=n-2$, not the difference order.
+
+\subsection{Rank one: $n=3$}
+\[
+ D_2=\begin{pmatrix}1&-2&1\end{pmatrix},\qquad B=(6).
+\]
+Thus $S_2(\lambda)=6\lambda/(1+6\lambda)$ and
+$\Lambda_{3,2}(s)=s/[6(1-s)]$. At $s=0.9$, $\lambda=1.5$ exactly.
+
+\subsection{Rank two: $n=4$}
+\[
+ D_2=\begin{pmatrix}1&-2&1&0\\0&1&-2&1\end{pmatrix},
+ \quad B=\begin{pmatrix}6&-4\\-4&6\end{pmatrix}.
+\]
+The characteristic equation $(6-\delta)^2-16=0$ gives $\delta_1=2,\delta_2=10$. Therefore
+\[
+ S_2(\lambda)=1-\tfrac12\left(\frac1{1+2\lambda}+
+ \frac1{1+10\lambda}\right)
+ =\frac{6\lambda+20\lambda^2}{1+12\lambda+20\lambda^2}.
+\]
+Setting this to $s$ gives $20(1-s)\lambda^2+(6-12s)\lambda-s=0$.
+The positive quadratic root is
+\[
+ \boxed{\Lambda_{4,2}(s)=
+ \frac{12s-6+\sqrt{(6-12s)^2+80s(1-s)}}{40(1-s)}.}
+\]
+At $s=0.9$, it is approximately $2.574773$.
+
+\subsection{Rank three: $n=5$}
+\[
+ B=\begin{pmatrix}6&-4&1\\-4&6&-4\\1&-4&6\end{pmatrix},
+ \qquad P=1+18\lambda+75\lambda^2+50\lambda^3.
+\]
+The eigenvalues are $5,(13-\sqrt{129})/2,(13+\sqrt{129})/2$.
+Using the determinant identity gives
+\[
+ S_2(\lambda)=\frac{18\lambda+150\lambda^2+150\lambda^3}
+ {3(1+18\lambda+75\lambda^2+50\lambda^3)}.
+\]
+The target equation is
+\[
+ 150(1-s)\lambda^3+75(2-3s)\lambda^2+
+ 18(1-3s)\lambda-3s=0.
+\]
+For $s=0.9$ this becomes
+$15\lambda^3-52.5\lambda^2-30.6\lambda-2.7=0$,
+whose positive root is approximately $4.018764$.
+
+\subsection{Rank four: $n=6$}
+\[
+ B=\begin{pmatrix}
+ 6&-4&1&0\\-4&6&-4&1\\1&-4&6&-4\\0&1&-4&6
+ \end{pmatrix}.
+\]
+Its determinant polynomial is
+$P=1+24\lambda+166\lambda^2+328\lambda^3+105\lambda^4$.
+Therefore
+\[
+ S_2(\lambda)=\frac{24\lambda+332\lambda^2+984\lambda^3+420\lambda^4}
+ {4(1+24\lambda+166\lambda^2+328\lambda^3+105\lambda^4)}.
+\]
+The equation for the inverse is
+\[
+ 420(1-s)\lambda^4+328(3-4s)\lambda^3+
+ 166(2-4s)\lambda^2+24(1-4s)\lambda-4s=0.
+\]
+At $s=0.9$ it reads
+$42\lambda^4-196.8\lambda^3-265.6\lambda^2-62.4\lambda-3.6=0$;
+its positive root is approximately $5.817152$.
+
+\subsection{Rank five: $n=7$}
+For the same Gram stencil, the determinant polynomial is
+\[
+ P=1+30\lambda+293\lambda^2+1050\lambda^3+
+ 1134\lambda^4+196\lambda^5.
+\]
+Consequently the inverse satisfies
+\begin{align*}
+ 980(1-s)\lambda^5+1134(4-5s)\lambda^4
+ &+1050(3-5s)\lambda^3\\
+ +293(2-5s)\lambda^2+30(1-5s)\lambda-5s&=0.
+\end{align*}
+At $s=0.9$, the positive root is approximately $7.932640$.
+We have an exact algebraic characterization, but no general quintic radical formula is supplied by Abel--Ruffini. No claim is made about the Galois group of this particular equation.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & $r$ & $\Lambda(0.50)$ & $\Lambda(0.90)$ & $\Lambda(0.99)$\\
+\midrule
+3&1&0.166667&1.500000&16.500000\\
+4&2&0.223607&2.574773&29.567414\\
+5&3&0.259486&4.018764&48.983437\\
+6&4&0.283146&5.817152&75.993742\\
+7&5&0.300194&7.932640&111.804334\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table uses scalar spectral root-finding, rounded to six decimal places, not evaluation of Cardano or Ferrari formulas. These examples demonstrate why identical smoothness targets need not correspond to identical penalties at different series lengths.
+
+\section{Bounds, asymptotics and numerical inversion}
+Let $A=r^{-1}\sum_i\delta_i$ and $H=(r^{-1}\sum_i\delta_i^{-1})^{-1}$ be the arithmetic and harmonic spectral means.
+\begin{proposition}
+For $0<s<1$ the inverse satisfies
+\begin{equation}\label{bounds}
+ \boxed{\frac{s}{(1-s)A}\le\Lambda_{n,d}(s)\le\frac{s}{(1-s)H}.}
+\end{equation}
+For the unscaled difference matrix $A=\binom{2d}{d}$, and
+$H=r/\operatorname{tr}(B^{-1})$.
+\end{proposition}
+The proof is in the appendix. In particular the lower bound needs no spectral decomposition, and for $n=4,d=2$, $A=6$, $H=10/3$, giving $[1.5,2.7]$ at $s=0.9$.
+Writing $m_k=r^{-1}\sum_i\delta_i^k$, the endpoint expansions for fixed $n,d$ are
+\begin{align*}
+ \Lambda_{n,d}(s)&=\frac{s}{m_1}+\frac{m_2}{m_1^3}s^2+O(s^3),&&s\to0,\\
+ \Lambda_{n,d}(s)&=\frac{m_{-1}}{1-s}-\frac{m_{-2}}{m_{-1}}+O(1-s),&&s\to1.
+\end{align*}
+Newton's method applied to \eqref{spectral} has update
+\[
+ \lambda_{k+1}=\lambda_k-
+ \frac{\sum_i\lambda_k\delta_i/(1+\lambda_k\delta_i)-rs}
+ {\sum_i\delta_i/(1+\lambda_k\delta_i)^2}.
+\]
+Starting from the lower bound in \eqref{bounds} guarantees monotone convergence from below in exact arithmetic. In floating point, safeguard steps with a bracket, or use Brent's method. Each evaluation costs $O(r)$ after eigenvalue preprocessing; forming high-degree polynomial coefficients is generally unnecessary and may be ill-conditioned. The spectrum is reusable across time series of the same length and order.
+With $\theta=\log\lambda$, $\ell(x)=(1+e^{-x})^{-1}$, one also has
+\[
+ S_d(e^\theta)=r^{-1}\sum_i\ell(\theta+\log\delta_i).
+\]
+Near $s=1$, evaluate the complementary sum directly rather than subtracting nearly equal quantities. The bounds and expansions are theoretical initialization candidates, not benchmarked speedups. Inverting prescribed smoothness does not decide which smoothness is statistically optimal.
+
+\appendix
+\section{Cardano reduction for the cubic}\label{cardano}
+Write a cubic as $a\lambda^3+b\lambda^2+c\lambda+f=0$, with $a\ne0$.
+After division by $a$, substitute $\lambda=x-b/(3a)$ to obtain
+\[
+ x^3+px+q=0,\quad p=\frac ca-\frac{b^2}{3a^2},\quad
+ q=\frac{2b^3}{27a^3}-\frac{bc}{3a^2}+\frac fa.
+\]
+Write $x=u+v$. Expanding,
+$x^3+px+q=u^3+v^3+(3uv+p)(u+v)+q$.
+Choose $uv=-p/3$ and $u^3+v^3=-q$. Thus $u^3,v^3$ solve the quadratic
+$z^2+qz-p^3/27=0$, giving
+\[
+ u^3=-q/2+\sqrt{\Delta},\qquad
+ v^3=-q/2-\sqrt{\Delta},\quad
+ \Delta=(q/2)^2+(p/3)^3.
+\]
+Choose compatible cube-root branches satisfying $uv=-p/3$ and recover $\lambda=u+v-b/(3a)$. If $\Delta<0$, complex intermediate quantities can occur even though all three roots are real; a trigonometric representation or a numerical solver is convenient. The admissible solution is the unique positive real root of \eqref{cubic}. In degenerate cases use the reduced equation directly (e.g.\ $p=q=0$ gives $x=0$).
+
+\section{Ferrari reduction for the quartic}\label{ferrari}
+After division by the leading coefficient, let the quartic be
+$\lambda^4+b\lambda^3+c\lambda^2+f\lambda+g=0$.
+Set $\lambda=x-b/4$ to obtain $x^4+px^2+qx+t=0$, where
+\[
+ p=c-3b^2/8,\quad q=f-bc/2+b^3/8,\quad
+ t=g-bf/4+b^2c/16-3b^4/256.
+\]
+If $q=0$, solve the quadratic in $x^2$ and take square roots.
+Otherwise factor
+\[
+ x^4+px^2+qx+t=(x^2+ux+v)(x^2-ux+w).
+\]
+Coefficient matching gives $v+w-u^2=p$, $u(w-v)=q$, $vw=t$.
+With $z=u^2>0$, the two constants are
+$v=(p+z-q/u)/2$, $w=(p+z+q/u)/2$.
+The last constraint then becomes the cubic resolvent
+\[
+ z^3+2pz^2+(p^2-4t)z-q^2=0.
+\]
+It has a positive root since its value at zero is negative and its leading coefficient is positive. Solve it by Cardano, choose $u=\sqrt z$, then solve the two quadratics in $x$ and undo the shift. Retain only the positive real $\lambda$ satisfying \eqref{quartic}. This explains why quartic inversion is possible using radicals even though it is cumbersome.
+
+\section{Proof of the spectral-mean bounds}
+For $\lambda>0$, $f(x)=\lambda x/(1+\lambda x)$ is strictly concave in $x>0$ because $f''(x)=-2\lambda^2/(1+\lambda x)^3$. Jensen's inequality gives
+$S_d(\lambda)\le \lambda A/(1+\lambda A)$.
+Conversely $g(x)=\lambda/(\lambda+x)$ is strictly convex, with
+$g''(x)=2\lambda/(\lambda+x)^3$. Applying Jensen to $x=\delta_i^{-1}$ gives
+$S_d(\lambda)\ge \lambda H/(1+\lambda H)$.
+Set $S_d(\lambda)=s$ and rearrange both inequalities to obtain \eqref{bounds}. Equality for $0<s<1$ holds precisely when all positive eigenvalues coincide.
+Every row of $D_d$ has squared norm
+$\sum_{j=0}^d\binom dj^2=\binom{2d}{d}$ by Vandermonde's identity. Consequently
+$A=\operatorname{tr}(B)/r=\binom{2d}{d}$.
+The harmonic mean follows from the eigenvalues of $B^{-1}$.
+If only $\delta_{\min}$ is available, $s/[(1-s)\delta_{\min}]$ is a generally looser upper bound.
+
+\section{Endpoint expansions}
+The geometric series gives $S_d(\lambda)=m_1\lambda-m_2\lambda^2+O(\lambda^3)$.
+Substitute $\lambda=a s+b s^2+O(s^3)$; matching coefficients yields $a=1/m_1$ and $b=m_2/m_1^3$.
+For the other endpoint put $\epsilon=1-s$ and $x=1/\lambda$.
+The reciprocal sum gives $\epsilon=m_{-1}x-m_{-2}x^2+O(x^3)$, so
+$x=\epsilon/m_{-1}+m_{-2}\epsilon^2/m_{-1}^3+O(\epsilon^3)$.
+Taking reciprocals proves the stated large-penalty expansion.
+The expansions are for a fixed positive spectrum and need not be uniform in $n$.
+
+\section{Monotone Newton convergence}
+Let $\lambda_*=\Lambda_{n,d}(s)$ and $0\le\lambda_k\le\lambda_*$.
+Concavity implies
+$S_d(\lambda_*)\le S_d(\lambda_k)+S_d'(\lambda_k)(\lambda_*-\lambda_k)$.
+Thus
+\[
+ 0\le\frac{s-S_d(\lambda_k)}{S_d'(\lambda_k)}\le\lambda_*-\lambda_k.
+\]
+Newton iterates increase and are bounded above by the root, so have a limit.
+Continuity and positivity of the derivative imply the limit solves $S_d(\lambda)=s$, hence is $\lambda_*$. This exact-arithmetic argument does not eliminate finite-precision safeguards.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{0pt}
+\bibitem{guerrero} Guerrero, V. M. (2007). Time series smoothing by penalized least squares. \emph{Statistics \& Probability Letters}, 77, 1225--1234. \href{https://doi.org/10.1016/j.spl.2007.03.006}{doi:10.1016/j.spl.2007.03.006}.
+\bibitem{cortes} Cort\'es-Toto, D., Guerrero, V. M., \& Reyes, H. J. (2017). Trend smoothness achieved by penalized least squares with the smoothing parameter chosen by optimality criteria. \emph{Communications in Statistics -- Simulation and Computation}, 46(2), 1492--1507. \href{https://doi.org/10.1080/03610918.2015.1005236}{doi:10.1080/03610918.2015.1005236}.
+\bibitem{weinert} Weinert, H. L. (2007). Efficient computation for Whittaker--Henderson smoothing. \emph{Computational Statistics \& Data Analysis}, 52, 959--974. \href{https://doi.org/10.1016/j.csda.2006.11.038}{doi:10.1016/j.csda.2006.11.038}.
+\end{thebibliography}
+\end{document}
