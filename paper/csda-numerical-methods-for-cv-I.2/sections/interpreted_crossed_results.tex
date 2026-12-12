@@ -1,0 +1,43 @@
+\subsection{Crossed numerical backend and optimizer comparison}
+Experiment010 extends the preceding designs to four backends, seven optimization algorithms, CV and GCV, and both log-penalty and normalized-smoothness coordinates. The same three seeds, four sample sizes, fixed difference order and finite penalty interval are used, yielding 1,344 one-shot searches. Two-sided SVD serves as a control for right-only SVD. Grid-100 evaluates 100 equally spaced candidates in the chosen coordinate; all refiners share a 20-point scan followed by refinement of finite valleys. Bounded Brent minimizes scores directly; Brent root, Newton, secant and bisection seek stationary roots. L-BFGS-B uses the gradient. Failed derivative refinements fall back to bounded Brent.
+The spectral backends use analytical derivatives, transformed by the chain rule in smoothness. Banded uses finite differences in the actual coordinate, with step $10^{-3}$ in log-penalty and $10^{-3}$ times the interval width in smoothness. The same finite smoothness endpoints are obtained from the independent reference spectrum before timing. Each backend inverts its own map, including selected-inverse trace calls for Banded; no spectral basis is borrowed for its inversion. All inversion and score-probe costs are timed. Successful candidate scores and the selected fit are independently checked against SVD outside the timed region, using the unchanged parity and KKT thresholds. Full validity concerns attempted evaluations, not a certificate over the continuum.
+Table~\ref{tab:exp010-valid} separates numerical completion from optimization speed. All 1,008 spectral searches are fully valid in this initial design, but only 168 of 336 banded searches are fully valid. Of the 1,344 searches, 1,176 are fully valid. There are 336 rejected score attempts out of 58,717. Hollow markers in the following figures identify groups that include incomplete or numerically invalid searches; their elapsed times are not validated complete-search speedups.
+\begin{table*}[pos=tbp,width=\textwidth]\centering\small\caption{Experiment010 validity by backend and coordinate, 168 searches per row.}\label{tab:exp010-valid}\begin{tabular}{@{}llrrrr@{}}\toprule
+Backend & Coordinate & Fully valid & Partial & Other & Fallbacks\\\midrule
+Right & log-lambda & 168 & 0 & 0 & 0\\
+Right & smoothness & 168 & 0 & 0 & 0\\
+Gram & log-lambda & 168 & 0 & 0 & 0\\
+Gram & smoothness & 168 & 0 & 0 & 0\\
+Banded & log-lambda & 84 & 84 & 0 & 12\\
+Banded & smoothness & 84 & 84 & 0 & 9\\
+SVD & log-lambda & 168 & 0 & 0 & 0\\
+SVD & smoothness & 168 & 0 & 0 & 0\\
+\bottomrule\end{tabular}\end{table*}
+Figure~\ref{fig:exp010-cv-log-lambda} plots median elapsed milliseconds against $n$ on logarithmic axes; each panel holds the backend fixed and each colored curve represents an optimizer. Right-only bounded Brent or Brent root provides the fastest fully valid cell at each size. This indicates that omitting unnecessary singular vectors reduces one-shot cost in this workload even after adaptive refinement. Hollow banded markers at the larger sizes denote invalid candidate coverage, not a competitive complete search. The difference between root and bounded Brent is not simply their iteration count: the former evaluates derivatives and the latter uses only the score.
+\begin{figure*}[pos=tbp,width=\textwidth]\centering
+\includegraphics[width=.94\textwidth]{experiments/experiment010/outputs/runtime_cv_log-lambda.pdf}
+\caption{Experiment010: CV in log-lambda coordinates. Median elapsed times over three paired seeds; hollow markers identify non-fully-valid groups.}
+\label{fig:exp010-cv-log-lambda}\end{figure*}
+For CV in log-lambda coordinates, fastest fully valid median cells across sizes are: Right with Brent-bounded (2); Right with Brent-root (2). These counts are descriptive.
+Figure~\ref{fig:exp010-cv-smoothness} changes only the search coordinate relative to the preceding comparison, with the finite penalty interval held fixed. Right-only bounded Brent wins twice, Brent root once and L-BFGS-B once across the four sizes. Inversion of smoothness adds work that is absent in the log-penalty search. Banded inversion repeatedly needs selected-inverse traces; the cost is not captured by the nominal count of CV calls. The separate initial grids also differ in their penalty locations, so the observed change is a complete-policy effect, not an isolated estimate of inverse-map overhead.
+\begin{figure*}[pos=tbp,width=\textwidth]\centering
+\includegraphics[width=.94\textwidth]{experiments/experiment010/outputs/runtime_cv_smoothness.pdf}
+\caption{Experiment010: CV in smoothness coordinates. Median elapsed times over three paired seeds; hollow markers identify non-fully-valid groups.}
+\label{fig:exp010-cv-smoothness}\end{figure*}
+For CV in smoothness coordinates, fastest fully valid median cells across sizes are: Right with Brent-root (1); Right with L-BFGS-B (1); Right with Brent-bounded (2). These counts are descriptive.
+\FloatBarrier
+Figure~\ref{fig:exp010-gcv-log-lambda} replaces CV with GCV. Once the spectral basis and projected data have been prepared, GCV avoids the dense observation-wise leverage products required by CV; its per-score spectral work is linear in the number of retained modes. Consequently the decomposition can account for a larger share of the total cost. The right-only bounded and root Brent methods split the four fastest valid cells, illustrating that cheaper scores do not establish a unique best optimizer.
+\begin{figure*}[pos=tbp,width=\textwidth]\centering
+\includegraphics[width=.94\textwidth]{experiments/experiment010/outputs/runtime_gcv_log-lambda.pdf}
+\caption{Experiment010: GCV in log-lambda coordinates. Median elapsed times over three paired seeds; hollow markers identify non-fully-valid groups.}
+\label{fig:exp010-gcv-log-lambda}\end{figure*}
+For GCV in log-lambda coordinates, fastest fully valid median cells across sizes are: Right with Brent-root (2); Right with Brent-bounded (2). These counts are descriptive.
+Figure~\ref{fig:exp010-gcv-smoothness} combines the inexpensive spectral GCV score with the smoothness inverse map. Banded inversion still requires trace computation, and the grid or refiner can call the map many times. Right-only bounded Brent and Brent root again split the fastest valid cells. Together, the four panels show the interaction of setup, score complexity and optimization policy rather than a universal ordering of all possible implementations.
+\begin{figure*}[pos=tbp,width=\textwidth]\centering
+\includegraphics[width=.94\textwidth]{experiments/experiment010/outputs/runtime_gcv_smoothness.pdf}
+\caption{Experiment010: GCV in smoothness coordinates. Median elapsed times over three paired seeds; hollow markers identify non-fully-valid groups.}
+\label{fig:exp010-gcv-smoothness}\end{figure*}
+For GCV in smoothness coordinates, fastest fully valid median cells across sizes are: Right with Brent-root (2); Right with Brent-bounded (2). These counts are descriptive.
+The full summary retains timings, inverse costs, score and derivative counts, gaps and fallbacks. The Banded implementation uses a Python selected-inverse recurrence and finite-difference derivatives; comparisons do not establish universal backend superiority.
+
+\FloatBarrier
