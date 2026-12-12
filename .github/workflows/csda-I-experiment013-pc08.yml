@@ -1,0 +1,101 @@
+name: CSDA Part I Experiment013 linear final figure PC08
+on:
+  push:
+    branches: [editorial/csda-I-linear-final-figure]
+    paths:
+      - '.github/workflows/csda-I-experiment013-pc08.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: manuscript-compile-pc08
+  cancel-in-progress: false
+jobs:
+  reproduce_and_compile:
+    if: github.ref_name == 'editorial/csda-I-linear-final-figure'
+    runs-on: [self-hosted, Windows, X64]
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: powershell
+    env:
+      CONDA_EXE: 'C:\Users\175199\AppData\Local\miniconda3\Scripts\conda.exe'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Verify frozen inputs and reproduce Experiment013 only
+        run: |
+          $ErrorActionPreference='Stop'
+          if ($env:RUNNER_NAME -ne 'PCAG103A-08') { throw 'Wrong runner' }
+          if ((git rev-parse HEAD).Trim() -ne $env:GITHUB_SHA) { throw 'Source SHA mismatch' }
+          $p='paper/csda-numerical-methods-for-cv-I'
+          $env:PYTHONPATH=(Join-Path $pwd 'src')
+          & $env:CONDA_EXE run --no-capture-output -n trendestimation python "$p/experiments/experiment011/run.py" --verify-only
+          if ($LASTEXITCODE -ne 0) { throw 'Experiment011 archive verification failed' }
+          if (-not (Test-Path "$p/experiments/experiment013/outputs/manifest.json")) {
+            & $env:CONDA_EXE run --no-capture-output -n trendestimation python "$p/experiments/experiment013/run.py"
+            if ($LASTEXITCODE -ne 0) { throw 'Experiment013 failed' }
+          }
+          & $env:CONDA_EXE run --no-capture-output -n trendestimation python "$p/experiments/experiment013/verify.py"
+          if ($LASTEXITCODE -ne 0) { throw 'Experiment013 verification failed' }
+      - name: Compile main manuscript only
+        run: |
+          $ErrorActionPreference='Stop'
+          Push-Location 'paper/csda-numerical-methods-for-cv-I'
+          try {
+            Remove-Item main.pdf,main.aux,main.bbl,main.blg,main.log,main.out -ErrorAction SilentlyContinue
+            & pdflatex -interaction=nonstopmode -file-line-error -halt-on-error main.tex
+            if ($LASTEXITCODE -ne 0) { throw 'First TeX pass failed' }
+            & bibtex main
+            if ($LASTEXITCODE -ne 0) { throw 'BibTeX failed' }
+            foreach($pass in @(2,3,4)) {
+              & pdflatex -interaction=nonstopmode -file-line-error -halt-on-error main.tex
+              if ($LASTEXITCODE -ne 0) { throw "TeX pass $pass failed" }
+            }
+            & $env:CONDA_EXE run --no-capture-output -n trendestimation python verify_layout.py main.log
+            if ($LASTEXITCODE -ne 0) { throw 'Column margin check failed' }
+            if (Select-String -Path main.log -Pattern 'There were undefined references|There were undefined citations|Citation .* undefined|Reference .* undefined') { throw 'Unresolved references' }
+            & pdffonts main.pdf | Out-File editorial-fonts.txt -Encoding utf8
+            if (-not (Select-String -Path editorial-fonts.txt -Pattern 'STIX')) { throw 'STIX missing' }
+            & pdfinfo main.pdf | Out-File editorial-pdfinfo.txt -Encoding utf8
+            & pdftotext -layout main.pdf main-build-text.txt
+            if (-not (Select-String -Path main-build-text.txt -Pattern 'Linear trend and degree-matched continuation')) { throw 'Replacement caption absent' }
+            if (Select-String -Path main-build-text.txt -Pattern 'Beta-mixture trend and degree-matched continuation') { throw 'Old forecast caption remains' }
+            $env:GITHUB_SHA | Out-File SOURCE_COMMIT.txt -Encoding ascii
+            "source=$env:GITHUB_SHA" | Out-File editorial-build-sha256.txt -Encoding ascii
+            Get-FileHash main.pdf -Algorithm SHA256 | Format-Table -AutoSize | Out-File editorial-build-sha256.txt -Append -Encoding ascii
+          } finally { Pop-Location }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: csda-I-experiment013-linear-figure
+          path: |
+            paper/csda-numerical-methods-for-cv-I/experiments/experiment013/outputs/
+            paper/csda-numerical-methods-for-cv-I/main.pdf
+            paper/csda-numerical-methods-for-cv-I/main.log
+            paper/csda-numerical-methods-for-cv-I/main-build-text.txt
+            paper/csda-numerical-methods-for-cv-I/editorial-*.txt
+          if-no-files-found: warn
+      - name: Archive source-matched results and update scoped branch
+        if: success()
+        run: |
+          $ErrorActionPreference='Stop'
+          $p='paper/csda-numerical-methods-for-cv-I'
+          $archive="results/csda-I-experiment013-pc08-$env:GITHUB_RUN_ID-a$env:GITHUB_RUN_ATTEMPT"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c $archive
+          if ($LASTEXITCODE -ne 0) { throw 'Branch creation failed' }
+          git add -f -- "$p/experiments/experiment013/outputs" "$p/main.pdf" "$p/main.log" "$p/editorial-fonts.txt" "$p/editorial-pdfinfo.txt" "$p/editorial-build-sha256.txt" "$p/SOURCE_COMMIT.txt"
+          if ($LASTEXITCODE -ne 0) { throw 'Staging failed' }
+          git commit -m 'experiment013: archive validated linear illustration and source-matched manuscript'
+          if ($LASTEXITCODE -ne 0) { throw 'Commit failed' }
+          git push origin "HEAD:refs/heads/$archive"
+          if ($LASTEXITCODE -ne 0) { throw 'Archive push failed' }
+          Write-Host "RESULT_BRANCH=$archive"
+          git push origin "HEAD:refs/heads/editorial/csda-I-linear-final-figure"
+          if ($LASTEXITCODE -ne 0) { throw 'Scoped branch advanced concurrently; archive preserved' }
