@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\centering\small
+\caption{Banded Cholesky KKT terminations on the 100-point grid. Partial elapsed times are not complete-search runtimes.}
+\label{tab:kkt100}
+\begin{tabular}{@{}rrcrrrr@{}}
+\toprule
+$n$ & Seed & Criterion & Partial ms & Failure index & Completed & Backward error\\
+\midrule
+256 & 101 & CV & 139.26 & 98/100 & 97 & 1.244e-07\\
+256 & 101 & GCV & 102.86 & 98/100 & 97 & 1.244e-07\\
+256 & 102 & CV & 138.47 & 98/100 & 97 & 1.119e-07\\
+256 & 102 & GCV & 105.89 & 98/100 & 97 & 1.119e-07\\
+256 & 103 & CV & 139.36 & 98/100 & 97 & 1.159e-07\\
+256 & 103 & GCV & 104.46 & 98/100 & 97 & 1.159e-07\\
+512 & 101 & CV & 244.27 & 86/100 & 85 & 1.191e-07\\
+512 & 101 & GCV & 181.84 & 86/100 & 85 & 1.191e-07\\
+512 & 102 & CV & 241.44 & 86/100 & 85 & 1.121e-07\\
+512 & 102 & GCV & 179.07 & 86/100 & 85 & 1.121e-07\\
+512 & 103 & CV & 246.20 & 86/100 & 85 & 1.134e-07\\
+512 & 103 & GCV & 183.23 & 86/100 & 85 & 1.134e-07\\
+\bottomrule
+\end{tabular}
+\end{table*}

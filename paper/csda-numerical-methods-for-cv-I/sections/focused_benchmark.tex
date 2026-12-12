@@ -1,17 +1,30 @@
-\subsection{Compact matched computational illustration}
+\subsection{Computational performance on a fixed penalty grid}
 \label{sec:matched-benchmark}
-We compare a two-sided reduced SVD of $D_d$, dense symmetric eigendecomposition of $Q_d=D_d^\top D_d$ retaining its $n-d$ positive modes, and banded Cholesky with selected inversion. The two spectral methods use the same projected scoring formulas. The banded implementation uses the repository's existing exact selected-inverse recurrence, written in Python, together with compiled banded factorization and solves. This comparison is implementation-specific; an optimized compiled selected-inverse kernel could change the timing ratios.
+We use the beta-mixture signal in Eq.~\eqref{eq:beta-trend} with independent Gaussian errors (standard deviation $0.5$), $\mu=0$, and no seasonality. An independent pilot over orders $1,\ldots,6$ selects $d=3$ by pooled latent-signal RMSE of CV-selected fits. We hold the order fixed and use $n=64,128,256,512$, three independent realizations per size, and one BLAS thread. The four backends are two-sided reduced DGESVD, right-only DGESVD (JOBU=N, JOBVT=S), dense Gram eigendecomposition, and banded Cholesky with selected inversion. The banded recurrence is implemented in Python; rankings are implementation-specific.
 
-The four geometries use second differences at $n=64$, 256 and 1024, and third differences at $n=256$. We use three independent noise realizations per case, and 40 common log-spaced finite penalties from $10^{-2}$ to $10^3$, with $\mu=0$. Each search evaluates all candidates for one criterion (CV or GCV), selects the smallest grid score and reconstructs its fitted trend. We time fresh preparation including the data projection, and the remaining complete grid search including the selected fit, with one BLAS thread and rotated method order. Mapping from a smoothness grid, endpoint evaluation and local refinement are intentionally excluded; this isolates the finite-penalty workload, not the continuous optimizer. Numerical agreement is checked across the entire score vector and selected fit before a run contributes to reported timings. Raw timings, numerical discrepancies and failures are archived.
+The primary workload uses $M=100$ equally spaced interior smoothness targets,
+\[
+s_j=\frac{j}{M+1},\qquad
+\lambda_j=\Lambda_{n,d}(s_j),\quad j=1,\ldots,M.
+\]
+Neither endpoint is sampled. A common singular-value-only decomposition and bracketed inversion in log-penalty produce the same finite penalties for all backends. The one-time spectrum and inverse-map costs are measured separately because the mapping depends only on $(n,d)$ and can be reused across criteria, series and backends. Each backend starts its own preparation from scratch, evaluates the common ordered penalties and reconstructs the fit at the smallest grid score. The primary design comprises $4\times3\times2\times4=96$ searches; the grid is not a continuous optimum certificate.
 
-\IfFileExists{experiments/experiment004/outputs/benchmark_table.tex}{\input{experiments/experiment004/outputs/benchmark_table}}{The timing table is pending execution of the registered benchmark; no measured comparison is available in this source-only draft.}
-\IfFileExists{experiments/experiment004/outputs/findings.tex}{\input{experiments/experiment004/outputs/findings}}{}
+First-score latency includes backend preparation; total elapsed time includes the grid and selected fit, but excludes the separately measured common mapping. The scaled KKT residual for Banded is
+\[
+e_{\rm KKT}=
+\frac{\|y-\widetilde\tau-\lambda Q_d\widetilde\tau\|_2}
+     {\max(1,\|y\|_2)}.
+\]
+We retain the strict cutoff $10^{-7}$ for the timing comparison and examine $10^{-6},10^{-3},10^{-2}$ in a separate sensitivity analysis. This residual is not a forward-error certificate. All complete searches additionally require agreement with two-sided SVD in the score profile, selected grid index and fitted trend, with scaled score and relative fit tolerances $2\times10^{-6}$. A failed search is stopped and its elapsed time to termination retained; it is not a completed-search measurement.
 
-Figure~\ref{fig:matched-timing-distributions} shows the individual timings underlying Table~\ref{tab:matched-timing}. The observed median ordering changes with problem size: SVD is fastest at the smaller geometries, whereas banded Cholesky is fastest at $n=1024$ for both criteria. The violin shapes are descriptive kernel estimates on log-runtime, based on only three observations per group; the points and boxes therefore convey the actual sample and its quartiles more directly. No population distribution or statistical significance is inferred.
+\input{experiments/experiment010/outputs/findings}
 
+The right-only SVD has the smallest median complete-search time in each of the eight size--criterion cells. Under the $10^{-6}$ cutoff, all 24 Banded smoothness-grid searches finish and pass independent parity; the maximum scaled score discrepancy is $8.76\times10^{-8}$ and the maximum relative selected-fit discrepancy is $1.08\times10^{-8}$. At $n=512$ their complete-search medians are 288.23 ms (CV) and 213.49 ms (GCV), compared with 44.73 and 38.70 ms for right-only SVD. Thus the strict residual rejection at the final candidate does not imply an inaccurate selected fit under the tested relaxation, and raising the cutoff further is unnecessary for this grid. The auxiliary logarithmic grid reaches different penalties and is not a controlled comparison of search-coordinate efficiency.
+\input{experiments/experiment010/outputs/timing_table}
 \begin{figure*}[t]
 \centering
-\includegraphics[width=.94\textwidth]{timing_figure/timing_violin_boxplot.pdf}
-\caption{End-to-end runtime for the 40-penalty searches in Experiment004, by geometry, criterion and method. Each dot is one of three observed timings; boxes show the median and interquartile range, with whiskers at the observed extremes. Violin shapes are illustrative kernel estimates in log-runtime, restricted to the observed range. Panels use independently scaled logarithmic vertical axes.}
-\label{fig:matched-timing-distributions}
+\includegraphics[width=.95\textwidth]{experiments/experiment010/outputs/timing.pdf}
+\caption{Median first-score latency and total elapsed time on the 100-point smoothness grid at the strict cutoff. Stars denote partial times to termination; crosses denote completed searches failing numerical parity. Complete and partial timings are not pooled. The shared inverse-map cost is reported separately.}
+\label{fig:timing100}
 \end{figure*}
+The timing comparison tests criterion evaluation under a matched finite workload, not adaptive optimization. Full candidate-level records, the tolerance sensitivity and the additional logarithmic-grid diagnostic are preserved in the reproducibility archive.

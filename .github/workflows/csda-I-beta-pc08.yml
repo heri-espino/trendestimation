@@ -1,0 +1,113 @@
+name: CSDA Part I Experiment011 prefix illustration PC08
+on:
+  push:
+    branches: [research/csda-I-beta-experiment005]
+    paths:
+      - 'paper/csda-numerical-methods-for-cv-I/experiments/experiment010/run.py'
+      - 'paper/csda-numerical-methods-for-cv-I/experiments/experiment011/run.py'
+      - 'paper/csda-numerical-methods-for-cv-I/sections/**'
+      - 'paper/csda-numerical-methods-for-cv-I/main.tex'
+      - '.github/workflows/csda-I-beta-pc08.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: manuscript-compile-pc08
+  cancel-in-progress: false
+jobs:
+  benchmark_and_compile:
+    runs-on: [self-hosted, Windows, X64]
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: powershell
+    env:
+      CONDA_EXE: 'C:\Users\175199\AppData\Local\miniconda3\Scripts\conda.exe'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Verify source and execute Experiment010
+        run: |
+          $ErrorActionPreference='Stop'
+          if ($env:RUNNER_NAME -ne 'PCAG103A-08') { throw 'Wrong runner' }
+          if ($env:GITHUB_REF_NAME -ne 'research/csda-I-beta-experiment005') { throw 'Wrong branch' }
+          if ((git rev-parse HEAD).Trim() -ne $env:GITHUB_SHA) { throw 'Source SHA mismatch' }
+          $env:PYTHONPATH=(Join-Path $pwd 'src')
+          $script='paper/csda-numerical-methods-for-cv-I/experiments/experiment010/run.py'
+          $manifest='paper/csda-numerical-methods-for-cv-I/experiments/experiment010/outputs/manifest.json'
+          if (Test-Path $manifest) {
+            & $env:CONDA_EXE run --no-capture-output -n trendestimation python $script --verify-only
+          } else {
+            & $env:CONDA_EXE run --no-capture-output -n trendestimation python $script
+          }
+          if ($LASTEXITCODE -ne 0) { throw 'Experiment010 failed' }
+      - name: Generate or verify prefix-only illustration
+        run: |
+          $ErrorActionPreference='Stop'
+          $env:PYTHONPATH=(Join-Path $pwd 'src')
+          $script='paper/csda-numerical-methods-for-cv-I/experiments/experiment011/run.py'
+          if (Test-Path 'paper/csda-numerical-methods-for-cv-I/experiments/experiment011/outputs/manifest.json') {
+            & $env:CONDA_EXE run --no-capture-output -n trendestimation python $script --verify-only
+          } else {
+            & $env:CONDA_EXE run --no-capture-output -n trendestimation python $script
+          }
+          if ($LASTEXITCODE -ne 0) { throw 'Experiment011 failed' }
+          & $env:CONDA_EXE run --no-capture-output -n trendestimation python $script --render-only
+          if ($LASTEXITCODE -ne 0) { throw 'Experiment011 figure rendering failed' }
+      - name: Compile main manuscript only
+        run: |
+          $ErrorActionPreference='Stop'
+          $p='paper/csda-numerical-methods-for-cv-I'
+          Push-Location $p
+          try {
+            Remove-Item main.pdf,main.aux,main.bbl,main.blg,main.log,main.out -ErrorAction SilentlyContinue
+            & pdflatex -interaction=nonstopmode -file-line-error -halt-on-error main.tex
+            if ($LASTEXITCODE -ne 0) { throw 'First TeX pass failed' }
+            & bibtex main
+            if ($LASTEXITCODE -ne 0) { throw 'BibTeX failed' }
+            foreach($pass in @(2,3,4)) {
+              & pdflatex -interaction=nonstopmode -file-line-error -halt-on-error main.tex
+              if ($LASTEXITCODE -ne 0) { throw "TeX pass $pass failed" }
+            }
+            & $env:CONDA_EXE run --no-capture-output -n trendestimation python verify_layout.py main.log
+            if ($LASTEXITCODE -ne 0) { throw 'Column margin check failed' }
+            if (Select-String -Path main.log -Pattern 'There were undefined references|There were undefined citations|Citation .* undefined|Reference .* undefined') { throw 'Unresolved references' }
+            & pdffonts main.pdf | Out-File editorial-fonts.txt -Encoding utf8
+            if (-not (Select-String -Path editorial-fonts.txt -Pattern 'STIX')) { throw 'STIX missing' }
+            & pdfinfo main.pdf | Out-File editorial-pdfinfo.txt -Encoding utf8
+            "source=$env:GITHUB_SHA" | Out-File editorial-build-sha256.txt -Encoding ascii
+            Get-FileHash main.pdf -Algorithm SHA256 | Format-Table -AutoSize | Out-File editorial-build-sha256.txt -Append -Encoding ascii
+          } finally { Pop-Location }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: csda-I-experiment011-single-manuscript
+          path: |
+            paper/csda-numerical-methods-for-cv-I/experiments/experiment011/outputs/
+            paper/csda-numerical-methods-for-cv-I/experiments/experiment010/outputs/
+            paper/csda-numerical-methods-for-cv-I/main.pdf
+            paper/csda-numerical-methods-for-cv-I/main.log
+            paper/csda-numerical-methods-for-cv-I/editorial-*.txt
+          if-no-files-found: warn
+      - name: Archive source-matched results
+        if: success()
+        run: |
+          $ErrorActionPreference='Stop'
+          $p='paper/csda-numerical-methods-for-cv-I'
+          $branch="results/csda-I-experiment011-pc08-$env:GITHUB_RUN_ID-a$env:GITHUB_RUN_ATTEMPT"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c $branch
+          if ($LASTEXITCODE -ne 0) { throw 'Branch creation failed' }
+          git add -f -- "$p/experiments/experiment011/outputs" "$p/experiments/experiment010/outputs" "$p/main.pdf" "$p/main.log" "$p/editorial-fonts.txt" "$p/editorial-pdfinfo.txt" "$p/editorial-build-sha256.txt"
+          if ($LASTEXITCODE -ne 0) { throw 'Staging failed' }
+          git commit -m 'paper(csda-I): archive Experiment011 and single manuscript'
+          if ($LASTEXITCODE -ne 0) { throw 'Commit failed' }
+          git push origin "HEAD:refs/heads/$branch"
+          if ($LASTEXITCODE -ne 0) { throw 'Push failed' }
+          Write-Host "RESULT_BRANCH=$branch"

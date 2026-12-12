@@ -1,0 +1,35 @@
+\subsection{A beta-mixture trend with multiple CV minima}
+\label{sec:cv-beta}
+Following the nonlinear test function in \citet[Eq.~(24)]{cortes2017}, also attributed there to \citet{wahba1985} and \citet{krivobokova2013}, define
+\begin{equation}\label{eq:beta-trend}
+f(x)=0.6\beta_{30,17}(x)+0.4\beta_{3,11}(x),
+\quad 0\le x\le1,
+\end{equation}
+where
+\[
+\beta_{a,b}(x)=
+\frac{\Gamma(a+b)}{\Gamma(a)\Gamma(b)}
+x^{a-1}(1-x)^{b-1}.
+\]
+The two peaks have different widths and heights. We use $y_i=f(x_i)+0.5\varepsilon_i$, independent standard-normal errors, $\mu=0$, and no seasonality. This is an adaptation of the low-noise setting of \citet{cortes2017}, not a replication of their factorial experiment.
+
+The purpose-selected realization uses $n=64$, $x_i=(i-1)/63$, $d=3$ and NumPy seed 32. We scan the analytic derivative on 6001 log-penalties in $[-15,35]$, refine sign-changing brackets and independently check the detected minima by explicit deletion. This example illustrates existence, not prevalence; the exact nonconvexity witness remains independent of the simulation.
+\input{experiments/experiment005/outputs/illustration_findings}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.95\textwidth]{experiments/experiment005/outputs/beta_illustration.pdf}
+\caption{Selected beta-mixture realization: observed series and competing local-minimum fits (left), and CV RMSE versus normalized smoothness (right). Stationary points are numerically detected, not globally certified; numerical values are archived with the figure.}
+\label{fig:beta-minima}
+\end{figure*}
+
+\subsection{Difference order and extrapolation}
+\label{sec:selector-comparison}
+For a separate extrapolation example, generate 128 equally spaced points $x_i=(i-1)/127$ on $[0,1]$. Fit only the 89 observations with $x_i\leq0.7$; the remaining 39 points form the held-out future region. For each $d=1,\ldots,6$, select a penalty by CV and GCV on the observed prefix over a broad log-penalty grid, refining sampled local minima and including endpoint limits. The maximum-smoothness nullspace has polynomial degree at most $d-1$; a finite-penalty fitted trend need not be polynomial. Forecasts are constructed separately by fitting an endpoint-anchored polynomial of degree $d-1$ to the final eight fitted trend values. We report historical and future signal RMSE separately; neither the future observations nor the latent signal enter selection or fitting.
+\input{experiments/experiment011/outputs/forecast_findings}
+Higher-degree continuation can amplify small historical fit errors over a long forecast horizon, reinforcing the distinction between retrospective deletion risk and future prediction loss. \input{experiments/experiment011/outputs/plot_note}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.95\textwidth]{experiments/experiment011/outputs/beta_forecast.pdf}
+\caption{Beta-mixture trend and degree-matched continuation. (a) CV-selected fits and continuations, with $x>0.7$ held out (shaded); open circles are withheld observations. Panel (a) is clipped visually to $[-1,6]$. (b) Historical and (c) future signal RMSE for CV and GCV, computed without clipping. All numerical values are archived with the figure.}
+\label{fig:selector-comparison}
+\end{figure*}

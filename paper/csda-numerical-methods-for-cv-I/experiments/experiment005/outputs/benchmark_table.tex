@@ -1,0 +1,28 @@
+\begin{table*}[t]
+\centering\small
+\caption{Median complete-search time in ms (first-score latency in parentheses); each cell has three attempted realizations. An asterisk marks a failed numerical check.}
+\label{tab:matched-timing}
+\begin{tabular}{@{}rrllll@{}}
+\toprule
+$n$ & Criterion & SVD & Right-only & Gram & Banded\\
+\midrule
+64 & CV & 0.75 (0.47) & 0.63 (0.36) & 1.19 (0.92) & 16.90 (0.72)\\
+64 & GCV & 0.59 (0.45) & 0.46 (0.31) & 1.06 (0.91) & 12.46 (0.63)\\
+128 & CV & 2.34 (2.01) & 1.57 (1.24) & 3.91 (3.59) & 30.22 (1.21)\\
+128 & GCV & 2.12 (1.96) & 1.38 (1.23) & 3.76 (3.61) & 22.69 (1.02)\\
+256 & CV & 7.99 (7.41) & 6.23 (5.64) & 16.08 (15.50) & KKT fail$^{*}$\\
+256 & GCV & 7.71 (7.53) & 5.61 (5.44) & 15.56 (15.38) & KKT fail$^{*}$\\
+512 & CV & 55.21 (53.15) & 40.48 (38.46) & 71.55 (69.51) & KKT fail$^{*}$\\
+512 & GCV & 51.19 (50.97) & 38.29 (38.07) & 70.14 (69.86) & KKT fail$^{*}$\\
+1024 & CV & 547.57 (540.40) & 415.02 (405.13) & 395.14 (387.70) & KKT fail$^{*}$\\
+1024 & GCV & 545.80 (545.45) & 403.48 (403.13) & 392.56 (392.20) & KKT fail$^{*}$\\
+2048 & CV & 4796.42 (4721.30) & 3444.60 (3375.60) & 2999.08 (2936.79)$^{*}$ & KKT fail$^{*}$\\
+2048 & GCV & 4657.67 (4656.64) & 3305.95 (3304.78) & 2959.79 (2958.57)$^{*}$ & KKT fail$^{*}$\\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{.99\textwidth}
+\footnotesize
+$^{*}$ Gram at $n=2048$ completed all three realizations for each criterion but failed fit parity; the displayed medians are retained for transparency and excluded from validated comparisons. Banded at $n\geq256$ failed its KKT check before completing a search, so no complete-search runtime is available.
+\end{minipage}
+\end{table*}

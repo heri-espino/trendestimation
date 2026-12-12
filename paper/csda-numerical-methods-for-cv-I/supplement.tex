@@ -60,17 +60,20 @@ Proceed in descending $i$, evaluating off-diagonals before the diagonal, using s
 \end{proof}
 
 \section{Workload accounting}
-Write $r=n-d$, $M$ for the number of candidates, $R$ for the number of series, and $I$ for the number of inverse-map evaluations per candidate. Spectral setup costs $O(nr^2)$; projections cost $O(Rnr)$. Inverse smoothness mapping costs $O(MIr)$, scalar score evaluation $O(MRr)$, and ordinary CV $O(MRnr)$. Banded assembly costs at most $O(nd^2)$; selected inversion during mapping costs $O(MInd^2)$. At each accepted penalty, banded factorization and selected inversion cost $O(nd^2)$, and each series solve costs $O(nd)$. If penalties are prescribed, set $I=0$. For one series and one criterion:
-\[
-\begin{array}{l|lll}
-&\text{Preparation}&\text{CV grid}&\text{GCV grid}\\\hline
-\text{Reduced SVD}&O(nr^2)&O(Mnr)&O(Mr)\\
-\text{Gram eigenanalysis}&O(n^3)&O(Mnr)&O(Mr)\\
-\text{Banded}&O(nd^2)&O(Mnd^2)&O(Mnd^2)
-\end{array}
-\]
-Projection and selected-fit costs must be included in an end-to-end timing; repeated right-hand sides may share factorizations or projections. These are arithmetic upper bounds, not empirical timings. Exact discrete endpoint conventions are described in the main article.
+Write $r=n-d$, $M$ for the number of candidates, $R$ for the number of series, and $I$ for the number of inverse-map evaluations per candidate. Spectral setup costs $O(nr^2)$; projections cost $O(Rnr)$. Inverse smoothness mapping costs $O(MIr)$, scalar score evaluation $O(MRr)$, and ordinary CV $O(MRnr)$. Banded assembly costs at most $O(nd^2)$; selected inversion during mapping costs $O(MInd^2)$. At each accepted penalty, banded factorization and selected inversion cost $O(nd^2)$, and each series solve costs $O(nd)$. If penalties are prescribed, set $I=0$. Exact discrete endpoint conventions are described in the main article.
 
-\section{Reproducibility and scope}
-Experiment004 reuses the existing Experiment006 selected-inverse implementation and records all finite grid scores, preparation and search times, reference checks, software environment and input design. Experiment001--003 remain unchanged. The editorial figures are rendered from frozen CSVs, without resampling or reselecting parameters. See the versioned source and \texttt{REPRODUCIBILITY.md} for the complete manifest. Right-only SVD is an algebraic alternative; the measured SVD computes both reduced sides.
+\section{Numerical tables accompanying the figures}
+The main article uses the 100-candidate grid as its primary backend comparison. The 40- and 1,000-candidate experiments remain archived as exploratory runs; the latter completed its spectral searches but recorded Banded KKT failures near the upper penalty range. The supplement reports every 100-grid Banded failure, candidate counts, stage timings, the 100-versus-1,000 grid-resolution diagnostic, and the CV optimizer comparison. The 1,000-point profile is a finite-grid reference, not a continuous global certificate. All six sample sizes are preserved in the raw CSVs; publication tables use $n=64,128,256,512$.
+
+\input{experiments/experiment006/outputs/stationary_table}
+\input{experiments/experiment006/outputs/forecast_table}
+\clearpage
+\input{experiments/experiment008/outputs/counts100}
+\input{experiments/experiment008/outputs/grid_resolution}
+\input{experiments/experiment008/outputs/kkt_failures100}
+\clearpage
+\input{experiments/experiment008/outputs/optimizer_summary}
+\input{experiments/experiment008/outputs/stages_cv}
+\input{experiments/experiment008/outputs/stages_gcv}
+\clearpage
 \end{document}

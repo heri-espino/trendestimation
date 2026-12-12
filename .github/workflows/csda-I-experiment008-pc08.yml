@@ -1,0 +1,154 @@
+name: CSDA Part I Experiment008 — 100-grid and CV optimizers (PCAG103A-08)
+
+on:
+  push:
+    branches:
+      - research/csda-I-beta-experiment005
+    paths:
+      - 'paper/csda-numerical-methods-for-cv-I/experiments/experiment008/run.py'
+      - 'paper/csda-numerical-methods-for-cv-I/experiments/experiment008/render_publication.py'
+  workflow_dispatch:
+    inputs:
+      rerun_experiment:
+        description: "Force a fresh 100-grid and optimizer numerical run"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: csda-I-experiment008-pc08
+  cancel-in-progress: false
+
+jobs:
+  experiment-and-build:
+    runs-on: [self-hosted, Windows, X64]
+    timeout-minutes: 180
+    env:
+      CONDA_ENV: trendestimation
+      SOURCE_BRANCH: research/csda-I-beta-experiment005
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/csda-I-beta-experiment005
+          fetch-depth: 0
+      - name: Verify checkout and runner
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:PYTHONPATH = (Join-Path $pwd 'src')
+          $head = (git rev-parse HEAD).Trim()
+          if ($head -ne $env:GITHUB_SHA) { throw "Checkout SHA mismatch: $head vs $env:GITHUB_SHA" }
+          Write-Host "Source commit: $head"
+          Write-Host "Runner: $env:COMPUTERNAME"
+      - name: Test analytical CV optimizers
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:PYTHONPATH = (Join-Path $pwd 'src')
+          & $env:CONDA_EXE run --no-capture-output -n $env:CONDA_ENV python -m pytest tests/test_cv_derivative_optimizer.py tests/test_cv_refinement_methods.py tests/test_smoothness_search_space.py -q
+          if ($LASTEXITCODE -ne 0) { throw 'CV optimizer tests failed' }
+      - name: Verify archived Experiment008 or run fresh numerical searches
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:PYTHONPATH = (Join-Path $pwd 'src')
+          $force = $false
+          if ($env:GITHUB_EVENT_NAME -eq 'workflow_dispatch') {
+            $event = Get-Content $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
+            $force = [bool]$event.inputs.rerun_experiment
+          }
+          $script = 'paper/csda-numerical-methods-for-cv-I/experiments/experiment008/run.py'
+          $manifest = 'paper/csda-numerical-methods-for-cv-I/experiments/experiment008/outputs/manifest.json'
+          if ((Test-Path $manifest) -and -not $force) {
+            & $env:CONDA_EXE run --no-capture-output -n $env:CONDA_ENV python $script --verify-only
+            if ($LASTEXITCODE -ne 0) { throw 'Frozen Experiment008 verification failed' }
+          } else {
+            & $env:CONDA_EXE run --no-capture-output -n $env:CONDA_ENV python $script
+            if ($LASTEXITCODE -ne 0) { throw 'Experiment008 numerical run failed' }
+          }
+      - name: Render and verify figures and tables
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:PYTHONPATH = (Join-Path $pwd 'src')
+          $script = 'paper/csda-numerical-methods-for-cv-I/experiments/experiment008/render_publication.py'
+          & $env:CONDA_EXE run --no-capture-output -n $env:CONDA_ENV python $script --write
+          if ($LASTEXITCODE -ne 0) { throw 'Experiment008 rendering failed' }
+          & $env:CONDA_EXE run --no-capture-output -n $env:CONDA_ENV python $script --check
+          if ($LASTEXITCODE -ne 0) { throw 'Experiment008 output verification failed' }
+      - name: Compile manuscript and Supplement with MiKTeX
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $paper = 'paper/csda-numerical-methods-for-cv-I'
+          Push-Location $paper
+          try {
+            Remove-Item main.pdf,main.aux,main.bbl,main.blg,main.log,main.out,main.toc,main.lof,main.lot,main.fls -ErrorAction SilentlyContinue
+            Remove-Item supplement.pdf,supplement.aux,supplement.log,supplement.out,supplement.toc,supplement.fls -ErrorAction SilentlyContinue
+            & pdflatex -interaction=nonstopmode -file-line-error -halt-on-error main.tex
+            if ($LASTEXITCODE -ne 0) { throw 'First main TeX pass failed' }
+            & bibtex main
+            if ($LASTEXITCODE -ne 0) { throw 'BibTeX failed' }
+            foreach ($pass in @(2,3,4)) {
+              & pdflatex -interaction=nonstopmode -file-line-error -halt-on-error main.tex
+              if ($LASTEXITCODE -ne 0) { throw "Main TeX pass $pass failed" }
+            }
+            foreach ($pass in @(1,2)) {
+              & pdflatex -interaction=nonstopmode -file-line-error -halt-on-error supplement.tex
+              if ($LASTEXITCODE -ne 0) { throw "Supplement TeX pass $pass failed" }
+            }
+            & $env:CONDA_EXE run --no-capture-output -n trendestimation python verify_layout.py main.log
+            if ($LASTEXITCODE -ne 0) { throw 'Main column-margin check failed' }
+            & $env:CONDA_EXE run --no-capture-output -n trendestimation python verify_layout.py supplement.log
+            if ($LASTEXITCODE -ne 0) { throw 'Supplement margin check failed' }
+            if (Select-String -Path main.log -Pattern 'There were undefined references|There were undefined citations|Citation .* undefined|Reference .* undefined') { throw 'Unresolved main references' }
+            if (Select-String -Path supplement.log -Pattern 'There were undefined references|There were undefined citations|Citation .* undefined|Reference .* undefined') { throw 'Unresolved supplement references' }
+            & pdffonts main.pdf | Out-File editorial-fonts.txt -Encoding utf8
+            if (-not (Select-String -Path editorial-fonts.txt -Pattern 'STIX')) { throw 'STIX fonts are missing from the main PDF' }
+            & pdffonts supplement.pdf | Out-File editorial-supplement-fonts.txt -Encoding utf8
+            & pdfinfo main.pdf | Out-File editorial-pdfinfo.txt -Encoding utf8
+            & pdfinfo supplement.pdf | Out-File editorial-supplement-pdfinfo.txt -Encoding utf8
+            "source=$env:GITHUB_SHA" | Out-File editorial-build-sha256.txt -Encoding ascii
+            Get-FileHash main.pdf,supplement.pdf -Algorithm SHA256 | Format-Table -AutoSize | Out-File editorial-build-sha256.txt -Append -Encoding ascii
+          }
+          finally { Pop-Location }
+      - name: Upload experiment and paper artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: csda-I-experiment008-pc08
+          path: |
+            paper/csda-numerical-methods-for-cv-I/experiments/experiment008/outputs/
+            paper/csda-numerical-methods-for-cv-I/main.pdf
+            paper/csda-numerical-methods-for-cv-I/supplement.pdf
+            paper/csda-numerical-methods-for-cv-I/main.log
+            paper/csda-numerical-methods-for-cv-I/supplement.log
+            paper/csda-numerical-methods-for-cv-I/editorial-*.txt
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Commit outputs to source PR branch without overwriting concurrent work
+        if: success()
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $expected = $env:GITHUB_SHA
+          git fetch origin $env:SOURCE_BRANCH
+          $remote = (git rev-parse "origin/$env:SOURCE_BRANCH").Trim()
+          if ($remote -ne $expected) { throw "Source branch moved; refusing to push outputs." }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f -- paper/csda-numerical-methods-for-cv-I/experiments/experiment008/outputs
+          git add -f -- paper/csda-numerical-methods-for-cv-I/main.pdf paper/csda-numerical-methods-for-cv-I/supplement.pdf paper/csda-numerical-methods-for-cv-I/main.log paper/csda-numerical-methods-for-cv-I/supplement.log paper/csda-numerical-methods-for-cv-I/editorial-*.txt
+          git commit -m "experiment008: archive 100-grid and CV optimizer results"
+          git push origin "HEAD:refs/heads/$env:SOURCE_BRANCH"
+      - name: Archive immutable source-matched results branch
+        if: success()
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $resultBranch = "results/csda-I-experiment008-pc08-$env:GITHUB_RUN_ID-a$env:GITHUB_RUN_ATTEMPT"
+          git push origin "HEAD:refs/heads/$resultBranch"
