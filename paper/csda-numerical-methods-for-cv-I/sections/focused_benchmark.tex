@@ -20,8 +20,9 @@ We retain the strict cutoff $10^{-7}$ for the timing comparison and examine $10^
 \input{experiments/experiment012/publication/findings}
 
 In the earlier four-backend Experiment010 sensitivity study, under the $10^{-6}$ cutoff, all 24 Banded smoothness-grid searches finish and pass independent parity; the maximum scaled score discrepancy is $8.76\times10^{-8}$ and the maximum relative selected-fit discrepancy is $1.08\times10^{-8}$. At $n=512$ their complete-search medians are 288.23 ms (CV) and 213.49 ms (GCV), compared with 44.73 and 38.70 ms for right-only SVD in that earlier experiment. Thus the strict residual rejection at the final candidate does not imply an inaccurate selected fit under the tested relaxation, and raising the cutoff further is unnecessary for this grid. The auxiliary logarithmic grid reaches different penalties and is not a controlled comparison of search-coordinate efficiency.
+Table~\ref{tab:matched-timing} and Fig.~\ref{fig:timing100} summarize the fixed-grid timing results.
 \input{experiments/experiment012/publication/timing_table}
-\begin{figure*}[t]
+\begin{figure*}[pos=!tbp]
 \centering
 \includegraphics[width=.95\textwidth]{experiments/experiment012/publication/timing.pdf}
 \caption{Median first-score latency and total elapsed time on the 100-point smoothness grid at the strict cutoff. Stars denote partial times to termination; crosses denote completed searches failing numerical parity. Complete and partial timings are not pooled. The shared inverse-map cost is reported separately.}
@@ -29,7 +30,7 @@ In the earlier four-backend Experiment010 sensitivity study, under the $10^{-6}$
 \end{figure*}
 A separate inverse-map benchmark uses the same 100 targets, three repetitions, and Brent root-finding in log-penalty with identical spectral-extremum brackets for the dense and spectral evaluators. The shared singular-value computation is timed separately; the dense method additionally forms its own Gram matrix. Both algorithms attempt all targets; numerical failures and roots with absolute spectral-reference smoothness error exceeding $10^{-8}$ are retained. The spectral reference is not an independent exact-arithmetic certificate. Table~\ref{tab:dense-inverse-map} reports elapsed times for attempted grids, and Fig.~\ref{fig:dense-inverse-map} separates complete from incomplete grids. The shared preparation must be added once for end-to-end inversion time.
 \input{experiments/experiment012/publication/mapping_table}
-\begin{figure}[t]
+\begin{figure}[pos=!htbp]
 \centering
 \includegraphics[width=\columnwidth]{experiments/experiment012/publication/mapping.pdf}
 \caption{Median elapsed inverse-map time excluding the shared bracket preparation. Stars denote grids with fewer than 100 validated targets; complete and incomplete grids are not pooled.}
