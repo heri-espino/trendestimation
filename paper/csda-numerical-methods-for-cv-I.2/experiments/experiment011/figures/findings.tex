@@ -1,0 +1,19 @@
+\subsection{Paired computational landscapes: development pilot}
+The visualization pilot crosses linear trend $4i/n$ and the beta mixture, five Gaussian noise standard deviations (0.125, 0.25, 0.5, 1, 2), four sample sizes and two development streams per size, with $d=3$. Standardized noise is paired across trend and noise levels, with independent streams across sizes. The 80 series are evaluated with both criteria, four backends, two coordinates, three grid sizes (10, 50, 100) and three refiners (bounded Brent, Brent root, Newton), for 7,680 searches. Reference scores use 4,097 finite log-spaced points and local refinement, not a global certificate. Qualification requires full numerical validity and a relative score gap at most $10^{-4}$. A timing ratio is computed within each matched series before taking the median, conditional on both searches qualifying. This two-stream pilot is descriptive, not confirmation.
+Of 7,680 measured searches, 6,521 are fully valid and 4,632 satisfy both validity and score-gap conditions. Invalid or low-quality cases remain in the archive; grey cells have no qualified measurement. Confirmation streams are not timed.
+\begin{figure*}[t]\centering
+\includegraphics[width=.94\textwidth]{experiments/experiment011/figures/data_noise.pdf}
+\caption{Fixed development stream at $n=256$: two latent trends and five noise levels.}\label{fig:pilot-data-noise}\end{figure*}
+\begin{figure*}[t]\centering
+\includegraphics[width=.94\textwidth]{experiments/experiment011/figures/noise_landscape_cv_log-lambda.pdf}
+\caption{CV bounded Brent computational landscape: median qualified milliseconds versus size and noise; cell counts out of two. Colour scales are panel-specific.}\label{fig:pilot-noise-landscape-cv-log-lambda}\end{figure*}
+\begin{figure*}[t]\centering
+\includegraphics[width=.94\textwidth]{experiments/experiment011/figures/noise_landscape_cv_ratio.pdf}
+\caption{Paired smoothness/log-penalty elapsed ratios for CV bounded Brent, with joint qualifying denominators.}\label{fig:pilot-noise-landscape-cv-ratio}\end{figure*}
+\begin{figure*}[t]\centering
+\includegraphics[width=.94\textwidth]{experiments/experiment011/figures/paired_scatter.pdf}
+\caption{Paired one-shot time comparisons conditional on joint qualification; dashed lines indicate equal times. Counts are joint qualified/total.}\label{fig:pilot-paired-scatter}\end{figure*}
+\begin{figure*}[t]\centering
+\includegraphics[width=.94\textwidth]{experiments/experiment011/figures/grid_runtime_wireframe_cv.pdf}
+\caption{Discrete measured grid-search landscapes for CV, beta signal, noise SD 0.5 and log-penalty. Missing nodes are not qualified; no fitted surface.}\label{fig:pilot-grid-runtime-wireframe-cv}\end{figure*}
+The supplementary gallery includes objective topography, time--quality tradeoffs and evaluation workload maps. These are pilot diagnostics, not inferential rankings.
