@@ -1,0 +1,51 @@
+name: Compile Experiment012 technical note
+on:
+  push:
+    branches: [notes/csda-I-experiment012]
+    paths:
+      - '.github/workflows/csda-I-experiment012-note.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: manuscript-compile-pc08
+  cancel-in-progress: false
+jobs:
+  note:
+    runs-on: [self-hosted, Windows, X64]
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile standalone note from frozen experiment figures
+        run: |
+          $ErrorActionPreference='Stop'
+          if ($env:RUNNER_NAME -ne 'PCAG103A-08') { throw 'Wrong runner' }
+          if ($env:GITHUB_REF_NAME -ne 'notes/csda-I-experiment012') { throw 'Wrong branch' }
+          $p='paper/csda-numerical-methods-for-cv-I/notes/experiment012-naive'
+          Push-Location $p
+          try {
+            foreach ($pass in 1,2,3) {
+              & pdflatex -interaction=nonstopmode -halt-on-error -file-line-error technical-note.tex
+              if ($LASTEXITCODE -ne 0) { throw 'Note compilation failed' }
+            }
+            if (Select-String -Path technical-note.log -Pattern 'There were undefined references|Overfull \\hbox') { throw 'Note layout/reference check failed' }
+            & pdfinfo technical-note.pdf
+            if ($LASTEXITCODE -ne 0) { throw 'PDF verification failed' }
+          } finally { Pop-Location }
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "$p/technical-note.pdf"
+          git commit -m 'docs: archive compiled Experiment012 technical note'
+          if ($LASTEXITCODE -ne 0) { throw 'Commit failed' }
+          git push origin HEAD:refs/heads/notes/csda-I-experiment012
+          if ($LASTEXITCODE -ne 0) { throw 'Push failed' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: experiment012-technical-note
+          path: |
+            paper/csda-numerical-methods-for-cv-I/notes/experiment012-naive/technical-note.pdf
+            paper/csda-numerical-methods-for-cv-I/notes/experiment012-naive/technical-note.log
