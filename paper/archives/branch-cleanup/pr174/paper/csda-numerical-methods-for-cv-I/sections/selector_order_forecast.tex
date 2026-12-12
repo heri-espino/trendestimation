@@ -1,0 +1,25 @@
+\subsection{Joint selection of polynomial degree and smoothness}
+\label{sec:selector-comparison}
+We distinguish the polynomial degree $p$ used for extrapolation from the finite-difference order $q$ used by the PLS estimator, setting $q=p+1$ for $p\in\{0,1,2,3,4,5\}$. This indexing aligns the two polynomial spaces: for the fixed reference $\mu=0$, the maximum-smoothness constraint $D_q\tau=0$ has nullspace consisting of sampled polynomials of degree at most $q-1=p$. Thus $p=0$ corresponds to first differences and a constant limiting fit; $p=1$ to second differences and a linear limiting fit; and $p=2$ to third differences and a quadratic limiting fit. We use $p$ here to avoid overloading $d$, which denotes difference order in the preceding theory.
+
+We use the same noisy-sine realization as in the preceding subsection, with 64 training observations. The horizontal axis ends at $x=7$; seven future observations are held out, with the final sample at $x=70(2\pi/63)\approx6.981$. For each $p$, we scan 6001 log-penalties on $[-25,35]$, refine detected local minima by bounded scalar minimization, and compare admissible endpoint limits. Selection is restricted to the training interval. SURE additionally uses the known noise variance, and the oracle uses the known training signal. Forecast errors are excluded from selection.
+
+For each CV-selected PLS trend, we fit an endpoint-anchored local polynomial of degree $p$ to the final eight in-sample trend values. With $W=8$ and scaled local coordinate $u=k/(W-1)$, the continuation is
+\[
+\widehat\tau_{n+k}^{(p)}
+=\widehat\tau_n+\sum_{j=1}^{p}c_{p,j}
+\left(\frac{k}{W-1}\right)^j,
+\qquad k=1,\ldots,7.
+\]
+For $p=0$, the sum is empty and the forecast is constant at the final fitted value; $p=1$ gives a line, $p=2$ a quadratic, and so forth. The intercept is anchored, while the remaining coefficients are estimated by Ordinary Least Squares (OLS) on the final window. This is a separate extrapolation rule, not part of the PLS estimator.
+
+A crucial distinction is that a CV-selected finite-penalty historical trend is generally not an exact polynomial. The polynomial nullspace describes the constrained maximum-smoothness limit $s=1$; the finite-$\lambda$ fit retains penalized directions. We verify the maximum-smoothness nullspace separately and use the degree-matched polynomial only for continuation. The coefficient norm and endpoint values are reported to assess possible extrapolation instability.
+
+\input{figures/order_forecast/selection_table}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.98\textwidth]{figures/order_forecast/order_forecast.pdf}
+\caption{Polynomial degree and smoothness in the noisy-sine illustration. (a) Generating signal, training and held-out observations, CV-selected PLS trends and endpoint-anchored polynomial continuations. (b) CV RMSE profiles over normalized smoothness $S_q$ for $p=0,\ldots,5$ and $q=p+1$. (c) In-sample trend RMSE and seven-step forecast RMSE, both measured against the generating signal. The vertical dotted line separates the training and forecast intervals.}
+\label{fig:selector-comparison}
+\end{figure*}
+\input{experiments/experiment003/outputs/findings}

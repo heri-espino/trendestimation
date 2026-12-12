@@ -1,0 +1,116 @@
+% Consolidated theoretical manuscript; Paper A and Paper B remain preserved.
+% Official user-provided Elsevier CAS 2.4 class: copy three files from
+% paper/els-cas-templates/ into this directory before compilation.
+\documentclass[a4paper,fleqn]{cas-dc}
+\usepackage[authoryear,longnamesfirst]{natbib}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,tabularx,enumitem,url,capt-of}
+\usepackage{xcolor}
+% Journal-compatible, scalable caption type and double-stroke real-number symbol.
+\usepackage[scaled=0.95]{helvet}
+\usepackage{dsfont}
+\usepackage[expansion=false]{microtype}
+% Match CAS's native small, bold-label Helvetica captions also in the
+% rotating-package table floats and the in-column captionof figure.
+% A local group surrounds each use, preserving the original CAS caption
+% formatter for native figure*/table* floats.
+\makeatletter
+\newcommand{\CSDAlocalcaptionstyle}{%
+  \long\def\@makecaption##1##2{%
+    \par\smallskip\noindent
+    {\sffamily\small\bfseries ##1:}~{\sffamily\small ##2}%
+    \par\smallskip
+  }%
+}
+\makeatother
+
+% CAS v2.4 natively selects STIX for both text and mathematics when
+% stix.sty exists but its older optional Charis style is unavailable.
+% The dedicated CI requires stix.sty to prevent fallback to CMR.
+% Emergency interword flexibility keeps body copy inside the two CAS columns.
+% Math and special unbreakable tokens still receive targeted local fixes.
+\setlength{\emergencystretch}{2.5em}
+\tolerance=2800
+\pretolerance=150
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue}
+\newcommand{\R}{\mathds{R}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\RSS}{\operatorname{RSS}}
+\newcommand{\edf}{\operatorname{edf}}
+\newcommand{\CV}{\operatorname{CV}}
+\newcommand{\GCV}{\operatorname{GCV}}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\1}{\mathbf 1}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+\begin{document}
+\let\WriteBookmarks\relax
+\def\floatpagepagefraction{1}
+\def\textpagefraction{.001}
+\shorttitle{Smoothness Parameterization and Spectral Analysis}
+\shortauthors{Espino-Montelongo and Cort\'es-Toto}
+\title[mode=title]{Smoothness Parameterization and Spectral Analysis in Penalized Least Squares}
+% Author identities, ORCID identifiers and corresponding-author status supplied
+% directly by the corresponding author (2026-11-24).
+\author[1]{Heriberto Espino-Montelongo}[orcid=0009-0009-1230-2931]
+\cormark[1]
+\ead{heriberto.espinomo@udlap.mx}
+\author[2]{Daniela Cort\'es-Toto}[orcid=0000-0003-0893-6455]
+\ead{daniela.cortes@udlap.mx}
+\affiliation[1]{organization={Universidad de las Am\'ericas Puebla},
+ city={San Andr\'es Cholula},state={Puebla},postcode={72810},
+ country={Mexico}}
+\affiliation[2]{organization={Departamento de Actuar\'ia, F\'isica y Matem\'aticas},
+ addressline={Universidad de las Am\'ericas Puebla},
+ city={San Andr\'es Cholula},state={Puebla},postcode={72810},
+ country={Mexico}}
+\cortext[cor1]{Corresponding author}
+\begin{abstract}
+Selecting the penalty in finite-difference Penalized Least Squares (PLS) requires repeated evaluation of statistical criteria. We develop an exact spectral formulation for unweighted smoothing of arbitrary difference order with a prescribed, potentially nonzero difference reference. Rank normalization of the established trace reduction gives a bounded primary smoothness parameter, a strictly monotone inverse mapping to the penalty and exact endpoint fits. One reduced Singular Value Decomposition (SVD) of the rectangular difference operator supplies shift-free reconstruction, residual norms, leverage complements and Effective Degrees of Freedom, allowing repeated Cross-Validation (CV), Generalized Cross-Validation (GCV) and related scores without a new factorization. We derive analytic CV derivatives and an algebraic stationarity characterization, show that convexity in normalized smoothness is not guaranteed, and describe grid-based local refinement. Complete-workload bounds distinguish spectral reuse from structured methods. A reproducible noisy-sine illustration demonstrates multiple local minima and compares selection criteria. A second fixed-realization illustration compares polynomial degrees $p=0,\ldots,5$, paired with PLS difference orders $q=p+1$, using training-only selection and endpoint-anchored, degree-matched local-polynomial extrapolation; forecast errors are descriptive and are not used for selection. The results concern exact finite-sample identities and theoretical costs, rather than a new statistical criterion or measured runtime superiority.
+\end{abstract}
+\begin{keywords}
+Penalized least squares \sep
+Whittaker--Henderson smoothing \sep
+Smoothness index \sep
+Smoothing parameter selection \sep
+Cross-validation \sep
+Singular value decomposition \sep
+Nonconvexity 
+\end{keywords}
+\maketitle
+
+\input{sections/focused_introduction}
+
+% I. Mathematical and statistical foundations.
+\section{Finite-difference PLS and smoothness parameterization}
+\label{sec:foundations}
+\input{sections/focused_model}
+\input{sections/smoothness}
+
+% II. Criteria to select an interpretable smoothing level.
+\input{sections/focused_criteria}
+\input{sections/focused_cv_curvature}
+
+% III. Spectral computation and practical optimization.
+\input{sections/focused_spectral}
+\input{sections/focused_cost}
+\input{sections/focused_refinement}
+
+% V. One compact, reproducible example after the theory.
+\section{Reproducible illustration}\label{sec:software}
+\input{sections/focused_sine}
+\input{sections/selector_order_forecast}
+
+% VI. Implications and open questions.
+\input{sections/compact_conclusion}
+
+\input{sections/focused_declarations}
+\bibliographystyle{cas-model2-names}
+% References are reused without duplicating/diverging the existing BibTeX source.
+\bibliography{references,algorithmic_references}
+\end{document}
