@@ -11,3 +11,6 @@ From repository root: `python paper/csda-numerical-methods-for-cv-I/experiments/
 
 ## Next
 Verify generated series against the paired Experiment011 noise and reproduce on PC08. Archive vector figure and raw series; integrate candidate.tex and compile main only if author approves. For population claims, use preregistered multiple seeds rather than interpreting this illustration as a general risk ranking.
+
+## Final-figure revision
+Author requested replacement of the final beta-mixture forecast figure (not the earlier CV-minima illustration). Reproduce on PC08, run `python paper/csda-numerical-methods-for-cv-I/experiments/experiment013/verify.py` to verify reference results, paired noise and OLS equivalence. Preserve all previous experiments; compile main only. The local summary above is historical until the new build completes.
