@@ -1,0 +1,78 @@
+name: One-time merged branch cleanup
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/cleanup-merged-branches-once.yml'
+permissions:
+  contents: write
+  pull-requests: read
+  actions: read
+jobs:
+  cleanup:
+    if: github.repository == 'heri-espino/trendestimation' && github.event.before == '5cb1aa5cceaab2374eea834eb9c038a2f3bcea9c'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Delete only reviewed, fully merged, unchanged inactive refs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, subprocess, os
+          from urllib.parse import quote
+          repo = os.environ["GITHUB_REPOSITORY"]
+          allowed = json.loads('{"editorial/csda-I-focused-revision":"e7e05007a160e6421301c29b55b0985cbf7eb105","editorial/csda-I-publication-figure-2":"486675f8caa8ecf097a5c410d9e1e641a432f727","paper/csda-I-2-optimization":"1817bede4d27aebafb18612031eb8d4df8eb366c","research/csda-I-beta-experiment005":"3826e392d1d65bb85da966470e78f1ff8ede29ec","research/csda-I-linear-experiment012":"7f29fe6a946398c9f67f794a0718a3a049a7b52c","results/csda-I-beta-pc08-48493396116-a1":"f7e3a08bfa626596e86886f10d9cf00e43e5697c","results/csda-I-beta-pc08-48494941613-a1":"242ad5e9bdc06edfd2df259f75874a443eb5d31d","results/csda-I-beta-pc08-48565976748-a1":"28a3dc64168697cc8fafcf2d7ff1899215faaf48","results/csda-I-editorial-pc08-48467407121-a1":"c864d422661b181717466afe495947956bbd0742","results/csda-I-editorial-pc08-48467542993-a1":"99320b599be19b590b06a9bb059bef17362d1d54","results/csda-I-editorial-pc08-48489320535-a1":"e7e05007a160e6421301c29b55b0985cbf7eb105","results/csda-I-experiment008-pc08-48681215412-a1":"24e1d367e852bed38d58e25c3033a8938f462394","results/csda-I-experiment008-pc08-48682477314-a1":"dda01459d0061600e7acef4a891f327ef6ccd263","results/csda-I-experiment009-pc08-48686534835-a1":"2d5fd4f9111be052efc599ddf50c79b996a8c618","results/csda-I-experiment010-pc08-48827732651-a1":"ab2e0be8369532b86070d6de680b6571bc412019","results/csda-I-experiment010-pc08-48828225697-a1":"7afc3618c1fa73cfba5921b6762f90130e06d1ad","results/csda-I-experiment011-pc08-48830982532-a1":"35aee88572b96b8d02ddc2eaf94b2c1823037945","results/csda-I-experiment011-pc08-48831224943-a1":"2ec3b8a43a262fc3450d4eb72e573ef9ff423e2f","results/csda-I-experiment012-pc08-48930036678-a1":"5413258a42c832435b1d893a16a28a95f451868c","results/csda-I-grid1000-pc08-48648430283-a1":"c16a4dc67e348dcf7d532567b978dd8d07dce57b","results/csda-I-publication-n512-pc08-48667606139-a1":"a1e3aee46ca67086f3547e0947840bef1b129005","results/csda-I-publication-n512-pc08-48673036230-a1":"b5c8a058312ac5d44230e74f4d3b789214a6bebe","results/csda-I-publication-n512-pc08-48673114593-a1":"654d1a67346664b2bdc9f3d9c3fdd7a5d03d83c1","results/csda-I-publication-n512-pc08-48673251271-a1":"d7dd3569810db8488c7611eebe24ad1fe9dd8c9a","results/csda-I-publication-n512-pc08-48673409951-a1":"cda627629d8e82301a558ca043088a178ffe82d3","results/csda-I-publication-n512-pc08-48673884822-a1":"95e67766d0a8f3aa36fdb4b60b1c4bd36f1caea7","results/csda-I-publication-n512-pc08-48682139067-a1":"bd9ed7c6b504f6f689f5bc83b0d82f70531d85b0","results/csda-I-right-only-pc08-48456469709-a1":"8a043d826e1c8fa9de0b4e91a80ae3039f00e95c","results/csda-I-right-only-pc08-48456634794-a1":"5236f6b2aec7dca61f13258f45d752ee7af87846","results/csda-I-right-only-pc08-48456745210-a1":"ce9ddd499ad80eecba5d9678912925a7f9350640","results/csda-I-right-only-pc08-48456870045-a1":"1f81724e741413edf9190e21e3d2b90dda665e4f","results/csda-I-right-only-pc08-48459411227-a1":"697f378e47c2871982a7420f124ae9ed47a7e37a","upstream/library-release-doi":"dab4aa085303ec88daa3d8447a02bb62d11c2bde","upstream/library-sync-002":"ce8b6ef85f62bc71e5916ebd7c1d323bc26bb90a"}')
+          def gh(path, paginate=False):
+              args = ["gh", "api", path]
+              if paginate:
+                  args += ["--paginate", "--slurp"]
+              return json.loads(subprocess.check_output(args, text=True))
+          def busy_branches():
+              busy = set()
+              for page in gh(f"repos/{repo}/pulls?state=open&per_page=100", True):
+                  for p in page:
+                      for side in ("head", "base"):
+                          if (p[side].get("repo") or {}).get("full_name") == repo:
+                              busy.add(p[side]["ref"])
+              for state in ("queued", "in_progress", "requested", "waiting", "pending"):
+                  for page in gh(f"repos/{repo}/actions/runs?status={state}&per_page=100", True):
+                      for run in page["workflow_runs"]:
+                          busy.add(run.get("head_branch"))
+              return busy
+          def run(*args):
+              subprocess.run(args, check=True)
+          busy = busy_branches()
+          eligible = {}
+          for branch, expected in allowed.items():
+              if branch in ("main", "HEAD") or branch in busy:
+                  print(f"SKIP active/protected: {branch}", flush=True)
+                  continue
+              # Confirm the exact reviewed tip is an ancestor of the current main.
+              comparison = gh(f"repos/{repo}/compare/main...{expected}")
+              if comparison["ahead_by"] != 0:
+                  print(f"SKIP unmerged: {branch}", flush=True)
+                  continue
+              eligible[branch] = expected
+          # A second live workflow/PR check just before mutation.
+          busy = busy_branches()
+          eligible = {k:v for k,v in eligible.items() if k not in busy}
+          if not eligible:
+              print("No eligible refs.")
+              raise SystemExit(0)
+          run("git", "init", "-q")
+          run("git", "remote", "add", "origin", f"https://github.com/{repo}.git")
+          run("gh", "auth", "setup-git")
+          refs = dict((ref, sha) for sha, ref in (line.split() for line in subprocess.check_output(["git","ls-remote","--heads","origin"], text=True).splitlines()))
+          # Explicit lease rejects any tip advanced after the inventory.
+          eligible = {k:v for k,v in eligible.items() if refs.get("refs/heads/"+k)==v}
+          if not eligible:
+              print("No unchanged eligible refs.")
+              raise SystemExit(0)
+          args = ["git","push","--porcelain","--atomic"]
+          args += [f"--force-with-lease=refs/heads/{k}:{v}" for k,v in eligible.items()]
+          args += ["origin"] + [":refs/heads/"+k for k in eligible]
+          run(*args)
+          print(f"Deleted {len(eligible)} reviewed branches.")
+          PY
