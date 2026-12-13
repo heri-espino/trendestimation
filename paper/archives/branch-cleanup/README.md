@@ -72,3 +72,25 @@ Reviewed branch snapshots (immutable, preserved in main ancestry):
 | `results/csda-I-float-review-pc08-48942669609-a1` | [`ea4ff70071dd17bc8d5684c5cbae3f07b0a21be0`](https://github.com/heri-espino/trendestimation/tree/ea4ff70071dd17bc8d5684c5cbae3f07b0a21be0) |
 
 Cleanup run [48945818844](https://github.com/heri-espino/trendestimation/actions/runs/48945818844) succeeded; all ten reviewed secondary branches were removed using exact-SHA leases, ancestry and active-work checks. The temporary workflow was removed at `e1b5fbb8d4dfca80aa25599a4e7e388ed3982f54`.
+
+
+## 2026-12-13 — Part I CV/GCV/SURE consolidation
+
+PR #187 merged normally at [`1a194b14b6d6612846e27403fb8f2c5a7210d753`](https://github.com/heri-espino/trendestimation/commit/1a194b14b6d6612846e27403fb8f2c5a7210d753). The final PDF on main is blob `9593a1abb8c25dbc32df5ea4b1b1b454b5de716f`, identical to the validated PC08 build. Each of the following 12 branch tips was verified to have zero commits ahead of main before retirement; the inventory-scoped cleanup verifies exact lightweight archive tags and uses ref leases. The independent draft PR #185 (`paper/csda-I-2-crossover-figures`, five unique commits) is expressly excluded. No scientific files changed in this cleanup.
+
+| Branch | Exact commit |
+|---|---|
+| `editorial/csda-I-combined-benchmark` | [`9f99717488606140892a2053c428bce0157c4406`](https://github.com/heri-espino/trendestimation/tree/9f99717488606140892a2053c428bce0157c4406) |
+| `editorial/csda-I-submission-review` | [`f4bcdd7373d5aa176985ba141b3be4247ac1d156`](https://github.com/heri-espino/trendestimation/tree/f4bcdd7373d5aa176985ba141b3be4247ac1d156) |
+| `results/csda-I-combined-benchmark-pc08-49020236785-a1` | [`58330a75c7476676b28d6c6c93e2a3fcd50102c7`](https://github.com/heri-espino/trendestimation/tree/58330a75c7476676b28d6c6c93e2a3fcd50102c7) |
+| `results/csda-I-combined-benchmark-pc08-49020413621-a1` | [`9313fa555cfc86c69fa3114a7f188e49c5d32380`](https://github.com/heri-espino/trendestimation/tree/9313fa555cfc86c69fa3114a7f188e49c5d32380) |
+| `results/csda-I-dashboards-pc08-49036665434-a1` | [`8d78aa59f5460cedd0629a766e4b4d31ab929ea5`](https://github.com/heri-espino/trendestimation/tree/8d78aa59f5460cedd0629a766e4b4d31ab929ea5) |
+| `results/csda-I-editorial-review-pc08-48951412336-a1` | [`d89bf129db3ab5c071c15ad4dead53f09df48ee1`](https://github.com/heri-espino/trendestimation/tree/d89bf129db3ab5c071c15ad4dead53f09df48ee1) |
+| `results/csda-I-editorial-review-pc08-48951581060-a1` | [`e1f9696eb47756dfb1ded3e9c0b6450628e65cb4`](https://github.com/heri-espino/trendestimation/tree/e1f9696eb47756dfb1ded3e9c0b6450628e65cb4) |
+| `results/csda-I-experiment014-data-49009516158-a1` | [`37fd03834917c9d1be81377c60fe8e8771277132`](https://github.com/heri-espino/trendestimation/tree/37fd03834917c9d1be81377c60fe8e8771277132) |
+| `results/csda-I-experiment014-pc08-49009516158-a1` | [`fe405ee1b78d54af6b3110f3fc378c98a2d3ac88`](https://github.com/heri-espino/trendestimation/tree/fe405ee1b78d54af6b3110f3fc378c98a2d3ac88) |
+| `results/csda-I-experiment015-data-49032804920-a1` | [`8412ef844c78117bc4658db86a25d64fb1d7dd61`](https://github.com/heri-espino/trendestimation/tree/8412ef844c78117bc4658db86a25d64fb1d7dd61) |
+| `results/csda-I-experiment015-pc08-49032804920-a1` | [`4f625f4d7076127b8d46ab85a948c4c4bd05c679`](https://github.com/heri-espino/trendestimation/tree/4f625f4d7076127b8d46ab85a948c4c4bd05c679) |
+| `results/csda-I-small-multiples-pc08-49032112751-a1` | [`89060cfe313e4d5dba8313e6abb6a0f44c24b914`](https://github.com/heri-espino/trendestimation/tree/89060cfe313e4d5dba8313e6abb6a0f44c24b914) |
+
+Cleanup inventory: `notes/branch-cleanup-inventory-20261213.json`. The workflow artifact records actual deletion status; entries above are audited candidates, not a claim of completed deletion.

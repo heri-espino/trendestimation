@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - notes/branch-cleanup-inventory-20261210.json
+      - notes/branch-cleanup-inventory-20261213.json
   workflow_dispatch:
 
 permissions:
@@ -13,7 +13,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: branch-cleanup-20261210
+  group: branch-cleanup-20261213
   cancel-in-progress: false
 
 jobs:
@@ -36,8 +36,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: >
           python scripts/consolidate_branch_refs.py
-          --inventory notes/branch-cleanup-inventory-20261210.json
-          --output build/branch-cleanup-preview-20261210.json
+          --inventory notes/branch-cleanup-inventory-20261213.json
+          --output build/branch-cleanup-preview-20261213.json
 
       - name: Archive exact branch tips and delete unchanged refs
         env:
@@ -45,13 +45,13 @@ jobs:
         run: >
           python scripts/consolidate_branch_refs.py
           --apply
-          --inventory notes/branch-cleanup-inventory-20261210.json
-          --output build/branch-cleanup-report-20261210.json
+          --inventory notes/branch-cleanup-inventory-20261213.json
+          --output build/branch-cleanup-report-20261213.json
 
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: branch-cleanup-20261210
+          name: branch-cleanup-20261213
           path: build/branch-cleanup-*.json
           retention-days: 90
           if-no-files-found: warn
