@@ -15,6 +15,8 @@
 \renewcommand{\topfraction}{.90}
 \renewcommand{\bottomfraction}{.90}
 \renewcommand{\dbltopfraction}{.90}
+\setlength{\dblfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{12pt plus 2pt minus 2pt}
 % Journal-compatible, scalable caption type and double-stroke real-number symbol.
 \usepackage[scaled=0.95]{helvet}
 \usepackage{dsfont}
@@ -79,7 +81,7 @@
  country={Mexico}}
 \cortext[cor1]{Corresponding author}
 \begin{abstract}
-Smoothing parameter selection in finite-difference penalized least squares requires repeated evaluation of statistical criteria rather than merely repeated trend estimation. For equally spaced observations and a fixed, possibly nonzero difference reference, we develop a computational framework based on a reduced singular value decomposition of the difference operator. A rank-normalized smoothness index gives a bounded parameterization with a unique inverse and analytically defined endpoint fits. The spectral factors yield exact expressions for cross-validation, generalized cross-validation and residual-based criteria without explicitly constructing the smoothing matrix. We derive the curvature of ordinary cross-validation in normalized smoothness, establish by an exact counterexample that it need not be convex, and characterize stationary points algebraically. A beta-mixture example illustrates multiple local minima and motivates grid-based search with local refinement. After spectral preparation, generalized cross-validation requires linear work in the positive spectral rank, whereas ordinary cross-validation requires observation-level matrix-vector products. \input{experiments/experiment014/outputs/abstract_result.tex} A separate linear-trend example illustrates degree-matched extrapolation. The framework integrates interpretable smoothness control, exact criterion evaluation and numerical search for penalized trend estimation.
+Smoothing parameter selection in finite-difference penalized least squares requires repeated evaluation of statistical criteria rather than merely repeated trend estimation. For equally spaced observations and a fixed, possibly nonzero difference reference, we develop a computational framework based on a reduced singular value decomposition of the difference operator. A rank-normalized smoothness index gives a bounded parameterization with a unique inverse and analytically defined endpoint fits. The spectral factors yield exact expressions for cross-validation, generalized cross-validation and residual-based criteria without explicitly constructing the smoothing matrix. We derive the curvature of ordinary cross-validation in normalized smoothness, establish by an exact counterexample that it need not be convex, and characterize stationary points algebraically. A beta-mixture example illustrates multiple local minima and motivates grid-based search with local refinement. After spectral preparation, generalized cross-validation and Stein's unbiased risk estimate with known variance require linear work in the positive spectral rank, whereas ordinary cross-validation requires observation-level matrix-vector products. In matched CV/GCV timing studies at sample size 512, right-only singular value decomposition reduces median elapsed time by factors of 43.0--169.0 relative to explicit dense inversion; a separate known-variance SURE run yields ratios of 46.1 and 175.0 for 100 and 400 candidates, respectively. Shared smoothness-inversion costs are excluded. A separate linear-trend example illustrates degree-matched extrapolation. The framework integrates interpretable smoothness control, exact criterion evaluation and numerical search for penalized trend estimation.
 \end{abstract}
 \begin{keywords}
 Penalized least squares \sep Whittaker--Henderson smoothing
@@ -108,7 +110,7 @@ Penalized least squares \sep Whittaker--Henderson smoothing
 \section{Numerical experiments}\label{sec:software}
 \input{sections/focused_beta}
 \input{sections/focused_benchmark}
-% Close the common beta-mixture study before the separate linear illustration.
+% Finish the paired benchmark before introducing the independent linear example.
 \FloatBarrier
 \input{sections/focused_linear}
 \FloatBarrier

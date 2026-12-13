@@ -1,0 +1,2702 @@
+[
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "cv",
+    "method": "SVD",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 0.30479999259114265
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "cv",
+    "method": "SVD",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 0.98840007558465
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "cv",
+    "method": "SVD",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 4.568400094285607
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "cv",
+    "method": "SVD",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 19.11420002579689
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "cv",
+    "method": "SVD",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 152.88340020924807
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "cv",
+    "method": "Right",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 0.21130009554326534
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "cv",
+    "method": "Right",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 0.674000009894371
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "cv",
+    "method": "Right",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 2.827700227499008
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "cv",
+    "method": "Right",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 13.101200107485056
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "cv",
+    "method": "Right",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 108.82480000145733
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "cv",
+    "method": "Gram",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 0.5177999846637249
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "cv",
+    "method": "Gram",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 1.465700101107359
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "cv",
+    "method": "Gram",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 6.029399810358882
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "cv",
+    "method": "Gram",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 25.34900000318885
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "cv",
+    "method": "Gram",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 132.05799995921552
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "cv",
+    "method": "Banded",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 0.9251998271793127
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "cv",
+    "method": "Banded",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 1.3897998724132776
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "cv",
+    "method": "Banded",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 2.146300161257386
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "cv",
+    "method": "Banded",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 3.8496998604387045
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "cv",
+    "method": "Banded",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 7.447999902069569
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "cv",
+    "method": "Naive",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 0.15460001304745674
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "cv",
+    "method": "Naive",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 0.2389000728726387
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "cv",
+    "method": "Naive",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 0.6438998971134424
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "cv",
+    "method": "Naive",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 5.263800034299493
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "cv",
+    "method": "Naive",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 213.22170016355813
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "SVD",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 0.34460006281733513
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "SVD",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 0.9893001988530159
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "SVD",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 4.449400119483471
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "SVD",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 20.630199927836657
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "SVD",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 148.2261000201106
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "Right",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 0.2796999178826809
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "Right",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 0.6511001847684383
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "Right",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 2.844299888238311
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "Right",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 13.492999831214547
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "Right",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 111.0790001694113
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "Gram",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 0.5028999876230955
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "Gram",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 1.5287999995052814
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "Gram",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 6.700000027194619
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "Gram",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 27.104699984192848
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "Gram",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 128.81270004436374
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "Banded",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 0.8406999986618757
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "Banded",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 1.1566998437047005
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "Banded",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 1.8528001382946968
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "Banded",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 3.30069987103343
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "Banded",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 6.851499900221825
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "Naive",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 0.17830007709562778
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "Naive",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 0.21760002709925175
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "Naive",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 0.5812000017613173
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "Naive",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 5.109600024297833
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "Naive",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 199.75890009664
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "sure",
+    "method": "SVD",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 0.13069994747638702
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "sure",
+    "method": "SVD",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 0.5207001231610775
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "sure",
+    "method": "SVD",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 1.986199989914894
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "sure",
+    "method": "SVD",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 18.767799949273467
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "sure",
+    "method": "SVD",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 150.2727000042796
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "sure",
+    "method": "Right",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 0.0937997829169035
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "sure",
+    "method": "Right",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 0.31589996069669724
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "sure",
+    "method": "Right",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 1.2473000679165125
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "sure",
+    "method": "Right",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 13.686800142750144
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "sure",
+    "method": "Right",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 107.51529992558062
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "sure",
+    "method": "Gram",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 0.28389994986355305
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "sure",
+    "method": "Gram",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 0.9124998468905687
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "sure",
+    "method": "Gram",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 3.5697000566869974
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "sure",
+    "method": "Gram",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 24.814700009301305
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "sure",
+    "method": "Gram",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 137.16789986938238
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "sure",
+    "method": "Banded",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 0.41360012255609035
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "sure",
+    "method": "Banded",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 0.6299999076873064
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "sure",
+    "method": "Banded",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 1.0234999936074018
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "sure",
+    "method": "Banded",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 3.119400003924966
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "sure",
+    "method": "Banded",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 6.0298999305814505
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "sure",
+    "method": "Naive",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 0.07720012217760086
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "sure",
+    "method": "Naive",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 0.11729984544217587
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "sure",
+    "method": "Naive",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 0.4026000387966633
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "sure",
+    "method": "Naive",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 4.412999842315912
+  },
+  {
+    "metric": "first_ms",
+    "M": 100,
+    "criterion": "sure",
+    "method": "Naive",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 194.21739992685616
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "cv",
+    "method": "SVD",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 0.29479991644620895
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "cv",
+    "method": "SVD",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 1.0297000408172607
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "cv",
+    "method": "SVD",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 4.6969999093562365
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "cv",
+    "method": "SVD",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 19.248700002208352
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "cv",
+    "method": "SVD",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 151.0780998505652
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "cv",
+    "method": "Right",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 0.22449996322393417
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "cv",
+    "method": "Right",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 0.6828999612480402
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "cv",
+    "method": "Right",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 2.9650998767465353
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "cv",
+    "method": "Right",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 13.256100006401539
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "cv",
+    "method": "Right",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 111.02000018581748
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "cv",
+    "method": "Gram",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 0.5051000043749809
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "cv",
+    "method": "Gram",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 1.6339998692274094
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "cv",
+    "method": "Gram",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 5.95739996060729
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "cv",
+    "method": "Gram",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 24.78999993763864
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "cv",
+    "method": "Gram",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 134.8816999234259
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "cv",
+    "method": "Banded",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 0.9012001100927591
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "cv",
+    "method": "Banded",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 1.386099960654974
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "cv",
+    "method": "Banded",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 2.3171999491751194
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "cv",
+    "method": "Banded",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 3.736600046977401
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "cv",
+    "method": "Banded",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 7.289599860087037
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "cv",
+    "method": "Naive",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 0.16409996896982193
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "cv",
+    "method": "Naive",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 0.269399955868721
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "cv",
+    "method": "Naive",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 0.6844999734312296
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "cv",
+    "method": "Naive",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 11.961099924519658
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "cv",
+    "method": "Naive",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 144.9482999742031
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "SVD",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 0.2911000046879053
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "SVD",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 1.0147998109459877
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "SVD",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 4.573300015181303
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "SVD",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 18.846199847757816
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "SVD",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 158.12259982340038
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "Right",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 0.201700022444129
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "Right",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 0.6708998698741198
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "Right",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 2.9366000089794397
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "Right",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 12.844100128859282
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "Right",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 113.62170008942485
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "Gram",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 0.4876998718827963
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "Gram",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 1.5378000680357218
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "Gram",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 5.847499938681722
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "Gram",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 26.463699992746115
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "Gram",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 144.05620004981756
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "Banded",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 0.8614999242126942
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "Banded",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 1.1616998817771673
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "Banded",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 1.8070999067276716
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "Banded",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 3.224699990823865
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "Banded",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 6.08100020326674
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "Naive",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 0.1602000556886196
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "Naive",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 0.25800010189414024
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "Naive",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 0.6870999932289124
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "Naive",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 11.694400105625391
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "Naive",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 147.12430001236498
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "sure",
+    "method": "SVD",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 0.16060005873441696
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "sure",
+    "method": "SVD",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 0.49419980496168137
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "sure",
+    "method": "SVD",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 4.57100011408329
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "sure",
+    "method": "SVD",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 20.66710009239614
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "sure",
+    "method": "SVD",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 151.1989999562502
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "sure",
+    "method": "Right",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 0.0980000477284193
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "sure",
+    "method": "Right",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 0.33820001408457756
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "sure",
+    "method": "Right",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 2.8589998837560415
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "sure",
+    "method": "Right",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 13.421100098639727
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "sure",
+    "method": "Right",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 107.02150012366474
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "sure",
+    "method": "Gram",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 0.26950007304549217
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "sure",
+    "method": "Gram",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 0.9325998835265636
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "sure",
+    "method": "Gram",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 5.84169989451766
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "sure",
+    "method": "Gram",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 26.53620019555092
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "sure",
+    "method": "Gram",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 127.88669997826219
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "sure",
+    "method": "Banded",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 0.4008000250905752
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "sure",
+    "method": "Banded",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 0.6121001206338406
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "sure",
+    "method": "Banded",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 1.8362998962402344
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "sure",
+    "method": "Banded",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 3.1334999948740005
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "sure",
+    "method": "Banded",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 5.950500024482608
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "sure",
+    "method": "Naive",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 0.07329997606575489
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "sure",
+    "method": "Naive",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 0.11360016651451588
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "sure",
+    "method": "Naive",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 0.6685000844299793
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "sure",
+    "method": "Naive",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 12.461500009521842
+  },
+  {
+    "metric": "first_ms",
+    "M": 400,
+    "criterion": "sure",
+    "method": "Naive",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 148.35449983365834
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "cv",
+    "method": "SVD",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 2.4077000562101603
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "cv",
+    "method": "SVD",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 3.2040001824498177
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "cv",
+    "method": "SVD",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 7.566600106656551
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "cv",
+    "method": "SVD",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 23.112400202080607
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "cv",
+    "method": "SVD",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 164.98950007371604
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "cv",
+    "method": "Right",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 2.2842001635581255
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "cv",
+    "method": "Right",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 2.8921999037265778
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "cv",
+    "method": "Right",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 5.570100154727697
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "cv",
+    "method": "Right",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 17.343899933621287
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "cv",
+    "method": "Right",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 121.19459989480674
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "cv",
+    "method": "Gram",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 2.5971001014113426
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "cv",
+    "method": "Gram",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 3.5742998588830233
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "cv",
+    "method": "Gram",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 8.737499825656414
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "cv",
+    "method": "Gram",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 29.804699821397662
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "cv",
+    "method": "Gram",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 155.99719993770123
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "cv",
+    "method": "Banded",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 49.315799959003925
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "cv",
+    "method": "Banded",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 83.11769994907081
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "cv",
+    "method": "Banded",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 139.3624998163432
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "cv",
+    "method": "Banded",
+    "status": "partial",
+    "n": 256,
+    "value_ms": 268.8172999769449
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "cv",
+    "method": "Banded",
+    "status": "partial",
+    "n": 512,
+    "value_ms": 534.411400090903
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "cv",
+    "method": "Naive",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 6.684900028631091
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "cv",
+    "method": "Naive",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 11.506600072607398
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "cv",
+    "method": "Naive",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 35.59029987081885
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "cv",
+    "method": "Naive",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 215.40149999782443
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "cv",
+    "method": "Naive",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 5212.7588000148535
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "SVD",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 1.7545002046972513
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "SVD",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 2.3727999068796635
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "SVD",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 5.770600168034434
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "SVD",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 21.96879987604916
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "SVD",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 150.25950013659894
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "Right",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 1.6532998997718096
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "Right",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 1.8544001504778862
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "Right",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 4.067699890583754
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "Right",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 14.853799948468804
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "Right",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 113.05390018969774
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "Gram",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 1.6835997812449932
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "Gram",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 2.840599976480007
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "Gram",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 8.086299989372492
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "Gram",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 28.442499926313758
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "Gram",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 130.4341999348253
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "Banded",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 39.44070008583367
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "Banded",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 59.21489978209138
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "Banded",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 113.04770014248788
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "Banded",
+    "status": "partial",
+    "n": 256,
+    "value_ms": 199.31950001046062
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "Banded",
+    "status": "partial",
+    "n": 512,
+    "value_ms": 413.5588000062853
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "Naive",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 9.468599921092391
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "Naive",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 12.67209998331964
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "Naive",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 36.33090015500784
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "Naive",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 214.58310005255044
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "gcv",
+    "method": "Naive",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 5231.321000028402
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "sure",
+    "method": "SVD",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 0.5451999604701996
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "sure",
+    "method": "SVD",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 0.9576000738888979
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "sure",
+    "method": "SVD",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 2.426999853923917
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "sure",
+    "method": "SVD",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 20.144099835306406
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "sure",
+    "method": "SVD",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 152.88229985162616
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "sure",
+    "method": "Right",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 0.5032999906688929
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "sure",
+    "method": "Right",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 0.7235999219119549
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "sure",
+    "method": "Right",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 1.662400085479021
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "sure",
+    "method": "Right",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 15.1184001006186
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "sure",
+    "method": "Right",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 109.11690001375973
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "sure",
+    "method": "Gram",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 0.7182999979704618
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "sure",
+    "method": "Gram",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 1.3101999647915363
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "sure",
+    "method": "Gram",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 3.976499894633889
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "sure",
+    "method": "Gram",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 26.248799869790673
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "sure",
+    "method": "Gram",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 138.79520003683865
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "sure",
+    "method": "Banded",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 16.876300098374486
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "sure",
+    "method": "Banded",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 29.49399990029633
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "sure",
+    "method": "Banded",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 55.62040000222623
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "sure",
+    "method": "Banded",
+    "status": "partial",
+    "n": 256,
+    "value_ms": 188.26119997538626
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "sure",
+    "method": "Banded",
+    "status": "partial",
+    "n": 512,
+    "value_ms": 391.12639985978603
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "sure",
+    "method": "Naive",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 1.7506999429315329
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "sure",
+    "method": "Naive",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 3.8139999378472567
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "sure",
+    "method": "Naive",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 14.356000116094947
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "sure",
+    "method": "Naive",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 178.96689986810088
+  },
+  {
+    "metric": "elapsed",
+    "M": 100,
+    "criterion": "sure",
+    "method": "Naive",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 5034.109300002456
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "cv",
+    "method": "SVD",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 8.849899983033538
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "cv",
+    "method": "SVD",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 9.92370001040399
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "cv",
+    "method": "SVD",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 15.387499937787652
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "cv",
+    "method": "SVD",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 39.875099901109934
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "cv",
+    "method": "SVD",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 203.3359999768436
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "cv",
+    "method": "Right",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 10.082300053909421
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "cv",
+    "method": "Right",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 9.50709986500442
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "cv",
+    "method": "Right",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 14.30050004273653
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "cv",
+    "method": "Right",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 29.95190001092851
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "cv",
+    "method": "Right",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 162.81959996558726
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "cv",
+    "method": "Gram",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 8.842199807986617
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "cv",
+    "method": "Gram",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 10.553999803960323
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "cv",
+    "method": "Gram",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 17.13200006633997
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "cv",
+    "method": "Gram",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 43.92710002139211
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "cv",
+    "method": "Gram",
+    "status": "invalid",
+    "n": 512,
+    "value_ms": 187.29559984058142
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "cv",
+    "method": "Banded",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 188.44150006771088
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "cv",
+    "method": "Banded",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 318.39870009571314
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "cv",
+    "method": "Banded",
+    "status": "partial",
+    "n": 128,
+    "value_ms": 565.8207999076694
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "cv",
+    "method": "Banded",
+    "status": "partial",
+    "n": 256,
+    "value_ms": 1064.2020001541823
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "cv",
+    "method": "Banded",
+    "status": "partial",
+    "n": 512,
+    "value_ms": 2144.222900038585
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "cv",
+    "method": "Naive",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 29.684699838981032
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "cv",
+    "method": "Naive",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 52.113600075244904
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "cv",
+    "method": "Naive",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 153.85699993930757
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "cv",
+    "method": "Naive",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 881.6686999052763
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "cv",
+    "method": "Naive",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 20505.21959993057
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "SVD",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 4.996199859306216
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "SVD",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 5.616499809548259
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "SVD",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 9.372100001201034
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "SVD",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 24.04459984973073
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "SVD",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 164.51689996756613
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "Right",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 5.107000004500151
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "Right",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 5.4617999121546745
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "Right",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 8.37000017054379
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "Right",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 18.11730000190437
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "Right",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 121.19009997695684
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "Gram",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 5.080500151962042
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "Gram",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 6.425200030207634
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "Gram",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 11.87060005031526
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "Gram",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 32.44250011630356
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "Gram",
+    "status": "invalid",
+    "n": 512,
+    "value_ms": 150.36199986934662
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "Banded",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 145.4143999144435
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "Banded",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 249.15789999067783
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "Banded",
+    "status": "partial",
+    "n": 128,
+    "value_ms": 418.9206000883132
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "Banded",
+    "status": "partial",
+    "n": 256,
+    "value_ms": 789.0898000914603
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "Banded",
+    "status": "partial",
+    "n": 512,
+    "value_ms": 1639.1120001208037
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "Naive",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 22.303299978375435
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "Naive",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 48.609800171107054
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "Naive",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 151.40239987522364
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "Naive",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 789.8864999879152
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "gcv",
+    "method": "Naive",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 20478.38220000267
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "sure",
+    "method": "SVD",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 1.7920001409947872
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "sure",
+    "method": "SVD",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 2.1025000605732203
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "sure",
+    "method": "SVD",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 9.500999934971333
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "sure",
+    "method": "SVD",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 26.943699922412634
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "sure",
+    "method": "SVD",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 157.80980000272393
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "sure",
+    "method": "Right",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 1.6914000734686852
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "sure",
+    "method": "Right",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 1.9349001813679934
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "sure",
+    "method": "Right",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 7.671599974855781
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "sure",
+    "method": "Right",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 18.747800029814243
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "sure",
+    "method": "Right",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 113.50600002333522
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "sure",
+    "method": "Gram",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 1.8590001855045557
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "sure",
+    "method": "Gram",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 2.520899986848235
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "sure",
+    "method": "Gram",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 11.190699879080057
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "sure",
+    "method": "Gram",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 31.86820005066693
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "sure",
+    "method": "Gram",
+    "status": "invalid",
+    "n": 512,
+    "value_ms": 134.37290000729263
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "sure",
+    "method": "Banded",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 66.57439982518554
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "sure",
+    "method": "Banded",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 116.5601999964565
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "sure",
+    "method": "Banded",
+    "status": "partial",
+    "n": 128,
+    "value_ms": 429.8576000146568
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "sure",
+    "method": "Banded",
+    "status": "partial",
+    "n": 256,
+    "value_ms": 766.0451999399811
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "sure",
+    "method": "Banded",
+    "status": "partial",
+    "n": 512,
+    "value_ms": 1572.9354000650346
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "sure",
+    "method": "Naive",
+    "status": "valid",
+    "n": 32,
+    "value_ms": 6.667400011792779
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "sure",
+    "method": "Naive",
+    "status": "valid",
+    "n": 64,
+    "value_ms": 14.612099854275584
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "sure",
+    "method": "Naive",
+    "status": "valid",
+    "n": 128,
+    "value_ms": 142.2266000881791
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "sure",
+    "method": "Naive",
+    "status": "valid",
+    "n": 256,
+    "value_ms": 754.1691998485476
+  },
+  {
+    "metric": "elapsed",
+    "M": 400,
+    "criterion": "sure",
+    "method": "Naive",
+    "status": "valid",
+    "n": 512,
+    "value_ms": 19859.65200001374
+  }
+]
