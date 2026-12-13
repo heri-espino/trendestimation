@@ -121,8 +121,10 @@ Thus classical CV requires one fit and the diagonal of the
 smoother, not $n$ separate fits. Deleting a fidelity observation
 does not shorten the difference grid; rebuilding $D_d$ on a
 shorter series would define another validation procedure.
-When $\mu$ is chosen from the observations, the displayed
-identity holds only conditional on its fixed value.
+If $\mu$ is selected from the full data, the displayed
+identity still evaluates deletion with that numerical value
+frozen; it does not evaluate a procedure that re-estimates
+$\mu$ after each deletion.
 
 \subsection{Complete criterion evaluation in spectral coordinates}
 Let $z=V^\top y-\mu g$,

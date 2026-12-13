@@ -6,11 +6,11 @@ A naive dense baseline forms $Q_d$ once and explicitly computes $H_\lambda=(I+\l
 The primal condition number is $1+\lambda\rho_{\max}$. Near interpolation, evaluating $Bw$ rather than subtracting leverages from one avoids cancellation. Stable weights and a bracketed smoothness inverse are important near the endpoints. Detailed workload accounting and structured recurrences are available in the source archive; the bounded timing comparison below examines specific implementations rather than a universal ranking.
 
 \paragraph{Complete-workload amortization.}
-Let $M$ be the number of interior smoothness targets, $R$ the number of series of common length and order, $c$ the number of criteria and $I$ the maximum number of evaluations per inverse-map solve. With $\chi_{\rm CV}$ indicating ordinary CV, the complete-pipeline bounds are
+Let $M$ be the number of interior smoothness targets, $R$ the number of series of common length and order, $c$ the number of criteria and $I$ the maximum number of evaluations per inverse-map solve. With $\chi_{\rm CV}$ indicating ordinary CV, consider a common candidate grid and a shared diagnostic evaluation at each candidate--series pair. The conservative scoring-work bounds below cover preparation, mapping and the complete grid. For the spectral route, computing the projected RSS and trace once costs $O(r)$ and each of the $c$ scalar scores adds $O(1)$ work; ordinary CV, when requested, adds $O(nr)$. Thus
 \begin{equation}\label{eq:svdwork}
 \begin{aligned}
 W_{\rm SVD}=O(&nr^2+MIr+Rnr\\
- &+MRcr+\chi_{\rm CV}MRnr),
+ &+MR(r+c)+\chi_{\rm CV}MRnr),
 \end{aligned}
 \end{equation}
 \begin{equation}\label{eq:bandwork}
@@ -19,10 +19,10 @@ W_{\rm band}=O(&nd^2+MInd^2+Mnd^2\\
  &+MRnd+MRcn).
 \end{aligned}
 \end{equation}
-The terms account for preparation, smoothness inversion, accepted-penalty factorization (banded), projections or solves, and complete criterion scores. The banded bound assumes selected inversion for both mapping and diagnostics. Streaming candidates and retaining the inputs requires $O(nr+M+Rn)$ and $O(nd+M+Rn)$ storage, respectively, when only best-score summaries are kept. The mapping is independent of the series and reference; CV leverages can also be shared across series at the same penalty. Additional local evaluations incur their respective per-candidate costs. For the spectral grid the amortized work per candidate--series pair is
+The terms account for preparation, smoothness inversion, accepted-penalty factorization (banded), projections or solves, and complete criterion scores. Without sharing scalar diagnostics the corresponding spectral scoring term is $O(MRcr)$; the improved $O(MR(r+c))$ term is an operation count for a shared-scoring implementation, not a separately measured timing result. The banded bound is conservative and assumes selected inversion for mapping and diagnostics. Reconstructing up to $Rc$ distinct selected fits adds at most $O(Rcnr)$ spectral work; this term is absorbed in the grid bound for a fixed number of criteria if CV is requested, but need not be negligible for aggregate-only scoring. Banded selected fits can be retained as the search proceeds, or recomputed after selection with the corresponding factorization and solve costs. Streaming candidates and retaining inputs and best-score summaries requires $O(nr+M+Rn+Rc)$ and $O(nd+M+Rn+Rc)$ storage, respectively, excluding retained output trends. The mapping is independent of the series and reference; CV leverages can also be shared across series at the same penalty. Additional local evaluations incur their respective per-candidate costs. Before final reconstruction, the spectral grid's amortized work per candidate--series pair is
 \[
 O\left(\frac{nr^2}{MR}+\frac{Ir}{R}+
-\frac{nr}{M}+cr+\chi_{\rm CV}nr\right).
+\frac{nr}{M}+r+c+\chi_{\rm CV}nr\right).
 \]
 For fixed small $d$, ordinary spectral CV remains quadratic per candidate--series pair while structured CV is linear. Amortizing preparation does not remove that difference. If calibrated total times are locally $T_s=a_s+b_sM$ and $T_b=a_b+b_bM$, a positive crossover with spectral faster above it requires $a_s>a_b$ and $b_b>b_s$, giving $M_\star=(a_s-a_b)/(b_b-b_s)$. These are conditional arithmetic models, not measured crossover estimates.
 
