@@ -1,11 +1,34 @@
-\subsection{Difference order and extrapolation of a linear trend}
+\subsection{Observed-difference reference and polynomial continuation}
 \label{sec:selector-comparison}
-To contrast the nonlinear smoothing problem with polynomial continuation, we adapt the linear trend of \citet[Eq.~(23)]{cortes2017} to $f(x)=4x$ on 128 equally spaced points $x_i=(i-1)/127$ in $[0,1]$. We use independent Gaussian errors with standard deviation $0.5$, NumPy seed 32, $\mu=0$, and no seasonality. We fit only the 89 observations with $x_i\leq0.7$; the remaining 39 points form the held-out future region. For each $d=1,\ldots,6$, select a penalty by CV and GCV on the observed prefix using 6001 equally spaced log-penalties in $[-25,35]$, refining sampled local minima and including endpoint limits. The maximum-smoothness nullspace has polynomial degree at most $d-1$; a finite-penalty fitted trend need not be polynomial. Forecasts are constructed separately by fitting an endpoint-anchored polynomial of degree $d-1$ to the final eight fitted trend values. Neither the future observations nor the latent signal enters selection or fitting.
+The preceding results concern a prescribed reference. To assess a data-dependent reference, Experiment016 revisits the linear and beta-mixture examples with $\widehat\mu_d=\mathbf1_r^\top D_dy/r$, computed separately for each order using the training observations only. This is not the fixed-reference deletion problem of Proposition~\ref{prop:deletion}. Write $a=D_d^\top\mathbf1_r/r$, and $k_\lambda=(I-H_\lambda)p_1=V(w\odot g)$, where $D_dp_1=\mathbf1_r$. The full-data estimator has linear part
+\[
+T_\lambda=H_\lambda+k_\lambda a^\top.
+\]
+Its effective degrees of freedom are $\tr T_\lambda=\tr H_\lambda+a^\top k_\lambda$. In spectral coordinates, if $\gamma_j=(U^\top\mathbf1_r)_j^2/r$, then $n-\tr T_\lambda=\sum_j(1-\gamma_j)w_j$. The structural smoothness coordinate remains $S_d(\lambda)$; it is not the normalized trace reduction of $T_\lambda$. For the data-dependent fit, we use $\tr T_\lambda$ in GCV and known-variance SURE.
 
-Both CV and GCV select $d=2$ and the constrained endpoint $s=1$ (equivalently, $\lambda\to\infty$). The fitted trend and its linear continuation agree with training-only ordinary least squares. The historical and future signal RMSEs are $0.06070$ and $0.16455$, respectively, the smallest among the six orders for both criteria in this realization. Higher-degree continuation can amplify small endpoint errors over the forecast horizon. This example does not establish general order-selection consistency or forecast optimality of retrospective CV. Figure~\ref{fig:selector-comparison} shows the fits, continuations and errors. The matched beta-mixture extrapolation remains available in Experiment011 of the research archive.
-\begin{figure*}[pos=!tbp]
-\centering
-\includegraphics[width=.95\textwidth]{experiments/experiment013/outputs/linear_forecast.pdf}
-\caption{Linear trend and degree-matched continuation. (a) CV-selected fits and continuations, with $x>0.7$ held out (shaded); open circles are withheld observations. Panel (a) is clipped visually to $[-1,6]$. (b) Historical and (c) future signal RMSE for CV and GCV, computed without clipping; panel (c) uses a logarithmic vertical scale. All numerical values are archived with the figure.}
-\label{fig:selector-comparison}
-\end{figure*}
+For deletion at $i$, let $\widehat\mu_{-i}$ be the average of the differences whose complete stencils do not touch $i$; the original grid is retained. With $e$ the full-data residual computed at $\widehat\mu_d$, the deletion residual is
+\[
+q_i=\frac{e_i+(\widehat\mu_d-\widehat\mu_{-i})k_{\lambda,i}}{1-(H_\lambda)_{ii}}.
+\]
+Indeed, first change the fixed reference in the full fit to $\widehat\mu_{-i}$, then apply Proposition~\ref{prop:deletion}. This protocol requires at least one complete stencil in each fold. We checked the three criteria and fits against direct dense calculations for 18 combinations of orders 1--6 and penalties $0.02,1,100$, including 324 explicit deletion refits.
+
+As in Experiment013, we use $f(x)=4x$, 128 points, Gaussian noise of standard deviation $0.5$, seed 32, 89 historical observations and 39 future observations. We select over the same 6001-point log-penalty grid, refine detected local minima, and include endpoint limits. Continuation is now reference-consistent: on the final eight fitted values, subtract $\widehat\mu_d u^d/d!$ in endpoint-centered sample-step coordinates $u$, fit an anchored polynomial of degree at most $d-1$ to the remainder, and add the particular polynomial back in the forecast. This is a separate forecast rule; no future values enter the reference or the selection.
+
+\begin{table}[pos=!tbp]
+\centering\small
+\caption{Linear example: selected order and smoothness with the observed-difference reference (Experiment016), compared with the zero-reference control (Experiment013).}
+\label{tab:data-reference-linear}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Criterion & $d$ & $s$ & History RMSE & Future RMSE\\
+\midrule
+CV, zero & 2 & 1.0000 & .06070 & .16455\\
+GCV, zero & 2 & 1.0000 & .06070 & .16455\\
+CV, data & 1 & .9669 & .06325 & .06280\\
+GCV, data & 1 & .9841 & .03977 & .04856\\
+SURE, data & 1 & .9850 & .03822 & .04656\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the selected first-order models, $\widehat\mu_1=0.0320952$, close to the generating increment $4/127$. The corrected CV and GCV select $d=1$, rather than $d=2$ in the zero-reference control. The beta-mixture example selects $d=1$ by CV and GCV and $d=2$ by SURE; its future errors remain large. Higher-order empirical differences are sensitive to noise, and imposing them in extrapolation can amplify endpoint errors severely. These single-realization results compare different reference, validation and continuation protocols; they do not isolate a causal effect of the reference or establish forecasting superiority. The archived Experiment013 figure remains a zero-reference control, not evidence for the data-derived model. Full five-backend timing comparisons under the data-dependent protocol remain to be measured.
