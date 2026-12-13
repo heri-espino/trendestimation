@@ -70,7 +70,7 @@ Comparisons of information criteria and GCV also arise in penalized spline Cox m
  &=\log(\RSS_\lambda/n)+\frac{\nu\log n}{n}.
 \end{aligned}
 \end{equation}
-The AICc value is defined only when its denominator is admissible, and the names here refer to precisely the stated residual-based conventions, not to every information criterion with the same name in other statistical models.
+AICc is motivated by correction of the finite-sample bias of Akaike's predictive information criterion; smoothing-specific versions are studied by \citet{hurvich1998aicc}. BIC instead uses a Bayesian-evidence-motivated complexity penalty in its classical likelihood setting. In \eqref{eq:ic} the trace substitutes for a parameter count and the logged mean RSS is a residual-based fidelity term. These are specifically the conventions of \citet{cortes2017}, not claims that they are identical to all smoothing AICc or marginal-likelihood BIC formulations. AICc requires a positive denominator and positive RSS.
 
 \begin{proposition}[Residual-BIC interpolation pathology]
 \label{prop:bic}
@@ -185,8 +185,8 @@ $\|y-\widehat\tau\|^2$,
 =\frac{\mathbb E\RSS_\lambda}{n}
 +\frac{2\sigma^2\nu}{n}-\sigma^2.
 \end{equation}
-Thus Stein's unbiased risk estimate (SURE)
-\citep{stein1981risk} has the spectral form
+We therefore propose Stein's Unbiased Risk Estimate (SURE)
+\citep{stein1981risk} as a smoothing-parameter selector for this fixed-reference PLS formulation. Unlike deletion CV, it estimates expected squared error relative to the latent trend, adding a covariance penalty to the empirical fidelity error. Its relation to GCV and covariance-penalty methods is classical \citep{li1985sure,efron2004covariance}. The spectral form is
 \begin{equation}\label{eq:sure}
 \begin{aligned}
 \mathrm{SURE}(\lambda)
@@ -201,6 +201,20 @@ Given $\sigma^2$, the score requires $O(r)$ work after
 spectral preparation, like GCV. Unbiasedness holds for
 a fixed penalty, not automatically for the minimum of
 the estimated risk over penalties. If the noise variance is unknown, it must be estimated. The numerical SURE comparison uses the known generating variance; it is not an equally informed data-only selection criterion when the variance is unknown.
+
+\paragraph{Common spectral diagnostics.}
+Write $\mathcal F(s)=\RSS_{\Lambda_{n,d}(s)}/n$ for empirical fidelity. The four aggregate criteria can be expressed directly in the normalized smoothness coordinate:
+\[
+\begin{aligned}
+\GCV(s)&=\mathcal F(s)(n/(rs))^2,\\
+\mathrm{SURE}(s)&=\mathcal F(s)+\sigma^2(1-2rs/n),\\
+\mathrm{AICc}_{\RSS}(s)&=\log\mathcal F(s)
++\frac{2n-2rs+1}{rs-2},\\
+\mathrm{BIC}_{\RSS}(s)&=\log\mathcal F(s)
++(1-rs/n)\log n.
+\end{aligned}
+\]
+Here the argument $s$ denotes composition with $\Lambda_{n,d}$. CV uses local multiplicative leverage corrections, GCV uses a global multiplicative correction, SURE uses a global additive risk correction, and the residual information scores add complexity penalties to logged fidelity. All four aggregate scores reuse $\mathcal F(s)$ and $\nu=n-rs$, requiring $O(r)$ arithmetic per candidate after preparation (and a supplied variance for SURE); CV retains the observation-level products and costs $O(nr)$. The formulas apply on their respective admissible domains. Shared diagnostics do not imply equal statistical objectives or equal selected smoothness, and raw scores on different scales are not comparable. We analyze computational costs, not which criterion yields the best reconstruction.
 
 \subsection{Boundary conventions and local optimization}
 Both CV and GCV are homogeneous of degree zero in $w$.
