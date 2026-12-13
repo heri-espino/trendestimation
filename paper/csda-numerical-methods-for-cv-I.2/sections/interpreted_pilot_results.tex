@@ -1,0 +1,122 @@
+\subsection{Numerical validity and optimization quality}
+\label{narr:qualification}
+Before comparing time, Fig.~\ref{fig:qualification-dashboard} distinguishes two denominators. The left panel reports the proportion of fully valid searches; the right panel additionally requires the finite-reference relative gap to be at most $10^{-4}$. Rows identify backend and coordinate, columns identify the optimizer, and each cell has 160 attempts. Darker cells mean higher qualification, not faster runtime. Of all 7,680 searches, 6,521 are fully valid and 4,632 qualify (84.9\% and 60.3\%, respectively). The 912 partial-domain searches all belong to Banded, and the 247 parity failures all belong to Gram at $n=512$. The right-only and two-sided SVD each pass full numerical validity in all 1,920 attempts and each qualify in 1,382. Gram qualifies in 1,142 and Banded in 726 of 1,920. Forming $D^\top D$ squares the condition number of the nonzero spectrum, so loss of accuracy is a plausible mechanism for the Gram failures; the present experiment does not isolate that mechanism.
+
+The three adaptive refiners each qualify in 975 of 1,280 attempts (76.2\%), whereas Grid-10, Grid-50 and Grid-100 qualify in 384, 547 and 776 (30.0\%, 42.7\%, 60.6\%). The three uniform grids are not nested, so an improvement for every individual series is not implied. All refiners have identical aggregate qualifying counts, which does not establish identical successful cases or equal times. Log-penalty qualifies in 2,501 of 3,840 attempts and smoothness in 2,131; this comparison includes the different candidate locations, not only inversion cost. The dashboard is a necessary complement to the timing plots because a search can evaluate a criterion accurately yet miss its minimum.
+
+\begin{figure*}[pos=tbp,width=\textwidth]
+\centering
+\includegraphics[width=.94\textwidth]{experiments/experiment011/crossover_figures/qualification_dashboard.pdf}
+\caption{Numerical validity and joint validity--accuracy qualification, over all 160 attempts per backend--coordinate--optimizer cell.}\label{fig:qualification-dashboard}
+\end{figure*}
+
+\FloatBarrier
+\subsection{Signal structure and criterion topography}
+\label{narr:objective}
+Figure~\ref{fig:objective-topography} displays the finite-reference score gap for the first development stream at $n=256$. Its horizontal axis is log-penalty, its vertical axis is noise standard deviation, and darker low-gap regions indicate near-minimizers. Each row is a measured 4,097-point profile; the colors are logarithmic and gaps at or below the display floor are visually indistinguishable. Thus the width of a dark region indicates tolerance to penalty changes, not uncertainty in a fitted trend. The profiles are diagnostic, not a global certificate.
+
+For the linear signal, $D_3 f=0$ implies $V^\top f=0$. In exact arithmetic and for a fixed noise realization, scaling $\sigma$ multiplies CV and GCV by $\sigma^2$ without changing their minimizers. The nonlinear signal instead has nonzero projections on penalized modes; changing noise changes the balance of signal and noise in these projections and can move the minima. The archived reference profiles have a median of zero detected interior valleys for the linear trend and one for the beta mixture. The finite-domain searches select a boundary in 3,110 of 3,840 linear cases, compared with only 61 of 3,840 beta-mixture cases. In addition, the analytical infinite-penalty limit improves on the finite reference by more than $10^{-4}$ relatively in 60 of 80 linear reference profiles and none of the 80 beta profiles. These diagnostics explain why the finite bounds matter, especially for polynomial signals; a boundary selection is not itself a failure and a finite reference is not the unrestricted optimum.
+
+\begin{figure*}[pos=tbp,width=\textwidth]
+\centering
+\includegraphics[width=.94\textwidth]{experiments/experiment011/figures/objective_landscape.pdf}
+\caption{Objective topography for the first development stream at $n=256$. Colors represent log-transformed relative score gaps above the finite reference, floored for display; each noise row is measured independently.}\label{fig:objective-topography}
+\end{figure*}
+
+\FloatBarrier
+\subsection{Grid resolution and the accuracy--cost trade-off}
+\label{narr:grid-landscape}
+Figure~\ref{fig:pilot-grid-runtime-wireframe-cv} represents the qualified median CV time as a discrete three-dimensional landscape. Its horizontal coordinates are sample size and grid count, and height is $\log_{10}$ milliseconds. Each node is a measured median of qualifying runs for the beta mixture, $\sigma=0.5$ and log-penalty. Connecting edges are guides between measured nodes, not fitted scaling laws. Some grid-count/size combinations lack qualifying runs, so an apparent gap in a surface must not be filled by extrapolation. At $n=512$, right-only Grid-50 and Grid-100 have qualified median times of 41.71 and 47.22 ms, respectively; the corresponding Gram times are 74.22 and 77.05 ms. Both right-only grid sizes have at least one qualifying stream; these are not a matched-pair comparison. At smaller sizes many coarse-grid cells do not qualify at all. The absence of the banded surface at larger sizes is due to numerical status rather than zero cost.
+
+\begin{figure*}[pos=tbp,width=\textwidth]
+\centering
+\includegraphics[width=.94\textwidth]{experiments/experiment011/figures/grid_runtime_wireframe_cv.pdf}
+\caption{Discrete measured grid-search landscapes for CV, beta signal, noise SD 0.5 and log-penalty. Missing nodes have no qualified run; edges guide the eye.}\label{fig:pilot-grid-runtime-wireframe-cv}
+\end{figure*}
+
+\label{narr:time-quality}
+Figure~\ref{fig:time-quality} makes the accuracy constraint visible. The horizontal axis is the median elapsed time across attempts and the vertical axis the median finite-reference gap among available scores, floored at $10^{-10}$ for logarithmic display. Color distinguishes the backend and symbols distinguish the optimizer. Filled symbols indicate that all attempts in the slice qualify, while open symbols indicate incomplete qualification. The dashed threshold separates the target accuracy from larger gaps. These are descriptive summaries of different denominators, not a certified Pareto frontier: a small median gap may conceal an unsuccessful stream. Coarse grids may save time but fail the accuracy condition, whereas adaptive refinement can reduce gaps without paying for every dense-grid candidate. This explains why runtime should be assessed only alongside coverage.
+
+\begin{figure*}[pos=tbp,width=\textwidth]
+\centering
+\includegraphics[width=.94\textwidth]{experiments/experiment011/figures/time_quality.pdf}
+\caption{Time--quality trade-off at $n=128$, beta mixture and noise SD 0.5. Open symbols indicate incomplete qualification; the horizontal line is the relative gap threshold.}\label{fig:time-quality}
+\end{figure*}
+
+\FloatBarrier
+\subsection{Noise--size landscapes and computational workload}
+\label{narr:runtime-noise}
+The heatmaps in Fig.~\ref{fig:pilot-noise-landscape-cv-log-lambda} retain the two trend families rather than pooling them. Columns are sample sizes, rows are noise levels, and each annotated cell gives the median milliseconds among qualified runs and their count out of two. The color scales are panel-specific; numerical annotations rather than shade alone should be used for comparisons between backends. Across the entire balanced pilot, the median qualified time rises from 2.00 ms at $n=64$ to 52.14 ms at $n=512$, but the qualifying subset changes with size. This pooled contrast is descriptive, not a matched scaling estimate. Noise-level pooled medians range from 7.57 to 7.85 ms, so these limited data do not support a large monotonic timing effect of noise amplitude alone. The linear signal's median score-attempt count is 20 versus 31 for the beta mixture. The different criterion landscapes, rather than a changed matrix dimension, are one reason for this workload contrast.
+
+\begin{figure*}[pos=tbp,width=\textwidth]
+\centering
+\includegraphics[width=.94\textwidth]{experiments/experiment011/figures/noise_landscape_cv_log-lambda.pdf}
+\caption{CV bounded Brent computational landscape: qualified median milliseconds versus sample size and noise; cell counts out of two. Colors are panel-specific; grey cells have no qualifying runs.}\label{fig:pilot-noise-landscape-cv-log-lambda}
+\end{figure*}
+
+\label{narr:workload}
+The evaluation dashboard (Fig.~\ref{fig:evaluation-workload}) provides a mechanism-level explanation. It reports median score attempts and smoothness evaluations for each optimizer/backend, at $n=256$, beta signal, $\sigma=0.5$ and CV. The logarithmic color scale is $\log_{10}(1+\mathrm{count})$; annotations are counts, not times. Zero inverse-map work in log-penalty is expected. Smoothness searches can require many trace or spectral-weight evaluations even when the outer score count is small. For illustration, at $n=128$ under the same signal, noise and criterion, banded bounded Brent in smoothness has median elapsed time 234.87 ms, of which median inversion time is 207.92 ms, versus 33.66 ms in log-penalty. Banded Newton in smoothness uses a median 105.5 score attempts and 1,216 smoothness evaluations, with median total time 708.95 ms. Right-only Newton in log-penalty uses 21 score attempts and 32.5 derivative calls, versus 29.5 score attempts for bounded Brent, but takes 2.30 rather than 1.70 ms. Both streams qualify for these examples. These medians show why score counts alone are not comparable across derivative implementations and coordinates. They do not isolate an inherent cost of banded algebra from the Python implementation.
+
+\begin{figure*}[pos=tbp,width=\textwidth]
+\centering
+\includegraphics[width=.94\textwidth]{experiments/experiment011/figures/evaluation_workload.pdf}
+\caption{Score-attempt and smoothness-evaluation workload, CV at $n=256$, beta signal and noise SD 0.5. Counts include probes used by the implemented search; colors are logarithmic.}\label{fig:evaluation-workload}
+\end{figure*}
+
+\FloatBarrier
+\subsection{Paired backend comparisons}
+\label{narr:paired}
+For a fixed observed series, criterion, optimizer and coordinate, define $L_i=\log_2(T_{A,i}/T_{B,i})$. The median of paired log ratios is transformed back to a time ratio. Only jointly qualified pairs are compared; the ratio of independent group medians is not used. Figure~\ref{fig:pilot-paired-scatter} plots the right-only time against the comparator time for each such matched case. Points above the identity line favor right-only SVD; points below favor the comparator. Marker shape indicates search coordinate. The denominators are displayed to expose the conditional nature of the comparison.
+
+For CV, 566 of 960 potential Gram pairs qualify jointly, with a median paired ratio of 1.93; 565 of those pairs favor Right. For two-sided SVD, 686 pairs qualify, with ratio 1.28 and 677 favoring Right. The banded comparison has only 360 jointly qualified pairs, all favoring Right, with median ratio 34.64. The GCV counterparts are 576, 696 and 366 qualifying pairs, respectively (median ratios 2.00, 1.30 and 31.95). The much smaller banded coverage and the use of a Python selected-inverse recurrence prevent a general claim of spectral superiority at large sizes. Even the strong conditional ordering is not an inferential result: multiple methods and noise levels share the same underlying random streams.
+
+\begin{figure*}[pos=tbp,width=\textwidth]
+\centering
+\includegraphics[width=.94\textwidth]{experiments/experiment011/figures/paired_scatter.pdf}
+\caption{Paired one-shot times conditional on joint numerical validity and quality. Dashed identity line: equal time. Panel counts are jointly qualified/total; markers distinguish coordinates.}\label{fig:pilot-paired-scatter}
+\end{figure*}
+
+The supplementary backend heatmaps and equality-line plots slice these paired comparisons by optimizer, size and coordinate rather than pooling them. The heatmap annotations give back-transformed ratios and joint denominators. In the bounded-Brent backend crossover summaries, 360 of 362 doubly qualified cells favor Right and two favor the comparator; both exceptions occur for beta-mixture GCV in smoothness at $n=64$, $\sigma=0.125$. Their observed pair ranges straddle equality, so neither supports a robust reversal. The supplementary gallery includes both criteria and signal families.
+
+\FloatBarrier
+\subsection{Coordinate cost and equality lines}
+\label{narr:coordinate-ratio}
+Figure~\ref{fig:pilot-noise-landscape-cv-ratio} maps the smoothness-to-log-penalty time ratio. Ratios above one favor log-penalty and ratios below one favor smoothness. Numbers beneath the ratios are jointly qualified pairs out of two. Unlike absolute-runtime heatmaps, these panels compare the same series before aggregation. They capture the whole change in search policy, including the altered grid and inverse-map work.
+
+\begin{figure*}[pos=tbp,width=\textwidth]
+\centering
+\includegraphics[width=.94\textwidth]{experiments/experiment011/figures/noise_landscape_cv_ratio.pdf}
+\caption{Paired smoothness/log-penalty elapsed ratios for CV bounded Brent, with joint qualifying denominators.}\label{fig:pilot-noise-landscape-cv-ratio}
+\end{figure*}
+
+\label{narr:equality}
+Figure~\ref{fig:coordinate-equal-time} isolates $\sigma=0.5$ and shows the paired ratios against sample size. The dashed equality line is one, with a descriptive reciprocal ten-percent band $[1/1.1,1.1]$. Connected lines require two qualified streams; shading is their observed range, not a confidence interval, and open points denote one qualifying pair. For beta-mixture CV and bounded Brent, the right-only ratios at the four sizes are 2.67, 1.87, 1.35 and 1.14. Gram decreases from 1.97 to 1.03, and two-sided SVD from 2.33 to 1.09. The latter two enter the descriptive near-parity band at $n=512$, but this does not establish equivalence. Setup costs can dominate as $n$ grows, making the relative inverse-map cost smaller; no extrapolated crossing size is justified. The large banded cost at the two smaller sizes and absence of qualified comparisons at the larger sizes must be interpreted together.
+
+\begin{figure*}[pos=tbp,width=\textwidth]
+\centering
+\includegraphics[width=.94\textwidth]{experiments/experiment011/crossover_figures/coordinate_equal_time.pdf}
+\caption{Coordinate equality lines for bounded Brent at noise SD 0.5. Ratios above one favor log-penalty; dashed line is equality, grey band is descriptive near-parity, ranges show two observed streams.}\label{fig:coordinate-equal-time}
+\end{figure*}
+
+\FloatBarrier
+\subsection{Crossover maps and conditional optimizer choice}
+\label{narr:coordinate-crossover}
+The equality contours in Figs.~\ref{fig:crossover-coordinate-cv-S-log-lambda} and \ref{fig:crossover-optimizer-cv-log-lambda} extend the one-dimensional ratio plot to two experimental factors. Colors are centered at log-ratio zero, annotations are back-transformed ratios, and grey nodes indicate fewer than two qualifying pairs. The black contour is a locally interpolated zero of the log ratio within a rectangle with four qualified corners and a strict observed sign change. It is not a measured crossover at an untested sample size or noise level, and no interpolation crosses missing data. The coordinate maps exhibit no observed reversal: all 239 doubly qualified cells of the bounded-Brent coordinate comparison across both criteria favor log-penalty. Thus the absence of an equality contour in a panel is informative when qualified nodes are present, not a plotting omission.
+
+\begin{figure*}[pos=tbp,width=\textwidth]
+\centering
+\includegraphics[width=.94\textwidth]{experiments/experiment011/crossover_figures/crossover_coordinate_cv_S-log-lambda.pdf}
+\caption{CV bounded-Brent coordinate crossover map. Ratios above one favor log-penalty; grey cells lack two qualified pairs. No zero contour is drawn without an observed sign change.}\label{fig:crossover-coordinate-cv-S-log-lambda}
+\end{figure*}
+
+\label{narr:optimizer-crossover}
+By contrast, the optimizer crossover map fixes the right-only backend and divides each comparator's time by bounded Brent time. Across both criteria, both coordinates and the two signal families, 340 cells qualify doubly: 269 favor bounded Brent and 71 favor the comparator (Grid-100, Brent root or Newton). In particular, for CV, log-penalty, the linear trend and $\sigma=0.5$, at $n=256$ the paired Brent-root ratio is 0.89. A ratio below one means the comparator is faster, not that its numerical backend is better. The maps distinguish this optimizer-level variation from the uniform coordinate ordering in the qualified pilot cells. The interpolated boundaries are descriptive and sensitive to the limited streams and timing noise; they should guide the planned confirmation rather than prescribe universal thresholds.
+
+\begin{figure*}[pos=tbp,width=\textwidth]
+\centering
+\includegraphics[width=.94\textwidth]{experiments/experiment011/crossover_figures/crossover_optimizer_cv_log-lambda.pdf}
+\caption{Optimizer crossover map for right-only CV in log-penalty. Each comparator is divided by bounded Brent time. Ratios above one favor bounded Brent; black contours are local interpolation only.}\label{fig:crossover-optimizer-cv-log-lambda}
+\end{figure*}
+
+Together, the main figures and the supplementary galleries cover input generation, score geometry, absolute runtime, paired speedups, work counts, optimization accuracy and validity. The additional GCV landscapes and backend/coordinate/optimizer maps use the same conventions. They are provided as vector figures and machine-readable summaries to permit independent inspection of every slice without crowding the main text.
+\FloatBarrier

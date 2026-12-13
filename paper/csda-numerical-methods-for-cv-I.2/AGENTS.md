@@ -1,3 +1,7 @@
+**Figure interpretation revision:** no numerical searches or figure regeneration. Integrate data figure in methods, interpret all main panels in topical results, use CAS float fractions and barriers, audit caption-page proximity and key measured counts on PC08. Preserve original generated findings and source data. No merge.
+
+**Crossover visualization revision:** use frozen Experiment011 results only. Run crossover.py to produce equality-line plots, masked contours and qualification dashboard; compile on PC08. Preserve all raw/derived historical assets and no confirmation searches, no merge. Near-parity band is descriptive, not an equivalence test.
+
 **Authorized Experiment011 visualization pilot:** read experiments/experiment011/README.md. New bounded development pilot and frozen gallery on PC08. No confirmation searches, no full campaign, no historical rerun or merge.
 
 **Prospective campaign (author requests design first):** read RESEARCH_PROTOCOL.md and research_plan.json. Experiment011 onward are proposed, no launch authorized. Implement and validate the input/oracle registry before any further timing stage, obtain stage-specific author approval, keep frozen Experiments008–010 unchanged, and preserve unrelated manuscripts and branches. Do not silently promote proposed counts into observations.
