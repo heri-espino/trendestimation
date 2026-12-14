@@ -1,4 +1,4 @@
-name: CSDA Part I Experiment020 restricted orders 0–3 PC08
+name: CSDA Part I Experiment020 restricted orders 0-3 PC08
 on:
   push:
     branches: [research/csda-I-data-reference]
@@ -37,12 +37,12 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Frozen input verification failed' }
           & $env:CONDA_EXE run --no-capture-output -n trendestimation python "$p/verify_quadratic_build.py"
           if ($LASTEXITCODE -ne 0) { throw 'Experiment016 reproduction failed' }
-      - name: Verify frozen Experiments017–019 and generate restricted paths
+      - name: Verify frozen Experiments017-019 and generate restricted paths
         run: |
           $ErrorActionPreference='Stop'
           $e='paper/csda-numerical-methods-for-cv-I/experiments/experiment020'
           $p='paper/csda-numerical-methods-for-cv-I'
-          & $env:CONDA_EXE run --no-capture-output -n trendestimation python -c "from pathlib import Path; import hashlib,json; p=Path('$p/experiments/experiment017'); folders=[p/'outputs',p/'presentation',p.parent/'experiment018'/'outputs',p.parent/'experiment019'/'outputs']; assert all(h in (hashlib.sha256((f/n).read_bytes()).hexdigest(),hashlib.sha256((f/n).read_bytes().replace(bytes([13,10]),bytes([10]))).hexdigest()) for f in folders for n,h in json.loads((f/'manifest.json').read_text(encoding='utf-8'))['hashes'].items()); print('Frozen Experiments017–019 verified')"
+          & $env:CONDA_EXE run --no-capture-output -n trendestimation python -c "from pathlib import Path; import hashlib,json; p=Path('$p/experiments/experiment017'); folders=[p/'outputs',p/'presentation',p.parent/'experiment018'/'outputs',p.parent/'experiment019'/'outputs']; assert all(h in (hashlib.sha256((f/n).read_bytes()).hexdigest(),hashlib.sha256((f/n).read_bytes().replace(bytes([13,10]),bytes([10]))).hexdigest()) for f in folders for n,h in json.loads((f/'manifest.json').read_text(encoding='utf-8'))['hashes'].items()); print('Frozen Experiments017-019 verified')"
           if ($LASTEXITCODE -ne 0) { throw 'Experiment017 integrity failed' }
           & $env:CONDA_EXE run --no-capture-output -n trendestimation python "$e/run.py"
           if ($LASTEXITCODE -ne 0) { throw 'Experiment020 forecast generation failed' }
