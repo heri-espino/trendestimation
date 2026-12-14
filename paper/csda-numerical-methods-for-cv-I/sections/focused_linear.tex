@@ -12,7 +12,7 @@ q_i=\frac{e_i+(\widehat\mu_d-\widehat\mu_{-i})k_{\lambda,i}}{1-(H_\lambda)_{ii}}
 \]
 Indeed, first change the fixed reference in the full fit to $\widehat\mu_{-i}$, then apply Proposition~\ref{prop:deletion}. This protocol requires at least one complete stencil in each fold. We checked the three criteria and fits against direct dense calculations for 18 combinations of orders 1--6 and penalties $0.02,1,100$, including 324 explicit deletion refits.
 
-As in Experiment013, we use $f(x)=4x$, 128 points, Gaussian noise of standard deviation $0.5$, seed 32, 89 historical observations and 39 future observations. We select over the same 6001-point log-penalty grid, refine detected local minima, and include endpoint limits. Continuation is now reference-consistent: on the final eight fitted values, subtract $\widehat\mu_d u^d/d!$ in endpoint-centered sample-step coordinates $u$, fit an anchored polynomial of degree at most $d-1$ to the remainder, and add the particular polynomial back in the forecast. This is a separate forecast rule; no future values enter the reference or the selection. Figure~\ref{fig:data-reference-forecast} shows the reproduced forecasts and error profiles; Experiment018 archives all 36 fitted and forecast paths.
+As in Experiment013, we use $f(x)=4x$, 128 points, Gaussian noise of standard deviation $0.5$, seed 32, 89 historical observations and 39 future observations. We select over the same 6001-point log-penalty grid, refine detected local minima, and include endpoint limits. Continuation is now reference-consistent: on the final eight fitted values, subtract $\widehat\mu_d u^d/d!$ in endpoint-centered sample-step coordinates $u$, fit an anchored polynomial of degree at most $d-1$ to the remainder, and add the particular polynomial back in the forecast. This is a separate forecast rule; no future values enter the reference or the selection. Figure~\ref{fig:data-reference-forecast} shows orders $0$--$3$; the complete higher-order paths remain archived. For comparison, Experiment020 extends the model to $D_0=I$ and $\widehat\mu_0=\bar y$. The fit is $(1-s)y+s\bar y\mathbf1_n$, with $s=\lambda/(1+\lambda)$. CV and GCV coincide and are constant for $s>0$ (we choose $s=1$); known-variance SURE selects $s=\min\{1,\sigma^2(n-1)/\|y-\bar y\mathbf1_n\|^2\}$, taking $s=1$ for a constant series. The forecast is $\bar y$ in all three cases. This degenerate baseline does not alter the positive-order theoretical scope.
 
 \begin{table}[pos=!tbp]
 \centering\small
@@ -41,8 +41,8 @@ The identity follows from telescoping the differences and summing the squared en
 
 \begin{figure*}[pos=!tbp]
 \centering
-\includegraphics[width=.98\textwidth]{experiments/experiment018/outputs/linear_forecast.pdf}
-\caption{Linear trend and reference-consistent continuation using $\widehat\mu_d=\operatorname{mean}(D_dy_{\rm train})$. Left: CV-selected paths for orders 1--6, with a zoom on the signal range; high-order forecasts extend beyond the displayed limits. Shading marks the held-out region; open circles are held-out observations. Right: historical and future signal RMSE for CV, GCV and SURE (logarithmic future scale). Full-range paths for all criteria and the beta-mixture counterpart are archived in Experiment018.}
+\includegraphics[width=.98\textwidth]{experiments/experiment020/outputs/linear_forecast.pdf}
+\caption{Linear trend and reference-consistent continuation using $\widehat\mu_d=\operatorname{mean}(D_dy_{\rm train})$. Left: CV-selected paths for orders 0--3, with a zoom on the signal range; high-order forecasts extend beyond the displayed limits. Shading marks the held-out region; open circles are held-out observations. Right: historical and future signal RMSE for CV, GCV and SURE (logarithmic future scale). Full-range paths and the beta-mixture counterpart for orders 0--3 are archived in Experiment020; higher orders remain in Experiment018.}
 \label{fig:data-reference-forecast}
 \end{figure*}
 
@@ -50,7 +50,7 @@ The matched quadratic extension (Experiment019) replaces $4x$ by $4x^2$ on the s
 
 \begin{figure*}[pos=!tbp]
 \centering
-\includegraphics[width=.98\textwidth]{experiments/experiment019/outputs/quadratic_forecast.pdf}
-\caption{Quadratic trend $f(x)=4x^2$ with the empirical difference reference, using the same layout and held-out region as Fig.~\ref{fig:data-reference-forecast}. High-order forecasts outside the signal-range zoom are included in the archived full-range plots.}
+\includegraphics[width=.98\textwidth]{experiments/experiment020/outputs/quadratic_forecast.pdf}
+\caption{Quadratic trend $f(x)=4x^2$ with the empirical difference reference, for orders 0--3, using the same layout and held-out region as Fig.~\ref{fig:data-reference-forecast}. High-order forecasts outside the signal-range zoom are included in the archived full-range plots.}
 \label{fig:quadratic-reference-forecast}
 \end{figure*}
