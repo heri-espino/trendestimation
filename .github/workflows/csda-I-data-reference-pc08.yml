@@ -4,6 +4,7 @@ on:
     branches: [research/csda-I-data-reference]
     paths:
       - '.github/workflows/csda-I-data-reference-pc08.yml'
+      - 'paper/csda-numerical-methods-for-cv-I/verify_data_reference_build.py'
   workflow_dispatch:
 permissions:
   contents: write
