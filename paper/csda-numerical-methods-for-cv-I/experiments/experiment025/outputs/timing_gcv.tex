@@ -1,0 +1,27 @@
+\begin{table*}[pos=!tbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\caption{GCV median total elapsed time and first-score latency (parentheses), in ms, for $M=100$ and $M=400$. Bold indicates the fastest eligible median in each workload and metric.}
+\label{tab:timing-gcv}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}rrrrrrrrrrr@{}}
+\toprule
+$n$ & \multicolumn{2}{c}{SVD} & \multicolumn{2}{c}{Right-only} & \multicolumn{2}{c}{Gram} & \multicolumn{2}{c}{Banded} & \multicolumn{2}{c}{Naive dense}\\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9} \cmidrule(lr){10-11}
+ & 100 & 400 & 100 & 400 & 100 & 400 & 100 & 400 & 100 & 400\\
+\midrule
+32 & \shortstack[r]{0.51\\(0.13)} & \shortstack[r]{1.57\\(0.15)} & \shortstack[r]{\textbf{0.47}\\(0.12)} & \shortstack[r]{\textbf{1.53}\\(0.13)} & \shortstack[r]{0.63\\(0.28)} & \shortstack[r]{1.71\\(0.29)} & \shortstack[r]{25.66\\(0.51)} & \shortstack[r]{102.35\\(0.51)} & \shortstack[r]{2.24\\\textbf{(0.09)}} & \shortstack[r]{8.59\\\textbf{(0.09)}}\\
+\addlinespace[4pt]
+64 & \shortstack[r]{0.83\\(0.45)} & \shortstack[r]{1.97\\(0.52)} & \shortstack[r]{\textbf{0.70}\\(0.33)} & \shortstack[r]{\textbf{1.81}\\(0.35)} & \shortstack[r]{1.29\\(0.91)} & \shortstack[r]{2.44\\(0.97)} & \shortstack[r]{42.78\\(0.74)} & \shortstack[r]{173.86\\(0.78)} & \shortstack[r]{4.29\\\textbf{(0.11)}} & \shortstack[r]{16.56\\\textbf{(0.16)}}\\
+\addlinespace[4pt]
+128 & \shortstack[r]{2.44\\(2.03)} & \shortstack[r]{3.58\\(2.03)} & \shortstack[r]{\textbf{1.70}\\(1.30)} & \shortstack[r]{\textbf{2.85}\\(1.29)} & \shortstack[r]{4.05\\(3.65)} & \shortstack[r]{5.21\\(3.66)} & \shortstack[r]{77.49\\(1.22)} & \shortstack[r]{317.99\\(1.23)} & \shortstack[r]{15.28\\\textbf{(0.27)}} & \shortstack[r]{56.71\\\textbf{(0.30)}}\\
+\addlinespace[4pt]
+256 & \shortstack[r]{8.09\\(7.62)} & \shortstack[r]{9.41\\(7.60)} & \shortstack[r]{\textbf{6.07}\\(5.59)} & \shortstack[r]{\textbf{7.35}\\(5.54)} & \shortstack[r]{16.16\\(15.66)} & \shortstack[r]{17.43$^{\dagger}$\\(15.63)} & \shortstack[r]{145.66\\(2.27)} & \shortstack[r]{583.95$^{\dagger}$\\(2.26)} & \shortstack[r]{98.24\\\textbf{(1.72)}} & \shortstack[r]{394.61$^{\dagger}$\\\textbf{(2.02)}}\\
+\addlinespace[4pt]
+512 & \shortstack[r]{55.88\\(55.25)} & \shortstack[r]{54.81\\(52.45)} & \shortstack[r]{\textbf{40.02}\\(39.40)} & \shortstack[r]{\textbf{41.59}\\(39.22)} & \shortstack[r]{71.64\\(71.02)} & \shortstack[r]{73.70$^{\dagger}$\\(71.32)} & \shortstack[r]{295.65\\\textbf{(4.24)}} & \shortstack[r]{1154.84$^{\dagger}$\\\textbf{(4.27)}} & \shortstack[r]{629.57\\(13.72)} & \shortstack[r]{2474.24$^{\dagger}$\\(12.47)}\\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{.98\textwidth}\footnotesize
+$^{*}$ Partial; $^{\dagger}$ parity failed. Total-time winners require three validated searches; latency winners require three recorded first scores, even if later candidates fail. Status groups are not pooled. Shared inverse-map costs excluded.
+\end{minipage}
+\end{table*}

@@ -22,18 +22,18 @@ Both must meet the strict cutoff $10^{-7}$, or $10^{-6}$ in the separate relaxed
 
 Tables~\ref{tab:timing-cv}--\ref{tab:timing-sure} report exact timings by criterion, with the fastest eligible total and first-score medians highlighted independently for each sample size and grid. Figures~\ref{fig:timing-first} and~\ref{fig:timing-total} compare latency and total time, respectively, across the three criteria. First-score latency remains meaningful for a subsequently terminated search; total times are separated by validation status.
 \input{experiments/experiment017/presentation/findings}
-\input{experiments/experiment017/presentation/timing_cv}
-\input{experiments/experiment017/presentation/timing_gcv}
-\input{experiments/experiment017/presentation/timing_sure}
+\input{experiments/experiment025/outputs/timing_cv}
+\input{experiments/experiment025/outputs/timing_gcv}
+\input{experiments/experiment025/outputs/timing_sure}
 \begin{figure*}[pos=!tbp]
 \centering
-\includegraphics[width=.98\textwidth]{experiments/experiment022/outputs/first_score.pdf}
+\includegraphics[width=.98\textwidth]{experiments/experiment025/outputs/first_score.pdf}
 \caption{Median first-score latency, including backend preparation. Rows distinguish the two smoothness grids and columns distinguish CV, GCV and known-variance SURE. All panels share a zero-based linear vertical scale; the five sampled sizes are equally spaced on the horizontal axis. Colors and marker shapes identify the five backends. Criteria are timed in separate searches; common inverse-map costs are excluded.}
 \label{fig:timing-first}
 \end{figure*}
 \begin{figure*}[pos=!tbp]
 \centering
-\includegraphics[width=.98\textwidth]{experiments/experiment024/outputs/total_elapsed.pdf}
+\includegraphics[width=.98\textwidth]{experiments/experiment025/outputs/total_elapsed.pdf}
 \caption{Median total elapsed time, using the same layout and backend symbols as Fig.~\ref{fig:timing-first}. Stars denote partial times to termination; crosses denote completed searches failing numerical parity. Solid segments join adjacent validated times; dashed segments touch at least one partial or parity-failed point. All six panels share a linear vertical scale of 0--1000 ms and equally spaced sample-size categories. Arrows mark off-scale segments; colored labels give their actual times in milliseconds; the full-range figure is archived in Experiment022.}
 \label{fig:timing-total}
 \end{figure*}
