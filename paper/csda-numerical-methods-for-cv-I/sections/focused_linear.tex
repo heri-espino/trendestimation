@@ -45,3 +45,12 @@ The identity follows from telescoping the differences and summing the squared en
 \caption{Linear trend and reference-consistent continuation using $\widehat\mu_d=\operatorname{mean}(D_dy_{\rm train})$. Left: CV-selected paths for orders 1--6, with a zoom on the signal range; high-order forecasts extend beyond the displayed limits. Shading marks the held-out region; open circles are held-out observations. Right: historical and future signal RMSE for CV, GCV and SURE (logarithmic future scale). Full-range paths for all criteria and the beta-mixture counterpart are archived in Experiment018.}
 \label{fig:data-reference-forecast}
 \end{figure*}
+
+The matched quadratic extension (Experiment019) replaces $4x$ by $4x^2$ on the same grid, retaining the identical noise realization and selection and continuation protocols. Figure~\ref{fig:quadratic-reference-forecast} shows the resulting order-dependent fits and forecasts. \input{experiments/experiment019/outputs/findings.tex}
+
+\begin{figure*}[pos=!tbp]
+\centering
+\includegraphics[width=.98\textwidth]{experiments/experiment019/outputs/quadratic_forecast.pdf}
+\caption{Quadratic trend $f(x)=4x^2$ with the empirical difference reference, using the same layout and held-out region as Fig.~\ref{fig:data-reference-forecast}. High-order forecasts outside the signal-range zoom are included in the archived full-range plots.}
+\label{fig:quadratic-reference-forecast}
+\end{figure*}
