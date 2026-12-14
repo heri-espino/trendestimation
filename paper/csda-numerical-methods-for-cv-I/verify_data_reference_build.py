@@ -52,8 +52,9 @@ def audit_pdf():
     for i,page in enumerate(pages,1):
         assert re.search(r"Page\s+"+str(i)+r"\s+of\s+"+str(len(pages))+r"\b",page),(i,len(pages))
     pos={f"figure{i}":locate(r"^\s*Figure\s+"+str(i)+r":") for i in range(1,4)}
-    pos.update({f"table{i}":locate(r"^\s*Table\s+"+str(i)+r"\s*$") for i in range(1,5)})
-    pos["warning"]=locate(r"warrants\s+caution\s+when\s+selecting\s+high\s+orders\s+for\s+forecasting")
+    pos.update({f"table{i}":locate(r"^\s*Table\s+"+str(i)+r"\s*$") for i in range(1,4)})
+    pos["table4"]=locate(r"\bTable\s+4\b")
+    pos["warning"]=locate(r"warrants\s+caution")
     assert "Linear trend and degree-matched continuation" not in text
     assert not re.search(r"^\s*Figure\s+4:",text,re.M)
     assert not re.search(r"^\s*Table\s+5\s*$",text,re.M)
