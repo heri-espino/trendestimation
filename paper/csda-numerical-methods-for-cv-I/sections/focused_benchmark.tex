@@ -9,8 +9,7 @@ s_j=\frac{j}{M+1},\qquad
 \]
 Neither endpoint is sampled. We reuse the exact archived Experiment014 finite penalties, since the structural smoothness mapping depends only on $(n,d)$. Common spectrum and inverse-map costs are excluded. Each backend starts its own preparation from scratch, evaluates the common ordered penalties and reconstructs the fit at the smallest grid score. Experiment017 comprises 450 primary searches (112,500 scheduled scores) and 90 relaxed banded searches (22,500 additional scores). CV, GCV and SURE are evaluated in separate searches; SURE uses known generating variance $\sigma^2=0.25$. The two grids are not nested; their attainable scores need not be ordered. Neither grid certifies a continuous optimum.
 
-First-score latency includes backend preparation; total elapsed time includes the grid and selected fit, but excludes the archived common mapping. For Banded we check the two scaled residuals
-Let $b_\lambda=\lambda D_d^\top\mathbf1_r$ and $u_\lambda=y+\widehat\mu_d b_\lambda$. Then
+First-score latency includes backend preparation; total elapsed time includes the grid and selected fit, but excludes the archived common mapping. For Banded we check two scaled residuals. Let $b_\lambda=\lambda D_d^\top\mathbf1_r$ and $u_\lambda=y+\widehat\mu_d b_\lambda$. Then
 \[
 \begin{aligned}
 e_\tau&=\frac{\|A_\lambda\widetilde\tau-u_\lambda\|_2}
@@ -28,14 +27,14 @@ Tables~\ref{tab:timing-cv}--\ref{tab:timing-sure} report exact timings by criter
 \input{experiments/experiment017/presentation/timing_sure}
 \begin{figure*}[pos=!tbp]
 \centering
-\includegraphics[width=.98\textwidth]{experiments/experiment017/presentation/first_score.pdf}
-\caption{Median first-score latency, including backend preparation. Rows distinguish the two smoothness grids and columns distinguish CV, GCV and known-variance SURE. Each panel uses a common base-2 logarithmic vertical scale. Colors and marker shapes identify the five backends. Criteria are timed in separate searches; common inverse-map costs are excluded.}
+\includegraphics[width=.98\textwidth]{experiments/experiment022/outputs/first_score.pdf}
+\caption{Median first-score latency, including backend preparation. Rows distinguish the two smoothness grids and columns distinguish CV, GCV and known-variance SURE. All panels share a zero-based linear vertical scale; the five sampled sizes are equally spaced on the horizontal axis. Colors and marker shapes identify the five backends. Criteria are timed in separate searches; common inverse-map costs are excluded.}
 \label{fig:timing-first}
 \end{figure*}
 \begin{figure*}[pos=!tbp]
 \centering
-\includegraphics[width=.98\textwidth]{experiments/experiment017/presentation/total_elapsed.pdf}
-\caption{Median total elapsed time, using the same layout and backend symbols as Fig.~\ref{fig:timing-first}. Stars denote partial times to termination; crosses denote completed searches failing numerical parity. Only validated total times are joined by lines. A common base-2 logarithmic vertical scale is used across all six panels.}
+\includegraphics[width=.98\textwidth]{experiments/experiment024/outputs/total_elapsed.pdf}
+\caption{Median total elapsed time, using the same layout and backend symbols as Fig.~\ref{fig:timing-first}. Stars denote partial times to termination; crosses denote completed searches failing numerical parity. Solid segments join adjacent validated times; dashed segments touch at least one partial or parity-failed point. All six panels share a linear vertical scale of 0--1000 ms and equally spaced sample-size categories. Arrows mark off-scale segments; colored labels give their actual times in milliseconds; the full-range figure is archived in Experiment022.}
 \label{fig:timing-total}
 \end{figure*}
 
