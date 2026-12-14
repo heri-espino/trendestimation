@@ -1,0 +1,50 @@
+{
+  "experiment": "Experiment017",
+  "source_commit": "63f4a0ca4f810d504ae17e9a540c1a54a10b8add",
+  "runner": "PCAG103A-08",
+  "platform": "Windows-10-10.0.26100-SP0",
+  "python": "3.11.17 | packaged by conda-forge | (main, Oct 13 2026, 16:36:10) [MSC v.1944 64 bit (AMD64)]",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "threadpools": [
+    {
+      "user_api": "blas",
+      "internal_api": "mkl",
+      "num_threads": 1,
+      "prefix": "mkl_rt",
+      "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\trendestimation\\Library\\bin\\mkl_rt.3.dll",
+      "version": "2026.1-Product",
+      "threading_layer": "intel"
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "vcomp",
+      "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\trendestimation\\vcomp140.dll",
+      "version": null
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "libiomp",
+      "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\trendestimation\\Library\\bin\\libiomp5md.dll",
+      "version": null
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "libomp",
+      "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\trendestimation\\Library\\bin\\libomp.dll",
+      "version": null
+    }
+  ],
+  "grid_sha256": "b24f78d7ab5398deccc846c68052236b0e9cb059e35ee01f24627b5c5fa46bee",
+  "hashes": {
+    "candidate_scores.csv": "75f789edbe35d5eb09aafae8756b2a9aa99146e2db4c9af0094fdb07a813eefc",
+    "raw_timings.csv": "97b30e93eefa901d71ec1b2b28b8dd05b6cbf27dfaeeb7bebc3e29fc2ae58930",
+    "selected.csv": "bf1a943aabd21d6a5fba3a79b7fce59cb2334f5079bd823ba037f2c9d1924259"
+  }
+}

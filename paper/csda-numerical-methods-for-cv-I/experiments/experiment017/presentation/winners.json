@@ -1,0 +1,482 @@
+[
+  {
+    "criterion": "cv",
+    "n": 32,
+    "M": 100,
+    "method": "Right",
+    "total_winner": true,
+    "first_winner": false
+  },
+  {
+    "criterion": "cv",
+    "n": 32,
+    "M": 100,
+    "method": "Naive",
+    "total_winner": false,
+    "first_winner": true
+  },
+  {
+    "criterion": "cv",
+    "n": 32,
+    "M": 400,
+    "method": "SVD",
+    "total_winner": true,
+    "first_winner": false
+  },
+  {
+    "criterion": "cv",
+    "n": 32,
+    "M": 400,
+    "method": "Naive",
+    "total_winner": false,
+    "first_winner": true
+  },
+  {
+    "criterion": "cv",
+    "n": 64,
+    "M": 100,
+    "method": "Right",
+    "total_winner": true,
+    "first_winner": false
+  },
+  {
+    "criterion": "cv",
+    "n": 64,
+    "M": 100,
+    "method": "Naive",
+    "total_winner": false,
+    "first_winner": true
+  },
+  {
+    "criterion": "cv",
+    "n": 64,
+    "M": 400,
+    "method": "Right",
+    "total_winner": true,
+    "first_winner": false
+  },
+  {
+    "criterion": "cv",
+    "n": 64,
+    "M": 400,
+    "method": "Naive",
+    "total_winner": false,
+    "first_winner": true
+  },
+  {
+    "criterion": "cv",
+    "n": 128,
+    "M": 100,
+    "method": "Right",
+    "total_winner": true,
+    "first_winner": false
+  },
+  {
+    "criterion": "cv",
+    "n": 128,
+    "M": 100,
+    "method": "Naive",
+    "total_winner": false,
+    "first_winner": true
+  },
+  {
+    "criterion": "cv",
+    "n": 128,
+    "M": 400,
+    "method": "Right",
+    "total_winner": true,
+    "first_winner": false
+  },
+  {
+    "criterion": "cv",
+    "n": 128,
+    "M": 400,
+    "method": "Naive",
+    "total_winner": false,
+    "first_winner": true
+  },
+  {
+    "criterion": "cv",
+    "n": 256,
+    "M": 100,
+    "method": "Right",
+    "total_winner": true,
+    "first_winner": false
+  },
+  {
+    "criterion": "cv",
+    "n": 256,
+    "M": 100,
+    "method": "Naive",
+    "total_winner": false,
+    "first_winner": true
+  },
+  {
+    "criterion": "cv",
+    "n": 256,
+    "M": 400,
+    "method": "Right",
+    "total_winner": true,
+    "first_winner": false
+  },
+  {
+    "criterion": "cv",
+    "n": 256,
+    "M": 400,
+    "method": "Naive",
+    "total_winner": false,
+    "first_winner": true
+  },
+  {
+    "criterion": "cv",
+    "n": 512,
+    "M": 100,
+    "method": "Right",
+    "total_winner": true,
+    "first_winner": false
+  },
+  {
+    "criterion": "cv",
+    "n": 512,
+    "M": 100,
+    "method": "Banded",
+    "total_winner": false,
+    "first_winner": true
+  },
+  {
+    "criterion": "cv",
+    "n": 512,
+    "M": 400,
+    "method": "Right",
+    "total_winner": true,
+    "first_winner": false
+  },
+  {
+    "criterion": "cv",
+    "n": 512,
+    "M": 400,
+    "method": "Banded",
+    "total_winner": false,
+    "first_winner": true
+  },
+  {
+    "criterion": "gcv",
+    "n": 32,
+    "M": 100,
+    "method": "Right",
+    "total_winner": true,
+    "first_winner": false
+  },
+  {
+    "criterion": "gcv",
+    "n": 32,
+    "M": 100,
+    "method": "Naive",
+    "total_winner": false,
+    "first_winner": true
+  },
+  {
+    "criterion": "gcv",
+    "n": 32,
+    "M": 400,
+    "method": "Right",
+    "total_winner": true,
+    "first_winner": false
+  },
+  {
+    "criterion": "gcv",
+    "n": 32,
+    "M": 400,
+    "method": "Naive",
+    "total_winner": false,
+    "first_winner": true
+  },
+  {
+    "criterion": "gcv",
+    "n": 64,
+    "M": 100,
+    "method": "Right",
+    "total_winner": true,
+    "first_winner": false
+  },
+  {
+    "criterion": "gcv",
+    "n": 64,
+    "M": 100,
+    "method": "Naive",
+    "total_winner": false,
+    "first_winner": true
+  },
+  {
+    "criterion": "gcv",
+    "n": 64,
+    "M": 400,
+    "method": "Right",
+    "total_winner": true,
+    "first_winner": false
+  },
+  {
+    "criterion": "gcv",
+    "n": 64,
+    "M": 400,
+    "method": "Naive",
+    "total_winner": false,
+    "first_winner": true
+  },
+  {
+    "criterion": "gcv",
+    "n": 128,
+    "M": 100,
+    "method": "Right",
+    "total_winner": true,
+    "first_winner": false
+  },
+  {
+    "criterion": "gcv",
+    "n": 128,
+    "M": 100,
+    "method": "Naive",
+    "total_winner": false,
+    "first_winner": true
+  },
+  {
+    "criterion": "gcv",
+    "n": 128,
+    "M": 400,
+    "method": "Right",
+    "total_winner": true,
+    "first_winner": false
+  },
+  {
+    "criterion": "gcv",
+    "n": 128,
+    "M": 400,
+    "method": "Naive",
+    "total_winner": false,
+    "first_winner": true
+  },
+  {
+    "criterion": "gcv",
+    "n": 256,
+    "M": 100,
+    "method": "Right",
+    "total_winner": true,
+    "first_winner": false
+  },
+  {
+    "criterion": "gcv",
+    "n": 256,
+    "M": 100,
+    "method": "Naive",
+    "total_winner": false,
+    "first_winner": true
+  },
+  {
+    "criterion": "gcv",
+    "n": 256,
+    "M": 400,
+    "method": "Right",
+    "total_winner": true,
+    "first_winner": false
+  },
+  {
+    "criterion": "gcv",
+    "n": 256,
+    "M": 400,
+    "method": "Naive",
+    "total_winner": false,
+    "first_winner": true
+  },
+  {
+    "criterion": "gcv",
+    "n": 512,
+    "M": 100,
+    "method": "Right",
+    "total_winner": true,
+    "first_winner": false
+  },
+  {
+    "criterion": "gcv",
+    "n": 512,
+    "M": 100,
+    "method": "Banded",
+    "total_winner": false,
+    "first_winner": true
+  },
+  {
+    "criterion": "gcv",
+    "n": 512,
+    "M": 400,
+    "method": "Right",
+    "total_winner": true,
+    "first_winner": false
+  },
+  {
+    "criterion": "gcv",
+    "n": 512,
+    "M": 400,
+    "method": "Banded",
+    "total_winner": false,
+    "first_winner": true
+  },
+  {
+    "criterion": "sure",
+    "n": 32,
+    "M": 100,
+    "method": "Right",
+    "total_winner": true,
+    "first_winner": false
+  },
+  {
+    "criterion": "sure",
+    "n": 32,
+    "M": 100,
+    "method": "Naive",
+    "total_winner": false,
+    "first_winner": true
+  },
+  {
+    "criterion": "sure",
+    "n": 32,
+    "M": 400,
+    "method": "Right",
+    "total_winner": true,
+    "first_winner": false
+  },
+  {
+    "criterion": "sure",
+    "n": 32,
+    "M": 400,
+    "method": "Naive",
+    "total_winner": false,
+    "first_winner": true
+  },
+  {
+    "criterion": "sure",
+    "n": 64,
+    "M": 100,
+    "method": "Right",
+    "total_winner": true,
+    "first_winner": false
+  },
+  {
+    "criterion": "sure",
+    "n": 64,
+    "M": 100,
+    "method": "Naive",
+    "total_winner": false,
+    "first_winner": true
+  },
+  {
+    "criterion": "sure",
+    "n": 64,
+    "M": 400,
+    "method": "Right",
+    "total_winner": true,
+    "first_winner": false
+  },
+  {
+    "criterion": "sure",
+    "n": 64,
+    "M": 400,
+    "method": "Naive",
+    "total_winner": false,
+    "first_winner": true
+  },
+  {
+    "criterion": "sure",
+    "n": 128,
+    "M": 100,
+    "method": "Right",
+    "total_winner": true,
+    "first_winner": false
+  },
+  {
+    "criterion": "sure",
+    "n": 128,
+    "M": 100,
+    "method": "Naive",
+    "total_winner": false,
+    "first_winner": true
+  },
+  {
+    "criterion": "sure",
+    "n": 128,
+    "M": 400,
+    "method": "Right",
+    "total_winner": true,
+    "first_winner": false
+  },
+  {
+    "criterion": "sure",
+    "n": 128,
+    "M": 400,
+    "method": "Naive",
+    "total_winner": false,
+    "first_winner": true
+  },
+  {
+    "criterion": "sure",
+    "n": 256,
+    "M": 100,
+    "method": "Right",
+    "total_winner": true,
+    "first_winner": false
+  },
+  {
+    "criterion": "sure",
+    "n": 256,
+    "M": 100,
+    "method": "Naive",
+    "total_winner": false,
+    "first_winner": true
+  },
+  {
+    "criterion": "sure",
+    "n": 256,
+    "M": 400,
+    "method": "Right",
+    "total_winner": true,
+    "first_winner": false
+  },
+  {
+    "criterion": "sure",
+    "n": 256,
+    "M": 400,
+    "method": "Naive",
+    "total_winner": false,
+    "first_winner": true
+  },
+  {
+    "criterion": "sure",
+    "n": 512,
+    "M": 100,
+    "method": "Right",
+    "total_winner": true,
+    "first_winner": false
+  },
+  {
+    "criterion": "sure",
+    "n": 512,
+    "M": 100,
+    "method": "Banded",
+    "total_winner": false,
+    "first_winner": true
+  },
+  {
+    "criterion": "sure",
+    "n": 512,
+    "M": 400,
+    "method": "Right",
+    "total_winner": true,
+    "first_winner": false
+  },
+  {
+    "criterion": "sure",
+    "n": 512,
+    "M": 400,
+    "method": "Banded",
+    "total_winner": false,
+    "first_winner": true
+  }
+]
