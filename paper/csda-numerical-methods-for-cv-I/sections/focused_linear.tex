@@ -31,4 +31,10 @@ SURE, data & 1 & .9850 & .03822 & .04656\\
 \end{tabular}
 \end{table}
 
-For the selected first-order models, $\widehat\mu_1=0.0320952$, close to the generating increment $4/127$. The corrected CV and GCV select $d=1$, rather than $d=2$ in the zero-reference control. The beta-mixture example selects $d=1$ by CV and GCV and $d=2$ by SURE; its future errors remain large. Higher-order empirical differences are sensitive to noise, and imposing them in extrapolation can amplify endpoint errors severely. These single-realization results compare different reference, validation and continuation protocols; they do not isolate a causal effect of the reference or establish forecasting superiority. The archived Experiment013 figure remains a zero-reference control, not evidence for the data-derived model. Full five-backend timing comparisons under the data-dependent protocol remain to be measured.
+For the selected first-order models, $\widehat\mu_1=0.0320952$, close to the generating increment $4/127$. The corrected CV and GCV select $d=1$, rather than $d=2$ in the zero-reference control. The beta-mixture example selects $d=1$ by CV and GCV and $d=2$ by SURE; its future errors remain large. For independent observation errors of variance $\sigma^2$ and $n\ge2d$,
+\[
+\operatorname{Var}(\widehat\mu_d)=
+\frac{\sigma^2\|D_d^\top\mathbf1_r\|^2}{r^2}
+=\frac{2\sigma^2}{r^2}\binom{2d-2}{d-1}.
+\]
+The identity follows from telescoping the differences and summing the squared endpoint binomial coefficients. This rapid variance growth with $d$, together with the degree-$d$ continuation term, warrants caution when selecting high orders for forecasting. These single-realization results compare different reference, validation and continuation protocols; they do not isolate a causal effect of the reference or establish forecasting superiority. The archived Experiment013 figure remains a zero-reference control, not evidence for the data-derived model. Full five-backend timing comparisons under the data-dependent protocol remain to be measured.
