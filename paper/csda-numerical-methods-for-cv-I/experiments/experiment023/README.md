@@ -1,0 +1,3 @@
+# Experiment023 — Figure 3 vertical range
+
+Render-only revision of Experiment022. Figure 3 uses a shared linear vertical range of 0–1000 ms, ticks every 250 ms. Off-scale points are indicated by colored upward arrows and actual rounded millisecond values; dashed segments retain their true coordinates and are clipped by the axes. All 300 medians and 240 segments are preserved. Figure 2 remains unchanged in the manuscript. Full-range Figure 3 remains in Experiment022. Reproduce using `python paper/csda-numerical-methods-for-cv-I/experiments/experiment023/run.py`. No benchmark rerun. Compile on PC08 and update PR #191 without merging.
