@@ -1,0 +1,1 @@
+Single-column Experiment029 build 49859290055, source 26126c327b1b72b0ecc4e3e8843f63463c2cd6e0. Frozen seven-size measurements and nine forecast paths; automated compilation, margin, font and float checks passed. PDF hash: ab67c1b9800e7e4b753d106ac6954f49722f8f4095500256f268d461666ab830. Manual visual review outstanding.

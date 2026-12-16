@@ -1,0 +1,36 @@
+\begin{table}[pos=!tbp]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\caption{SURE median complete-search time and first-score latency (parentheses), in ms. Bold indicates the fastest median among cells with all 31 corresponding measurements.}
+\label{tab:timing-sure}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule
+$n$ & $M$ & SVD & Right-only & Gram & Banded & Naive\\
+\midrule
+32 & 100 & \shortstack[r]{0.52\\(0.13)} & \shortstack[r]{\textbf{0.50}\\(0.12)} & \shortstack[r]{0.67\\(0.28)} & \shortstack[r]{21.16\\(0.46)} & \shortstack[r]{2.40\\\textbf{(0.08)}}\\
+ & 400 & \shortstack[r]{1.67\\(0.14)} & \shortstack[r]{\textbf{1.65}\\(0.12)} & \shortstack[r]{1.82\\(0.29)} & \shortstack[r]{83.90\\(0.47)} & \shortstack[r]{9.26\\\textbf{(0.08)}}\\
+\addlinespace[4pt]
+64 & 100 & \shortstack[r]{0.86\\(0.46)} & \shortstack[r]{\textbf{0.73}\\(0.33)} & \shortstack[r]{1.33\\(0.93)} & \shortstack[r]{38.28\\(0.70)} & \shortstack[r]{4.46\\\textbf{(0.11)}}\\
+ & 400 & \shortstack[r]{2.05\\(0.47)} & \shortstack[r]{\textbf{1.91}\\(0.34)} & \shortstack[r]{2.51\\(0.93)} & \shortstack[r]{152.98\\(0.71)} & \shortstack[r]{17.41\\\textbf{(0.12)}}\\
+\addlinespace[4pt]
+128 & 100 & \shortstack[r]{2.45\\(2.02)} & \shortstack[r]{\textbf{1.71}\\(1.28)} & \shortstack[r]{4.04\\(3.61)} & \shortstack[r]{72.80\\(1.18)} & \shortstack[r]{15.02\\\textbf{(0.29)}}\\
+ & 400 & \shortstack[r]{3.74\\(2.05)} & \shortstack[r]{\textbf{3.01}\\(1.30)} & \shortstack[r]{5.35\\(3.67)} & \shortstack[r]{315.08\\(1.22)} & \shortstack[r]{62.21\\\textbf{(0.32)}}\\
+\addlinespace[4pt]
+256 & 100 & \shortstack[r]{8.21\\(7.72)} & \shortstack[r]{\textbf{6.23}\\(5.74)} & \shortstack[r]{16.55\\(16.05)} & \shortstack[r]{146.43\\(2.20)} & \shortstack[r]{82.90\\\textbf{(1.85)}}\\
+ & 400 & \shortstack[r]{9.67\\(7.70)} & \shortstack[r]{\textbf{7.80}\\(5.77)} & \shortstack[r]{17.68\\(15.76)} & \shortstack[r]{605.71\\\textbf{(2.23)}} & \shortstack[r]{344.46\\(2.25)}\\
+\addlinespace[4pt]
+512 & 100 & \shortstack[r]{54.10\\(53.44)} & \shortstack[r]{\textbf{40.31}\\(39.66)} & \shortstack[r]{74.53\\(73.88)} & \shortstack[r]{296.39\\\textbf{(4.22)}} & \shortstack[r]{736.19\\(14.37)}\\
+ & 400 & \shortstack[r]{56.18\\(53.70)} & \shortstack[r]{\textbf{42.16}\\(39.68)} & \shortstack[r]{74.69\\(72.21)} & \shortstack[r]{1191.77\\\textbf{(4.23)}} & \shortstack[r]{2788.04\\(13.35)}\\
+\addlinespace[4pt]
+1024 & 100 & \shortstack[r]{561.98\\(561.06)} & \shortstack[r]{415.30\\(414.37)} & \shortstack[r]{\textbf{406.03}\\(405.05)} & \shortstack[r]{577.73\\\textbf{(8.30)}} & \shortstack[r]{5553.46\\(69.05)}\\
+ & 400 & \shortstack[r]{613.08\\(609.64)} & \shortstack[r]{437.38\\(433.95)} & \shortstack[r]{\textbf{422.75}\\(419.29)} & \shortstack[r]{2387.55\\\textbf{(8.29)}} & \shortstack[r]{2.40e4\\(65.42)}\\
+\addlinespace[4pt]
+2048 & 100 & \shortstack[r]{4885.76\\(4883.73)} & \shortstack[r]{3380.88\\(3378.95)} & \shortstack[r]{3014.02\\(3011.16)} & \shortstack[r]{\textbf{1147.72}\\\textbf{(18.19)}} & \shortstack[r]{4.02e4\\(377.24)}\\
+ & 400 & \shortstack[r]{4818.78\\(4812.69)} & \shortstack[r]{3378.91\\(3373.01)} & \shortstack[r]{\textbf{3036.76}\\(3029.62)} & \shortstack[r]{4568.69\\\textbf{(17.35)}} & \shortstack[r]{1.55e5\\(360.38)}\\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{.98\linewidth}\footnotesize
+Superscripts report counts below 31. Dashes for unscheduled backends are not failures. Shared inverse-map costs excluded; large values use scientific notation.
+\end{minipage}
+\end{table}
