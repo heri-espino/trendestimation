@@ -52,13 +52,7 @@ G''(s)\geq0\quad\Longleftrightarrow\quad
 &\geq (C')^2S_d'.
 \end{aligned}
 \end{equation}
-This is a pointwise necessary and sufficient curvature
-condition for positive CV. Its sign is data-dependent:
-the term $q^\top q''$ in \eqref{eq:cv-curvature}
-need not be nonnegative, and the change of coordinate
-introduces another term involving $C'$. Even strict
-concavity of $S_d$ therefore supplies no general
-convexity guarantee for either $F$ or $G$.
+Equation~\eqref{eq:rmse-convexity-condition} gives a data-dependent curvature condition. Both $q^\top q''$ and the coordinate-change term involving $C'$ can contribute negative curvature.
 
 \begin{proposition}[CV is not generally convex in $S$]
 \label{prop:cv-nonconvex}
@@ -85,16 +79,10 @@ C(\lambda)&=\frac{89}{16}-\frac38\lambda+\frac38\lambda^2+O(\lambda^3),\\
 S_1(\lambda)&=2\lambda-\frac{16}{3}\lambda^2+O(\lambda^3).
 \end{aligned}
 \]
-Equation~\eqref{eq:s-cv-curvature} then gives $F''(0^+)=-5/16$ and $F(0)=89/16>0$. Continuity implies $F''<0$ and $G''<0$ on an interior neighborhood. The derivative numerator after clearing positive denominators has degree ten and exactly one descending coefficient sign change. Its signs at zero and positive infinity are opposite, so Descartes' rule gives exactly one positive stationary root, a minimum ($\lambda\simeq1.234203$, $S\simeq0.646499$, RMSE $\simeq2.320496$). The full polynomial and independent Sturm certificate remain in the reproducibility files.
+Equation~\eqref{eq:s-cv-curvature} then gives $F''(0^+)=-5/16$ and $F(0)=89/16>0$. Continuity implies $F''<0$ and $G''<0$ on an interior neighborhood. The derivative numerator after clearing positive denominators has degree ten and exactly one descending coefficient sign change. Its signs at zero and positive infinity are opposite, so Descartes' rule gives exactly one positive stationary root, a minimum ($\lambda\simeq1.234203$, $S\simeq0.646499$, RMSE $\simeq2.320496$). An independent Sturm certificate gives the same root count.
 \end{proof}
 
-Nonconvexity is not universal: for $r=1$ the common
-spectral weight cancels and CV is constant. Nor does
-nonconvexity alone imply multiple minima. Strict
-monotonicity of $S_d$ preserves local and global minima;
-taking a square root also preserves minimizers. The
-noisy beta-mixture illustration in Section~\ref{sec:cv-beta}
-shows why local refinement may require several starts. This finite-dimensional example complements the distinct bandwidth-selection setting of \citet{hallmarron1991}.
+For $r=1$, the common weight cancels and CV is constant. The counterexample has a unique minimum; multiple minima are demonstrated separately in Section~\ref{sec:cv-beta}.
 
 
 \subsection{Algebraic characterization of stationary points}\label{sec:cv-sturm}
@@ -108,4 +96,4 @@ The deletion residual is $p_i/b_i$, and $b_i>0$ for $x>0$ by Proposition~\ref{pr
 C'(x)=\frac2n\sum_i
 \frac{p_i(p_i'b_i-p_ib_i')}{b_i^3}.
 \end{equation}
-Multiplication by $\prod_i b_i^3$ produces a polynomial $N$ with the sign of $C'$ on $(0,\infty)$. If $N\equiv0$, CV is constant. Otherwise, for rational data and reference, a Sturm sequence for the square-free part of $N$ counts and isolates distinct positive roots \citep{basupollackroy2006}. Classify them using the sign of the original $N$ on either side (negative to positive for a minimum). Comparing the associated algebraic objective values and endpoint limits can certify a global optimum. Exact coefficient growth and root separation limit scalability; the practical numerical search below does not require this certificate.
+Multiplication by $\prod_i b_i^3$ produces a polynomial $N$ with the sign of $C'$ on $(0,\infty)$. If $N\equiv0$, CV is constant. Otherwise, for rational data and reference, a Sturm sequence for the square-free part of $N$ counts and isolates distinct positive roots \citep{basupollackroy2006}. Classify them using the sign of the original $N$ on either side (negative to positive for a minimum). Comparing the associated algebraic objective values and endpoint limits can certify a global optimum. Coefficient growth and root separation limit the scalability of exact certification.
