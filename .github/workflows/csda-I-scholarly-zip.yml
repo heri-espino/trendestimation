@@ -1,0 +1,30 @@
+name: Package revised CSDA Part I manuscript
+on:
+  push:
+    branches: [editorial/csda-I-scholarly-rewrite]
+    paths:
+      - '.github/workflows/csda-I-scholarly-zip.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  package:
+    if: github.ref_name == 'editorial/csda-I-scholarly-rewrite'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package source-matched manuscript
+        run: python paper/csda-numerical-methods-for-cv-I/package_scholarly_zip.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: csda-I-scholarly-rewrite-source
+          path: paper/csda-numerical-methods-for-cv-I/csda-I-scholarly-rewrite.zip
+          if-no-files-found: error
+      - name: Preserve the manuscript ZIP in the branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f paper/csda-numerical-methods-for-cv-I/csda-I-scholarly-rewrite.zip
+          git commit -m "paper: package source-matched scholarly manuscript ZIP"
+          git push origin HEAD:editorial/csda-I-scholarly-rewrite

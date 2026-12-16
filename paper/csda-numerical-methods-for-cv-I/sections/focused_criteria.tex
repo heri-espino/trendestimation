@@ -1,15 +1,10 @@
 \section{Statistical criteria for smoothing selection}\label{sec:criteria}
-The smoothness coordinate of Section~\ref{sec:smoothness}
-specifies a fit; selecting that coordinate requires an
-explicit statistical objective. For a criterion $C$ expressed in penalty coordinates, the selection problem is
+For a selection criterion $C(\lambda)$, define
 \[
 \widehat s\in\arg\min_{s\in\mathcal A_C}
 C(\Lambda_{n,d}(s)),
 \]
-where $\mathcal A_C\subseteq[0,1]$ is its admissible domain, including endpoint limits when specified. A minimizer need not exist for every criterion. We first define the
-classical retrospective prediction and residual-based
-information scores, and derive the required spectral diagnostics.
-The cost of \emph{selecting} a smoothing level is not the cost of one fit. For fixed $\mu$ and finite $\lambda>0$, write $e_\lambda=y-\widehat\tau_{\lambda,\mu}$, the residual sum of squares (RSS) $\RSS_\lambda=e_\lambda^\top e_\lambda$, $h_i=(H_\lambda)_{ii}$, and $\nu=\tr H_\lambda$. The exact classical leave-one-out cross-validation (CV) and generalized cross-validation (GCV) scores are
+where $\mathcal A_C\subseteq[0,1]$ is its admissible domain, including endpoint limits when specified. Existence depends on the criterion and its domain. For fixed $\mu$ and finite $\lambda>0$, write $e_\lambda=y-\widehat\tau_{\lambda,\mu}$, the residual sum of squares (RSS) $\RSS_\lambda=e_\lambda^\top e_\lambda$, $h_i=(H_\lambda)_{ii}$, and $\nu=\tr H_\lambda$. The exact classical leave-one-out cross-validation (CV) and generalized cross-validation (GCV) scores are
 \begin{equation}\label{eq:cvgcv}
 \begin{aligned}
 \CV(\lambda)&=\frac1n\sum_{i=1}^n
@@ -17,51 +12,17 @@ The cost of \emph{selecting} a smoothing level is not the cost of one fit. For f
 \GCV(\lambda)&=\frac{\RSS_\lambda/n}{(1-\nu/n)^2}.
 \end{aligned}
 \end{equation}
-The smoothing-spline formulation of GCV is
-given by \citet[Eq.~(1.9)]{craven1979},
-and its ridge-regression/SVD formulation by
-\citet[Secs.~1--2]{golub1979}.
-Those foundational papers motivate the
-criterion but do not themselves prove the
-fixed-nonzero-$\mu$ formulas for our
-finite-difference operator.
+Classical formulations of GCV for smoothing splines and ridge regression are given by \citet[Eq.~(1.9)]{craven1979} and \citet[Secs.~1--2]{golub1979}, respectively.
 
-Here $e_{\lambda,i}$ is the residual at observation $i$;
-$h_i$ is its \emph{leverage}, measuring the sensitivity of
-the fitted value to a small change in its own observation:
-$\partial\widehat\tau_i/\partial y_i=(H_\lambda)_{ii}$,
-when $\mu$ is fixed. Because the fitted trend is affine in $y$,
-the ordinary leave-one-out residual for a fixed penalty
-is $e_{\lambda,i}/(1-h_i)$: high-leverage observations
-receive a larger correction than low-leverage ones.
-GCV replaces the individual leverage factors by their
-mean $\nu/n=\tr(H_\lambda)/n$, making its denominator
-a global complexity adjustment. It is less expensive
-to evaluate from a retained spectrum than ordinary CV,
-but it is \emph{not} the same statistic.
-Both formulas are retrospective smooth-trend criteria,
-not chronological forecasting-validation scores.
+For fixed $\mu$, the leverage is $h_i=\partial\widehat\tau_i/\partial y_i$. The conditional deletion identity is established in Proposition~\ref{prop:deletion}. GCV replaces individual leverages by their mean $\nu/n$. Both criteria assess retrospective smoothing.
 
 The fixed-$\mu$ leverage diagonal is available spectrally as
 \begin{equation}\label{eq:leverage}
 h_i=1-\sum_{j=1}^r V_{ij}^2 w_j(\lambda).
 \end{equation}
-This identity follows from
-$H_\lambda=I-V\diag(w_j)V^\top$
-in \eqref{eq:svd-generated-smoother}:
-the diagonal of $V\diag(w_j)V^\top$ is
-$\sum_jV_{ij}^2w_j$.
-The unpenalized polynomial projection is
-implicitly included by the leading one in
-\eqref{eq:leverage}. Omitting it would give
-incorrect CV denominators. In particular,
-when $\lambda\downarrow0$ we obtain
-$H_\lambda\to I$, so $e_{\lambda,i}\to0$
-and $1-h_i\to0$ simultaneously; the
-literal ratio $0/0$ at interpolation
-cannot be evaluated without a limit.
+Equation~\eqref{eq:leverage} follows from \eqref{eq:svd-generated-smoother} and includes the polynomial nullspace. As $\lambda\downarrow0$, both $e_{\lambda,i}$ and $1-h_i$ vanish; the CV limit is derived below.
 
-Comparisons of information criteria and GCV also arise in penalized spline Cox models \citep{malloy2009csda}, whose partial-likelihood scores differ from ours. For comparability with the conventions in \citet{cortes2017}, we also consider residual-based versions of the corrected Akaike information criterion (AICc) and Bayesian information criterion (BIC):
+Following \citet{cortes2017}, we consider residual-based corrected Akaike (AICc) and Bayesian (BIC) information criteria:
 \begin{equation}\label{eq:ic}
 \begin{aligned}
 \mathrm{AICc}_{\RSS}(\lambda)
@@ -70,7 +31,7 @@ Comparisons of information criteria and GCV also arise in penalized spline Cox m
  &=\log(\RSS_\lambda/n)+\frac{\nu\log n}{n}.
 \end{aligned}
 \end{equation}
-AICc is motivated by correction of the finite-sample bias of Akaike's predictive information criterion; smoothing-specific versions are studied by \citet{hurvich1998aicc}. BIC instead uses a Bayesian-evidence-motivated complexity penalty in its classical likelihood setting. In \eqref{eq:ic} the trace substitutes for a parameter count and the logged mean RSS is a residual-based fidelity term. These are specifically the conventions of \citet{cortes2017}, not claims that they are identical to all smoothing AICc or marginal-likelihood BIC formulations. AICc requires a positive denominator and positive RSS.
+These residual-based conventions use the trace as the complexity measure. Smoothing-specific AICc formulations are developed by \citet{hurvich1998aicc}; related comparisons for penalized spline Cox models use partial likelihood \citep{malloy2009csda}. AICc requires a positive denominator and RSS.
 
 \begin{proposition}[Residual-BIC interpolation pathology]
 \label{prop:bic}
@@ -82,7 +43,7 @@ $e_\lambda=(I-H_\lambda)(y-p_\mu)=
 \lambda Q_d(y-p_\mu)+O(\lambda^2)$.
 Thus $\RSS_\lambda=\lambda^2\|Q_d(y-p_\mu)\|^2+O(\lambda^3)$, while $\nu\to n$. The logarithmic residual term equals $2\log\lambda+O(1)$ and dominates the finite degrees-of-freedom penalty. The smoothness limit follows from Theorem~\ref{thm:bijection}.
 \end{proof}
-A strictly positive imposed grid minimum may be a disclosed sensitivity restriction, but is not a repaired global optimum for this expression. Likewise, CV/GCV near exact interpolation require careful limiting conventions rather than evaluating an indeterminate ratio at $s=0$.
+The residual-BIC infimum is $-\infty$ on the unrestricted positive-penalty domain under the stated hypothesis; any lower grid cutoff defines a restricted search.
 
 
 
@@ -117,20 +78,12 @@ equation and applying the rank-one inverse identity gives
 \end{equation}
 Taking the $i$th entry proves \eqref{eq:deleted}.
 \end{proof}
-Thus classical CV requires one fit and the diagonal of the
-smoother, not $n$ separate fits. Deleting a fidelity observation
-does not shorten the difference grid; rebuilding $D_d$ on a
-shorter series would define another validation procedure.
-If $\mu$ is selected from the full data, the displayed
-identity still evaluates deletion with that numerical value
-frozen; it does not evaluate a procedure that re-estimates
-$\mu$ after each deletion.
+The deletion identity uses one fit and the smoother diagonal on the original grid, conditional on the numerical reference and penalty. Section~\ref{sec:selector-comparison} derives the correction for re-estimation of the observed-difference reference.
 
 \subsection{Complete criterion evaluation in spectral coordinates}
 Let $z=V^\top y-\mu g$,
 $w=(w_1,\ldots,w_r)^\top$, and let
-$B=(V_{ij}^2)_{i,j}$ be the entrywise square of $V$,
-not a matrix product. From \eqref{eq:shiftfree},
+$B=V\odot V$. From \eqref{eq:shiftfree},
 \begin{equation}\label{eq:score-reductions}
 \begin{aligned}
 e_\lambda&=V(w\odot z),\\
@@ -139,10 +92,7 @@ a&=\mathbf1_n-\diag(H_\lambda)=Bw,\\
 n-\nu&=\sum_{j=1}^r w_j=rs.
 \end{aligned}
 \end{equation}
-The residual norm identity uses $V^\top V=I_r$; the
-diagonal identity follows from \eqref{eq:leverage}.
-The nullspace contribution is included exactly, and
-no explicit $H_\lambda$ is formed. The two CV criteria become
+Using $V^\top V=I_r$ and \eqref{eq:leverage}, the CV criteria become
 \begin{equation}\label{eq:cv-spectrum}
 \begin{aligned}
 \CV(\lambda)&=\frac1n
@@ -158,19 +108,7 @@ Writing $\bar h=\nu/n$, their exact difference is
 -\frac{1}{(1-\bar h)^2}\right].
 \end{aligned}
 \end{equation}
-Equal leverages are sufficient for equality, but
-unequal leverages do not imply a fixed sign for the
-difference: observations with $h_i>\bar h$ have positive
-contributions, whereas those with $h_i<\bar h$ have
-negative contributions. Their balance depends on the
-residuals. Hence neither equality of the scores nor
-equality of their minimizers is guaranteed. The normalized smoothness coordinate
-simplifies GCV and the residual information scores because
-$\nu=n-rs$, but it does not determine the individual leverages
-or the residual norm. The terms $Bw$ and $V(w\odot z)$ explain
-why ordinary CV still costs more than projected scalar GCV
-after the same reusable decomposition. Computing $Bw$ directly
-also avoids subtracting a leverage numerically close to one.
+Equal leverages yield equality of the scores. Otherwise, the sign of \eqref{eq:cv-gcv-gap} depends on the residual-weighted contributions above and below $\bar h$, and minimizers may differ. The normalized smoothness determines $\nu=n-rs$; CV additionally requires the products $Bw$ and $V(w\odot z)$. Direct computation of $Bw$ avoids cancellation near interpolation.
 
 \subsection{Known-variance risk estimation}
 \label{sec:sure}
@@ -187,8 +125,7 @@ $\|y-\widehat\tau\|^2$,
 =\frac{\mathbb E\RSS_\lambda}{n}
 +\frac{2\sigma^2\nu}{n}-\sigma^2.
 \end{equation}
-We therefore propose Stein's Unbiased Risk Estimate (SURE)
-\citep{stein1981risk} as a smoothing-parameter selector for this fixed-reference PLS formulation. Unlike deletion CV, it estimates expected squared error relative to the latent trend, adding a covariance penalty to the empirical fidelity error. Its relation to GCV and covariance-penalty methods is classical \citep{li1985sure,efron2004covariance}. The spectral form is
+We use Stein's unbiased risk estimate (SURE) \citep{stein1981risk,li1985sure,efron2004covariance} as a selector for fixed-reference PLS. Its spectral form estimates latent-trend squared-error risk:
 \begin{equation}\label{eq:sure}
 \begin{aligned}
 \mathrm{SURE}(\lambda)
@@ -197,12 +134,7 @@ We therefore propose Stein's Unbiased Risk Estimate (SURE)
 +\sigma^2(1-2rs/n).
 \end{aligned}
 \end{equation}
-For this fixed affine estimator the moment assumptions
-suffice; the Gaussian case is the classical SURE setting.
-Given $\sigma^2$, the score requires $O(r)$ work after
-spectral preparation, like GCV. Unbiasedness holds for
-a fixed penalty, not automatically for the minimum of
-the estimated risk over penalties. If the noise variance is unknown, it must be estimated. The numerical SURE comparison uses the known generating variance; it is not an equally informed data-only selection criterion when the variance is unknown.
+The stated moment assumptions suffice for the fixed affine estimator; classical SURE assumes Gaussian errors. Unbiasedness applies at each prescribed penalty; minimization can introduce selection bias. Evaluation costs $O(r)$ given $\sigma^2$; the benchmark supplies the generating variance.
 
 \paragraph{Common spectral diagnostics.}
 Write $\mathcal F(s)=\RSS_{\Lambda_{n,d}(s)}/n$ for empirical fidelity. The four aggregate criteria can be expressed directly in the normalized smoothness coordinate:
@@ -216,7 +148,7 @@ Write $\mathcal F(s)=\RSS_{\Lambda_{n,d}(s)}/n$ for empirical fidelity. The four
 +(1-rs/n)\log n.
 \end{aligned}
 \]
-Here the argument $s$ denotes composition with $\Lambda_{n,d}$. CV uses local multiplicative leverage corrections, GCV uses a global multiplicative correction, SURE uses a global additive risk correction, and the residual information scores add complexity penalties to logged fidelity. All four aggregate scores reuse $\mathcal F(s)$ and $\nu=n-rs$, requiring $O(r)$ arithmetic per candidate after preparation (and a supplied variance for SURE); CV retains the observation-level products and costs $O(nr)$. The formulas apply on their respective admissible domains. Shared diagnostics do not imply equal statistical objectives or equal selected smoothness, and raw scores on different scales are not comparable. We analyze computational costs, not which criterion yields the best reconstruction.
+The argument $s$ denotes composition with $\Lambda_{n,d}$. All four aggregate scores reuse $\mathcal F(s)$ and $\nu=n-rs$ on their respective admissible domains, with $O(r)$ work per candidate after preparation. SURE additionally requires the variance; ordinary CV costs $O(nr)$. Each criterion has its own statistical objective and scale.
 
 \subsection{Boundary conventions and local optimization}
 Both CV and GCV are homogeneous of degree zero in $w$.
@@ -224,14 +156,12 @@ For $\lambda\downarrow0$, $w_j/\lambda\to\rho_j$.
 Since every column of $D_d$ is nonzero, $(B\rho)_i>0$.
 Consequently their right limits are obtained from
 \eqref{eq:cv-spectrum} by replacing $w$ with $\rho$.
-This does not define a unique unpenalized deletion fit.
+The right limit defines a criterion endpoint; the unpenalized deletion fit is nonunique.
 At $\lambda\to\infty$, $w_j\to1$ and the constrained
 fit from Corollary~\ref{cor:endfits} supplies the other limit.
 For residual AICc, admissibility requires $rs>2$ and a
 positive residual sum of squares; if $r\le2$, no point in
-the normalized interval is admissible. The residual BIC
-divergence in Proposition~\ref{prop:bic} is not cured by
-excluding only the exact endpoint. If $z=0$, every candidate
+the normalized interval is admissible. Residual BIC remains unbounded below on the open positive-penalty domain. If $z=0$, every candidate
 has zero residual and the log-residual criteria are degenerate.
 
 The differentiability of the weights on the interior also
@@ -250,19 +180,7 @@ For $L=\sum_j w_j$ and $F=\sum_j w_j^2z_j^2$,
 \end{equation}
 where $\dot L=\sum_j\dot w_j$ and
 $\dot F=2\sum_j w_j\dot w_jz_j^2$.
-These are direct differentiations, preserving the respective
-$O(nr)$ and $O(r)$ evaluation costs. They do not establish
-unimodality, and finding one stationary point is not a
-certificate of the global minimum. A grid search or
-safeguarded local refinement must report its search domain
-and endpoint conventions.
+The derivative evaluation costs are $O(nr)$ and $O(r)$, respectively. Section~\ref{sec:cv-nonconvex} examines the curvature of CV.
 
 \paragraph{Retrospective versus chronological validation.}
-The deletion shortcut concerns retrospective trend smoothing,
-not prediction at a future horizon. For correlated observations,
-ordinary CV is not automatically an unbiased estimate of
-forecast risk. Dependent-data and time-series validation
-require attention to the data-generating process
-\citep{hart1994,burman1994,bergmeir2018,tashman2000}.
-The theoretical identities hold for any numeric $y$, irrespective
-of whether a particular validation score is statistically appropriate.
+The deletion identities describe retrospective smoothing for arbitrary numerical observations. Forecast-risk estimation under temporal dependence requires a validation protocol adapted to the data-generating process \citep{hart1994,burman1994,bergmeir2018,tashman2000}.

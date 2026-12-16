@@ -1,10 +1,10 @@
 \subsection{Observed-difference reference and polynomial continuation}
 \label{sec:selector-comparison}
-The principal theoretical results concern a prescribed reference, whereas the preceding timing comparison uses a data-dependent reference. We now examine its statistical and extrapolation implications using $\widehat\mu_d=\mathbf1_r^\top D_dy/r$, computed separately for each order using the training observations only. This is not the fixed-reference deletion problem of Proposition~\ref{prop:deletion}. Write $a=D_d^\top\mathbf1_r/r$, and $k_\lambda=(I-H_\lambda)p_1=V(w\odot g)$, where $D_dp_1=\mathbf1_r$. The full-data estimator has linear part
+For the observed-difference reference $\widehat\mu_d=\mathbf1_r^\top D_dy/r$, estimated separately for each order from training observations, the full-data smoother and deletion residual require corrections. Write $a=D_d^\top\mathbf1_r/r$, and $k_\lambda=(I-H_\lambda)p_1=V(w\odot g)$, where $D_dp_1=\mathbf1_r$. The full-data estimator has linear part
 \[
 T_\lambda=H_\lambda+k_\lambda a^\top.
 \]
-Its effective degrees of freedom are $\tr T_\lambda=\tr H_\lambda+a^\top k_\lambda$. In spectral coordinates, if $\gamma_j=(U^\top\mathbf1_r)_j^2/r$, then $n-\tr T_\lambda=\sum_j(1-\gamma_j)w_j$. The structural smoothness coordinate remains $S_d(\lambda)$; it is not the normalized trace reduction of $T_\lambda$. For the data-dependent fit, we use $\tr T_\lambda$ in GCV and known-variance SURE.
+Its effective degrees of freedom are $\tr T_\lambda=\tr H_\lambda+a^\top k_\lambda$. In spectral coordinates, if $\gamma_j=(U^\top\mathbf1_r)_j^2/r$, then $n-\tr T_\lambda=\sum_j(1-\gamma_j)w_j$. Candidate penalties retain the structural coordinate $S_d(\lambda)$; GCV and known-variance SURE use the corrected trace $\tr T_\lambda$.
 
 For deletion at $i$, let $\widehat\mu_{-i}$ be the average of the differences whose complete stencils do not touch $i$; the original grid is retained. With $e$ the full-data residual computed at $\widehat\mu_d$, the deletion residual is
 \[
@@ -12,7 +12,7 @@ q_i=\frac{e_i+(\widehat\mu_d-\widehat\mu_{-i})k_{\lambda,i}}{1-(H_\lambda)_{ii}}
 \]
 Indeed, first change the fixed reference in the full fit to $\widehat\mu_{-i}$, then apply Proposition~\ref{prop:deletion}. This protocol requires at least one complete stencil in each fold. The corrected criteria and fitted values were verified against direct dense calculations for 18 combinations of orders 1--6 and penalties $0.02,1,100$, including 324 explicit deletion refits.
 
-For the forecasting illustration, we consider $f(x)=4x$ evaluated at 128 equally spaced points on $[0,1]$, with independent Gaussian noise of standard deviation $0.5$ and random seed 32. The first 89 observations constitute the training sample, and the remaining 39 constitute the holdout. For each order $d=1,\ldots,6$, the criterion is evaluated on 6,001 equally spaced log-penalties in $[-25,35]$, detected local minima are refined, and the endpoint limits are included. Continuation is reference-consistent: on the final eight fitted values, subtract $\widehat\mu_d u^d/d!$ in endpoint-centered sample-step coordinates $u$, fit an anchored polynomial of degree at most $d-1$ to the remainder, and add the particular polynomial back in the forecast. This is a separate forecast rule; no future values enter the reference or the selection. Figure~\ref{fig:data-reference-forecast} compares orders $d=1,2,3$ under CV, GCV and SURE.
+For the forecasting illustration, we consider $f(x)=4x$ evaluated at 128 equally spaced points on $[0,1]$, with independent Gaussian noise of standard deviation $0.5$ and random seed 32. The first 89 observations constitute the training sample, and the remaining 39 constitute the holdout. For each order $d=1,\ldots,6$, the criterion is evaluated on 6,001 equally spaced log-penalties in $[-25,35]$, detected local minima are refined, and the endpoint limits are included. Continuation is reference-consistent: on the final eight fitted values, subtract $\widehat\mu_d u^d/d!$ in endpoint-centered sample-step coordinates $u$, fit an anchored polynomial of degree at most $d-1$ to the remainder, and add the particular polynomial back in the forecast. The reference, selection and continuation use training observations exclusively. Figure~\ref{fig:data-reference-forecast} compares orders $d=1,2,3$ under CV, GCV and SURE.
 
 \begin{table}[pos=!tbp]
 \centering\small
@@ -37,7 +37,7 @@ For the selected first-order models, $\widehat\mu_1=0.0320952$, close to the gen
 \frac{\sigma^2\|D_d^\top\mathbf1_r\|^2}{r^2}
 =\frac{2\sigma^2}{r^2}\binom{2d-2}{d-1}.
 \]
-The identity follows from telescoping the differences and summing the squared endpoint binomial coefficients. The increasing variance with $d$ at fixed sample size, together with the degree-$d$ continuation term, warrants caution when selecting high orders for forecasting. These single-realization results compare different reference, validation and continuation protocols; they do not isolate a causal effect of the reference or establish forecasting superiority. The comparison provides an illustration of the role of the reference and extrapolation rule, rather than a general assessment of out-of-sample predictive performance.
+Telescoping the differences and summing squared endpoint binomial coefficients gives this variance. The growth in reference variance with order, together with the degree-$d$ continuation term, warrants caution when selecting high orders for forecasting. The single realization compares joint reference, validation and continuation protocols.
 
 \begin{figure}[pos=!tbp]
 \centering
