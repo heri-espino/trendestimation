@@ -35,7 +35,7 @@ def configure_palette():
     font_manager.findfont(font_manager.FontProperties(family="Arial"),fallback_to_default=False)
     try:version=importlib.metadata.version("awesomefigures")
     except importlib.metadata.PackageNotFoundError:version=getattr(cc,"__version__","unpackaged")
-    return {"package":"awesomefigures","version":str(version),"source_commit":"d673decd59132094d0763c9e22d4fd6098ff6def","font":"Arial","hues":list(HUES),"ratio":1.4,
+    return {"package":"awesomefigures","version":str(version),"source_repository":"https://github.com/awesomefigures/awesomefigures","source_commit":"a9760351c1f72ccf7a1a2ef2ff14136d6e280d88","font":"Arial","hues":list(HUES),"ratio":1.4,
             "start_luminance":.48,"chroma":.23,"alpha":.8,"background":"#ffffff",
             "preserve_apparent":True,"styles":[dict(method=m,color=matplotlib.colors.to_hex(c,keep_alpha=True),alpha=a,marker=k) for m,c,a,k in zip(METHODS,COLORS,ALPHAS,MARKERS)]}
 def read(p):

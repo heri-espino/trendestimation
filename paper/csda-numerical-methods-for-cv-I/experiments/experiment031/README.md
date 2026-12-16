@@ -1,3 +1,5 @@
+**Canonical AwesomeFigures source (author correction):** Install directly from https://github.com/awesomefigures/awesomefigures at commit a9760351c1f72ccf7a1a2ef2ff14136d6e280d88. This is the GitHub-distributed library, not a PyPI release. Use its existing `awesomefigures` import and exact requested palette configuration. Preserve previous numerical records and use PC08 for rendering and compilation only.
+
 **Experiment031 dependency correction:** Initial PC08 run 49863316336 failed before rendering: `contrastcolors` was renamed to `awesomefigures`, not available under its old PyPI name. Install the actual author-owned public library at immutable commit d673decd59132094d0763c9e22d4fd6098ff6def; use its unchanged register_palette/plot_scheme API. Keep sparse timing lines/markers vector, dense artists rasterized at 600 dpi; disable implicit cycle markers/linestyles and preserve explicit axis geometry. Upload final PDF artifacts only on successful rendering and compilation to avoid presenting old PDF as new. Previous numerical archives untouched.
 
 # Experiment031 — unclipped markers and ContrastColors

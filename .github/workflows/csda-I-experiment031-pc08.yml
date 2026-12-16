@@ -34,7 +34,7 @@ jobs:
           if ((git rev-parse HEAD).Trim() -ne $env:GITHUB_SHA) { throw 'Source SHA mismatch' }
           $p='paper/csda-numerical-methods-for-cv-I'
           # The package formerly named contrastcolors is now awesomefigures.
-          & $env:CONDA_EXE run --no-capture-output -n trendestimation python -m pip install "awesomefigures @ git+https://github.com/heri-espino/awesomefigures.git@d673decd59132094d0763c9e22d4fd6098ff6def"
+          & $env:CONDA_EXE run --no-capture-output -n trendestimation python -m pip install "awesomefigures @ git+https://github.com/awesomefigures/awesomefigures.git@a9760351c1f72ccf7a1a2ef2ff14136d6e280d88"
           if ($LASTEXITCODE -ne 0) { throw 'Pinned AwesomeFigures installation failed' }
           & $env:CONDA_EXE run --no-capture-output -n trendestimation python -c "import awesomefigures as af; print(af.__version__)"
           if ($LASTEXITCODE -ne 0) { throw 'AwesomeFigures import failed' }
