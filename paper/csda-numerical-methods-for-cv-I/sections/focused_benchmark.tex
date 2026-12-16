@@ -13,21 +13,21 @@ First-score latency includes backend preparation; total elapsed time includes th
 
 Tables~\ref{tab:timing-cv}--\ref{tab:timing-sure} report median timings by criterion, with the fastest medians among cells with all 31 corresponding measurements highlighted independently for each sample size and grid. Figures~\ref{fig:timing-first} and~\ref{fig:timing-total} compare latency and total time, respectively, across the three criteria. First-score latency remains meaningful for a subsequently terminated search; total-time medians use completed searches only, with sample counts disclosed.
 \input{experiments/experiment027/presentation/findings}
-\input{experiments/experiment027/presentation/timing_cv}
-\input{experiments/experiment027/presentation/timing_gcv}
-\input{experiments/experiment027/presentation/timing_sure}
-\begin{figure*}[pos=!tbp]
+\input{layout/single-column/timing_cv}
+\input{layout/single-column/timing_gcv}
+\input{layout/single-column/timing_sure}
+\begin{figure}[pos=!tbp]
 \centering
 \includegraphics[width=.98\textwidth]{experiments/experiment027/presentation/first_score.pdf}
 \caption{Median first-score latency, including backend preparation. Rows distinguish the two smoothness grids and columns distinguish CV, GCV and known-variance SURE. All panels share a zero-based linear vertical scale; the seven sampled sizes are equally spaced on the horizontal axis. Colors and marker shapes identify the five backends; hollow markers indicate fewer than 31 measurements. Criteria are timed in separate searches; common inverse-map costs are excluded.}
 \label{fig:timing-first}
-\end{figure*}
-\begin{figure*}[pos=!tbp]
+\end{figure}
+\begin{figure}[pos=!tbp]
 \centering
 \includegraphics[width=.98\textwidth]{experiments/experiment027/presentation/total_elapsed.pdf}
 \caption{Median total elapsed time, using the same layout and backend symbols as Fig.~\ref{fig:timing-first}. All available completed-search medians are shown; hollow markers indicate fewer than 31 measurements. All six panels share a zero-based full-range linear vertical scale and equally spaced sample-size categories. Corresponding logarithmic-scale figures and the original small-size figures are archived.}
 \label{fig:timing-total}
-\end{figure*}
+\end{figure}
 
 
 The historical zero-reference Experiments014 and 015 are preserved as controls. Their absolute timings are not directly comparable with this revised protocol. These timings characterize matched finite grids rather than adaptive or end-to-end search. Other orders, still larger samples and compiled structured recurrences are needed for broader claims. The earlier tolerance study (Experiment010), mapping costs and all candidate-level records remain in the reproducibility archive.

@@ -1,7 +1,7 @@
 % Consolidated theoretical manuscript; Paper A and Paper B remain preserved.
 % Official user-provided Elsevier CAS 2.4 class: copy three files from
 % paper/els-cas-templates/ into this directory before compilation.
-\documentclass[a4paper,fleqn]{cas-dc}
+\documentclass[a4paper,fleqn]{cas-sc}
 \usepackage[authoryear,longnamesfirst]{natbib}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{graphicx,booktabs,tabularx,enumitem,url,capt-of}
@@ -24,7 +24,7 @@
 % Match CAS's native small, bold-label Helvetica captions also in the
 % rotating-package table floats and the in-column captionof figure.
 % A local group surrounds each use, preserving the original CAS caption
-% formatter for native figure*/table* floats.
+% formatter for native single-column floats.
 \makeatletter
 \newcommand{\CSDAlocalcaptionstyle}{%
   \long\def\@makecaption##1##2{%
@@ -38,7 +38,7 @@
 % CAS v2.4 natively selects STIX for both text and mathematics when
 % stix.sty exists but its older optional Charis style is unavailable.
 % The dedicated CI requires stix.sty to prevent fallback to CMR.
-% Emergency interword flexibility keeps body copy inside the two CAS columns.
+% Emergency interword flexibility keeps body copy inside the single CAS column.
 % Math and special unbreakable tokens still receive targeted local fixes.
 \setlength{\emergencystretch}{2.5em}
 \tolerance=2800
