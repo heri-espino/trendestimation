@@ -37,13 +37,13 @@ At $n=2048$ and $M=100$, the banded method has the lowest median total time for 
 \input{experiments/experiment031/outputs/timing_sure}
 \begin{figure}[pos=!tbp]
 \centering
-\includegraphics[width=.98\textwidth]{experiments/experiment031/outputs/first_score.pdf}
-\caption{Median first-score latency, including backend preparation. Rows distinguish the two smoothness grids and columns distinguish CV, GCV and known-variance SURE. All panels share a zero-based linear vertical scale; the seven sampled sizes are equally spaced on the horizontal axis. Colors and marker shapes identify the five backends; hollow markers indicate fewer than 31 measurements. Criteria are timed in separate searches; common inverse-map costs are excluded.}
+\includegraphics[width=.98\textwidth]{experiments/experiment031/outputs/first_score_log.pdf}
+\caption{Median first-score latency, including backend preparation. Rows distinguish the two smoothness grids and columns distinguish CV, GCV and known-variance SURE. All six panels share a base-10 logarithmic vertical scale in milliseconds; the seven sampled sizes are equally spaced on the horizontal axis. Colors and marker shapes identify the five backends; hollow markers indicate fewer than 31 measurements. Criteria are timed in separate searches; common inverse-map costs are excluded.}
 \label{fig:timing-first}
 \end{figure}
 \begin{figure}[pos=!tbp]
 \centering
-\includegraphics[width=.98\textwidth]{experiments/experiment032/outputs/total_elapsed_zoom.pdf}
-\caption{Median total elapsed time, using the same layout and backend symbols as Fig.~\ref{fig:timing-first}. All available completed-search medians are shown; hollow markers indicate fewer than 31 measurements. All six panels share a zero-based linear vertical scale capped at 7,500 ms to resolve differences among the four non-naive backends. Naive dense trajectories are clipped at this ceiling; out-of-range markers are omitted. The corresponding untruncated median times are reported in the tables. Sample-size categories are equally spaced.}
+\includegraphics[width=.98\textwidth]{experiments/experiment031/outputs/total_elapsed_log.pdf}
+\caption{Median total elapsed time, using the same layout and backend symbols as Fig.~\ref{fig:timing-first}. All available completed-search medians are shown; hollow markers indicate fewer than 31 measurements. All six panels share a base-10 logarithmic vertical scale in milliseconds, displaying the full range of median times for all five implementations. Sample-size categories are equally spaced.}
 \label{fig:timing-total}
 \end{figure}
