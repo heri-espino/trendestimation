@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 from matplotlib.ticker import NullLocator
 from matplotlib import font_manager
-import contrastcolors as cc
+import awesomefigures as cc
 HERE=Path(__file__).resolve().parent;OUT=HERE/"outputs"
 NS=(32,64,128,256,512,1024,2048);MS=(100,400);CS=("cv","gcv","sure")
 METHODS=("SVD","Right","Gram","Banded","Naive")
@@ -21,7 +21,10 @@ COLORS=()
 ALPHAS=()
 def configure_palette():
     global COLORS,ALPHAS
-    cc.set_style("heri",font="Arial",rasterize=True)
+    cc.set_style("heri",font="Arial",rasterize=True,use_tex=False)
+    # Retain explicit data markers; avoid the style cycle adding markers to connecting lines.
+    plt.rcParams.update({"axes.prop_cycle":matplotlib.cycler(color=plt.rcParams["axes.prop_cycle"].by_key()["color"]),
+        "axes.grid":False,"font.size":9,"savefig.bbox":None,"mathtext.fontset":"stix"})
     cc.register_palette("paper_palette",hues=list(HUES),ratio=1.4,start_luminance=.48,
         chroma=.23,markers=list(MARKERS[:4]),linestyles=["-"]*4,overwrite=True)
     scheme=list(cc.plot_scheme("paper_palette",alpha=.8,background="#ffffff",preserve_apparent=True))
@@ -30,9 +33,9 @@ def configure_palette():
     ALPHAS=tuple(s.get("alpha",None) for s in scheme)+(.8,)
     assert tuple(s.get("marker",m) for s,m in zip(scheme,MARKERS))==MARKERS[:4]
     font_manager.findfont(font_manager.FontProperties(family="Arial"),fallback_to_default=False)
-    try:version=importlib.metadata.version("contrastcolors")
+    try:version=importlib.metadata.version("awesomefigures")
     except importlib.metadata.PackageNotFoundError:version=getattr(cc,"__version__","unpackaged")
-    return {"package":str(version),"font":"Arial","hues":list(HUES),"ratio":1.4,
+    return {"package":"awesomefigures","version":str(version),"source_commit":"d673decd59132094d0763c9e22d4fd6098ff6def","font":"Arial","hues":list(HUES),"ratio":1.4,
             "start_luminance":.48,"chroma":.23,"alpha":.8,"background":"#ffffff",
             "preserve_apparent":True,"styles":[dict(method=m,color=matplotlib.colors.to_hex(c,keep_alpha=True),alpha=a,marker=k) for m,c,a,k in zip(METHODS,COLORS,ALPHAS,MARKERS)]}
 def read(p):
@@ -66,7 +69,7 @@ def style_axes(ax,offset=5,xbounds=None,ybounds=None):
     return ax
 def save(fig,name):
     # The requested style rasterizes plotted artists; use 600 dpi for all exports.
-    cc.save_figure(fig,str(OUT/f"{name}.pdf"),dpi=600)
+    cc.save_figure(fig,str(OUT/f"{name}.pdf"),dpi=600,bbox_inches=None)
     for ext in ("png","svg"):fig.savefig(OUT/f"{name}.{ext}",dpi=600)
     plt.close(fig)
 def timing():
@@ -98,11 +101,11 @@ def timing():
                 ax=axes[i,j]
                 for m,col,mk,alpha in zip(METHODS,COLORS,MARKERS,ALPHAS):
                     rr=[ix[n,M,c,m] for n in NS];v=np.array([r[metric+"_median"] if r[metric+"_median"] is not None else np.nan for r in rr])
-                    ax.plot(range(len(NS)),v,color=col,lw=1.2,alpha=alpha,rasterized=True)
+                    ax.plot(range(len(NS)),v,color=col,lw=1.2,alpha=alpha,marker="None",linestyle="-")
                     for k,(row,y) in enumerate(zip(rr,v)):
                         points.append(dict(figure=name,metric=metric,n=NS[k],M=M,criterion=c,method=m,value_ms=None if np.isnan(y) else float(y),count=row[metric+"_count"]))
                         if np.isfinite(y):ax.plot(k,y,color=col,marker=mk,ls="none",ms=4.2,
-                            markerfacecolor=col if row[metric+"_count"]==31 else "white",markeredgewidth=.65,alpha=alpha,zorder=5,clip_on=False,rasterized=True)
+                            markerfacecolor=col if row[metric+"_count"]==31 else "white",markeredgewidth=.65,alpha=alpha,zorder=5,clip_on=False)
                 if log:ax.set_yscale("log")
                 else:
                     ax.set_yticks(ticks)
@@ -146,7 +149,7 @@ def beta_figure():
     for j,r in enumerate(mins):
         wr=expit(np.log(rho)+float(r["log_lambda"]));q=(V@(wr*z))/(B@wr)
         np.testing.assert_allclose([wr.mean(),np.sqrt(np.mean(q*q))],[float(r["smoothness"]),float(r["cv_rmse"])],rtol=1e-8,atol=1e-10)
-        a.plot(x,y-V@(wr*z),color=COLORS[j%4],alpha=ALPHAS[j%4],label=f"Minimum {j+1}",rasterized=True)
+        a.plot(x,y-V@(wr*z),color=COLORS[j%4],alpha=ALPHAS[j%4],label=f"Minimum {j+1}",marker="None",linestyle="-")
     a.set(xlabel="$x$",ylabel="Value",title="(a) Competing trend fits");a.legend(frameon=False,fontsize=7)
     b.plot(w.mean(axis=0),np.sqrt(np.mean(Q*Q,axis=0)),color="#222222")
     for r in roots:b.scatter(float(r["smoothness"]),float(r["cv_rmse"]),s=22,color=COLORS[0] if r["type"]=="min" else "#777777",clip_on=False,rasterized=True)
@@ -174,7 +177,7 @@ def forecast_figure():
     a=fig.add_subplot(gs[:,0]);b=fig.add_subplot(gs[0,1]);cax=fig.add_subplot(gs[1,1])
     style.pathpanel(a,x,f,y,paths,"cv",True)
     for line,col,alpha in zip(a.lines[-3:],COLORS,ALPHAS):
-        line.set_color(col);line.set_alpha(alpha);line.set_rasterized(True)
+        line.set_color(col);line.set_alpha(alpha);line.set_marker("None");line.set_linestyle("-")
     a.set_title("(a) CV-selected fits (zoom)")
     a.legend(ncol=2,fontsize=7,frameon=False,loc="upper left")
     for ax,key,title in [(b,"history_rmse","(b) Historical RMSE"),(cax,"future_rmse","(c) Future RMSE")]:
