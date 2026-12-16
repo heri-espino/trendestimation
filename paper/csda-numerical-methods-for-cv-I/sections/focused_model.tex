@@ -69,7 +69,16 @@ The constrained limit has degree at most $d-1$ if $\mu=0$ and degree $d$ if $\mu
 \paragraph{Difference order and reference.}
 For $\mu=0$, first- and second-order penalties act on changes in level and slope, with constant and linear limiting trends, respectively. These orders are associated with exponential smoothing and the Hodrick--Prescott filter \citep{guerrero2007,hodrickprescott1997,kingrebelo1993}. A nonzero reference specifies the target increment or change in slope. For sampled position data, the first three differences approximate velocity, acceleration and jerk after scaling by the sampling interval; differencing amplifies observation noise \citep{vanbreugel2020,simpkin2013csda}.
 
-Stationarity of the differenced trend can guide order selection \citep{guerrero2007}. A variance-minimization heuristic for time-series differencing uses stationarity diagnostics to limit overdifferencing \citep{jebb2015}. For PLS reconstruction, joint validation over candidate orders and smoothness levels gives
+The reference model suggests an order-selection criterion based on the dispersion of the observed differences. For $r=n-d\geq2$, define
+\begin{equation}\label{eq:difference-dispersion}
+\begin{aligned}
+\widehat\mu_d&=\frac{\mathbf1_r^\top D_dy}{r},\\
+v_d&=\frac{\|D_dy-\widehat\mu_d\mathbf1_r\|^2}{r}.
+\end{aligned}
+\end{equation}
+Since $\widehat\mu_d$ minimizes $\|D_dy-m\mathbf1_r\|^2$ over $m\in\R$, $v_d$ measures the minimum mean squared deviation of the differences from a constant reference. Among candidate orders on a comparable scale and with approximately stationary differences, we therefore favor those with smaller $v_d$. Concentrated differences indicate greater empirical compatibility with the constant-reference penalty in \eqref{eq:pls}.
+
+Stationarity of the differenced trend motivates this approach \citep{guerrero2007}; a related minimum-variance heuristic occurs in time-series differencing \citep{jebb2015}. Comparisons across orders depend on the scale of the observations and sampling interval, and higher-order differencing can amplify observation noise. The candidate set should therefore reflect the application, plausible trend orders and stationarity diagnostics. For reconstruction or prediction, joint validation over candidate orders and smoothness levels gives
 \[
 (\widehat d,\widehat s)\in
 \arg\min_{d\in\mathcal D,\ s\in\mathcal S_d}

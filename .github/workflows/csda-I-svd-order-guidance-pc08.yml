@@ -1,0 +1,116 @@
+name: CSDA Part I SVD and order guidance PC08
+on:
+  push:
+    branches: [editorial/csda-I-svd-order-guidance]
+    paths:
+      - '.github/workflows/csda-I-svd-order-guidance-pc08.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: manuscript-compile-pc08
+  cancel-in-progress: false
+jobs:
+  render_compile:
+    if: github.ref_name == 'editorial/csda-I-svd-order-guidance'
+    runs-on: [self-hosted, Windows, X64]
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: powershell
+    env:
+      CONDA_EXE: 'C:\Users\175199\AppData\Local\miniconda3\Scripts\conda.exe'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Verify frozen figure inputs and editorial source
+        run: |
+          $ErrorActionPreference='Stop'
+          if ($env:RUNNER_NAME -ne 'PCAG103A-08') { throw 'Wrong runner' }
+          if ((git rev-parse HEAD).Trim() -ne $env:GITHUB_SHA) { throw 'Source SHA mismatch' }
+          $p='paper/csda-numerical-methods-for-cv-I'
+          foreach ($f in @('focused_beta','focused_benchmark','focused_linear','compact_conclusion','focused_reproducibility','focused_declarations','focused_cost')) {
+            $lines=Get-Content "$p/sections/$f.tex" | Where-Object { $_ -notmatch '^\s*%' -and $_ -notmatch '^\s*\\(?:input|includegraphics)' }
+            if ($lines | Select-String -Pattern 'Experiment\d+|repository|reproducibility archive|source archive|GitHub|PCAG') { throw "Internal identifiers in $f" }
+          }
+          foreach ($f in @('experiments/experiment031/outputs/first_score_log.pdf','experiments/experiment031/outputs/beta_illustration.pdf','experiments/experiment031/outputs/linear_forecast.pdf','experiments/experiment031/outputs/total_elapsed_log.pdf')) {
+            if (-not (Test-Path "$p/$f")) { throw "Missing frozen figure $f" }
+          }
+          $expected=@{
+            'first_score_log.pdf'='87be35500d99ed5ba79ad0661174675ff0c3243b21c577c65c23caa343fde607'
+            'total_elapsed_log.pdf'='1efbb7ca129f4c2a74d0d9b7c7ed964aea1145ad23d061afb3fecc1cacfa2ad1'
+          }
+          foreach ($f in $expected.Keys) {
+            if ((Get-FileHash "$p/experiments/experiment031/outputs/$f" -Algorithm SHA256).Hash.ToLowerInvariant() -ne $expected[$f]) { throw "Frozen logarithmic figure hash mismatch: $f" }
+          }
+      - name: Compile main manuscript only
+        run: |
+          $ErrorActionPreference='Stop'
+          Push-Location 'paper/csda-numerical-methods-for-cv-I'
+          try {
+            Remove-Item main.pdf,main.aux,main.bbl,main.blg,main.log,main.out -ErrorAction SilentlyContinue
+            & pdflatex -interaction=nonstopmode -file-line-error -halt-on-error main.tex
+            if ($LASTEXITCODE -ne 0) { throw 'First TeX pass failed' }
+            & bibtex main
+            if ($LASTEXITCODE -ne 0) { throw 'BibTeX failed' }
+            foreach($pass in @(2,3,4)) {
+              & pdflatex -interaction=nonstopmode -file-line-error -halt-on-error main.tex
+              if ($LASTEXITCODE -ne 0) { throw "TeX pass $pass failed" }
+            }
+            & $env:CONDA_EXE run --no-capture-output -n trendestimation python verify_layout.py main.log
+            if ($LASTEXITCODE -ne 0) { throw 'Column margin check failed' }
+            if (Select-String -Path main.log -Pattern 'There were undefined references|There were undefined citations|Citation .* undefined|Reference .* undefined') { throw 'Unresolved references' }
+            if (-not (Select-String -Path main.log -Pattern 'Document Class: cas-sc')) { throw 'Single-column class missing' }
+            & pdffonts main.pdf | Out-File editorial-fonts.txt -Encoding utf8
+            if (-not (Select-String -Path editorial-fonts.txt -Pattern 'STIX')) { throw 'STIX missing' }
+            & pdfinfo main.pdf | Out-File editorial-pdfinfo.txt -Encoding utf8
+            & pdftotext -layout main.pdf main-build-text.txt
+            & $env:CONDA_EXE run --no-capture-output -n trendestimation python verify_final_forecast_build.py --pdf
+            if ($LASTEXITCODE -ne 0) { throw 'Float placement audit failed' }
+            $d='provenance/data-reference-review'
+            New-Item -ItemType Directory -Force $d | Out-Null
+            & pdftoppm -r 90 -png main.pdf "$d/page"
+            if ($LASTEXITCODE -ne 0) { throw 'PDF rendering failed' }
+            $env:GITHUB_SHA | Out-File SOURCE_COMMIT.txt -Encoding ascii
+            "source=$env:GITHUB_SHA" | Out-File editorial-build-sha256.txt -Encoding ascii
+            Get-FileHash main.pdf -Algorithm SHA256 | Format-Table -AutoSize | Out-File editorial-build-sha256.txt -Append -Encoding ascii
+            & $env:CONDA_EXE run --no-capture-output -n trendestimation python package_scholarly_zip.py
+            if ($LASTEXITCODE -ne 0) { throw 'Manuscript ZIP packaging failed' }
+          } finally { Pop-Location }
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: csda-I-svd-order-guidance
+          path: |
+            paper/csda-numerical-methods-for-cv-I/experiments/experiment031/outputs/*_log.pdf
+            paper/csda-numerical-methods-for-cv-I/provenance/data-reference-review/
+            paper/csda-numerical-methods-for-cv-I/main.pdf
+            paper/csda-numerical-methods-for-cv-I/csda-I-scholarly-rewrite.zip
+            paper/csda-numerical-methods-for-cv-I/main.log
+            paper/csda-numerical-methods-for-cv-I/main-build-text.txt
+          if-no-files-found: warn
+      - name: Archive source-matched PDF and update scoped PR branch
+        if: success()
+        run: |
+          $ErrorActionPreference='Stop'
+          $p='paper/csda-numerical-methods-for-cv-I'
+          $archive="results/csda-I-svd-order-guidance-pc08-$env:GITHUB_RUN_ID-a$env:GITHUB_RUN_ATTEMPT"
+          git switch -c $archive
+          if ($LASTEXITCODE -ne 0) { throw 'Archive branch failed' }
+          git add -f -- "$p/provenance/data-reference-review" "$p/main.pdf" "$p/main.log" "$p/editorial-fonts.txt" "$p/editorial-pdfinfo.txt" "$p/editorial-build-sha256.txt" "$p/SOURCE_COMMIT.txt" "$p/csda-I-scholarly-rewrite.zip"
+          if ($LASTEXITCODE -ne 0) { throw 'Staging failed' }
+          $hash=(Get-FileHash "$p/main.pdf" -Algorithm SHA256).Hash
+          $record="SVD and difference-order guidance: PC08 run $env:GITHUB_RUN_ID, source $env:GITHUB_SHA; editorial guidance and centered-difference dispersion; preserved experimental results; numerical results and figures unchanged; author declarations and reproducibility pending. PDF SHA256 $hash. Automated layout, font and reference checks passed; human visual review outstanding."
+          $record | Out-File "$p/provenance/svd-order-guidance-build.md" -Encoding ascii
+          git add -- "$p/provenance/svd-order-guidance-build.md"
+          git commit -m 'paper: archive source-matched SVD and order guidance PDF and ZIP'
+          if ($LASTEXITCODE -ne 0) { throw 'Commit failed' }
+          git push origin "HEAD:refs/heads/$archive"
+          if ($LASTEXITCODE -ne 0) { throw 'Archive push failed' }
+          git push origin "HEAD:refs/heads/editorial/csda-I-svd-order-guidance"
+          if ($LASTEXITCODE -ne 0) { throw 'Scoped branch advanced concurrently; archive preserved' }
+          Write-Host "RESULT_BRANCH=$archive"
