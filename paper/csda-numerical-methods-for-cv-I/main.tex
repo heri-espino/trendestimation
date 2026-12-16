@@ -1,7 +1,7 @@
 % Consolidated theoretical manuscript; Paper A and Paper B remain preserved.
 % Official user-provided Elsevier CAS 2.4 class: copy three files from
 % paper/els-cas-templates/ into this directory before compilation.
-\documentclass[a4paper,fleqn]{cas-dc}
+\documentclass[a4paper,fleqn]{cas-sc}
 \usepackage[authoryear,longnamesfirst]{natbib}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{graphicx,booktabs,tabularx,enumitem,url,capt-of}
@@ -38,7 +38,7 @@
 % CAS v2.4 natively selects STIX for both text and mathematics when
 % stix.sty exists but its older optional Charis style is unavailable.
 % The dedicated CI requires stix.sty to prevent fallback to CMR.
-% Emergency interword flexibility keeps body copy inside the two CAS columns.
+% Emergency interword flexibility keeps body copy inside the single CAS column.
 % Math and special unbreakable tokens still receive targeted local fixes.
 \setlength{\emergencystretch}{2.5em}
 \tolerance=2800
@@ -81,7 +81,7 @@
  country={Mexico}}
 \cortext[cor1]{Corresponding author}
 \begin{abstract}
-Smoothing-parameter selection in finite-difference Penalized Least Squares (PLS) requires repeated criterion evaluation, not merely trend estimation. For equally spaced observations, arbitrary difference order and a prescribed, potentially nonzero reference, we derive a shift-free representation using the complete reduced Singular Value Decomposition (SVD) of the difference operator. Rank-normalized smoothness provides a bounded coordinate with a unique, strictly convex inverse, guaranteed spectral inversion brackets and exact endpoint fits. Shared residual and trace diagnostics yield exact Cross-Validation (CV), Generalized Cross-Validation (GCV), residual-based information scores and a proposal to use Stein's Unbiased Risk Estimate (SURE) with known variance. We derive cancellation-avoiding leverage complements, criterion boundary limits and the interpolation pathology of residual BIC. Analytic CV curvature, an exact nonconvexity counterexample and an algebraic characterization of stationary points motivate multibasin search with local refinement. We identify a right-only SVD route and analyze complete-workload costs, including amortization across candidates, criteria and series. After preparation, aggregate scores require linear work in the positive spectral rank; ordinary CV requires observation-level products. Matched CV, GCV and SURE benchmarks use the observed-difference reference on 100- and 400-candidate grids, with five backends through $n=2048$ and four at $n=4096$. \input{experiments/experiment028/presentation/abstract_result.tex} Shared inversion costs are excluded. A separate observed-difference reference illustration adjusts deletion and effective degrees of freedom, and examines joint order and smoothness selection with reference-consistent continuation. The study compares computational implementations and numerical validity rather than the statistical superiority of selectors.
+Smoothing-parameter selection in finite-difference Penalized Least Squares (PLS) requires repeated criterion evaluation, not merely trend estimation. For equally spaced observations, arbitrary difference order and a prescribed, potentially nonzero reference, we derive a shift-free representation using the complete reduced Singular Value Decomposition (SVD) of the difference operator. Rank-normalized smoothness provides a bounded coordinate with a unique, strictly convex inverse, guaranteed spectral inversion brackets and exact endpoint fits. Shared residual and trace diagnostics yield exact Cross-Validation (CV), Generalized Cross-Validation (GCV), residual-based information scores and a proposal to use Stein's Unbiased Risk Estimate (SURE) with known variance. We derive cancellation-avoiding leverage complements, criterion boundary limits and the interpolation pathology of residual BIC. Analytic CV curvature, an exact nonconvexity counterexample and an algebraic characterization of stationary points motivate multibasin search with local refinement. We identify a right-only SVD route and analyze complete-workload costs, including amortization across candidates, criteria and series. After preparation, aggregate scores require linear work in the positive spectral rank; ordinary CV requires observation-level products. Matched five-backend CV, GCV and SURE benchmarks use the observed-difference reference on 100- and 400-candidate grids. \input{experiments/experiment027/presentation/abstract_result.tex} Shared inversion costs are excluded. A separate observed-difference reference illustration adjusts deletion and effective degrees of freedom, and examines joint order and smoothness selection with reference-consistent continuation. The study compares computational implementations and numerical validity rather than the statistical superiority of selectors.
 \end{abstract}
 \begin{keywords}
 Penalized least squares \sep Whittaker--Henderson smoothing

@@ -16,10 +16,10 @@ The two peaks have different widths and heights. Both the stationary-point illus
 We first examine a purpose-selected realization with $n=64$, $d=3$ and NumPy seed 32. We scan the analytic derivative on 6001 log-penalties in $[-15,35]$, refine sign-changing brackets, retain roots with $0.001<s<0.99999$ for this interior illustration, and independently check the detected minima by explicit deletion. This example illustrates existence, not prevalence; the exact nonconvexity witness remains independent of the simulation.
 \input{experiments/experiment005/outputs/illustration_findings}
 Figure~\ref{fig:beta-minima} shows the competing fits and CV profile. The two minima motivate scanning a grid before local refinement. We next examine the computational cost of repeated criterion evaluation on the same test signal as the sample size increases.
-\begin{figure*}[pos=!tbp]
+\begin{figure}[pos=!tbp]
 \centering
-\includegraphics[width=.95\textwidth]{experiments/experiment005/outputs/beta_illustration.pdf}
+\includegraphics[width=.95\textwidth]{experiments/experiment030/outputs/beta_illustration.pdf}
 \caption{Selected beta-mixture realization: observed series and competing local-minimum fits (left), and CV RMSE versus normalized smoothness (right). Stationary points are numerically detected, not globally certified; numerical values are archived with the figure.}
 \label{fig:beta-minima}
-\end{figure*}
+\end{figure}
 
