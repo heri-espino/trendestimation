@@ -36,7 +36,7 @@ Continuity and the stated endpoint values follow term by term. The inverse exist
 The same requested $s$ has a common interpretation across different orders, but generally corresponds to \emph{different} penalties $\Lambda_{n,d}(s)$. Direct optimization in raw $\lambda$ or $\log\lambda$ is possible. The point of $s$ is a bounded, interpretable search parameter measuring trace reduction, not a proof of optimization supremacy.
 
 \begin{proposition}[Change of selection coordinate]\label{prop:coordinate}
-Let $C(\lambda)$ be any fixed-$\mu$ criterion on an admissible finite interval and set $\widetilde C(s)=C(\Lambda_{n,d}(s))$. The two objectives attain the same global minimizers after the monotone change of coordinates, provided the domains and endpoint conventions match. For $s\in(0,1)$,
+Let $C(\lambda)$ be a fixed-$\mu$ criterion on an admissible finite interval, differentiable in its interior, and set $\widetilde C(s)=C(\Lambda_{n,d}(s))$. The two objectives attain the same global minimizers after the monotone change of coordinates, provided the domains and endpoint conventions match. For $s\in(0,1)$,
 \begin{equation}\label{eq:chain}
 \frac{d\widetilde C}{ds}
 =\frac{dC/d\log\lambda}{dS_d/d\log\lambda},
@@ -49,7 +49,9 @@ Let $C(\lambda)$ be any fixed-$\mu$ criterion on an admissible finite interval a
 \begin{proof}
 The first statement follows from the bijection. The second is the chain rule and $d\lambda/d\log\lambda=\lambda$.
 \end{proof}
-The denominator in \eqref{eq:chain} tends to zero at both endpoints; hence boundedness alone does not resolve numerical conditioning or spurious local minima of the criterion. Global minimizer equivalence does not imply that bounded and logarithmic numerical optimizers follow identical paths.
+The logarithmic coordinate is convenient because positive penalties may span several orders of magnitude. Writing $u=\log\lambda$ converts multiplicative changes in $\lambda$ into additive changes in $u$: whereas $dC/d\lambda$ measures sensitivity to an absolute change in the penalty, $dC/du=\lambda C'(\lambda)$ measures sensitivity to a proportional change. Ordinary differentiation is equally valid, since the ratio in \eqref{eq:chain} also equals $C'(\lambda)/S_d'(\lambda)$. In spectral terms, each weight $w_j=(1+\exp[-(u+\log\rho_j)])^{-1}$ is logistic in $u$, with $dw_j/du=w_j(1-w_j)$ attaining its maximum at $\lambda\rho_j=1$. Thus the logarithmic coordinate resolves the characteristic penalty scales of individual spectral directions.
+
+The denominator in \eqref{eq:chain} tends to zero at both endpoints; hence boundedness alone does not resolve numerical conditioning or eliminate local minima of the criterion. Strictly monotone reparameterization preserves local as well as global minimizers on corresponding domains, but numerical optimizers in the bounded and logarithmic coordinates need not follow identical paths.
 
 \paragraph{Exact endpoint conventions.}
 The point $s=0$ means $\lambda=0$ and the interpolation fit $y$; the point $s=1$ means the constrained fit \eqref{eq:inftyfit}, not a floating-point stand-in for an extremely large finite penalty. Some criteria are undefined at these endpoints even though the fitted trends exist. A robust implementation must treat such limits analytically rather than blindly calling a root finder at $s=0$ or $s=1$.
