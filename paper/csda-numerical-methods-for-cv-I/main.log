@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.10.22)  16 DEC 2026 11:18
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.10.22)  16 DEC 2026 11:37
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -7,8 +7,8 @@ entering extended mode
 (main.tex
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
-(cas-dc.cls
-Document Class: cas-dc 2024/05/04, 2.4: Formatting class for CAS double column 
+(cas-sc.cls
+Document Class: cas-sc 2024/05/04, 2.4: Formatting class for CAS single column 
 articles
 \c@blind=\count275
 \@bls=\dimen148
@@ -157,44 +157,41 @@ Package: xparse 2025-10-09 L3 Experimental document command parser
 (C:\Users\175199\AppData\Local\Programs\MiKTeX\tex/latex/etoolbox\etoolbox.sty
 Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
 \etb@tempcnta=\count297
-) (C:\Users\175199\AppData\Local\Programs\MiKTeX\tex/latex/preprint\balance.sty
-Package: balance 1999/02/23 4.3 (PWD)
-\oldvsize=\dimen161
 ) (C:\Users\175199\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.st
 y
 Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
-\heavyrulewidth=\dimen162
-\lightrulewidth=\dimen163
-\cmidrulewidth=\dimen164
-\belowrulesep=\dimen165
-\belowbottomsep=\dimen166
-\aboverulesep=\dimen167
-\abovetopsep=\dimen168
-\cmidrulesep=\dimen169
-\cmidrulekern=\dimen170
-\defaultaddspace=\dimen171
+\heavyrulewidth=\dimen161
+\lightrulewidth=\dimen162
+\cmidrulewidth=\dimen163
+\belowrulesep=\dimen164
+\belowbottomsep=\dimen165
+\aboverulesep=\dimen166
+\abovetopsep=\dimen167
+\cmidrulesep=\dimen168
+\cmidrulekern=\dimen169
+\defaultaddspace=\dimen170
 \@cmidla=\count298
 \@cmidlb=\count299
-\@aboverulesep=\dimen172
-\@belowrulesep=\dimen173
+\@aboverulesep=\dimen171
+\@belowrulesep=\dimen172
 \@thisruleclass=\count300
 \@lastruleclass=\count301
-\@thisrulewidth=\dimen174
+\@thisrulewidth=\dimen173
 )
 (C:\Users\175199\AppData\Local\Programs\MiKTeX\tex/latex/makecell\makecell.sty
 Package: makecell 2009/08/03 V0.1e Managing of Tab Column Heads and Cells
 
 (C:\Users\175199\AppData\Local\Programs\MiKTeX\tex/latex/tools\array.sty
 Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
-\col@sep=\dimen175
+\col@sep=\dimen174
 \ar@mcellbox=\box55
-\extrarowheight=\dimen176
+\extrarowheight=\dimen175
 \NC@list=\toks23
 \extratabsurround=\skip55
 \backup@length=\skip56
 \ar@cellbox=\box56
 )
-\rotheadsize=\dimen177
+\rotheadsize=\dimen176
 \c@nlinenum=\count302
 \TeXr@lab=\toks24
 )
@@ -203,7 +200,7 @@ Package: multirow 2024/11/12 v2.9 Span multiple rows of a table
 \multirow@colwidth=\skip57
 \multirow@cntb=\count303
 \multirow@dima=\skip58
-\bigstrutjot=\dimen178
+\bigstrutjot=\dimen177
 ) (C:\Users\175199\AppData\Local\Programs\MiKTeX\tex/latex/colortbl\colortbl.st
 y
 Package: colortbl 2026/05/01 v1.0l Color table columns (DPC)
@@ -240,7 +237,7 @@ Package: xstring 2023/08/22 v1.86 String manipulations (CT)
 (C:\Users\175199\AppData\Local\Programs\MiKTeX\tex/latex/footmisc\footmisc.sty
 Package: footmisc 2025/05/09 v7.0b a miscellany of footnote facilities
 \FN@temptoken=\toks26
-\footnotemargin=\dimen179
+\footnotemargin=\dimen178
 Package footmisc Info: Declaring symbol style bringhurst on input line 549.
 Package footmisc Info: Declaring symbol style chicago on input line 557.
 Package footmisc Info: Declaring symbol style wiley on input line 566.
@@ -332,7 +329,7 @@ sty
 Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
 )
 )
-\@linkdim=\dimen180
+\@linkdim=\dimen179
 \Hy@linkcounter=\count310
 \Hy@pagecounter=\count311
 
@@ -365,7 +362,7 @@ Package hyperref Info: Bookmarks ON on input line 4462.
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
 )
 LaTeX Info: Redefining \url on input line 4801.
-\XeTeXLinkMargin=\dimen181
+\XeTeXLinkMargin=\dimen180
 
 (C:\Users\175199\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset.sty
 Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
@@ -376,8 +373,8 @@ Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
 )
 ))
 \Fld@menulength=\count314
-\Field@Width=\dimen182
-\Fld@charsize=\dimen183
+\Field@Width=\dimen181
+\Fld@charsize=\dimen182
 Package hyperref Info: Hyper figures OFF on input line 6078.
 Package hyperref Info: Link nesting OFF on input line 6083.
 Package hyperref Info: Hyper index ON on input line 6086.
@@ -409,8 +406,8 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 )
 \Hy@SectionHShift=\skip60
 ) (cas-common.sty
-\l_stm_title_before_dim=\dimen184
-\l_stm_title_after_dim=\dimen185
+\l_stm_title_before_dim=\dimen183
+\l_stm_title_after_dim=\dimen184
 \g_ead_int=\count320
 \g_uad_int=\count321
 \@eadauthor=\toks27
@@ -420,19 +417,19 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 \g_stm_au_int=\count325
 \g_stm_aau_int=\count326
 \l_autype_int=\count327
-\l_stm_augroup_before_dim=\dimen186
-\l_stm_augroup_after_dim=\dimen187
-\l_stm_augroup_lskip_tl=\dimen188
-\l_stm_augroup_rskip_tl=\dimen189
+\l_stm_augroup_before_dim=\dimen185
+\l_stm_augroup_after_dim=\dimen186
+\l_stm_augroup_lskip_tl=\dimen187
+\l_stm_augroup_rskip_tl=\dimen188
 \g_stm_aff_int=\count328
 \g_stm_aff_ext_int=\count329
 \g_stm_aff_int_int=\count330
 \g_stm_fn_aff_ext_int=\count331
 \g_stm_fn_aff_int_int=\count332
-\l_stm_aff_before_dim=\dimen190
-\l_stm_aff_after_dim=\dimen191
-\l_stm_aff_lskip_dim=\dimen192
-\l_stm_aff_rskip_dim=\dimen193
+\l_stm_aff_before_dim=\dimen189
+\l_stm_aff_after_dim=\dimen190
+\l_stm_aff_lskip_dim=\dimen191
+\l_stm_aff_rskip_dim=\dimen192
 \g_stm_augr_int=\count333
 \g_stm_aaugr_int=\count334
 
@@ -462,15 +459,15 @@ Package: verbatim 2024-01-22 v1.5x LaTeX2e package for verbatim enhancements
 \c@aff=\count344
 \g_stm_notes_box=\box61
 \g_stm_front_box=\box62
-\paraindent=\dimen194
-\subparaindent=\dimen195
-\FullWidth=\dimen196
-\l_tbl_width_dim=\dimen197
+\paraindent=\dimen193
+\subparaindent=\dimen194
+\FullWidth=\dimen195
+\l_tbl_width_dim=\dimen196
 \l_tbl_abovecap_skip=\skip61
 \l_tbl_belowcap_skip=\skip62
 \l_tbl_abovetbl_skip=\skip63
 \l_tbl_belowtbl_skip=\skip64
-\l_fig_width_dim=\dimen198
+\l_fig_width_dim=\dimen197
 \cascaptionbox=\box63
 \l_fig_abovecap_skip=\skip65
 \l_fig_belowcap_skip=\skip66
@@ -478,25 +475,25 @@ Package: verbatim 2024-01-22 v1.5x LaTeX2e package for verbatim enhancements
 \l_fig_belowfig_skip=\skip68
 
 (C:\Users\175199\AppData\Local\Programs\MiKTeX\tex/latex/wrapfig\wrapfig.sty
-\wrapoverhang=\dimen199
-\WF@size=\dimen256
+\wrapoverhang=\dimen198
+\WF@size=\dimen199
 \c@WF@wrappedlines=\count345
 \WF@box=\box64
 \WF@everypar=\toks30
 Package: wrapfig 2003/01/31  v 3.6
 )
-\l_wrap_figwidth_dim=\dimen257
-\l_wrap_fighspace_dim=\dimen258
-\l_wrap_figvspace_dim=\dimen259
-\l_wrap_fighcorr_dim=\dimen260
-\l_wrap_figvcorr_dim=\dimen261
-\l_above_bio_dim=\dimen262
+\l_wrap_figwidth_dim=\dimen256
+\l_wrap_fighspace_dim=\dimen257
+\l_wrap_figvspace_dim=\dimen258
+\l_wrap_fighcorr_dim=\dimen259
+\l_wrap_figvcorr_dim=\dimen260
+\l_above_bio_dim=\dimen261
 \l_wrap_figlcorr_int=\count346
 \l_wrap_figlines_int=\count347
 \l_bio_text_box=\box65
 \c@ca_biography_ctr=\count348
 \l_ca_temp_inta=\count349
-\leftMargin=\dimen263
+\leftMargin=\dimen262
 \@enLab=\toks31
 \@sep=\skip69
 \@@sep=\skip70
@@ -615,42 +612,24 @@ LaTeX Info: Redefining \cdots on input line 1522.
 LaTeX Font Info:    Redeclaring math symbol \mathsterling on input line 1978.
 LaTeX Info: Redefining \not on input line 2144.
 )
-(C:\Users\175199\AppData\Local\Programs\MiKTeX\tex/latex/inconsolata\inconsolat
-a.sty
-Package: inconsolata 2019/05/17 v1.12
-
-`inconsolata-zi4' v1.12, 2019/05/17 Text macros for Inconsolata (msharpe)
-(C:\Users\175199\AppData\Local\Programs\MiKTeX\tex/latex/xkeyval\xkeyval.sty
-Package: xkeyval 2022/06/16 v2.9 package option processing (HA)
-
-(C:\Users\175199\AppData\Local\Programs\MiKTeX\tex/generic/xkeyval\xkeyval.tex
-(C:\Users\175199\AppData\Local\Programs\MiKTeX\tex/generic/xkeyval\xkvutils.tex
-\XKV@toks=\toks32
-\XKV@tempa@toks=\toks33
-)
-\XKV@depth=\count350
-File: xkeyval.tex 2014/12/03 v2.7a key=value parser (HA)
-))
-\zifour@ocount=\count351
-)
 (C:\Users\175199\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.sty
 Package: geometry 2026/03/07 v6.0 Page Geometry
 
 (C:\Users\175199\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifvtex.sty
 Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
 )
-\Gm@cnth=\count352
-\Gm@cntv=\count353
-\c@Gm@tempcnt=\count354
-\Gm@bindingoffset=\dimen264
-\Gm@wd@mp=\dimen265
-\Gm@odd@mp=\dimen266
-\Gm@even@mp=\dimen267
-\Gm@layoutwidth=\dimen268
-\Gm@layoutheight=\dimen269
-\Gm@layouthoffset=\dimen270
-\Gm@layoutvoffset=\dimen271
-\Gm@dimlist=\toks34
+\Gm@cnth=\count350
+\Gm@cntv=\count351
+\c@Gm@tempcnt=\count352
+\Gm@bindingoffset=\dimen263
+\Gm@wd@mp=\dimen264
+\Gm@odd@mp=\dimen265
+\Gm@even@mp=\dimen266
+\Gm@layoutwidth=\dimen267
+\Gm@layoutheight=\dimen268
+\Gm@layouthoffset=\dimen269
+\Gm@layoutvoffset=\dimen270
+\Gm@dimlist=\toks32
 
 (C:\Users\175199\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.cfg)
 )) (C:\Users\175199\AppData\Local\Programs\MiKTeX\tex/latex/natbib\natbib.sty
@@ -658,19 +637,19 @@ Package: natbib 2010/09/13 8.31b (PWD, AO)
 \bibhang=\skip71
 \bibsep=\skip72
 LaTeX Info: Redefining \cite on input line 694.
-\c@NAT@ctr=\count355
+\c@NAT@ctr=\count353
 )
 (C:\Users\175199\AppData\Local\Programs\MiKTeX\tex/latex/amscls\amsthm.sty
 Package: amsthm 2020/05/29 v2.20.6
-\thm@style=\toks35
-\thm@bodyfont=\toks36
-\thm@headfont=\toks37
-\thm@notefont=\toks38
-\thm@headpunct=\toks39
+\thm@style=\toks33
+\thm@bodyfont=\toks34
+\thm@headfont=\toks35
+\thm@notefont=\toks36
+\thm@headpunct=\toks37
 \thm@preskip=\skip73
 \thm@postskip=\skip74
 \thm@headsep=\skip75
-\dth@everypar=\toks40
+\dth@everypar=\toks38
 LaTeX Info: Redefining \qed on input line 273.
 )
 (C:\Users\175199\AppData\Local\Programs\MiKTeX\tex/latex/mathtools\mathtools.st
@@ -678,49 +657,49 @@ y
 Package: mathtools 2024/10/04 v1.31 mathematical typesetting tools
  (C:\Users\175199\AppData\Local\Programs\MiKTeX\tex/latex/tools\calc.sty
 Package: calc 2025/03/01 v4.3b Infix arithmetic (KKT,FJ)
-\calc@Acount=\count356
-\calc@Bcount=\count357
-\calc@Adimen=\dimen272
-\calc@Bdimen=\dimen273
+\calc@Acount=\count354
+\calc@Bcount=\count355
+\calc@Adimen=\dimen271
+\calc@Bdimen=\dimen272
 \calc@Askip=\skip76
 \calc@Bskip=\skip77
 LaTeX Info: Redefining \setlength on input line 86.
 LaTeX Info: Redefining \addtolength on input line 87.
-\calc@Ccount=\count358
+\calc@Ccount=\count356
 \calc@Cskip=\skip78
 )
 (C:\Users\175199\AppData\Local\Programs\MiKTeX\tex/latex/mathtools\mhsetup.sty
 Package: mhsetup 2021/03/18 v1.4 programming setup (MH)
 )
-\g_MT_multlinerow_int=\count359
-\l_MT_multwidth_dim=\dimen274
+\g_MT_multlinerow_int=\count357
+\l_MT_multwidth_dim=\dimen273
 \origjot=\skip79
-\l_MT_shortvdotswithinadjustabove_dim=\dimen275
-\l_MT_shortvdotswithinadjustbelow_dim=\dimen276
-\l_MT_above_intertext_sep=\dimen277
-\l_MT_below_intertext_sep=\dimen278
-\l_MT_above_shortintertext_sep=\dimen279
-\l_MT_below_shortintertext_sep=\dimen280
+\l_MT_shortvdotswithinadjustabove_dim=\dimen274
+\l_MT_shortvdotswithinadjustbelow_dim=\dimen275
+\l_MT_above_intertext_sep=\dimen276
+\l_MT_below_intertext_sep=\dimen277
+\l_MT_above_shortintertext_sep=\dimen278
+\l_MT_below_shortintertext_sep=\dimen279
 \xmathstrut@box=\box66
-\xmathstrut@dim=\dimen281
+\xmathstrut@dim=\dimen280
 ) (C:\Users\175199\AppData\Local\Programs\MiKTeX\tex/latex/tools\tabularx.sty
 Package: tabularx 2023/12/11 v2.12a `tabularx' package (DPC)
-\TX@col@width=\dimen282
-\TX@old@table=\dimen283
-\TX@old@col=\dimen284
-\TX@target=\dimen285
-\TX@delta=\dimen286
-\TX@cols=\count360
-\TX@ftn=\toks41
+\TX@col@width=\dimen281
+\TX@old@table=\dimen282
+\TX@old@col=\dimen283
+\TX@target=\dimen284
+\TX@delta=\dimen285
+\TX@cols=\count358
+\TX@ftn=\toks39
 )
 (C:\Users\175199\AppData\Local\Programs\MiKTeX\tex/latex/enumitem\enumitem.sty
 Package: enumitem 2025/02/06 v3.11 Customized lists
 \labelindent=\skip80
-\enit@outerparindent=\dimen287
-\enit@toks=\toks42
+\enit@outerparindent=\dimen286
+\enit@toks=\toks40
 \enit@inbox=\box67
-\enit@count@id=\count361
-\enitdp@description=\count362
+\enit@count@id=\count359
+\enitdp@description=\count360
 ) (C:\Users\175199\AppData\Local\Programs\MiKTeX\tex/latex/capt-of\capt-of.sty
 Package: capt-of 2009/12/29 v0.2 standard captions outside of floats
 )
@@ -736,18 +715,18 @@ Package: dsfont 1995/08/01 v0.1 Double stroke roman fonts
 (C:\Users\175199\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype.st
 y
 Package: microtype 2026/03/01 v3.2d Micro-typographical refinements (RS)
-\MT@toks=\toks43
+\MT@toks=\toks41
 \MT@tempbox=\box68
-\MT@count=\count363
+\MT@count=\count361
 LaTeX Info: Redefining \noprotrusionifhmode on input line 1084.
 LaTeX Info: Redefining \leftprotrusion on input line 1085.
-\MT@prot@toks=\toks44
+\MT@prot@toks=\toks42
 LaTeX Info: Redefining \rightprotrusion on input line 1104.
 LaTeX Info: Redefining \textls on input line 1449.
-\MT@outer@kern=\dimen288
+\MT@outer@kern=\dimen287
 LaTeX Info: Redefining \microtypecontext on input line 2053.
 LaTeX Info: Redefining \textmicrotypecontext on input line 2070.
-\MT@listname@count=\count364
+\MT@listname@count=\count362
 
 (C:\Users\175199\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype-pd
 ftex.def
@@ -766,7 +745,7 @@ File: microtype.cfg 2026/03/01 v3.2d microtype main configuration file (RS)
 LaTeX Info: Redefining \microtypesetup on input line 3065.
 )
 Package hyperref Info: Option `colorlinks' set `true' on input line 48.
-\c@theorem=\count365
+\c@theorem=\count363
 LaTeX Font Info:    Trying to load font information for T1+stix on input line 6
 3.
  (C:\Users\175199\AppData\Local\Programs\MiKTeX\tex/latex/stix\t1stix.fd
@@ -813,17 +792,17 @@ LaTeX Font Info:    ... okay on input line 63.
 (C:\Users\175199\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.m
 kii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count366
-\scratchdimen=\dimen289
+\scratchcounter=\count364
+\scratchdimen=\dimen288
 \scratchbox=\box69
-\nofMPsegments=\count367
-\nofMParguments=\count368
-\everyMPshowfont=\toks45
-\MPscratchCnt=\count369
-\MPscratchDim=\dimen290
-\MPnumerator=\count370
-\makeMPintoPDFobject=\count371
-\everyMPtoPDFconversion=\toks46
+\nofMPsegments=\count365
+\nofMParguments=\count366
+\everyMPshowfont=\toks43
+\MPscratchCnt=\count367
+\MPscratchDim=\dimen289
+\MPnumerator=\count368
+\makeMPintoPDFobject=\count369
+\everyMPtoPDFconversion=\toks44
 )
 (C:\Users\175199\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-
 base.sty
@@ -843,10 +822,6 @@ Package hyperref Info: Link coloring ON on input line 63.
 \openout3 = `main.out'.
 
 
-(C:\Users\175199\AppData\Local\Programs\MiKTeX\tex/latex/upquote\upquote.sty
-Package: upquote 2012/04/19 v1.3 upright-quote and grave-accent glyphs in verba
-tim
-)
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
 *geometry* verbose mode - [ preamble ] result:
@@ -855,22 +830,22 @@ tim
 * layout: <same size as paper>
 * layoutoffset:(h,v)=(0.0pt,0.0pt)
 * modes: 
-* h-part:(L,W,R)=(51.4995pt, 494.50888pt, 51.4995pt)
-* v-part:(T,H,B)=(55.48286pt, 689.4103pt, 51.784pt)
-* \paperwidth=597.50787pt
-* \paperheight=796.67715pt
-* \textwidth=494.50888pt
-* \textheight=689.4103pt
-* \oddsidemargin=-20.7705pt
-* \evensidemargin=-20.7705pt
-* \topmargin=-40.78712pt
+* h-part:(L,W,R)=(38.98026pt, 468.3324pt, 38.98026pt)
+* v-part:(T,H,B)=(54.06023pt, 637.34175pt, 54.06023pt)
+* \paperwidth=546.29291pt
+* \paperheight=745.4622pt
+* \textwidth=468.3324pt
+* \textheight=637.34175pt
+* \oddsidemargin=-33.28973pt
+* \evensidemargin=-33.28973pt
+* \topmargin=-42.20976pt
 * \headheight=12.0pt
 * \headsep=12.0pt
 * \topskip=10.0pt
 * \footskip=12.0pt
 * \marginparwidth=57.0pt
 * \marginparsep=11.0pt
-* \columnsep=18.0pt
+* \columnsep=10.0pt
 * \skip\footins=9.0pt plus 4.0pt minus 2.0pt
 * \hoffset=0.0pt
 * \voffset=0.0pt
@@ -966,7 +941,7 @@ e 91.
 File: ls2stixtt.fd 2015/04/17 v1.1.2-latex STIX typewriter LS2 font definitions
 
 )
-Overfull \hbox (123.62721pt too wide) detected at line 91
+Overfull \hbox (117.0831pt too wide) detected at line 91
 []
  []
 
@@ -982,83 +957,42 @@ File: thumbnails/cas-email.jpeg Graphic file (type jpg)
 <use thumbnails/cas-email.jpeg>
 Package pdftex.def Info: thumbnails/cas-email.jpeg  used on input line 91.
 (pdftex.def)             Requested size: 7.99838pt x 8.0pt.
-LaTeX Font Info:    Trying to load font information for T1+zi4 on input line 91
-.
-(C:\Users\175199\AppData\Local\Programs\MiKTeX\tex/latex/inconsolata\t1zi4.fd
-File: t1zi4.fd 2018/01/14 T1/zi4 (Inconsolata)
-)
-LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
-(Font)              scaled to size 6.80005pt on input line 91.
 Package microtype Info: Loading generic protrusion settings for font family
-(microtype)             `zi4' (encoding: T1).
+(microtype)             `cmtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-
 
 Package hyperref Warning: Ignoring empty anchor on input line 91.
 
 (sections/focused_introduction.tex
-Underfull \hbox (badness 10000) in paragraph at lines 4--5
-[]\T1/stix/m/n/10 Penalized-difference grad-u-a-tion orig-i-nates with
- []
+LaTeX Font Info:    Trying to load font information for T1+phv on input line 8.
 
 
-Underfull \hbox (badness 1189) in paragraph at lines 4--5
-\T1/stix/m/n/10 ([][]Ho-drick and Prescott[][], [][]1997[][]); mod-ern ac-count
-s in-clude
- []
-
-LaTeX Font Info:    Trying to load font information for T1+phv on input line 10
-.
 (C:\Users\175199\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1phv.fd
 File: t1phv.fd 2020/03/25 scalable font definitions for T1/phv.
 )
 LaTeX Font Info:    Font shape `T1/phv/m/n' will be
-(Font)              scaled to size 8.54997pt on input line 10.
+(Font)              scaled to size 8.54997pt on input line 8.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `phv' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 
-[1{C:/Users/175199/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/1
-75199/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/stix/stix-t1.enc}
+[1
 
-
-{C:/Users/175199/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/inconsolata/i4-t
-1-0.enc}{C:/Users/175199/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.
-enc} <./thumbnails/cas-email.jpeg>]
-Underfull \hbox (badness 7291) in paragraph at lines 16--17
-[]\T1/stix/b/n/10 Unified cri-te-rion eval-u-a-tion. \T1/stix/m/n/10 We de-rive
- fixed-
- []
-
-
-Underfull \hbox (badness 1142) in paragraph at lines 16--17
-\T1/stix/m/n/10 based cor-rected Akaike and Bayesian in-for-ma-tion
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 17--18
+{C:/Users/175199/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/175
+199/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/stix/stix-t1.enc}{C:/Users/17
+5199/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc} <./thumbnails/c
+as-email.jpeg>]
+Underfull \hbox (badness 3078) in paragraph at lines 17--18
 []\T1/stix/b/n/10 Numerical eval-u-a-tion and ad-mis-si-bil-ity. \T1/stix/m/n/1
-0 We
+0 We eval-u-ate lever-age com-ple-ments di-rectly to avoid near-
  []
 
-
-Underfull \hbox (badness 4084) in paragraph at lines 17--18
-\T1/stix/m/n/10 eval-u-ate lever-age com-ple-ments di-rectly to avoid
- []
-
-
-Underfull \hbox (badness 1112) in paragraph at lines 17--18
-\T1/stix/m/n/10 bound-ary lim-its, and prove the di-ver-gence of the
- []
-
-
-Underfull \hbox (badness 1803) in paragraph at lines 19--20
-[]\T1/stix/b/n/10 Spectral prepa-ra-tion and work-load ac-count-ing.
- []
-
-) (sections/focused_model.tex
+)
+LaTeX Font Info:    Font shape `T1/phv/m/n' will be
+(Font)              scaled to size 9.49997pt on input line 96.
+ [2] (sections/focused_model.tex
 LaTeX Font Info:    Freeze math alphabet allocation in version normal.
 (Font)              Allocated math groups: 14 (local: 2) on input line 2.
 LaTeX Font Info:    Trying to load font information for U+dsrom on input line 2
@@ -1151,11 +1085,6 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 29.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 29.
-LaTeX Font Info:    Font shape `T1/phv/m/n' will be
-(Font)              scaled to size 9.49997pt on input line 31.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 31.
-[2]
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 32.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -1178,12 +1107,6 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 37.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 37.
-
-Underfull \hbox (badness 2035) in paragraph at lines 37--38
-[]\T1/stix/m/n/10 The par-tic-u-lar poly-no-mial $\LS1/stix/m/it/10 p[] \LS1/st
-ix/m/n/10 = \LS1/stix/m/it/10 ^^V[]$ \T1/stix/m/n/10 sat-is-fies
- []
-
 LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
 rmal on input line 40.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -1235,6 +1158,9 @@ ine 55.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 55.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 57.
+[3]
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 58.
 LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
 rmal on input line 61.
@@ -1285,16 +1211,6 @@ ine 78.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 78.
 ) (sections/smoothness.tex
-Underfull \hbox (badness 1019) in paragraph at lines 77--1
-\T1/stix/m/n/10 The com-mon nor-mal-ized scale does not make dif-fer-ent
- []
-
-
-Underfull \hbox (badness 1062) in paragraph at lines 77--1
-\T1/stix/m/n/10 deriva-tive penal-ties equiv-a-lent. Adap-tive or-der se-lec-ti
-on
- []
-
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 2.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -1315,27 +1231,17 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 6.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 6.
-
-Underfull \hbox (badness 1184) in paragraph at lines 5--7
-\T1/stix/m/n/10 The trace mea-sures the re-tained flex-i-bil-ity of the fixed
- []
-
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 8.
-[3]
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 8.
 LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
 rmal on input line 12.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 12.
-
-Underfull \hbox (badness 1009) in paragraph at lines 12--14
-\T1/stix/m/n/10 The nor-mal-ized smooth-ness func-tion in-tro-duced in Sec-
- []
-
 LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
 rmal on input line 17.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 17.
+ [4]
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 17.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -1394,12 +1300,6 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 36.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 36.
-
-Underfull \hbox (badness 1242) in paragraph at lines 36--37
-[]\T1/stix/m/n/10 The same re-quested $\LS1/stix/m/it/10 s$ \T1/stix/m/n/10 has
- a com-mon in-ter-pre-ta-tion
- []
-
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 39.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -1434,12 +1334,6 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 52.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 52.
-
-Underfull \hbox (badness 1264) in paragraph at lines 54--55
-\T1/stix/m/n/10 mono-tone repa-ram-e-ter-i-za-tion pre-serves lo-cal as well as
-
- []
-
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 57.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -1452,6 +1346,9 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 57.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 57.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 59.
+ [5]
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 60.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -1504,9 +1401,6 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 96.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 97.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 102.
-[4]
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 104.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -1565,16 +1459,14 @@ ine 19.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 26.
 
-Underfull \hbox (badness 10000) in paragraph at lines 19--28
-\T1/stix/m/n/10 The smoothing-spline for-mu-la-tion of GCV is given
+Underfull \hbox (badness 1348) in paragraph at lines 19--28
+\T1/stix/m/n/10 The smoothing-spline for-mu-la-tion of GCV is given by [][]Crav
+en and Wahba[][] ([][]1979[][], Eq. (1.9)), and its ridge-
  []
 
-
-Underfull \hbox (badness 1082) in paragraph at lines 19--28
-\T1/stix/m/n/10 by [][]Craven and Wahba[][] ([][]1979[][], Eq. (1.9)), and its 
-ridge-
- []
-
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 29.
+[6]
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 29.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -1627,12 +1519,6 @@ LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
 rmal on input line 72.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 72.
-
-Underfull \hbox (badness 1210) in paragraph at lines 72--74
-\T1/stix/m/n/10 of Akaike's pre-dic-tive in-for-ma-tion cri-te-rion; smoothing-
-
- []
-
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 77.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -1657,9 +1543,6 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 83.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 85.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 90.
-[5]
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 93.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -1698,6 +1581,9 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 108.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 111.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 114.
+ [7]
 LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
 rmal on input line 117.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -1800,11 +1686,9 @@ LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
 rmal on input line 189.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 189.
-
-Underfull \hbox (badness 3884) in paragraph at lines 189--192
-\T1/stix/m/n/10 We there-fore pro-pose Stein's Un-bi-ased Risk Es-ti-mate
- []
-
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 192.
+ [8]
 LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
 rmal on input line 195.
 LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
@@ -1825,26 +1709,6 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 202.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 208.
-
-Underfull \hbox (badness 10000) in paragraph at lines 208--209
- []\T1/stix/m/it/11 Common spec-tral di-ag-nos-tics.[] \T1/stix/m/n/10 Write $\
-LS2/stixcal/m/n/10 F\LS1/stix/m/n/10 .\LS1/stix/m/it/10 s\LS1/stix/m/n/10 / =
- []
-
-
-Underfull \hbox (badness 2134) in paragraph at lines 208--209
-[][] \LS1/stix/m/n/10 _\LS1/stix/m/it/10 n$ \T1/stix/m/n/10 for em-pir-i-cal fi
--delity. The four ag-gre-gate
- []
-
-
-Underfull \hbox (badness 5832) in paragraph at lines 208--209
-\T1/stix/m/n/10 cri-te-ria can be ex-pressed di-rectly in the nor-mal-ized
- []
-
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 209.
-[6]
 LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
 rmal on input line 211.
 LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
@@ -1934,22 +1798,9 @@ ine 254.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 267.
 ) (sections/focused_cv_curvature.tex
-Underfull \hbox (badness 3375) in paragraph at lines 261--1
- []\T1/stix/m/it/11 Retrospective ver-sus chrono-log-i-cal val-i-da-tion.[] \T1
-/stix/m/n/10 The
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 261--1
-\T1/stix/m/n/10 not pre-dic-tion at a fu-ture hori-zon. For cor-re-lated
- []
-
-
-Underfull \hbox (badness 1122) in paragraph at lines 261--1
-\T1/stix/m/n/10 et al.[][], [][]2018[][]; [][]Tash-man[][], [][]2000[][]). The 
-the-o-ret-i-cal iden-ti-ties
- []
-
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1.
+ [9]
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 3.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -2074,9 +1925,6 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 61.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 63.
-[7]
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 63.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 66.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -2135,6 +1983,9 @@ LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
 rmal on input line 87.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 87.
+ [10]
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 87.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 88.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -2189,16 +2040,12 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 111.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 111.
-) (sections/focused_spectral.tex
+)
+(sections/focused_spectral.tex
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 3.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 3.
-
-Underfull \hbox (badness 1221) in paragraph at lines 3--4
-\T1/stix/m/n/10 de-pend on the pos-i-tive right sin-gu-lar vec-tors and their
- []
-
 LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
 rmal on input line 6.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -2221,8 +2068,6 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 14.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 14.
-LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
-(Font)              scaled to size 8.50006pt on input line 14.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 14.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -2233,6 +2078,9 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 14.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 14.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 15.
+ [11]
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 16.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -2248,9 +2096,6 @@ ine 19.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 20.
 ) (sections/focused_cost.tex
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1.
- [8]
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 2.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -2337,6 +2182,9 @@ LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
 rmal on input line 21.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 21.
+ [12]
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 21.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 22.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -2349,38 +2197,6 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 22.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 22.
-
-Underfull \hbox (badness 5908) in paragraph at lines 21--23
-\T1/stix/m/n/10 accepted-penalty fac-tor-iza-tion (banded), pro-jec-tions or
- []
-
-
-Underfull \hbox (badness 2221) in paragraph at lines 21--23
-\T1/stix/m/n/10 solves, and com-plete cri-te-rion scores. With-out shar-ing
- []
-
-
-Underfull \hbox (badness 8094) in paragraph at lines 21--23
-\T1/stix/m/n/10 scalar di-ag-nos-tics the cor-re-spond-ing spec-tral scor-ing
- []
-
-
-Underfull \hbox (badness 3919) in paragraph at lines 21--23
-\T1/stix/m/n/10 not a sep-a-rately mea-sured tim-ing re-sult. The banded
- []
-
-
-Underfull \hbox (badness 1552) in paragraph at lines 21--23
-\T1/stix/m/n/10 se-lected fits adds at most $\LS1/stix/m/it/10 O\LS1/stix/m/n/1
-0 .\LS1/stix/m/it/10 Rcnr\LS1/stix/m/n/10 /$ \T1/stix/m/n/10 spec-tral work; th
-is
- []
-
-
-Underfull \hbox (badness 1112) in paragraph at lines 21--23
-\T1/stix/m/n/10 lever-ages can also be shared across se-ries at the same
- []
-
 LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
 rmal on input line 26.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -2397,11 +2213,6 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 27.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 27.
-
-Underfull \hbox (badness 1226) in paragraph at lines 26--28
-\T1/stix/m/n/10 per candidate--series pair while struc-tured CV is lin-ear.
- []
-
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 29.
 LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
@@ -2414,9 +2225,6 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 36.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 36.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 37.
-[9]
 LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
 rmal on input line 41.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -2425,16 +2233,10 @@ LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
 rmal on input line 46.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 46.
-) (sections/focused_refinement.tex
+)
+(sections/focused_refinement.tex
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 2.
-
-Underfull \hbox (badness 1377) in paragraph at lines 2--3
-[]\T1/stix/m/n/10 Let $\LS1/stix/m/it/10 F\LS1/stix/m/n/10 .\LS1/stix/m/it/10 s
-\LS1/stix/m/n/10 / = \LS1/stix/m/it/10 C\LS1/stix/m/n/10 .^^C[].\LS1/stix/m/it/
-10 s\LS1/stix/m/n/10 //$\T1/stix/m/n/10 . Grid-based ex-plo-ration of
- []
-
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 4.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -2443,7 +2245,10 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 5.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 5.
-) (sections/focused_beta.tex
+)
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 110.
+ [13] (sections/focused_beta.tex
 LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
 rmal on input line 7.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -2473,14 +2278,14 @@ ine 1.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1.
 )
-<experiments/experiment005/outputs/beta_illustration.pdf, id=360, 516.73048pt x
+<experiments/experiment030/outputs/beta_illustration.pdf, id=376, 516.73048pt x
  234.8775pt>
-File: experiments/experiment005/outputs/beta_illustration.pdf Graphic file (typ
+File: experiments/experiment030/outputs/beta_illustration.pdf Graphic file (typ
 e pdf)
-<use experiments/experiment005/outputs/beta_illustration.pdf>
-Package pdftex.def Info: experiments/experiment005/outputs/beta_illustration.pd
+<use experiments/experiment030/outputs/beta_illustration.pdf>
+Package pdftex.def Info: experiments/experiment030/outputs/beta_illustration.pd
 f  used on input line 21.
-(pdftex.def)             Requested size: 469.78192pt x 213.53815pt.
+(pdftex.def)             Requested size: 444.91434pt x 202.2344pt.
 LaTeX Font Info:    Font shape `T1/phv/b/n' will be
 (Font)              scaled to size 8.54997pt on input line 22.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -2499,14 +2304,6 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 3.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 3.
-
-Underfull \hbox (badness 1721) in paragraph at lines 3--4
-\T1/stix/m/n/10 DGESVD, right-only DGESVD (JOBU=N, JOBVT=S),
- []
-
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 5.
-[10]
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 5.
 LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
@@ -2515,7 +2312,10 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 9.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 10.
- (experiments/experiment027/presentation/findings.tex
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 11.
+ [14]
+(experiments/experiment027/presentation/findings.tex
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -2557,71 +2357,74 @@ ine 1.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1.
 )
-(experiments/experiment027/presentation/timing_cv.tex
+(experiments/experiment030/outputs/timing_cv.tex
 LaTeX Font Info:    Font shape `T1/phv/m/n' will be
 (Font)              scaled to size 7.59998pt on input line 2.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 4.
 LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
-rmal on input line 8.
+rmal on input line 27.
 LaTeX Font Info:    Font shape `T1/phv/b/n' will be
-(Font)              scaled to size 7.59998pt on input line 12.
+(Font)              scaled to size 7.59998pt on input line 27.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 26.
+ine 27.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 30.
+ine 31.
 )
-(experiments/experiment027/presentation/timing_gcv.tex
+(experiments/experiment030/outputs/timing_gcv.tex
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 4.
 LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
-rmal on input line 8.
+rmal on input line 27.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 26.
+ine 27.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 30.
+ine 31.
 )
-(experiments/experiment027/presentation/timing_sure.tex
+(experiments/experiment030/outputs/timing_sure.tex
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 4.
 LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
-rmal on input line 8.
+rmal on input line 27.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 26.
+ine 27.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 30.
+ine 31.
 )
-<experiments/experiment027/presentation/first_score.pdf, id=387, 516.73048pt x 
-278.23952pt>
-File: experiments/experiment027/presentation/first_score.pdf Graphic file (type
- pdf)
-<use experiments/experiment027/presentation/first_score.pdf>
-Package pdftex.def Info: experiments/experiment027/presentation/first_score.pdf
-  used on input line 21.
-(pdftex.def)             Requested size: 484.61658pt x 260.95079pt.
+<experiments/experiment030/outputs/first_score.pdf, id=396, 516.73048pt x 278.2
+3952pt>
+File: experiments/experiment030/outputs/first_score.pdf Graphic file (type pdf)
+
+<use experiments/experiment030/outputs/first_score.pdf>
+Package pdftex.def Info: experiments/experiment030/outputs/first_score.pdf  use
+d on input line 21.
+(pdftex.def)             Requested size: 458.96375pt x 247.13565pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 22.
-<experiments/experiment027/presentation/total_elapsed.pdf, id=388, 516.73048pt 
-x 278.23952pt>
-File: experiments/experiment027/presentation/total_elapsed.pdf Graphic file (ty
-pe pdf)
-<use experiments/experiment027/presentation/total_elapsed.pdf>
-Package pdftex.def Info: experiments/experiment027/presentation/total_elapsed.p
-df  used on input line 27.
-(pdftex.def)             Requested size: 484.61658pt x 260.95079pt.
+<experiments/experiment030/outputs/total_elapsed.pdf, id=397, 516.73048pt x 278
+.23952pt>
+File: experiments/experiment030/outputs/total_elapsed.pdf Graphic file (type pd
+f)
+<use experiments/experiment030/outputs/total_elapsed.pdf>
+Package pdftex.def Info: experiments/experiment030/outputs/total_elapsed.pdf  u
+sed on input line 27.
+(pdftex.def)             Requested size: 458.96375pt x 247.13565pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 28.
 )
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 114.
- [11 <./experiments/experiment005/outputs/beta_illustration.pdf>]
+ [15 <./experiments/experiment030/outputs/beta_illustration.pdf>]
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 114.
- [12]
+ [16]
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 114.
- [13 <./experiments/experiment027/presentation/first_score.pdf>] (sections/focu
-sed_linear.tex
+ [17 <./experiments/experiment030/outputs/first_score.pdf>]
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 114.
+ [18 <./experiments/experiment030/outputs/total_elapsed.pdf>] (sections/focused
+_linear.tex
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 3.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -2677,13 +2480,6 @@ ine 15.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 15.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 16.
- [14 <./experiments/experiment027/presentation/total_elapsed.pdf>]
-Underfull \hbox (badness 1436) in paragraph at lines 19--19
-[]\T1/phv/m/n/9 Linear ex-am-ple: se-lected or-der and smooth-ness with the
- []
-
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 19.
 LaTeX Font Info:    Nested math: keeping math alphabet allocation in version no
 rmal on input line 23.
@@ -2711,14 +2507,14 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 40.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 40.
-<experiments/experiment021/outputs/linear_forecast.pdf, id=471, 516.73048pt x 2
+<experiments/experiment030/outputs/linear_forecast.pdf, id=479, 516.73048pt x 2
 74.626pt>
-File: experiments/experiment021/outputs/linear_forecast.pdf Graphic file (type 
+File: experiments/experiment030/outputs/linear_forecast.pdf Graphic file (type 
 pdf)
-<use experiments/experiment021/outputs/linear_forecast.pdf>
-Package pdftex.def Info: experiments/experiment021/outputs/linear_forecast.pdf 
+<use experiments/experiment030/outputs/linear_forecast.pdf>
+Package pdftex.def Info: experiments/experiment030/outputs/linear_forecast.pdf 
  used on input line 44.
-(pdftex.def)             Requested size: 484.61658pt x 257.5618pt.
+(pdftex.def)             Requested size: 458.96375pt x 243.92607pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 45.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -2728,96 +2524,42 @@ ine 45.
 )
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 116.
- [15] (sections/compact_conclusion.tex
+ [19] (sections/compact_conclusion.tex
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 2.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 4.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 6.
+
+[20 <./experiments/experiment030/outputs/linear_forecast.pdf>]
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 6.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 7.
- [16 <./experiments/experiment021/outputs/linear_forecast.pdf>]
+ine 6.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 8.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 10.
-) (sections/focused_reproducibility.tex
+)
+(sections/focused_reproducibility.tex
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 2.
-
-Underfull \hbox (badness 2269) in paragraph at lines 2--3
-\T1/stix/m/n/10 il-lus-tra-tion. Ex-per-i-ment014 records the his-tor-i-cal fix
-ed-
- []
-
-
-Underfull \hbox (badness 2189) in paragraph at lines 2--3
-\T1/stix/m/n/10 com-put-ing en-vi-ron-ment, paired se-lec-tions, raw tim-ings,
- []
-
-
-Underfull \hbox (badness 1308) in paragraph at lines 2--3
-\T1/stix/m/n/10 candidate-level val-i-da-tion, map-ping costs and gen-er-ated
- []
-
-
-Underfull \hbox (badness 1831) in paragraph at lines 2--3
-\T1/stix/m/n/10 checks, sep-a-rate ex-e-cu-tion tim-ings, and three criterion-
- []
-
-
-Underfull \hbox (badness 1783) in paragraph at lines 2--3
-\T1/stix/m/n/10 matched quadratic trend, com-plete paths, er-ror pro-files
- []
-
-) (sections/focused_declarations.tex
-Underfull \hbox (badness 1616) in paragraph at lines 5--6
- []\T1/stix/m/it/11 AI-assisted soft-ware de-vel-op-ment.[] \T1/stix/m/n/10 Ope
--nAI Chat-GPT
- []
-
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 6.
-[17]
-Underfull \hbox (badness 3668) in paragraph at lines 8--13
-[]\T1/stix/m/n/10 The in-di-vid-ual CRediT roles of Herib-erto Espino-
- []
-
-
-Underfull \hbox (badness 4084) in paragraph at lines 8--13
-\T1/stix/m/n/10 us-ing the CRediT tax-on-omy. No un-ver-i-fied roles are
- []
-
+ine 3.
+ [21]) (sections/focused_declarations.tex
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 36.
-
-Underfull \hbox (badness 1297) in paragraph at lines 27--38
-\T1/stix/m/n/10 10.5281/zen-odo.25031200[][]) and the \T1/zi4/m/n/10 trendestim
-ation \T1/stix/m/n/10 soft-
- []
-
-) (main.bbl
+)
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 123.
+[22] (main.bbl
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 21.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 30.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 38.
-
-Underfull \hbox (badness 1199) in paragraph at lines 41--48
-[]\T1/stix/m/n/8 Bohlmann, G., 1899.  Ein aus-gle-ichungsprob-lem.  Nachrichten
- von
- []
-
-
-Underfull \hbox (badness 2837) in paragraph at lines 41--48
-\T1/stix/m/n/8 der Gesellschaft der Wis-senschaften zu Göt-tin-gen, Mathematisc
-h-
- []
-
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 55.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -2843,9 +2585,6 @@ ine 138.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 146.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 148.
-[18]
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 155.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 164.
@@ -2870,21 +2609,12 @@ ine 247.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 248.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 250.
+ [23]
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 256.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 271.
-
-Underfull \hbox (badness 7888) in paragraph at lines 266--274
-[]\T1/stix/m/n/8 LAPACK au-thors, 2026.  DGESVD: sin-gu-lar value de-com-po-si-
-
- []
-
-
-Underfull \hbox (badness 5260) in paragraph at lines 266--274
-\T1/stix/m/n/8 tion of a real gen-eral ma-trix.  LA-PACK rou-tine doc-u-men-ta-
-
- []
-
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 280.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -2907,12 +2637,6 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 353.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 361.
-
-Underfull \hbox (badness 1270) in paragraph at lines 356--363
-[]\T1/stix/m/n/8 Weinert, H.L., 2007.  Ef-fi-cient com-pu-ta-tion for whittaker
---henderson
- []
-
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 368.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -2922,7 +2646,7 @@ ine 382.
 )
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 127.
- [19] (main.aux)
+ [24] (main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
@@ -2931,37 +2655,38 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 20641 strings out of 467871
- 332568 string characters out of 5417891
- 810990 words of memory out of 5000000
- 48932 multiletter control sequences out of 15000+600000
- 739176 words of font info for 171 fonts, out of 8000000 for 9000
+ 20267 strings out of 467871
+ 325326 string characters out of 5417891
+ 803488 words of memory out of 5000000
+ 48576 multiletter control sequences out of 15000+600000
+ 739186 words of font info for 171 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 90i,14n,98p,2927b,636s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<C:/Users/175199/AppData/Local/Programs/MiKTeX/fonts/type1/public/inconsolata
-/Inconsolata-zi4r.pfb><C:/Users/175199/AppData/Local/Programs/MiKTeX/fonts/type
-1/public/stix/STIXGeneral-Bold.pfb><C:/Users/175199/AppData/Local/Programs/MiKT
-eX/fonts/type1/public/stix/STIXGeneral-BoldItalic.pfb><C:/Users/175199/AppData/
-Local/Programs/MiKTeX/fonts/type1/public/stix/STIXGeneral-Italic.pfb><C:/Users/
-175199/AppData/Local/Programs/MiKTeX/fonts/type1/public/stix/STIXGeneral-Regula
-r.pfb><C:/Users/175199/AppData/Local/Programs/MiKTeX/fonts/type1/public/doubles
-troke/dsrom10.pfb><C:/Users/175199/AppData/Local/Programs/MiKTeX/fonts/type1/pu
-blic/doublestroke/dsrom8.pfb><C:/Users/175199/AppData/Local/Programs/MiKTeX/fon
-ts/type1/public/stix/stix-mathbb.pfb><C:/Users/175199/AppData/Local/Programs/Mi
-KTeX/fonts/type1/public/stix/stix-mathcal.pfb><C:/Users/175199/AppData/Local/Pr
-ograms/MiKTeX/fonts/type1/public/stix/stix-mathex.pfb><C:/Users/175199/AppData/
-Local/Programs/MiKTeX/fonts/type1/public/stix/stix-mathit.pfb><C:/Users/175199/
-AppData/Local/Programs/MiKTeX/fonts/type1/public/stix/stix-mathrm-bold.pfb><C:/
-Users/175199/AppData/Local/Programs/MiKTeX/fonts/type1/public/stix/stix-mathrm.
-pfb><C:/Users/175199/AppData/Local/Programs/MiKTeX/fonts/type1/public/stix/stix
--mathscr.pfb><C:/Users/175199/AppData/Local/Programs/MiKTeX/fonts/type1/public/
-stix/stix-mathsf.pfb><C:/Users/175199/AppData/Local/Programs/MiKTeX/fonts/type1
-/public/stix/stix-mathtt.pfb><C:/Users/175199/AppData/Local/Programs/MiKTeX/fon
-ts/type1/urw/helvetic/uhvb8a.pfb><C:/Users/175199/AppData/Local/Programs/MiKTeX
-/fonts/type1/urw/helvetic/uhvr8a.pfb>
-Output written on main.pdf (19 pages, 575641 bytes).
+ 90i,15n,98p,3037b,662s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ <C:\Users\175199\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ect
+t1000.pk> <C:\Users\175199\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi
+600\ectt0800.pk><C:/Users/175199/AppData/Local/Programs/MiKTeX/fonts/type1/publ
+ic/stix/STIXGeneral-Bold.pfb><C:/Users/175199/AppData/Local/Programs/MiKTeX/fon
+ts/type1/public/stix/STIXGeneral-BoldItalic.pfb><C:/Users/175199/AppData/Local/
+Programs/MiKTeX/fonts/type1/public/stix/STIXGeneral-Italic.pfb><C:/Users/175199
+/AppData/Local/Programs/MiKTeX/fonts/type1/public/stix/STIXGeneral-Regular.pfb>
+<C:/Users/175199/AppData/Local/Programs/MiKTeX/fonts/type1/public/doublestroke/
+dsrom10.pfb><C:/Users/175199/AppData/Local/Programs/MiKTeX/fonts/type1/public/d
+oublestroke/dsrom8.pfb><C:/Users/175199/AppData/Local/Programs/MiKTeX/fonts/typ
+e1/public/stix/stix-mathbb.pfb><C:/Users/175199/AppData/Local/Programs/MiKTeX/f
+onts/type1/public/stix/stix-mathcal.pfb><C:/Users/175199/AppData/Local/Programs
+/MiKTeX/fonts/type1/public/stix/stix-mathex.pfb><C:/Users/175199/AppData/Local/
+Programs/MiKTeX/fonts/type1/public/stix/stix-mathit.pfb><C:/Users/175199/AppDat
+a/Local/Programs/MiKTeX/fonts/type1/public/stix/stix-mathrm-bold.pfb><C:/Users/
+175199/AppData/Local/Programs/MiKTeX/fonts/type1/public/stix/stix-mathrm.pfb><C
+:/Users/175199/AppData/Local/Programs/MiKTeX/fonts/type1/public/stix/stix-maths
+cr.pfb><C:/Users/175199/AppData/Local/Programs/MiKTeX/fonts/type1/public/stix/s
+tix-mathsf.pfb><C:/Users/175199/AppData/Local/Programs/MiKTeX/fonts/type1/publi
+c/stix/stix-mathtt.pfb><C:/Users/175199/AppData/Local/Programs/MiKTeX/fonts/typ
+e1/urw/helvetic/uhvb8a.pfb><C:/Users/175199/AppData/Local/Programs/MiKTeX/fonts
+/type1/urw/helvetic/uhvr8a.pfb>
+Output written on main.pdf (24 pages, 577837 bytes).
 PDF statistics:
- 725 PDF objects out of 1000 (max. 8388607)
- 173 named destinations out of 1000 (max. 500000)
+ 816 PDF objects out of 1000 (max. 8388607)
+ 178 named destinations out of 1000 (max. 500000)
  12314 words of extra memory for PDF output out of 14400 (max. 10000000)
 
