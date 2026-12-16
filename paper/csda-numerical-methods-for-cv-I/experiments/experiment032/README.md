@@ -1,0 +1,5 @@
+# Experiment032 — zoomed total-time dashboard
+
+**Experiment032 (author request):** Zoom only the total elapsed timing dashboard to a shared 0--7500 ms axis, ticks every 2500 ms, based on largest non-Naive median 6073.8204 ms (SVD, CV, M=400, n=2048). Naive line clipped at ceiling, out-of-view Naive markers omitted rather than capped; all 210 original medians preserved, full-range and log dashboards remain Experiment031. Keep requested palette, detached spine endpoints, unclipped in-range markers and original 2x3 layout. All other figures and tables unchanged. PC08 render-only then compile; no benchmark rerun or automatic merge. Previous Experiment031 canonical dependency build 49863978292 succeeded, source-matched PDF archived at 16cd1c50.
+
+Run `python experiments/experiment032/render.py` in the trendestimation environment with the same pinned AwesomeFigures dependency. Output manifest records all 210 medians, exact scale, geometry, and omitted markers; prior Experiment031 output untouched. Compile with existing PC08 workflow. Inspect PDF after automated audit.

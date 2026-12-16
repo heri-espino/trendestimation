@@ -1,0 +1,132 @@
+name: CSDA Part I Experiment027 final 2048 archive-only build
+on:
+  push:
+    branches: [research/csda-I-experiment027-large-samples]
+    paths:
+      - '.github/workflows/csda-I-experiment027-pc08.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: manuscript-compile-pc08
+  cancel-in-progress: false
+jobs:
+  aggregate:
+    if: github.ref_name == 'research/csda-I-experiment027-large-samples'
+    runs-on: [self-hosted, Windows, X64]
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: powershell
+    env:
+      CONDA_EXE: 'C:\Users\175199\AppData\Local\miniconda3\Scripts\conda.exe'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Retrieve 12 completed immutable shard archives
+        run: |
+          $ErrorActionPreference='Stop'
+          if ($env:RUNNER_NAME -ne 'PCAG103A-08') { throw 'Wrong runner' }
+          if ((git rev-parse HEAD).Trim() -ne $env:GITHUB_SHA) { throw 'Source SHA mismatch' }
+          $p='paper/csda-numerical-methods-for-cv-I'
+          $e="$p/experiments/experiment027"
+          foreach ($n in @(1024,2048)) {
+            foreach ($c in @('cv','gcv','sure')) {
+              foreach ($M in @(100,400)) {
+                $key="n$n-$c-M$M"
+                $archive="results/csda-I-experiment027-49772166211-$key"
+                git fetch --depth=1 origin "refs/heads/$archive"
+                if ($LASTEXITCODE -ne 0) { throw "Fetch failed: $archive" }
+                git checkout FETCH_HEAD -- "$e/shards/$key"
+                if ($LASTEXITCODE -ne 0) { throw "Restore failed: $archive" }
+                $manifest=Get-Content "$e/shards/$key/manifest.json" -Raw | ConvertFrom-Json
+                if ($manifest.source_commit -ne 'c228e64a2587d562df5e8dfc0202b05653e2d03e' -or $manifest.searches -ne 155 -or $manifest.complete_searches -ne 155 -or $manifest.completed -ne (155*$M)) { throw "Shard source mismatch: $key" }
+              }
+            }
+          }
+          & $env:CONDA_EXE run --no-capture-output -n trendestimation python "$p/verify_float_placement.py" --frozen-only
+          if ($LASTEXITCODE -ne 0) { throw 'Frozen input verification failed' }
+          & $env:CONDA_EXE run --no-capture-output -n trendestimation python "$p/verify_final_forecast_build.py"
+          if ($LASTEXITCODE -ne 0) { throw 'Experiment016 reproduction failed' }
+          & $env:CONDA_EXE run --no-capture-output -n trendestimation python "$e/render.py"
+          if ($LASTEXITCODE -ne 0) { throw 'Combined audit or render failed' }
+      - name: Archive combined numerical presentation before compilation
+        run: |
+          $ErrorActionPreference='Stop'
+          $p='paper/csda-numerical-methods-for-cv-I'
+          $archive="results/csda-I-experiment027-combined-$env:GITHUB_RUN_ID-a$env:GITHUB_RUN_ATTEMPT"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c $archive
+          if ($LASTEXITCODE -ne 0) { throw 'Archive branch creation failed' }
+          git add -f -- "$p/experiments/experiment027/shards" "$p/experiments/experiment027/presentation"
+          if ($LASTEXITCODE -ne 0) { throw 'Staging failed' }
+          git commit -m 'research: archive all Experiment027 shards and combined medians'
+          if ($LASTEXITCODE -ne 0) { throw 'Commit failed' }
+          git push origin "HEAD:refs/heads/$archive"
+          if ($LASTEXITCODE -ne 0) { throw 'Archive push failed' }
+      - name: Compile main manuscript only
+        run: |
+          $ErrorActionPreference='Stop'
+          Push-Location 'paper/csda-numerical-methods-for-cv-I'
+          try {
+            Remove-Item main.pdf,main.aux,main.bbl,main.blg,main.log,main.out -ErrorAction SilentlyContinue
+            & pdflatex -interaction=nonstopmode -file-line-error -halt-on-error main.tex
+            if ($LASTEXITCODE -ne 0) { throw 'First TeX pass failed' }
+            & bibtex main
+            if ($LASTEXITCODE -ne 0) { throw 'BibTeX failed' }
+            foreach($pass in @(2,3,4)) {
+              & pdflatex -interaction=nonstopmode -file-line-error -halt-on-error main.tex
+              if ($LASTEXITCODE -ne 0) { throw "TeX pass $pass failed" }
+            }
+            & $env:CONDA_EXE run --no-capture-output -n trendestimation python verify_layout.py main.log
+            if ($LASTEXITCODE -ne 0) { throw 'Column margin check failed' }
+            if (Select-String -Path main.log -Pattern 'There were undefined references|There were undefined citations|Citation .* undefined|Reference .* undefined') { throw 'Unresolved references' }
+            & pdffonts main.pdf | Out-File editorial-fonts.txt -Encoding utf8
+            if (-not (Select-String -Path editorial-fonts.txt -Pattern 'STIX')) { throw 'STIX missing' }
+            & pdfinfo main.pdf | Out-File editorial-pdfinfo.txt -Encoding utf8
+            & pdftotext -layout main.pdf main-build-text.txt
+            & $env:CONDA_EXE run --no-capture-output -n trendestimation python verify_final_forecast_build.py --pdf
+            if ($LASTEXITCODE -ne 0) { throw 'Float placement audit failed' }
+            $d='provenance/data-reference-review'
+            New-Item -ItemType Directory -Force $d | Out-Null
+            & pdftoppm -r 90 -png main.pdf "$d/page"
+            if ($LASTEXITCODE -ne 0) { throw 'PDF rendering failed' }
+            $env:GITHUB_SHA | Out-File SOURCE_COMMIT.txt -Encoding ascii
+            "source=$env:GITHUB_SHA" | Out-File editorial-build-sha256.txt -Encoding ascii
+            Get-FileHash main.pdf -Algorithm SHA256 | Format-Table -AutoSize | Out-File editorial-build-sha256.txt -Append -Encoding ascii
+          } finally { Pop-Location }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: csda-I-experiment027-combined
+          path: |
+            paper/csda-numerical-methods-for-cv-I/experiments/experiment027/presentation/
+            paper/csda-numerical-methods-for-cv-I/provenance/data-reference-review/
+            paper/csda-numerical-methods-for-cv-I/main.pdf
+            paper/csda-numerical-methods-for-cv-I/main.log
+            paper/csda-numerical-methods-for-cv-I/main-build-text.txt
+          if-no-files-found: warn
+      - name: Archive source-matched PDF and update scoped PR branch
+        if: success()
+        run: |
+          $ErrorActionPreference='Stop'
+          $p='paper/csda-numerical-methods-for-cv-I'
+          $archive="results/csda-I-experiment027-combined-$env:GITHUB_RUN_ID-a$env:GITHUB_RUN_ATTEMPT"
+          git add -f -- "$p/provenance/data-reference-review" "$p/main.pdf" "$p/main.log" "$p/editorial-fonts.txt" "$p/editorial-pdfinfo.txt" "$p/editorial-build-sha256.txt" "$p/SOURCE_COMMIT.txt"
+          if ($LASTEXITCODE -ne 0) { throw 'Staging failed' }
+          $hash=(Get-FileHash "$p/main.pdf" -Algorithm SHA256).Hash
+          $record="Experiment027: PC08 run $env:GITHUB_RUN_ID, source $env:GITHUB_SHA; all 12 shard manifests and combined presentation audited. PDF SHA256 $hash. Automated layout, font and reference checks passed; human visual review outstanding. See presentation/accuracy_summary.csv for actual completion counts."
+          $record | Out-File "$p/experiments/experiment027/BUILD.md" -Encoding ascii
+          git add -- "$p/experiments/experiment027/BUILD.md"
+          git commit -m 'paper: archive compiled seven-size benchmark manuscript'
+          if ($LASTEXITCODE -ne 0) { throw 'Commit failed' }
+          git push origin "HEAD:refs/heads/$archive"
+          if ($LASTEXITCODE -ne 0) { throw 'Archive push failed' }
+          git push origin "HEAD:refs/heads/research/csda-I-experiment027-large-samples"
+          if ($LASTEXITCODE -ne 0) { throw 'Scoped branch advanced concurrently; archive preserved' }
+          Write-Host "RESULT_BRANCH=$archive"

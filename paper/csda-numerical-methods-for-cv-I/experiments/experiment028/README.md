@@ -1,0 +1,8 @@
+# Experiment028 — n=4096 without naive dense inversion
+
+Author requested continuation after cancelling the original 4096 campaign. Reuse exact Experiment026 algorithms and Experiment027 shard design, but schedule only SVD, Right, Gram and Banded. n=4096, d=3, M=100/400, CV/GCV/SURE, seeds 0–30, same beta mixture and Gaussian SD .5, empirical reference, one BLAS thread. No Naive execution, including preflight. Six serial shards of 124 searches; 744 searches and 186,000 candidate evaluations scheduled. Actual computational exceptions and nonfinite results recorded; no tolerance-based exclusion. Gram may lose a positive eigenvalue at this size; report any genuine failures rather than silently modifying its algorithm.
+
+Preserve Experiment026/027 data, figures and seven-size source-matched PDF (commit f83208d3906f6805147b0a9138169e118fd188c7). No reuse of partial cancelled 4096 runs, no rerun of n<=2048. Combined 7,254 scheduled searches and 1,813,500 scores, 234 scheduled cells and six explicitly not-scheduled Naive cells. Medians of available measurements, counts disclosed; Naive curve stops at n=2048, dashes in tables. Global comparison counts use only actual paired searches. Distinct timing sessions and same runner documented. New full-range linear and log dashboards, preserve earlier archives.
+
+Run from repo root: python paper/csda-numerical-methods-for-cv-I/experiments/experiment028/run.py --n 4096 --criterion cv --M 100
+Repeat for six criterion/grid pairs, then run render.py after retrieving all six immutable shards. Workflow independently verifies combined candidate minima, hashes, series and grids, fit RMSE, and exact coverage, compiles and archives PDF. No automatic merge.

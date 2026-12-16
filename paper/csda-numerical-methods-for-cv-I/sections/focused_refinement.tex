@@ -1,5 +1,5 @@
 \subsection{Grid search and local refinement}\label{sec:grid-refinement}
-Let $F(s)=C(\Lambda_{n,d}(s))$. Grid-based exploration of smoothing criteria is also advocated for penalized splines by \citet{licao2023}. For the present fixed-grid difference model, a practical search is as follows.
+For $F(s)=C(\Lambda_{n,d}(s))$, multibasin exploration combines grid evaluation and local refinement, as motivated by Section~\ref{sec:cv-nonconvex} and related spline search methods \citep{licao2023}:
 \begin{enumerate}[leftmargin=*,nosep,label=\arabic*.]
 \item Given $y,d,\mu,C$, prepare the spectral factors and projected data needed by $C$.
 \item Choose an interior grid in $s$ or $\log\lambda$ and map to penalties if needed.
@@ -7,4 +7,4 @@ Let $F(s)=C(\Lambda_{n,d}(s))$. Grid-based exploration of smoothing criteria is 
 \item Refine candidate minima locally, retaining the original grid candidates if refinement fails or increases the score.
 \item Include admissible boundary limits, compare all retained scores, and reconstruct the trend at the best detected candidate. Report the selected penalty, smoothness, score and fit.
 \end{enumerate}
-The accompanying library implements bracketed smoothness inversion (Brent, safeguarded Newton, safeguarded secant and bisection) and optional derivative-based CV refinement, including Brent root finding, safeguarded Newton/secant, bisection and L-BFGS-B. These are established algorithms applied to the derived analytic scores and derivatives. The grid range, resolution, tolerances and endpoint conventions are inputs, not guarantees of global coverage. Derivative sign changes can miss tangential roots or closely spaced stationary points. The algebraic characterization in Section~\ref{sec:cv-sturm} provides an exact alternative for suitable rational instances. The timing study below isolates fixed-grid evaluation rather than comparing local optimizers.
+Finite grids and derivative sign changes can miss tangential or closely spaced roots. Exact certification for suitable rational instances follows from Section~\ref{sec:cv-sturm}. The benchmarks use fixed-grid evaluation.

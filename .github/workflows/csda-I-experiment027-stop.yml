@@ -1,0 +1,29 @@
+name: Stop superseded Experiment027 campaign
+on:
+  push:
+    branches: [research/csda-I-experiment027-large-samples]
+    paths:
+      - '.github/workflows/csda-I-experiment027-stop.yml'
+permissions:
+  actions: write
+  contents: read
+jobs:
+  stop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Cancel only the author-stopped 4096 campaign
+        shell: bash
+        run: |
+          set -euo pipefail
+          run=49772166211
+          endpoint="repos/$GITHUB_REPOSITORY/actions/runs/$run"
+          gh api "$endpoint" --jq '{id,name,head_sha,status,conclusion}'
+          test "$(gh api "$endpoint" --jq .head_sha)" = c228e64a2587d562df5e8dfc0202b05653e2d03e
+          test "$(gh api "$endpoint" --jq .head_branch)" = research/csda-I-experiment027-large-samples
+          if [ "$(gh api "$endpoint" --jq .status)" != completed ]; then
+            gh api --method POST "$endpoint/cancel"
+          fi
+          gh api "$endpoint" --jq '{id,status,conclusion}'

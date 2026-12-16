@@ -1,0 +1,1 @@
+Experiment027: PC08 run 49857276891, source c05a23e46443648053151b43c1dd4f1daa5cb708; all 12 shard manifests and combined presentation audited. PDF SHA256 F3F459E9006BF3DB9D9799CD494AE4D24DCF5EDE20EBA60CACB1A655FA491010. Automated layout, font and reference checks passed; human visual review outstanding. See presentation/accuracy_summary.csv for actual completion counts.
