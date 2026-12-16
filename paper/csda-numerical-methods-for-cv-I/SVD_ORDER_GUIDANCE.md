@@ -1,0 +1,7 @@
+# Editorial follow-up: SVD recommendation and difference order
+
+Base: afd0043d88b23b9834a828055104d652545e14bb. No new experiments. The three frozen timing tables establish right-only SVD as the fastest complete-search median for all 5 sample sizes through 512 × 2 grids × 3 criteria = 30 cells. Gram leads all 6 cells at 1024 and the 3 M=400 cells at 2048; banded leads the 3 M=100 cells at 2048. Existing maximum scaled discrepancies relative to two-sided SVD are 1.34e-9 (criterion profile) and 4.40e-12 (trend) for right-only SVD. These are agreement diagnostics, not exact-reference error bounds. The discussion qualifies the recommendation by n, M, criterion and nonzero-reference sensitivity.
+
+The displayed definition v_d = ||D_d y - mean(D_d y) 1||²/(n-d) is the empirical centered mean squared deviation; the mean is its least-squares constant reference. Restrict r >= 2, compare orders on a meaningful scale, and account for noise amplification and stationarity. Minimum dispersion is an order-screening diagnostic, not a guarantee of minimum reconstruction or prediction risk. Existing joint validation remains in the model. All previous displayed equations, labels, figures, tables and numerical values are unchanged. One labeled display is added. No changes to declarations or data availability.
+
+Compile-only PC08 workflow uses frozen figures, reference/font/layout checks and regenerated Overleaf ZIP. No automatic merge.
