@@ -1,40 +1,31 @@
 \subsection{Computational performance across sample sizes}
 \label{sec:matched-benchmark}
-Keeping the signal and noise model of Section~\ref{sec:cv-beta}, we now vary $n=32,64,128,256,512$ with three independent realizations per size (seeds 101--103). \input{experiments/experiment017/presentation/environment.tex} Unlike the purpose-selected realization above, the timing study is a matched finite-workload comparison. We retain $d=3$ from the historical zero-reference pilot to match workloads, rather than reselecting it. For each series we compute $\widehat\mu_d=\operatorname{mean}(D_dy)$ and use the fold-aware CV and corrected trace of Section~\ref{sec:selector-comparison}. The five backends are two-sided reduced DGESVD, right-only DGESVD (JOBU=N, JOBVT=S), dense Gram eigendecomposition, banded Cholesky with selected inversion, and a naive dense baseline that explicitly inverts $I+\lambda Q_d$ and extracts its diagonal or trace at every candidate. The naive method caches $Q_d$ but not the smoother. The banded selected-inverse recurrence is implemented in Python, whereas the dense methods use compiled numerical kernels. Rankings are therefore implementation-specific.
+Keeping the signal and noise model of Section~\ref{sec:cv-beta}, we now vary $n=32,64,128,256,512$ with 31 independently seeded noise realizations per size (seeds 0--30, paired across methods, criteria and grids). \input{experiments/experiment026/presentation/environment.tex} Unlike the purpose-selected realization above, the timing study is a matched finite-workload comparison. We retain $d=3$ from the historical zero-reference pilot to match workloads, rather than reselecting it. For each series we compute $\widehat\mu_d=\operatorname{mean}(D_dy)$ and use the fold-aware CV and corrected trace of Section~\ref{sec:selector-comparison}. The five backends are two-sided reduced DGESVD, right-only DGESVD (JOBU=N, JOBVT=S), dense Gram eigendecomposition, banded Cholesky with selected inversion, and a naive dense baseline that explicitly inverts $I+\lambda Q_d$ and extracts its diagonal or trace at every candidate. The naive method caches $Q_d$ but not the smoother. The banded selected-inverse recurrence is implemented in Python, whereas the dense methods use compiled numerical kernels. Rankings are therefore implementation-specific.
 
 The two workloads use $M\in\{100,400\}$ equally spaced interior smoothness targets,
 \[
 s_j=\frac{j}{M+1},\qquad
 \lambda_j=\Lambda_{n,d}(s_j),\quad j=1,\ldots,M.
 \]
-Neither endpoint is sampled. We reuse the exact archived Experiment014 finite penalties, since the structural smoothness mapping depends only on $(n,d)$. Common spectrum and inverse-map costs are excluded. Each backend starts its own preparation from scratch, evaluates the common ordered penalties and reconstructs the fit at the smallest grid score. Experiment017 comprises 450 primary searches (112,500 scheduled scores) and 90 relaxed banded searches (22,500 additional scores). CV, GCV and SURE are evaluated in separate searches; SURE uses known generating variance $\sigma^2=0.25$. The two grids are not nested; their attainable scores need not be ordered. Neither grid certifies a continuous optimum.
+Neither endpoint is sampled. We recompute the shared finite penalties once per $(n,d,M)$ from singular values and bracketed smoothness inversion. Common spectrum and inverse-map costs are excluded. Each backend starts its own preparation from scratch, evaluates the common ordered penalties and reconstructs the fit at the smallest grid score. Experiment026 schedules 4,650 searches (1,162,500 criterion evaluations). CV, GCV and SURE are evaluated in separate searches; SURE uses known generating variance $\sigma^2=0.25$. The two grids are not nested; their attainable scores need not be ordered. Neither grid certifies a continuous optimum.
 
-First-score latency includes backend preparation; total elapsed time includes the grid and selected fit, but excludes the archived common mapping. For Banded we check two scaled residuals. Let $b_\lambda=\lambda D_d^\top\mathbf1_r$ and $u_\lambda=y+\widehat\mu_d b_\lambda$. Then
-\[
-\begin{aligned}
-e_\tau&=\frac{\|A_\lambda\widetilde\tau-u_\lambda\|_2}
-{\max(1,\|y\|_2,\|u_\lambda\|_2)},\\
-e_k&=\frac{\|A_\lambda\widetilde k-b_\lambda\|_2}
-{\max(1,\|b_\lambda\|_2)}.
-\end{aligned}
-\]
-Both must meet the strict cutoff $10^{-7}$, or $10^{-6}$ in the separate relaxed searches. These residuals are not forward-error certificates. All complete searches additionally require agreement with two-sided SVD in the score profile, selected grid index and fitted trend, with scaled score and relative fit tolerances $2\times10^{-6}$. A failed search is stopped and its elapsed time to termination retained; it is not a completed-search measurement.
+First-score latency includes backend preparation; total elapsed time includes the grid and selected fit, but excludes the common mapping. Numerical agreement and elapsed time are assessed separately. No prescribed numerical residual or parity tolerance terminates a search or excludes its completed timing. A search is incomplete only if a computational exception occurs, a necessary denominator is invalid, or a score or selected fit is nonfinite. We retain partial elapsed times separately. For complete paired searches we report scaled maximum criterion-profile difference, selected-score difference, normalized Euclidean fit difference, smoothness difference and reference-grid objective regret relative to the two-sided SVD. The latter is a comparison implementation, not an exact-arithmetic oracle. The archive additionally reports RMSE between fitted trends and RMSE against the known generating signal.
 
-Tables~\ref{tab:timing-cv}--\ref{tab:timing-sure} report exact timings by criterion, with the fastest eligible total and first-score medians highlighted independently for each sample size and grid. Figures~\ref{fig:timing-first} and~\ref{fig:timing-total} compare latency and total time, respectively, across the three criteria. First-score latency remains meaningful for a subsequently terminated search; total times are separated by validation status.
-\input{experiments/experiment017/presentation/findings}
-\input{experiments/experiment025/outputs/timing_cv}
-\input{experiments/experiment025/outputs/timing_gcv}
-\input{experiments/experiment025/outputs/timing_sure}
+Tables~\ref{tab:timing-cv}--\ref{tab:timing-sure} report median timings by criterion, with the fastest medians among cells with all 31 corresponding measurements highlighted independently for each sample size and grid. Figures~\ref{fig:timing-first} and~\ref{fig:timing-total} compare latency and total time, respectively, across the three criteria. First-score latency remains meaningful for a subsequently terminated search; total-time medians use completed searches only, with sample counts disclosed.
+\input{experiments/experiment026/presentation/findings}
+\input{experiments/experiment026/presentation/timing_cv}
+\input{experiments/experiment026/presentation/timing_gcv}
+\input{experiments/experiment026/presentation/timing_sure}
 \begin{figure*}[pos=!tbp]
 \centering
-\includegraphics[width=.98\textwidth]{experiments/experiment025/outputs/first_score.pdf}
-\caption{Median first-score latency, including backend preparation. Rows distinguish the two smoothness grids and columns distinguish CV, GCV and known-variance SURE. All panels share a zero-based linear vertical scale; the five sampled sizes are equally spaced on the horizontal axis. Colors and marker shapes identify the five backends. Criteria are timed in separate searches; common inverse-map costs are excluded.}
+\includegraphics[width=.98\textwidth]{experiments/experiment026/presentation/first_score.pdf}
+\caption{Median first-score latency, including backend preparation. Rows distinguish the two smoothness grids and columns distinguish CV, GCV and known-variance SURE. All panels share a zero-based linear vertical scale; the five sampled sizes are equally spaced on the horizontal axis. Colors and marker shapes identify the five backends; hollow markers indicate fewer than 31 measurements. Criteria are timed in separate searches; common inverse-map costs are excluded.}
 \label{fig:timing-first}
 \end{figure*}
 \begin{figure*}[pos=!tbp]
 \centering
-\includegraphics[width=.98\textwidth]{experiments/experiment025/outputs/total_elapsed.pdf}
-\caption{Median total elapsed time, using the same layout and backend symbols as Fig.~\ref{fig:timing-first}. Stars denote partial times to termination; crosses denote completed searches failing numerical parity. Solid segments join adjacent validated times; dashed segments touch at least one partial or parity-failed point. All six panels share a linear vertical scale of 0--1000 ms and equally spaced sample-size categories. Arrows mark off-scale segments; colored labels give their actual times in milliseconds; the full-range figure is archived in Experiment022.}
+\includegraphics[width=.98\textwidth]{experiments/experiment026/presentation/total_elapsed.pdf}
+\caption{Median total elapsed time, using the same layout and backend symbols as Fig.~\ref{fig:timing-first}. All available completed-search medians are shown; hollow markers indicate fewer than 31 measurements. All six panels share a linear vertical scale of 0--1000 ms and equally spaced sample-size categories. Arrows mark off-scale segments; colored labels give their actual times in milliseconds; the full-range figure is archived in Experiment026.}
 \label{fig:timing-total}
 \end{figure*}
 
