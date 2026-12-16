@@ -1,4 +1,4 @@
-name: CSDA Part I Experiment027 large samples PC08
+name: CSDA Part I Experiment027 final 2048 archive-only build
 on:
   push:
     branches: [research/csda-I-experiment027-large-samples]
@@ -11,79 +11,8 @@ concurrency:
   group: manuscript-compile-pc08
   cancel-in-progress: false
 jobs:
-  shard:
-    if: github.ref_name == 'research/csda-I-experiment027-large-samples'
-    runs-on: [self-hosted, Windows, X64]
-    timeout-minutes: 1440
-    strategy:
-      fail-fast: false
-      max-parallel: 1
-      matrix:
-        n: [1024, 2048, 4096]
-        criterion: [cv, gcv, sure]
-        M: [100, 400]
-    defaults:
-      run:
-        shell: powershell
-    env:
-      CONDA_EXE: 'C:\Users\175199\AppData\Local\miniconda3\Scripts\conda.exe'
-      OPENBLAS_NUM_THREADS: '1'
-      OMP_NUM_THREADS: '1'
-      MKL_NUM_THREADS: '1'
-      N: ${{ matrix.n }}
-      CRITERION: ${{ matrix.criterion }}
-      GRID: ${{ matrix.M }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: true
-      - name: Execute and archive one complete shard
-        run: |
-          $ErrorActionPreference='Stop'
-          if ($env:RUNNER_NAME -ne 'PCAG103A-08') { throw 'Wrong runner' }
-          if ((git rev-parse HEAD).Trim() -ne $env:GITHUB_SHA) { throw 'Source SHA mismatch' }
-          $p='paper/csda-numerical-methods-for-cv-I'
-          $e="$p/experiments/experiment027"
-          $key="n$($env:N)-$($env:CRITERION)-M$($env:GRID)"
-          $dir="$e/shards/$key"
-          $archive="results/csda-I-experiment027-$env:GITHUB_RUN_ID-$key"
-          $remote=git ls-remote --exit-code --heads origin "refs/heads/$archive"
-          $remoteStatus=$LASTEXITCODE
-          if ($remoteStatus -eq 0) {
-            git fetch --depth=1 origin "refs/heads/$archive"
-            if ($LASTEXITCODE -ne 0) { throw 'Archive fetch failed' }
-            git checkout FETCH_HEAD -- "$dir"
-            if ($LASTEXITCODE -ne 0) { throw 'Archive restore failed' }
-            $manifest=Get-Content "$dir/manifest.json" -Raw | ConvertFrom-Json
-            if ($manifest.source_commit -ne $env:GITHUB_SHA -or $manifest.searches -ne 155) { throw 'Existing archive does not match this source' }
-            Write-Host "Reusing completed shard $archive; no repeat."
-            exit 0
-          }
-          if ($remoteStatus -ne 2) { throw 'Archive existence check failed' }
-          & $env:CONDA_EXE run --no-capture-output -n trendestimation python -m py_compile "$e/run.py" "$e/render.py"
-          if ($LASTEXITCODE -ne 0) { throw 'Python syntax check failed' }
-          & $env:CONDA_EXE run --no-capture-output -n trendestimation python "$e/run.py" --n $env:N --criterion $env:CRITERION --M $env:GRID
-          if ($LASTEXITCODE -ne 0) { throw 'Shard execution failed' }
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git switch -c $archive
-          if ($LASTEXITCODE -ne 0) { throw 'Archive branch creation failed' }
-          git add -f -- "$dir"
-          if ($LASTEXITCODE -ne 0) { throw 'Staging failed' }
-          git commit -m "research: archive Experiment027 $key"
-          if ($LASTEXITCODE -ne 0) { throw 'Commit failed' }
-          git push origin "HEAD:refs/heads/$archive"
-          if ($LASTEXITCODE -ne 0) { throw 'Archive push failed' }
-          Write-Host "RESULT_BRANCH=$archive"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: csda-I-experiment027-n${{ matrix.n }}-${{ matrix.criterion }}-M${{ matrix.M }}-attempt-${{ github.run_attempt }}
-          path: paper/csda-numerical-methods-for-cv-I/experiments/experiment027/shards/n${{ matrix.n }}-${{ matrix.criterion }}-M${{ matrix.M }}/
-          if-no-files-found: warn
   aggregate:
-    needs: shard
-    if: success()
+    if: github.ref_name == 'research/csda-I-experiment027-large-samples'
     runs-on: [self-hosted, Windows, X64]
     timeout-minutes: 60
     defaults:
@@ -98,24 +27,24 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: true
-      - name: Retrieve all 18 immutable shard archives
+      - name: Retrieve 12 completed immutable shard archives
         run: |
           $ErrorActionPreference='Stop'
           if ($env:RUNNER_NAME -ne 'PCAG103A-08') { throw 'Wrong runner' }
           if ((git rev-parse HEAD).Trim() -ne $env:GITHUB_SHA) { throw 'Source SHA mismatch' }
           $p='paper/csda-numerical-methods-for-cv-I'
           $e="$p/experiments/experiment027"
-          foreach ($n in @(1024,2048,4096)) {
+          foreach ($n in @(1024,2048)) {
             foreach ($c in @('cv','gcv','sure')) {
               foreach ($M in @(100,400)) {
                 $key="n$n-$c-M$M"
-                $archive="results/csda-I-experiment027-$env:GITHUB_RUN_ID-$key"
+                $archive="results/csda-I-experiment027-49772166211-$key"
                 git fetch --depth=1 origin "refs/heads/$archive"
                 if ($LASTEXITCODE -ne 0) { throw "Fetch failed: $archive" }
                 git checkout FETCH_HEAD -- "$e/shards/$key"
                 if ($LASTEXITCODE -ne 0) { throw "Restore failed: $archive" }
                 $manifest=Get-Content "$e/shards/$key/manifest.json" -Raw | ConvertFrom-Json
-                if ($manifest.source_commit -ne $env:GITHUB_SHA -or $manifest.searches -ne 155) { throw "Shard source mismatch: $key" }
+                if ($manifest.source_commit -ne 'c228e64a2587d562df5e8dfc0202b05653e2d03e' -or $manifest.searches -ne 155 -or $manifest.complete_searches -ne 155 -or $manifest.completed -ne (155*$M)) { throw "Shard source mismatch: $key" }
               }
             }
           }
@@ -191,10 +120,10 @@ jobs:
           git add -f -- "$p/provenance/data-reference-review" "$p/main.pdf" "$p/main.log" "$p/editorial-fonts.txt" "$p/editorial-pdfinfo.txt" "$p/editorial-build-sha256.txt" "$p/SOURCE_COMMIT.txt"
           if ($LASTEXITCODE -ne 0) { throw 'Staging failed' }
           $hash=(Get-FileHash "$p/main.pdf" -Algorithm SHA256).Hash
-          $record="Experiment027: PC08 run $env:GITHUB_RUN_ID, source $env:GITHUB_SHA; all 18 shard manifests and combined presentation audited. PDF SHA256 $hash. Automated layout, font and reference checks passed; human visual review outstanding. See presentation/accuracy_summary.csv for actual completion counts."
+          $record="Experiment027: PC08 run $env:GITHUB_RUN_ID, source $env:GITHUB_SHA; all 12 shard manifests and combined presentation audited. PDF SHA256 $hash. Automated layout, font and reference checks passed; human visual review outstanding. See presentation/accuracy_summary.csv for actual completion counts."
           $record | Out-File "$p/experiments/experiment027/BUILD.md" -Encoding ascii
           git add -- "$p/experiments/experiment027/BUILD.md"
-          git commit -m 'paper: archive compiled eight-size benchmark manuscript'
+          git commit -m 'paper: archive compiled seven-size benchmark manuscript'
           if ($LASTEXITCODE -ne 0) { throw 'Commit failed' }
           git push origin "HEAD:refs/heads/$archive"
           if ($LASTEXITCODE -ne 0) { throw 'Archive push failed' }

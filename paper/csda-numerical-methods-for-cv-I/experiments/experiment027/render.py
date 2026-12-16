@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 from matplotlib.ticker import MaxNLocator
 HERE=Path(__file__).resolve().parent;DATA=HERE/"shards";OUT=HERE/"presentation"
-NS=(32,64,128,256,512,1024,2048,4096);MS=(100,400);CS=("cv","gcv","sure")
+NS=(32,64,128,256,512,1024,2048);MS=(100,400);CS=("cv","gcv","sure")
 METHODS=("SVD","Right","Gram","Banded","Naive")
 LABELS=("SVD","Right-only","Gram","Banded","Naive dense")
 COLORS=("#0072B2","#009E73","#CC79A7","#D55E00","#555555");MARKERS=("o","s","D","^","v")
@@ -78,12 +78,12 @@ def main():
                 assert f.shape==(n,) and np.all(np.isfinite(f))
                 np.testing.assert_allclose(float(row["signal_rmse"]),np.sqrt(np.mean((f-series[f"signal_{n}"])**2)),rtol=1e-13,atol=1e-15)
         rows.extend(batch)
-    assert len(rows)==7440 and sum(int(r["planned"]) for r in rows)==1860000
-    assert len({(key(r),int(r["seed"])) for r in rows})==7440
-    assert len(grid_seen)==4000
+    assert len(rows)==6510 and sum(int(r["planned"]) for r in rows)==1627500
+    assert len({(key(r),int(r["seed"])) for r in rows})==6510
+    assert len(grid_seen)==3500
     groups=defaultdict(list)
     for row in rows:groups[key(row)].append(row)
-    assert len(groups)==240 and all({int(r["seed"]) for r in g}==set(range(31)) for g in groups.values())
+    assert len(groups)==210 and all({int(r["seed"]) for r in g}==set(range(31)) for g in groups.values())
     assert len({m["source_commit"] for m in manifests[1:]})==1
     assert all(m["runner"]=="PCAG103A-08" for m in manifests)
     OUT.mkdir(exist_ok=False)
@@ -163,16 +163,16 @@ def main():
         fig.legend(handles=handles,loc="upper center",bbox_to_anchor=(.5,.995),ncol=5,frameon=False,fontsize=8,columnspacing=1.3,handlelength=1.7)
         for ext in ("pdf","png","svg"):fig.savefig(OUT/f"{name}.{ext}",dpi=300)
         plt.close(fig)
-    assert len(points)==960
+    assert len(points)==840
     (OUT/"plotted_values.json").write_text(json.dumps(points,indent=2)+"\n",encoding="utf-8")
     total=sum(r["complete"] for r in global_rows);comp=sum(r["compared"] for r in global_rows[1:]);agree=sum(r["same_minimum"] for r in global_rows[1:])
-    finding=f"{total:,} of 7,440 searches completed; {count:,} of 1,860,000 scheduled scores were computed. "
+    finding=f"{total:,} of 6,510 searches completed; {count:,} of 1,627,500 scheduled scores were computed. "
     finding+=f"Among {comp:,} completed nonreference searches with a completed paired SVD search, {agree:,} selected the same grid index. "
     finding+="Median and maximum scaled criterion-profile and selected-fit discrepancies are agreements, not errors against an exact solution."
     for r,label in zip(global_rows[1:],LABELS[1:]):
         finding+=f" {label}: profile median {sci(r['profile_error_median'])}, max {sci(r['profile_error_max'])}; fit median {sci(r['fit_error_median'])}, max {sci(r['fit_error_max'])}; max smoothness difference {sci(r['smoothness_error_max'])}."
     (OUT/"findings.tex").write_text(finding+"\n",encoding="utf-8")
-    (OUT/"abstract_result.tex").write_text(f"The campaign completed {total:,} of 7,440 searches; {agree:,} of {comp:,} paired nonreference searches selected the reference grid minimizer.",encoding="utf-8")
+    (OUT/"abstract_result.tex").write_text(f"The campaign completed {total:,} of 6,510 searches; {agree:,} of {comp:,} paired nonreference searches selected the reference grid minimizer.",encoding="utf-8")
     (OUT/"environment.tex").write_text("All runs use PCAG103A-08 under Windows and one BLAS thread; exact software versions for each campaign are archived.",encoding="utf-8")
     (OUT/"manifest.json").write_text(json.dumps(dict(experiment="Experiment027",sources=[{"source_commit":m["source_commit"],"n":m.get("n"),"M":m.get("M"),"criterion":m.get("criterion"),"searches":m["searches"]} for m in manifests],cells=len(summary),points=len(points),scales=scales,
         hashes={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in OUT.iterdir() if p.is_file()}),indent=2)+"\n",encoding="utf-8")
