@@ -1,0 +1,27 @@
+name: Stop Experiment028 at author request
+on:
+  push:
+    branches: [research/csda-I-experiment027-large-samples]
+    paths:
+      - '.github/workflows/csda-I-experiment028-stop.yml'
+permissions:
+  actions: write
+  contents: read
+jobs:
+  stop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Cancel exact Experiment028 run only
+        shell: bash
+        run: |
+          set -euo pipefail
+          endpoint="repos/$GITHUB_REPOSITORY/actions/runs/49858115958"
+          test "$(gh api "$endpoint" --jq .head_sha)" = 8486f0e237eabfc2bde2ddfc991e6f7c22656ed9
+          test "$(gh api "$endpoint" --jq .head_branch)" = research/csda-I-experiment027-large-samples
+          if [ "$(gh api "$endpoint" --jq .status)" != completed ]; then
+            gh api --method POST "$endpoint/cancel"
+          fi
+          gh api "$endpoint" --jq '{id,status,conclusion}'
