@@ -1,0 +1,123 @@
+name: CSDA Part I Experiment031 marker and palette correction PC08
+on:
+  push:
+    branches: [research/csda-I-experiment027-large-samples]
+    paths:
+      - '.github/workflows/csda-I-experiment031-pc08.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: manuscript-compile-pc08
+  cancel-in-progress: false
+jobs:
+  render_compile:
+    if: github.ref_name == 'research/csda-I-experiment027-large-samples'
+    runs-on: [self-hosted, Windows, X64]
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: powershell
+    env:
+      CONDA_EXE: 'C:\Users\175199\AppData\Local\miniconda3\Scripts\conda.exe'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Re-render figures only from frozen seven-size results
+        run: |
+          $ErrorActionPreference='Stop'
+          if ($env:RUNNER_NAME -ne 'PCAG103A-08') { throw 'Wrong runner' }
+          if ((git rev-parse HEAD).Trim() -ne $env:GITHUB_SHA) { throw 'Source SHA mismatch' }
+          $p='paper/csda-numerical-methods-for-cv-I'
+          & $env:CONDA_EXE run --no-capture-output -n trendestimation python -c "import contrastcolors"
+          if ($LASTEXITCODE -ne 0) {
+            & $env:CONDA_EXE run --no-capture-output -n trendestimation python -m pip install contrastcolors
+            if ($LASTEXITCODE -ne 0) { throw 'ContrastColors installation failed; no substitute palette used' }
+          }
+          & $env:CONDA_EXE run --no-capture-output -n trendestimation python -m py_compile "$p/experiments/experiment031/render.py"
+          if ($LASTEXITCODE -ne 0) { throw 'Syntax check failed' }
+          & $env:CONDA_EXE run --no-capture-output -n trendestimation python "$p/experiments/experiment031/render.py"
+          if ($LASTEXITCODE -ne 0) { throw 'Render or validation failed' }
+          git diff --exit-code -- "$p/experiments/experiment005" "$p/experiments/experiment021" "$p/experiments/experiment026" "$p/experiments/experiment027" "$p/experiments/experiment030"
+          if ($LASTEXITCODE -ne 0) { throw 'Frozen sources changed' }
+      - name: Archive detached-axis figures before compilation
+        run: |
+          $ErrorActionPreference='Stop'
+          $p='paper/csda-numerical-methods-for-cv-I'
+          $archive="results/csda-I-experiment031-pc08-$env:GITHUB_RUN_ID-a$env:GITHUB_RUN_ATTEMPT"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c $archive
+          if ($LASTEXITCODE -ne 0) { throw 'Archive branch failed' }
+          git add -f -- "$p/experiments/experiment031/outputs"
+          if ($LASTEXITCODE -ne 0) { throw 'Staging failed' }
+          git commit -m 'paper: archive detached-axis figures with unchanged timing data'
+          if ($LASTEXITCODE -ne 0) { throw 'Commit failed' }
+          git push origin "HEAD:refs/heads/$archive"
+          if ($LASTEXITCODE -ne 0) { throw 'Archive push failed' }
+      - name: Compile main manuscript only
+        run: |
+          $ErrorActionPreference='Stop'
+          Push-Location 'paper/csda-numerical-methods-for-cv-I'
+          try {
+            Remove-Item main.pdf,main.aux,main.bbl,main.blg,main.log,main.out -ErrorAction SilentlyContinue
+            & pdflatex -interaction=nonstopmode -file-line-error -halt-on-error main.tex
+            if ($LASTEXITCODE -ne 0) { throw 'First TeX pass failed' }
+            & bibtex main
+            if ($LASTEXITCODE -ne 0) { throw 'BibTeX failed' }
+            foreach($pass in @(2,3,4)) {
+              & pdflatex -interaction=nonstopmode -file-line-error -halt-on-error main.tex
+              if ($LASTEXITCODE -ne 0) { throw "TeX pass $pass failed" }
+            }
+            & $env:CONDA_EXE run --no-capture-output -n trendestimation python verify_layout.py main.log
+            if ($LASTEXITCODE -ne 0) { throw 'Column margin check failed' }
+            if (Select-String -Path main.log -Pattern 'There were undefined references|There were undefined citations|Citation .* undefined|Reference .* undefined') { throw 'Unresolved references' }
+            if (-not (Select-String -Path main.log -Pattern 'Document Class: cas-sc')) { throw 'Single-column class missing' }
+            & pdffonts main.pdf | Out-File editorial-fonts.txt -Encoding utf8
+            if (-not (Select-String -Path editorial-fonts.txt -Pattern 'STIX')) { throw 'STIX missing' }
+            & pdfinfo main.pdf | Out-File editorial-pdfinfo.txt -Encoding utf8
+            & pdftotext -layout main.pdf main-build-text.txt
+            & $env:CONDA_EXE run --no-capture-output -n trendestimation python verify_final_forecast_build.py --pdf
+            if ($LASTEXITCODE -ne 0) { throw 'Float placement audit failed' }
+            $d='provenance/data-reference-review'
+            New-Item -ItemType Directory -Force $d | Out-Null
+            & pdftoppm -r 90 -png main.pdf "$d/page"
+            if ($LASTEXITCODE -ne 0) { throw 'PDF rendering failed' }
+            $env:GITHUB_SHA | Out-File SOURCE_COMMIT.txt -Encoding ascii
+            "source=$env:GITHUB_SHA" | Out-File editorial-build-sha256.txt -Encoding ascii
+            Get-FileHash main.pdf -Algorithm SHA256 | Format-Table -AutoSize | Out-File editorial-build-sha256.txt -Append -Encoding ascii
+          } finally { Pop-Location }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: csda-I-experiment031-combined
+          path: |
+            paper/csda-numerical-methods-for-cv-I/experiments/experiment031/outputs/
+            paper/csda-numerical-methods-for-cv-I/provenance/data-reference-review/
+            paper/csda-numerical-methods-for-cv-I/main.pdf
+            paper/csda-numerical-methods-for-cv-I/main.log
+            paper/csda-numerical-methods-for-cv-I/main-build-text.txt
+          if-no-files-found: warn
+      - name: Archive source-matched PDF and update scoped PR branch
+        if: success()
+        run: |
+          $ErrorActionPreference='Stop'
+          $p='paper/csda-numerical-methods-for-cv-I'
+          $archive="results/csda-I-experiment031-pc08-$env:GITHUB_RUN_ID-a$env:GITHUB_RUN_ATTEMPT"
+          git add -f -- "$p/provenance/data-reference-review" "$p/main.pdf" "$p/main.log" "$p/editorial-fonts.txt" "$p/editorial-pdfinfo.txt" "$p/editorial-build-sha256.txt" "$p/SOURCE_COMMIT.txt"
+          if ($LASTEXITCODE -ne 0) { throw 'Staging failed' }
+          $hash=(Get-FileHash "$p/main.pdf" -Algorithm SHA256).Hash
+          $record="Experiment031: PC08 run $env:GITHUB_RUN_ID, source $env:GITHUB_SHA; 840 timing values and original scales unchanged, endpoint-bounded spines, unclipped markers and ContrastColors, single-column CAS, nine archived forecast paths verified. PDF SHA256 $hash. Automated layout, font and reference checks passed; human visual review outstanding. No benchmark rerun."
+          $record | Out-File "$p/experiments/experiment031/BUILD.md" -Encoding ascii
+          git add -- "$p/experiments/experiment031/BUILD.md"
+          git commit -m 'paper: archive compiled single-column detached-axis manuscript'
+          if ($LASTEXITCODE -ne 0) { throw 'Commit failed' }
+          git push origin "HEAD:refs/heads/$archive"
+          if ($LASTEXITCODE -ne 0) { throw 'Archive push failed' }
+          git push origin "HEAD:refs/heads/research/csda-I-experiment027-large-samples"
+          if ($LASTEXITCODE -ne 0) { throw 'Scoped branch advanced concurrently; archive preserved' }
+          Write-Host "RESULT_BRANCH=$archive"
