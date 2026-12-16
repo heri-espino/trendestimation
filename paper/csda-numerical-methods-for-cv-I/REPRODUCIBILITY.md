@@ -1,3 +1,5 @@
+**Experiment026 (author request, 2026-12-16):** New 31-seed matched empirical-reference beta benchmark, seeds 0--30, five sizes, two grids, three criteria, five methods. No residual/parity acceptance cutoffs in timed workload. Record 4,650 searches and 1,162,500 scheduled scores, complete-only median times and continuous numerical agreement; archive genuine failures separately. Fresh grid mapping, frozen earlier experiments, PC08 build. Author authorized main merge after successful validation. See `experiments/experiment026/README.md`. No results claimed before execution.
+
 ## Experiment016 — observed-difference reference
 
 See [Experiment016](experiments/experiment016/README.md) for reference audit of all fifteen earlier experiments, exact deletion protocol, validation, local numerical results and remaining five-backend timing work. Run `python experiments/experiment016/run.py` from this directory. Original archives preserved. The manuscript PDF must be rebuilt before release.

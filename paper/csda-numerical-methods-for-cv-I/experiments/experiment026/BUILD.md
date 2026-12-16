@@ -1,0 +1,1 @@
+**Experiment026 completed:** PC08 run 49768314164, source 35a2db06f23bd7d0bd42c104fcd322279dc06b19; 4650 of 4650 complete searches, 1162500 of 1162500 scores. PDF SHA256 043915734CABB3DA74C1F77812DF2D54903542CF67CB984CFC20F1B5314ED3E5. Automated candidate, layout, font and reference checks passed; human visual review not performed by workflow.

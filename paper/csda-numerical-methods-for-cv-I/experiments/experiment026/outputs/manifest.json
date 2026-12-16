@@ -1,0 +1,89 @@
+{
+  "experiment": "Experiment026",
+  "source_commit": "35a2db06f23bd7d0bd42c104fcd322279dc06b19",
+  "runner": "PCAG103A-08",
+  "platform": "Windows-10-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "python": "3.11.17",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "threadpools": [
+    {
+      "user_api": "blas",
+      "internal_api": "mkl",
+      "num_threads": 1,
+      "prefix": "mkl_rt",
+      "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\trendestimation\\Library\\bin\\mkl_rt.3.dll",
+      "version": "2026.1-Product",
+      "threading_layer": "intel"
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "vcomp",
+      "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\trendestimation\\vcomp140.dll",
+      "version": null
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "libiomp",
+      "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\trendestimation\\Library\\bin\\libiomp5md.dll",
+      "version": null
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "libomp",
+      "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\trendestimation\\Library\\bin\\libomp.dll",
+      "version": null
+    }
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+  ],
+  "searches": 4650,
+  "scheduled": 1162500,
+  "completed": 1162500,
+  "complete_searches": 4650,
+  "hashes": {
+    "candidate_scores.csv.gz": "cb3b697f3e874b1edbe7117500b37695fbfac9e79d85bced232a4d767e77fdb3",
+    "grids.csv": "d5acfa29397abd950bbf5809d301e66f9cc085da85e3c7302fb6719091299eaf",
+    "raw_timings.csv": "bde1af8bd724823cebf271c0c8fbff24f4d235239371721a23975e5aed2b5e74",
+    "selected_fits.npz": "b790f094e1178ecd8c2463fa3c64d655e1ea1e81b678e74eb3bbcd2947689e0c",
+    "series.npz": "de3b18582b80b9eaa19fdcf1216db985041c46933aef185615edbedb8562c9e3"
+  }
+}
