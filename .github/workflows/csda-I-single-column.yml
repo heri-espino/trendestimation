@@ -1,0 +1,78 @@
+name: CSDA Part I single-column preview
+on:
+  push:
+    branches: [editorial/csda-I-single-column]
+    paths:
+      - '.github/workflows/csda-I-single-column.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: csda-I-single-column-preview
+  cancel-in-progress: false
+jobs:
+  render_compile:
+    if: github.ref_name == 'editorial/csda-I-single-column'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install official CAS TeX dependencies and plotting dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra texlive-pictures lmodern latexmk poppler-utils
+          for x in stix.sty inconsolata.sty helvet.sty dsfont.sty; do kpsewhich "$x"; done
+          python -m pip install numpy scipy matplotlib threadpoolctl
+      - name: Render only the frozen seven-size records
+        working-directory: paper/csda-numerical-methods-for-cv-I
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          cmp cas-sc.cls ../els-cas-templates/cas-sc.cls
+          python -m py_compile experiments/experiment029/render.py
+          python experiments/experiment029/render.py --source experiment027
+          git diff --exit-code -- experiments/experiment026 experiments/experiment027 experiments/experiment021 experiments/experiment005
+      - name: Compile and audit single-column PDF
+        working-directory: paper/csda-numerical-methods-for-cv-I
+        run: |
+          set -euo pipefail
+          rm -f main.aux main.bbl main.blg main.log main.out main.pdf main.spl main.toc main.abs
+          latexmk -pdf -interaction=nonstopmode -file-line-error -halt-on-error main.tex
+          if grep -Eq 'There were undefined references|There were undefined citations|Citation .* undefined|Reference .* undefined|Label\(s\) may have changed' main.log; then exit 1; fi
+          python verify_layout.py main.log
+          grep -q 'Document Class: cas-sc' main.log
+          pdfinfo main.pdf | tee single-column-pdfinfo.txt
+          pdffonts main.pdf > single-column-fonts.txt
+          grep -iq STIX single-column-fonts.txt
+          python verify_final_forecast_build.py --pdf
+          git rev-parse HEAD > SOURCE_COMMIT.txt
+          sha256sum main.pdf > single-column-pdf-sha256.txt
+          mkdir -p provenance/single-column-review
+          pdftoppm -r 110 -png main.pdf provenance/single-column-review/page
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: csda-I-single-column-preview
+          path: |
+            paper/csda-numerical-methods-for-cv-I/experiments/experiment029/outputs/
+            paper/csda-numerical-methods-for-cv-I/main.pdf
+            paper/csda-numerical-methods-for-cv-I/main.log
+            paper/csda-numerical-methods-for-cv-I/single-column-*.txt
+            paper/csda-numerical-methods-for-cv-I/provenance/single-column-review/
+      - name: Archive verified single-column source and PDF
+        if: success()
+        run: |
+          set -euo pipefail
+          p=paper/csda-numerical-methods-for-cv-I
+          archive="results/csda-I-single-column-$GITHUB_RUN_ID-a$GITHUB_RUN_ATTEMPT"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$archive"
+          printf 'Single-column Experiment029 build %s, source %s. Frozen seven-size measurements and nine forecast paths; automated compilation, margin, font and float checks passed. PDF hash: %s. Manual visual review outstanding.\n' "$GITHUB_RUN_ID" "$GITHUB_SHA" "$(sha256sum "$p/main.pdf" | cut -d' ' -f1)" > "$p/experiments/experiment029/BUILD.md"
+          git add -f "$p/experiments/experiment029/outputs" "$p/experiments/experiment029/BUILD.md" "$p/main.pdf" "$p/main.log" "$p/SOURCE_COMMIT.txt" "$p"/single-column-*.txt "$p/provenance/single-column-review" "$p/provenance/data-reference-review/layout-audit.json"
+          git commit -m 'paper: archive single-column preview with frozen numerical results'
+          git push origin "HEAD:refs/heads/$archive"
+          git push origin HEAD:refs/heads/editorial/csda-I-single-column
