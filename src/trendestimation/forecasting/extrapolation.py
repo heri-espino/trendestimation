@@ -11,7 +11,7 @@ from typing import Literal
 
 import numpy as np
 
-from .core import FitResult, MeanMode, TrendSmoother
+from ..core import FitResult, MeanMode, TrendSmoother
 
 ForecastMethod = Literal["local_linear", "damped_linear", "last_value"]
 

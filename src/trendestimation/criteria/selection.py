@@ -7,9 +7,9 @@ from typing import Literal
 import numpy as np
 from scipy.special import expit
 
-from .core import TrendSmoother
-from .likelihood import _score_profile_mle
-from .optimization._refinement import _refine_root, _refine_valley
+from ..core import TrendSmoother
+from ..likelihood import _score_profile_mle
+from ..optimization._refinement import _refine_root, _refine_valley
 
 Criterion = Literal["cv", "gcv", "aicc", "bic", "mle"]
 Method = Literal["auto", "grid", "derivative", "brentq", "newton", "secant",

@@ -7,17 +7,17 @@ assumptions and `api.rst` for the public API.
 
 ## Current responsibilities
 
-- `operators.py`: construct the forward-difference matrix.
-- `models.py`: the fitted-trend result data structure.
+- `operators/`: construct the forward-difference matrix.
+- `models/`: the fitted-trend result data structure.
 - `core.py`: reusable spectral preparation, smoothness inversion and fitting.
-- `solvers.py` and `_structured_solvers.py`: alternative fit-only backends.
-- `criteria.py`: in-sample selection criteria and search orchestration.
+- `solvers/` and `_structured_solvers.py`: alternative fit-only backends.
+- `criteria/`: in-sample selection criteria and search orchestration.
 - `optimization/_refinement.py`: bounded local numerical refinement.
 - `likelihood.py`: conditional Gaussian likelihood and variance components.
-- `forecasting.py`: explicit conditional trend extrapolation; not forecast-optimal selection.
+- `forecasting/`: explicit conditional trend extrapolation; not forecast-optimal selection.
 - Plotting, simulation examples and documentation helpers are separate from numerical modules.
 
-These boundaries are incremental: `core.py` and `criteria.py` still contain
+These boundaries are incremental: `core.py` and `criteria/` still contain
 multiple responsibilities and need further decomposition. The internal
 optimization module is not a stable public API.
 
@@ -36,3 +36,9 @@ selection needs chronological forecast origins, a specified horizon and loss,
 and a protocol that prevents future data leakage. It must not be confused with
 in-sample leave-one-out cross-validation. None of these extensions are claimed
 as implemented or scientifically validated by this architecture note.
+
+The `smoothness/` package contains experimental direct spectral weights; the
+main smoothness inversion remains in `core.py`. Diagnostics currently live in
+plotting functions. Dedicated diagnostics, exceptions and typing modules will
+be introduced when they have concrete responsibilities, rather than as empty
+placeholders.

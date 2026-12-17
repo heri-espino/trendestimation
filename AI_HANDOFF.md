@@ -83,3 +83,11 @@ The fit result now lives in `models.py` and local parameter refinement in
 records current boundaries and distinguishes prospective weighted,
 multidimensional and forecast-based methods from supported features. Existing
 855 tests and Ruff passed after this extraction; this is not a completed redesign.
+
+## Package directories
+
+Operators, models, solvers, criteria, forecasting and experimental smoothness
+weights now use dedicated packages. Existing imports remain compatible. Core
+smoothness inversion and criteria selection remain long and need further
+decomposition; diagnostics, exceptions and typing have not yet been separated.
+855 tests and Ruff passed after the moves.
