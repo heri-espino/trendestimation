@@ -1,17 +1,18 @@
 # TrendEstimation — architecture redesign handoff
 
-Status: branch initialized; implementation and validation pending.
+Status: fork topic branch established; initial finite-difference operator separation completed and 855 existing tests passed. Further implementation and validation pending.
 Maintainer-approved scope: comprehensive redesign for the first stable public version, with no requirement for backward-compatible historical APIs.
 
 ## Repository boundary
 
-- **Writable canonical repository:** https://github.com/trendestimation/trendestimation
+- **Canonical upstream repository:** https://github.com/trendestimation/trendestimation
+- **Writable development repository:** https://github.com/heri-espino/trendestimation, only the designated topic branch.
 - **Development branch:** `refactor/v1-architecture`
 - Canonical baseline: `127ba60563af3e707b38887e0b6762852cc0bde8` (main).
-- **Strictly read-only research repository:** https://github.com/heri-espino/trendestimation
+- **Historical research reference:** https://github.com/heri-espino/trendestimation, including its main and historical branches, which remain read-only.
 - Research main at kickoff: `afd0043d88b23b9834a828055104d652545e14bb`. Relevant research branches and immutable result commits may be consulted.
-- Never modify, push to, merge, delete branches in, or otherwise change the historical repository. Do not bulk-copy its manuscripts, results, confidential datasets, machine-specific paths or workflows into this public package.
-- Preserve canonical main and the alpha release history. Work on the named topic branch only; commit and push independently verifiable changes. Do not force-push, merge, change release version, tag a release, publish to PyPI, or deploy GitHub Pages without distinct maintainer approval.
+- Never modify its main or historical branches, merge, delete branches, or otherwise change its historical work; the designated topic branch alone is writable. Do not bulk-copy its manuscripts, results, confidential datasets, machine-specific paths or workflows into this public package.
+- Preserve both repositories' main branches and the alpha release history. Work on the named fork topic branch only; commit and push independently verifiable changes. Do not force-push, merge, change release version, tag a release, publish to PyPI, or deploy GitHub Pages without distinct maintainer approval.
 - Read AGENTS.md for the existing package's scientific and release constraints. This handoff authorizes architectural and public API redesign, not silent changes to scientific semantics or expansion into unreviewed research.
 
 ## Objective
@@ -70,6 +71,6 @@ Adjust extras only if the redesigned metadata documents equivalent commands. Exe
 - Updated README, AGENTS, AI_HANDOFF, CHANGELOG, citation/release/contribution metadata, docs, examples, environment specification and validation instructions.
 - Sequential experimental records and selective-migration provenance; no fabricated results or secrets.
 - Clean-install, lint, tests, docs and package-build evidence; wheel and sdist.
-- Draft pull request with changes, review checklist, scientific regression evidence, remaining limitations and exact validation commands.
+- Draft pull request from the fork topic branch to canonical main, with changes, review checklist, scientific regression evidence, remaining limitations and exact validation commands.
 
 A release candidate is not complete until every critical gate has passed or an unresolved blocker is expressly documented for the maintainer. Do not represent this handoff as a completed redesign.
