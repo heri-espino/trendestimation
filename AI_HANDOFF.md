@@ -74,3 +74,12 @@ Adjust extras only if the redesigned metadata documents equivalent commands. Exe
 - Draft pull request from the fork topic branch to canonical main, with changes, review checklist, scientific regression evidence, remaining limitations and exact validation commands.
 
 A release candidate is not complete until every critical gate has passed or an unresolved blocker is expressly documented for the maintainer. Do not represent this handoff as a completed redesign.
+
+## Architecture progress
+
+The fit result now lives in `models.py` and local parameter refinement in
+`optimization/_refinement.py`. Existing imports are retained; `core.py` and
+`criteria.py` still need substantive decomposition. `docs/architecture.md`
+records current boundaries and distinguishes prospective weighted,
+multidimensional and forecast-based methods from supported features. Existing
+855 tests and Ruff passed after this extraction; this is not a completed redesign.

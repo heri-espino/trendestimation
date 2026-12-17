@@ -5,7 +5,6 @@ The package estimates in-sample trends, not future forecasts.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
 import math
 from typing import Literal
 
@@ -14,43 +13,10 @@ from scipy.linalg import svd
 from scipy.optimize import bisect, brentq
 from scipy.special import binom
 
+from .models import FitResult
 from .operators import difference_matrix
 
 MeanMode = float | Literal["data"]
-
-
-@dataclass(frozen=True)
-class FitResult:
-    """Output of a finite-difference penalized least-squares fit.
-
-    Attributes
-    ----------
-    trend : numpy.ndarray
-        Estimated in-sample trend.
-    residual : numpy.ndarray
-        Observed values minus the fitted trend.
-    lambda_ : float
-        Penalty parameter, possibly positive infinity.
-    order : int
-        Finite-difference order.
-    mu : float
-        Fixed or observed-difference plug-in reference mean.
-    edf_conditional : float
-        Trace of the smoothing operator, conditional on fixed mu.
-    smoothness : float
-        Normalized trace-based smoothness on [0, 1].
-    guerrero_smoothness : float
-        Original Guerrero trace-based smoothness index.
-    """
-
-    trend: np.ndarray
-    residual: np.ndarray
-    lambda_: float
-    order: int
-    mu: float
-    edf_conditional: float
-    smoothness: float
-    guerrero_smoothness: float
 
 
 class TrendSmoother:
