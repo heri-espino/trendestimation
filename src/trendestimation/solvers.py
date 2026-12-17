@@ -30,7 +30,7 @@ from scipy.linalg import (
 )
 from scipy.special import binom
 
-from .core import difference_matrix
+from .operators import difference_matrix
 from ._structured_solvers import StructuredSystem
 
 FitBackend = Literal["svd", "eigh", "cholesky", "banded_lu", "sparse_lu", "sparse_cholesky", "pcg"]
