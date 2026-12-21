@@ -1,0 +1,32 @@
+\begin{table}[!tbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\caption{GCV ($d=1$) median complete-search time and first-score latency (parentheses), in ms. Bold indicates the fastest median among cells with all 31 corresponding measurements.}
+\label{tab:timing-d1-gcv}
+\resizebox{\linewidth}{!}{%
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}rrrrrrrrrrr@{}}
+\toprule
+ $n$ & \multicolumn{2}{c}{SVD} & \multicolumn{2}{c}{Right-only} & \multicolumn{2}{c}{Gram} & \multicolumn{2}{c}{Banded} & \multicolumn{2}{c}{Naive dense}\\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9} \cmidrule(lr){10-11}
+ & 100 & 400 & 100 & 400 & 100 & 400 & 100 & 400 & 100 & 400\\
+\midrule
+32 & \shortstack[r]{0.51\\(0.14)} & \shortstack[r]{1.63\\(0.15)} & \shortstack[r]{\textbf{0.49}\\(0.12)} & \shortstack[r]{\textbf{1.61}\\(0.14)} & \shortstack[r]{0.65\\(0.28)} & \shortstack[r]{1.75\\(0.29)} & \shortstack[r]{11.39\\(0.32)} & \shortstack[r]{45.06\\(0.33)} & \shortstack[r]{2.37\\\textbf{(0.07)}} & \shortstack[r]{9.22\\\textbf{(0.08)}}\\
+\addlinespace[4pt]
+64 & \shortstack[r]{0.93\\(0.55)} & \shortstack[r]{2.09\\(0.57)} & \shortstack[r]{\textbf{0.79}\\(0.41)} & \shortstack[r]{\textbf{1.92}\\(0.41)} & \shortstack[r]{1.34\\(0.96)} & \shortstack[r]{2.49\\(0.97)} & \shortstack[r]{18.26\\(0.41)} & \shortstack[r]{71.26\\(0.43)} & \shortstack[r]{4.39\\\textbf{(0.11)}} & \shortstack[r]{17.13\\\textbf{(0.12)}}\\
+\addlinespace[4pt]
+128 & \shortstack[r]{3.01\\(2.60)} & \shortstack[r]{4.27\\(2.66)} & \shortstack[r]{\textbf{2.04}\\(1.63)} & \shortstack[r]{\textbf{3.25}\\(1.66)} & \shortstack[r]{4.00\\(3.59)} & \shortstack[r]{5.22\\(3.63)} & \shortstack[r]{31.53\\(0.60)} & \shortstack[r]{124.96\\(0.65)} & \shortstack[r]{14.44\\\textbf{(0.27)}} & \shortstack[r]{56.30\\\textbf{(0.46)}}\\
+\addlinespace[4pt]
+256 & \shortstack[r]{10.33\\(9.85)} & \shortstack[r]{11.69\\(9.84)} & \shortstack[r]{\textbf{7.59}\\(7.12)} & \shortstack[r]{\textbf{9.04}\\(7.17)} & \shortstack[r]{15.36\\(14.88)} & \shortstack[r]{16.74\\(14.90)} & \shortstack[r]{57.99\\\textbf{(1.03)}} & \shortstack[r]{231.62\\\textbf{(1.04)}} & \shortstack[r]{83.51\\(2.36)} & \shortstack[r]{334.87\\(2.31)}\\
+\addlinespace[4pt]
+512 & \shortstack[r]{67.22\\(66.59)} & \shortstack[r]{68.75\\(66.42)} & \shortstack[r]{\textbf{49.18}\\(48.56)} & \shortstack[r]{\textbf{51.04}\\(48.72)} & \shortstack[r]{67.11\\(66.48)} & \shortstack[r]{70.14\\(67.79)} & \shortstack[r]{112.78\\\textbf{(1.82)}} & \shortstack[r]{448.19\\\textbf{(1.83)}} & \shortstack[r]{703.01\\(11.04)} & \shortstack[r]{2871.52\\(11.00)}\\
+\addlinespace[4pt]
+1024 & \shortstack[r]{555.57\\(554.62)} & \shortstack[r]{559.01\\(555.78)} & \shortstack[r]{415.82\\(414.93)} & \shortstack[r]{416.72\\(413.60)} & \shortstack[r]{320.24\\(319.33)} & \shortstack[r]{\textbf{324.26}\\(321.04)} & \shortstack[r]{\textbf{222.40}\\\textbf{(3.36)}} & \shortstack[r]{884.73\\\textbf{(3.40)}} & \shortstack[r]{5195.98\\(59.65)} & \shortstack[r]{2.06e4\\(57.22)}\\
+\addlinespace[4pt]
+2048 & \shortstack[r]{4090.95\\(4088.92)} & \shortstack[r]{4010.72\\(4005.20)} & \shortstack[r]{2782.84\\(2780.99)} & \shortstack[r]{2791.14\\(2785.85)} & \shortstack[r]{4370.55\\(4368.19)} & \shortstack[r]{4453.18\\(4444.24)} & \shortstack[r]{\textbf{449.07}\\\textbf{(7.51)}} & \shortstack[r]{\textbf{1771.69}\\\textbf{(7.12)}} & \shortstack[r]{3.49e4\\(342.59)} & \shortstack[r]{1.39e5\\(343.96)}\\
+\bottomrule
+\end{tabular*}}
+\par\smallskip
+\begin{minipage}{.98\textwidth}\footnotesize
+All cells contain 31 completed searches. Large values use scientific notation; shared inverse-map costs excluded.
+\end{minipage}
+\end{table}

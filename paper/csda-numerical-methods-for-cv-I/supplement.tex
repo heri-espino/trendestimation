@@ -1,6 +1,6 @@
 \documentclass[11pt]{article}
 \usepackage[a4paper,margin=26mm]{geometry}
-\usepackage{amsmath,amssymb,amsthm,booktabs,stix,hyperref}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,stix,hyperref}
 \newtheorem{proposition}{Proposition}
 \title{Supplementary material\\Spectral Methods for Smoothing Parameter Selection in Penalized Least Squares}
 \author{Heriberto Espino-Montelongo and Daniela Cort\'es-Toto}
@@ -62,18 +62,62 @@ Proceed in descending $i$, evaluating off-diagonals before the diagonal, using s
 \section{Workload accounting}
 Write $r=n-d$, $M$ for the number of candidates, $R$ for the number of series, and $I$ for the number of inverse-map evaluations per candidate. Spectral setup costs $O(nr^2)$; projections cost $O(Rnr)$. Inverse smoothness mapping costs $O(MIr)$, scalar score evaluation $O(MRr)$, and ordinary CV $O(MRnr)$. Banded assembly costs at most $O(nd^2)$; selected inversion during mapping costs $O(MInd^2)$. At each accepted penalty, banded factorization and selected inversion cost $O(nd^2)$, and each series solve costs $O(nd)$. If penalties are prescribed, set $I=0$. Exact discrete endpoint conventions are described in the main article.
 
-\section{Numerical tables accompanying the figures}
-The main article uses the 100-candidate grid as its primary backend comparison. The 40- and 1,000-candidate experiments remain archived as exploratory runs; the latter completed its spectral searches but recorded Banded KKT failures near the upper penalty range. The supplement reports every 100-grid Banded failure, candidate counts, stage timings, the 100-versus-1,000 grid-resolution diagnostic, and the CV optimizer comparison. The 1,000-point profile is a finite-grid reference, not a continuous global certificate. All six sample sizes are preserved in the raw CSVs; publication tables use $n=64,128,256,512$.
+\section{Numerical agreement by difference order}
+The following table reports median and maximum profile and trend discrepancies over the 1,302 searches per backend and order relative to two-sided SVD. Every paired grid minimizer agrees.
 
-\input{experiments/experiment006/outputs/stationary_table}
-\input{experiments/experiment006/outputs/forecast_table}
+\begin{table}[!htbp]
+\centering\small
+\caption{Order-specific numerical discrepancies.}
+\begin{tabular}{r l rrrr}
+\toprule
+$d$ & Backend & Median $E_C$ & Max $E_C$ & Median $E_\tau$ & Max $E_\tau$\\
+\midrule
+1 & Right & $2.14\times10^{-16}$ & $3.77\times10^{-15}$ & $4.65\times10^{-17}$ & $1.11\times10^{-16}$\\
+1 & Gram & $1.46\times10^{-14}$ & $3.92\times10^{-13}$ & $4.47\times10^{-15}$ & $9.95\times10^{-14}$\\
+1 & Banded & $9.64\times10^{-15}$ & $1.60\times10^{-13}$ & $2.24\times10^{-15}$ & $1.47\times10^{-14}$\\
+1 & Naive & $1.20\times10^{-14}$ & $3.12\times10^{-13}$ & $2.95\times10^{-15}$ & $2.49\times10^{-13}$\\
+2 & Right & $4.32\times10^{-14}$ & $7.06\times10^{-12}$ & $1.01\times10^{-15}$ & $1.18\times10^{-13}$\\
+2 & Gram & $1.85\times10^{-10}$ & $1.38\times10^{-6}$ & $9.23\times10^{-12}$ & $2.43\times10^{-8}$\\
+2 & Banded & $3.43\times10^{-11}$ & $1.46\times10^{-7}$ & $8.23\times10^{-14}$ & $8.53\times10^{-11}$\\
+2 & Naive & $2.15\times10^{-11}$ & $1.60\times10^{-7}$ & $2.19\times10^{-13}$ & $1.03\times10^{-9}$\\
+3 & Right & $8.98\times10^{-12}$ & $1.31\times10^{-9}$ & $1.30\times10^{-14}$ & $3.80\times10^{-12}$\\
+3 & Gram & $6.19\times10^{-7}$ & $9.81\times10^{-3}$ & $2.84\times10^{-9}$ & $4.96\times10^{-5}$\\
+3 & Banded & $1.79\times10^{-7}$ & $1.60\times10^{-3}$ & $1.59\times10^{-12}$ & $4.26\times10^{-7}$\\
+3 & Naive & $1.87\times10^{-7}$ & $1.59\times10^{-3}$ & $5.76\times10^{-12}$ & $1.25\times10^{-6}$\\
+\bottomrule
+\end{tabular}
+\end{table}
 \clearpage
-\input{experiments/experiment008/outputs/counts100}
-\input{experiments/experiment008/outputs/grid_resolution}
-\input{experiments/experiment008/outputs/kkt_failures100}
+\section{Timing tables and dashboards for orders 1 and 2}
+All cells contain 31 completed searches. The main article reports third-order tables and plots; the figures below use the same logarithmic scales as the main article.
+\input{experiments/experiment033/outputs/timing_d1_cv}
+\input{experiments/experiment033/outputs/timing_d1_gcv}
+\input{experiments/experiment033/outputs/timing_d1_sure}
 \clearpage
-\input{experiments/experiment008/outputs/optimizer_summary}
-\input{experiments/experiment008/outputs/stages_cv}
-\input{experiments/experiment008/outputs/stages_gcv}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{experiments/experiment033/outputs/first_score_log_d1.pdf}
+\caption{Median first-score latency for $d=1$, in milliseconds.}
+\end{figure}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{experiments/experiment033/outputs/total_elapsed_log_d1.pdf}
+\caption{Median total elapsed time for $d=1$, in milliseconds.}
+\end{figure}
+\clearpage
+\input{experiments/experiment033/outputs/timing_d2_cv}
+\input{experiments/experiment033/outputs/timing_d2_gcv}
+\input{experiments/experiment033/outputs/timing_d2_sure}
+\clearpage
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{experiments/experiment033/outputs/first_score_log_d2.pdf}
+\caption{Median first-score latency for $d=2$, in milliseconds.}
+\end{figure}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{experiments/experiment033/outputs/total_elapsed_log_d2.pdf}
+\caption{Median total elapsed time for $d=2$, in milliseconds.}
+\end{figure}
 \clearpage
 \end{document}
