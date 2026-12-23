@@ -41,7 +41,58 @@ The denominator is positive; the descending coefficients have exactly one sign v
 +\infty&+&+&+&+&-&-&-&+&+&-&-
 \end{array}
 \]
-with four and three variations respectively. The root is bracketed by the rational decimals 1.23420283 and 1.23420285. Thus the exact example is nonconvex but has a unique minimum; it is not evidence of multiple minima. Full historical verification files remain under \path{sections/appendix_cv_witness.tex} and \path{figures/cv_nonconvex/}.
+with four and three variations respectively. The root is bracketed by the rational decimals 1.23420283 and 1.23420285. The next section gives a separate exact example with multiple minima.
+
+\section{Exact example with two strict local CV minima}
+For $n=5$, $d=1$, $\mu=0$ and $y=(2,-5,-2,1,5)^\top$, write $x=\lambda$ and let
+\[
+A=(2x+1)(2x^2+4x+1),\qquad B=4x^3+13x^2+10x+2.
+\]
+Inverting $I+xD_1^\top D_1$ gives the ordinary deletion residuals
+\[
+\begin{aligned}
+q_1&=(9x^3+55x^2+39x+7)/A,&
+q_2&=-(x+2)(26x^2+24x+5)/B,\\
+q_3&=-11x/\{2(2x+1)\},&
+q_4&=(x-1)(4x^2+3x+1)/B,\\
+q_5&=(24x^3+55x^2+27x+4)/A.
+\end{aligned}
+\]
+The derivative of $C(x)=\sum_i q_i^2/5$ is $P(x)/(10A^3B^3)$, with
+\begin{align*}
+P(x)={}&168960x^{16}+1188864x^{15}+1843584x^{14}-7279328x^{13}\\
+&-36714600x^{12}-71231424x^{11}-74084452x^{10}-37878002x^9\\
+&+2260248x^8+17549649x^7+12964282x^6+5167386x^5\\
+&+1236592x^4+166776x^3+8424x^2-600x-72.
+\end{align*}
+The denominator is positive on $(0,\infty)$. Exact substitution at $x=1/20,1/10,1/2,1,3,4$ gives the signs $-,+,+,-,-,+$. In descending degree, the coefficient signs have three variations. For an independent count, start the Sturm sequence with $P,P'$ and take successive negative remainders over the rationals. The degrees decrease from 16 to 0 and the signs are
+\[
+\begin{array}{c|*{17}{r}}
+0^+    &-&-&+&-&-&+&-&-&-&-&+&-&-&-&-&+&+\\
++\infty&+&+&+&+&+&-&-&-&-&-&+&-&-&-&-&+&+
+\end{array}
+\]
+The variation counts are 7 and 4, giving three distinct positive roots. The brackets $(1/20,1/10)$, $(1/2,1)$ and $(3,4)$ each contain a single root, with signs giving a minimum, a maximum and a minimum, respectively.
+
+The corresponding smoothness is
+\[
+S_1(x)=\frac{x(10x^3+30x^2+21x+4)}{2(x^2+3x+1)(5x^2+5x+1)}.
+\]
+Table~\ref{tab:cv-multiple-minima} gives numerical approximations to the stationary penalties, normalized smoothness and root mean squared error.
+\begin{table}[!htbp]
+\centering
+\caption{Stationary points of the five-observation ordinary CV score.}
+\label{tab:cv-multiple-minima}
+\begin{tabular}{lrrr}
+\toprule
+Stationary point & $\lambda$ & $S_1(\lambda)$ & CV RMSE\\
+\midrule
+Local minimum & 0.065105 & 0.110770 & 4.245670\\
+Local maximum & 0.658367 & 0.503624 & 4.259031\\
+Local minimum & 3.389276 & 0.802893 & 4.244744\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Selected-inverse sufficiency}
 \begin{proposition}
@@ -88,8 +139,14 @@ $d$ & Backend & Median $E_C$ & Max $E_C$ & Median $E_\tau$ & Max $E_\tau$\\
 \end{tabular}
 \end{table}
 \clearpage
-\section{Timing tables and dashboards for orders 1 and 2}
-All cells contain 31 completed searches. The main article reports third-order tables and plots; the figures below use the same logarithmic scales as the main article.
+\section{Timing tables and dashboards}
+All cells contain 31 completed searches. The main article reports the third-order CV table and timing dashboards. The tables below give the detailed results for orders 1 and 2 and the remaining criteria at order 3. The dashboards for orders 1 and 2 use the same logarithmic scales as the main article.
+% Keep the archived tables intact, adapting their float options to article
+% and keeping each order heading ahead of the associated tables.
+\begingroup
+\let\articletable\table
+\renewcommand{\table}[1][]{\articletable[!hbp]}
+\subsection{First-order penalty}
 \input{experiments/experiment033/outputs/timing_d1_cv}
 \input{experiments/experiment033/outputs/timing_d1_gcv}
 \input{experiments/experiment033/outputs/timing_d1_sure}
@@ -105,6 +162,7 @@ All cells contain 31 completed searches. The main article reports third-order ta
 \caption{Median total elapsed time for $d=1$, in milliseconds.}
 \end{figure}
 \clearpage
+\subsection{Second-order penalty}
 \input{experiments/experiment033/outputs/timing_d2_cv}
 \input{experiments/experiment033/outputs/timing_d2_gcv}
 \input{experiments/experiment033/outputs/timing_d2_sure}
@@ -120,4 +178,43 @@ All cells contain 31 completed searches. The main article reports third-order ta
 \caption{Median total elapsed time for $d=2$, in milliseconds.}
 \end{figure}
 \clearpage
+\subsection{Third-order penalty: GCV and SURE}
+\input{experiments/experiment033/outputs/timing_d3_gcv}
+\input{experiments/experiment033/outputs/timing_d3_sure}
+\clearpage
+\endgroup
+\section{Training-only selection and polynomial continuation}
+For the forecasting illustration, we consider $f(x)=4x$ evaluated at 128 equally spaced points on $[0,1]$, with independent Gaussian noise of standard deviation $0.5$ and random seed 32. The first 89 observations constitute the training sample, and the remaining 39 constitute the holdout. For each order $d=1,2,3$, the criterion is evaluated on 6,001 equally spaced log-penalties in $[-25,35]$, detected local minima are refined, and the endpoint limits are included. Continuation is reference-consistent: on the final eight fitted values, subtract $\widehat\mu_d u^d/d!$ in endpoint-centered sample-step coordinates $u$, fit an anchored polynomial of degree at most $d-1$ to the remainder, and add the particular polynomial back in the forecast. The reference, selection and continuation use training observations exclusively. Figure~\ref{fig:data-reference-forecast} compares orders $d=1,2,3$ under CV, GCV and SURE.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Selected order, smoothness and signal RMSE for the linear example. The zero-reference fits serve as controls.}
+\label{tab:data-reference-linear}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Criterion & $d$ & $s$ & History RMSE & Future RMSE\\
+\midrule
+CV, zero & 2 & 1.0000 & .06070 & .16455\\
+GCV, zero & 2 & 1.0000 & .06070 & .16455\\
+CV, data & 1 & .9669 & .06325 & .06280\\
+GCV, data & 1 & .9841 & .03977 & .04856\\
+SURE, data & 1 & .9850 & .03822 & .04656\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the selected first-order models, $\widehat\mu_1=0.0320952$, close to the generating increment $4/127$. All three corrected criteria select $d=1$; CV and GCV select $d=2$ in the zero-reference control. For independent observation errors of variance $\sigma^2$ and $n\ge2d$,
+\[
+\operatorname{Var}(\widehat\mu_d)=
+\frac{\sigma^2\|D_d^\top\mathbf1_r\|^2}{r^2}
+=\frac{2\sigma^2}{r^2}\binom{2d-2}{d-1}.
+\]
+Telescoping the differences and summing squared endpoint binomial coefficients gives this variance. The growth in reference variance with order, together with the degree-$d$ continuation term, warrants caution when selecting high orders for forecasting. The results describe this single realization under the stated reference, selection and continuation protocols.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.98\textwidth]{experiments/experiment031/outputs/linear_forecast.pdf}
+\caption{Linear trend and reference-consistent continuation using $\widehat\mu_d=\operatorname{mean}(D_dy_{\rm train})$. Left: CV-selected paths for orders 1--3, zoomed to the signal range; higher-order forecasts extend beyond the displayed limits. Shading marks the held-out region; open circles are held-out observations. Right: historical and future signal RMSE for CV, GCV and SURE. All axes are linear; future RMSE values are labeled to retain readability at small errors.}
+\label{fig:data-reference-forecast}
+\end{figure}
 \end{document}

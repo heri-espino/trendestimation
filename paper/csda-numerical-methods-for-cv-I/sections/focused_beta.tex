@@ -13,7 +13,7 @@ x^{a-1}(1-x)^{b-1}.
 \]
 Both experiments use $x_i=(i-1)/(n-1)$ and $y_i=f(x_i)+0.5\varepsilon_i$, with independent standard-normal errors and no seasonality, corresponding to the low-noise setting of \citet{cortes2017}. The stationary-point example uses $\mu=0$; the timing study uses the observed-difference reference (Section~\ref{sec:selector-comparison}).
 
-To illustrate the nonconvexity of the CV objective, we consider a selected realization with $n=64$, $d=3$ and $\mu=0$, generated using random seed 32. The analytic derivative is evaluated on a uniform grid of 6,001 log-penalties in $[-15,35]$. Sign-changing brackets are refined numerically, and the interior stationary points with $0.001<s<0.99999$ are retained. The detected minima are independently evaluated by explicit leave-one-out refitting.
+To illustrate multiple CV minima in a longer series, we consider a selected realization with $n=64$, $d=3$ and $\mu=0$, generated using random seed 32. The analytic derivative is evaluated on a uniform grid of 6,001 log-penalties in $[-15,35]$. Sign-changing brackets are refined numerically, and the interior stationary points with $0.001<s<0.99999$ are retained. The detected minima are independently evaluated by explicit leave-one-out refitting.
 
 Two distinct local minima occur at $s=0.3164$ and $s=0.8597$, with corresponding CV root mean squared errors of $0.5666$ and $0.5629$. Figure~\ref{fig:beta-minima} displays the fitted trends and criterion profile. The similar objective values at substantially different smoothness levels motivate multibasin search. This deliberately selected realization illustrates multiplicity; its prevalence requires a separate simulation study.
 \begin{figure}[pos=!tbp]

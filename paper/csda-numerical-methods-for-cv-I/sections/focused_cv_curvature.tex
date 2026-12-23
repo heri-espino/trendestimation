@@ -82,7 +82,7 @@ S_1(\lambda)&=2\lambda-\frac{16}{3}\lambda^2+O(\lambda^3).
 Equation~\eqref{eq:s-cv-curvature} then gives $F''(0^+)=-5/16$ and $F(0)=89/16>0$. Continuity implies $F''<0$ and $G''<0$ on an interior neighborhood. The derivative numerator after clearing positive denominators has degree ten and exactly one descending coefficient sign change. Its signs at zero and positive infinity are opposite, so Descartes' rule gives exactly one positive stationary root, a minimum ($\lambda\simeq1.234203$, $S\simeq0.646499$, RMSE $\simeq2.320496$). An independent Sturm certificate gives the same root count.
 \end{proof}
 
-For $r=1$, the common weight cancels and CV is constant. The counterexample has a unique minimum; multiple minima are demonstrated separately in Section~\ref{sec:cv-beta}.
+For $r=1$, the common weight cancels and fixed-reference CV is constant. Proposition~\ref{prop:cv-multiple-minima} gives a separate example with multiple minima.
 
 
 \subsection{Algebraic characterization of stationary points}\label{sec:cv-sturm}
@@ -97,3 +97,18 @@ C'(x)=\frac2n\sum_i
 \frac{p_i(p_i'b_i-p_ib_i')}{b_i^3}.
 \end{equation}
 Multiplication by $\prod_i b_i^3$ produces a polynomial $N$ with the sign of $C'$ on $(0,\infty)$. If $N\equiv0$, CV is constant. Otherwise, for rational data and reference, a Sturm sequence for the square-free part of $N$ counts and isolates distinct positive roots \citep{basupollackroy2006}. Classify them using the sign of the original $N$ on either side (negative to positive for a minimum). Comparing the associated algebraic objective values and endpoint limits can certify a global optimum. Coefficient growth and root separation limit the scalability of exact certification.
+
+\begin{proposition}[Two strict local CV minima]
+\label{prop:cv-multiple-minima}
+For $n=5$, $d=1$, $\mu=0$ and $y=(2,-5,-2,1,5)^\top$, ordinary deletion CV has exactly three interior stationary points: two strict local minima separated by a strict local maximum. These extrema are preserved in normalized smoothness and log penalty. The existence of two strict local minima also persists under sufficiently small perturbations of $y$.
+\end{proposition}
+\begin{proof}
+For this series, simplifying \eqref{eq:rational-gradient} gives a positive denominator for $x>0$ and a numerator of degree 16. Exact substitution gives
+\[
+\begin{array}{c|rrrrrr}
+x & 1/20 & 1/10 & 1/2 & 1 & 3 & 4\\ \hline
+\operatorname{sgn} C'(x) & - & + & + & - & - & +
+\end{array}
+\]
+The descending numerator coefficients have three sign variations, so Descartes' rule bounds the number of positive roots, counted with multiplicity, by three. The sign reversals give one root in each of $(1/20,1/10)$, $(1/2,1)$ and $(3,4)$. All are simple, with the stated classifications. The supplementary material gives the rational residuals, the numerator and an independent Sturm count. The monotone maps $S_1(\lambda)$ and $\log\lambda$ preserve the extrema, as does taking the square root of the score. At the six fixed penalties, $C'$ is continuous in $y$ and the inequalities are strict. They therefore hold in a neighborhood of the stated series. The perturbed score is analytic on $(0,\infty)$, so these reversals still give strict local extrema in the three intervals.
+\end{proof}

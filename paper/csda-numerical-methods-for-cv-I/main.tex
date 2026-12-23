@@ -81,7 +81,7 @@
  country={Mexico}}
 \cortext[cor1]{Corresponding author}
 \begin{abstract}
-We develop a spectral framework for smoothing-parameter selection in finite-difference penalized least squares (PLS) with equally spaced observations, arbitrary difference order and a prescribed reference. The complete reduced singular value decomposition (SVD) yields shift-free reconstruction and common residual, leverage and trace diagnostics. Rank normalization of trace reduction gives a bounded smoothness coordinate with a strictly convex inverse, explicit spectral inversion brackets and exact endpoint fits. The resulting formulas evaluate cross-validation (CV), generalized cross-validation (GCV), residual-based information criteria and known-variance Stein's unbiased risk estimate (SURE). We establish criterion boundary limits, the interpolation divergence of the residual-based Bayesian information criterion (BIC), analytic CV curvature and a polynomial characterization of stationary points. An exact counterexample establishes nonconvexity and motivates multibasin search. We analyze right-only SVD preparation and amortized selection costs: aggregate criteria require linear work in the positive spectral rank, while ordinary CV requires observation-level products. In matched benchmarks using an observed-difference reference and grids of 100 and 400 candidates, five implementations completed 19,530 searches across difference orders 1--3; all 15,624 paired comparisons selected the two-sided SVD grid minimizer. Shared inversion costs were excluded. For the observed-difference reference, we derive corrected deletion and degrees-of-freedom expressions and illustrate joint order and smoothness selection with polynomial continuation.
+We develop a spectral framework for smoothing-parameter selection in finite-difference penalized least squares (PLS) with equally spaced observations, arbitrary difference order and a prescribed reference. The complete reduced singular value decomposition (SVD) yields shift-free reconstruction and shared residual, leverage and trace diagnostics. Normalized trace reduction defines a bounded smoothness coordinate with a strictly convex inverse, explicit inversion brackets and exact endpoint fits. We derive boundary limits for cross-validation (CV), generalized cross-validation (GCV), residual-based information criteria and known-variance Stein's unbiased risk estimate (SURE), including interpolation divergence of the residual-based Bayesian Information Criterion (BIC). A polynomial characterization certifies two strict local CV minima in an exact five-observation, first-order example, motivating multibasin search. We also derive deletion and effective degrees-of-freedom corrections for an observed-difference reference. In paired benchmarks across orders 1--3, five implementations completed 19,530 fixed-grid searches, and all 15,624 paired comparisons recovered the two-sided SVD grid minimizer. At order three, the maximum normalized score discrepancy relative to two-sided SVD was $1.31\times10^{-9}$ for right-only SVD and $9.81\times10^{-3}$ for Gram eigendecomposition, consistent with the squared condition number of the Gram matrix. We analyze preparation and per-candidate costs, with shared smoothness inversion excluded from the timings.
 \end{abstract}
 \begin{keywords}
 Penalized least squares \sep Whittaker--Henderson smoothing
@@ -106,11 +106,11 @@ Penalized least squares \sep Whittaker--Henderson smoothing
 \input{sections/focused_spectral}
 \input{sections/focused_cost}
 \input{sections/focused_refinement}
-% IV. One numerical study, from search geometry to scaling and extrapolation.
+% IV. Numerical illustrations, paired benchmarks and the observed-reference extension.
 \section{Numerical experiments}\label{sec:software}
 \input{sections/focused_beta}
 \input{sections/focused_benchmark}
-% Finish the paired benchmark before introducing the independent linear example.
+% Finish the paired benchmark before presenting the observed-reference corrections.
 \FloatBarrier
 \input{sections/focused_linear}
 \FloatBarrier
