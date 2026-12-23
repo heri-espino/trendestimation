@@ -74,6 +74,8 @@ The denominator is positive on $(0,\infty)$. Exact substitution at $x=1/20,1/10,
 \]
 The variation counts are 7 and 4, giving three distinct positive roots. The brackets $(1/20,1/10)$, $(1/2,1)$ and $(3,4)$ each contain a single root, with signs giving a minimum, a maximum and a minimum, respectively.
 
+The derivative signs leave only the two local minima as candidates for the global minimum, including when the endpoint limits are admitted. Exact substitution narrows the first root to $(l,u)=(0.06510,0.06511)$. On this rational interval, lower bounds for $|q_i|$ follow by evaluating each numerator factor at its minimum and each denominator at $u$. The minimum of $1-x$ in $|q_4|$ is $1-u$ and the other positive numerator factors attain their minima at $l$. These bounds give $C(x)>901/50$ on the interval, whereas $C(17/5)<901/50$ by direct substitution. The second local minimum is therefore the unique global minimum.
+
 The corresponding smoothness is
 \[
 S_1(x)=\frac{x(10x^3+30x^2+21x+4)}{2(x^2+3x+1)(5x^2+5x+1)}.
@@ -89,7 +91,7 @@ Stationary point & $\lambda$ & $S_1(\lambda)$ & CV RMSE\\
 \midrule
 Local minimum & 0.065105 & 0.110770 & 4.245670\\
 Local maximum & 0.658367 & 0.503624 & 4.259031\\
-Local minimum & 3.389276 & 0.802893 & 4.244744\\
+Global minimum & 3.389276 & 0.802893 & 4.244744\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -113,10 +115,11 @@ Proceed in descending $i$, evaluating off-diagonals before the diagonal, using s
 \section{Workload accounting}
 Write $r=n-d$, $M$ for the number of candidates, $R$ for the number of series, and $I$ for the number of inverse-map evaluations per candidate. Spectral setup costs $O(nr^2)$; projections cost $O(Rnr)$. Inverse smoothness mapping costs $O(MIr)$, scalar score evaluation $O(MRr)$, and ordinary CV $O(MRnr)$. Banded assembly costs at most $O(nd^2)$; selected inversion during mapping costs $O(MInd^2)$. At each accepted penalty, banded factorization and selected inversion cost $O(nd^2)$, and each series solve costs $O(nd)$. If penalties are prescribed, set $I=0$. Exact discrete endpoint conventions are described in the main article.
 
+\clearpage
 \section{Numerical agreement by difference order}
 The following table reports median and maximum profile and trend discrepancies over the 1,302 searches per backend and order relative to two-sided SVD. Every paired grid minimizer agrees.
 
-\begin{table}[!htbp]
+\begin{table}[!hbp]
 \centering\small
 \caption{Order-specific numerical discrepancies.}
 \begin{tabular}{r l rrrr}
@@ -138,7 +141,6 @@ $d$ & Backend & Median $E_C$ & Max $E_C$ & Median $E_\tau$ & Max $E_\tau$\\
 \bottomrule
 \end{tabular}
 \end{table}
-\clearpage
 \section{Timing tables and dashboards}
 All cells contain 31 completed searches. The main article reports the third-order CV table and timing dashboards. The tables below give the detailed results for orders 1 and 2 and the remaining criteria at order 3. The dashboards for orders 1 and 2 use the same logarithmic scales as the main article.
 % Keep the archived tables intact, adapting their float options to article

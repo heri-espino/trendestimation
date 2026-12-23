@@ -98,6 +98,8 @@ C'(x)=\frac2n\sum_i
 \end{equation}
 Multiplication by $\prod_i b_i^3$ produces a polynomial $N$ with the sign of $C'$ on $(0,\infty)$. If $N\equiv0$, CV is constant. Otherwise, for rational data and reference, a Sturm sequence for the square-free part of $N$ counts and isolates distinct positive roots \citep{basupollackroy2006}. Classify them using the sign of the original $N$ on either side (negative to positive for a minimum). Comparing the associated algebraic objective values and endpoint limits can certify a global optimum. Coefficient growth and root separation limit the scalability of exact certification.
 
+\citet{stephenson2021quasiconvexity} show that leave-one-out CV for ridge regression can fail to be quasiconvex and can exhibit multiple local minima. The following proposition establishes this behavior for the structured penalty $D_1^\top D_1$ with an exact stationary-point count for a five-observation series.
+
 \begin{proposition}[Two strict local CV minima]
 \label{prop:cv-multiple-minima}
 For $n=5$, $d=1$, $\mu=0$ and $y=(2,-5,-2,1,5)^\top$, ordinary deletion CV has exactly three interior stationary points: two strict local minima separated by a strict local maximum. These extrema are preserved in normalized smoothness and log penalty. The existence of two strict local minima also persists under sufficiently small perturbations of $y$.
