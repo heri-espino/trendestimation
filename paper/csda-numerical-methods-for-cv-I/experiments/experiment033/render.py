@@ -90,6 +90,15 @@ def render(index, *, log_only=False):
             low, high = sc["limits"]
             assert max(values) <= high and (not log or min(values) >= low), "Original scale would clip data"
             for d in (1, 2, 3):
+                # Figure 3 uses the exact archived limits, without viewport padding.
+                figure3 = metric == "total_ms" and log and d == 3
+                if figure3:
+                    ylim = (1e-1, 1e6)
+                    assert (low, high) == ylim
+                elif log:
+                    ylim = (low / 1.18, high * 1.04)
+                else:
+                    ylim = (low - .055 * (high - low), high + .015 * (high - low))
                 fig, axes = plt.subplots(2, 3, figsize=(7.15, 3.85), sharex=True, sharey=True)
                 fig.subplots_adjust(left=.16, right=.98, bottom=.17, top=.83, hspace=.35, wspace=.30)
                 for i, M in enumerate(prev.MS):
@@ -108,13 +117,16 @@ def render(index, *, log_only=False):
                             ax.ticklabel_format(axis="y", style="sci", scilimits=(-2,4))
                         ax.set_xticks(range(len(prev.NS)), labels=[str(x) for x in prev.NS])
                         ax.set_xlim(-.35, len(prev.NS)-1+.35)
-                        ax.set_ylim(*( (low/1.18,high*1.04) if log else (low-.055*(high-low),high+.015*(high-low)) ))
+                        ax.set_ylim(*ylim)
                         prev.style_axes(ax, xbounds=(0,len(prev.NS)-1), ybounds=(low,high))
                         ax.tick_params(axis="x", bottom=True, labelbottom=i==1, labelsize=7, rotation=0)
                         ax.tick_params(axis="y", left=True, labelleft=j==0, labelsize=8)
                         if i==0: ax.set_title(c.upper(), fontsize=10, pad=6)
                         if j==0: ax.set_ylabel(f"$M={M}$\nTime (ms)", labelpad=6)
                         if i==1: ax.set_xlabel("$n$", labelpad=2)
+                if figure3:
+                    axes[0, 0].set_yticks([1e-1, 1, 1e2, 1e4, 1e6])
+                    assert all(ax.get_ylim() == ylim for ax in axes.flat)
                 handles = [Line2D([0],[0],color=col,alpha=alpha,lw=1.2,marker=mk,ms=4.2,label=label)
                            for col,mk,label,alpha in zip(prev.COLORS,prev.MARKERS,prev.LABELS,prev.ALPHAS)]
                 fig.legend(handles=handles,loc="upper center",bbox_to_anchor=(.5,.995),ncol=5,frameon=False,fontsize=8,columnspacing=1.3,handlelength=1.7)
