@@ -149,7 +149,7 @@ def beta_figure():
     def mark_stationary_point(row, name, color, marker, alpha=1.0):
         smoothness = float(row["smoothness"])
         penalty = float(row["lambda_"])
-        label = rf"{name} ($s={smoothness:.4f}$, $\lambda={penalty:.4f}$)"
+        label = f"{name}\n$s={smoothness:.4f}$\n$\\lambda={penalty:.4f}$"
         b.scatter(smoothness, float(row["cv_rmse"]), s=22, color=color,
                   marker=marker, alpha=alpha, label=label, zorder=3, clip_on=False)
 
@@ -160,12 +160,15 @@ def beta_figure():
         color, alpha = COLORS[j%4], ALPHAS[j%4]
         a.plot(x,y-V@(wr*z),color=color,alpha=alpha,label=name,marker="None",linestyle="-")
         mark_stationary_point(r, name, color, ("o", "^")[j], alpha)
-    a.set(xlabel="$x$",ylabel="Value",ylim=(-1, 5),yticks=range(-1, 5),title="(a) Competing trend fits");a.legend(frameon=False,fontsize=7)
+    a.set(xlabel="$x$",ylabel="Value",ylim=(-1, 5),yticks=range(-1, 5),title="(a) Competing trend fits")
     b.plot(w.mean(axis=0),np.sqrt(np.mean(Q*Q,axis=0)),color="#222222")
     for r in roots:
         if r["type"] == "max":
             mark_stationary_point(r, "Maximum", "#777777", "s")
-    b.legend(loc="upper left", frameon=False, fontsize=7)
+    for ax, columns in ((a, 4), (b, 3)):
+        ax.legend(loc="upper center", ncols=columns, frameon=False, fontsize=7,
+                  handlelength=1.6, handletextpad=0.4, columnspacing=1.0,
+                  borderaxespad=0.2, borderpad=0.2)
     b.set(xlabel="Normalized smoothness",ylabel="CV RMSE",ylim=(0.50, 1.10),yticks=np.linspace(0.50, 1.00, 6),title="(b) Detected stationary points")
     b.yaxis.set_major_formatter("{x:.2f}")
     # Clip observations to the specified value window, keeping all data in the fits.
