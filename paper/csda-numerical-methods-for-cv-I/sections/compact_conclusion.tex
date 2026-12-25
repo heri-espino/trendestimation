@@ -9,8 +9,17 @@ Preparation and grid size affect total time. At the largest sample size, banded 
 
 The benchmark measures finite-grid agreement and cost. It cannot establish continuous optimality or identify which criterion minimizes reconstruction risk. The supplementary example illustrates training-only selection and continuation in a linear series. Assessment of predictive performance requires repeated chronological validation \citep{bergmeir2018}. Interpretation of economic cycles additionally requires a suitable statistical model \citep{hamilton2018}. The global quadratic penalty is also related to smoothing splines and penalized B-splines \citep{reinsch1967,eilersmarx1996}. Locally adaptive alternatives include $\ell_1$ trend filtering \citep{kim2009,tibshirani2014} and spatially varying spline penalties \citep{yang2017csda}.
 
-Future experiments could compare bisection, Brent root finding and safeguarded Newton or secant iterations for smoothness inversion. Criterion minimization calls for a separate comparison of bounded Brent minimization and L-BFGS-B within candidate intervals. Both studies should match domains, starting values and evaluation budgets across coordinates and record convergence, timing and achieved accuracy.
+Future work could compare bisection, Brent root finding and safeguarded Newton or secant steps for smoothness inversion, and bounded Brent minimization and L-BFGS-B for criterion minimization. Matched domains, starts and budgets would allow comparisons of convergence, runtime and accuracy across coordinates.
 
-For correlated or heteroskedastic errors with $\operatorname{Cov}(\varepsilon)=\sigma^2R$, a fixed positive definite precision $W=R^{-1}$ replaces the squared residual norm by $(y-\tau)^\top W(y-\tau)$. Cholesky whitening with $W=L^\top L$ transforms the data and trend to $Ly$ and $L\tau$. The SVD of $D_dL^{-1}$ then supplies a candidate smoothness map. Whitening can mix observations, so deletion must still be defined on the original grid. Risk estimation must account for the loss, the error covariance and any estimation of $W$ from the data.
+For $\operatorname{Cov}(\varepsilon)=\sigma^2R$ with $R$ symmetric positive definite, a generalized least-squares extension with fixed precision $W=R^{-1}$ would take the form
+\[
+\widehat\tau_{\lambda,\mu,W}=
+\arg\min_{\tau\in\R^n}
+\left\{
+(y-\tau)^\top W(y-\tau)
++\lambda\|D_d\tau-\mu\mathbf1_r\|^2
+\right\}.
+\]
+Cholesky whitening with $W=L^\top L$ maps $(y,\tau)$ to $(Ly,L\tau)$, so the SVD of $D_dL^{-1}$ could define smoothness. Whitening can mix observations. Deletion must therefore use the original grid, and risk estimation must account for the loss, covariance and any estimation of $W$.
 
-A complementary statistical study could compare reconstruction risk and oracle regret across noise models, distinguishing known and estimated variance for SURE. Irregular grids and alternative reference estimators also warrant separate analysis.
+Other extensions include irregular grids and alternative references. Studies of reconstruction risk and oracle regret across noise models should distinguish known from estimated variance for SURE.

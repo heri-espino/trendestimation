@@ -101,7 +101,18 @@ We use Stein's unbiased risk estimate (SURE) \citep{stein1981risk,li1985sure,efr
 \end{equation}
 The stated moment assumptions suffice for the fixed affine estimator; classical SURE assumes Gaussian errors. Unbiasedness applies at each prescribed penalty; minimization can introduce selection bias. Evaluation costs $O(r)$ given $\sigma^2$; the benchmark supplies the generating variance.
 
-For a fixed reference, all four aggregate scores reuse $\RSS_\lambda$ and $\nu=n-rs$. Their combined evaluation takes $O(r)$ operations per candidate once the projections are available.
+For a fixed reference, define empirical fidelity by $\mathcal F(s)=\RSS_{\Lambda_d(s)}/n$. Writing each criterion as a function of $s$ by composition with $\Lambda_d$ gives
+\[
+\begin{aligned}
+\GCV(s)&=\mathcal F(s)(n/(rs))^2,\\
+\mathrm{SURE}(s)&=\mathcal F(s)+\sigma^2(1-2rs/n),\\
+\mathrm{AICc}_{\RSS}(s)&=\log\mathcal F(s)
++\frac{2n-2rs+1}{rs-2},\\
+\mathrm{BIC}_{\RSS}(s)&=\log\mathcal F(s)
++(1-rs/n)\log n.
+\end{aligned}
+\]
+All four scores reuse $\mathcal F(s)$ and $\nu=n-rs$ on their admissible domains. After projection, computing $\mathcal F(s)$ costs $O(r)$ per candidate and each score adds only $O(1)$ work.
 
 \input{sections/focused_observed_reference}
 
