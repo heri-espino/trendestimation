@@ -196,7 +196,8 @@ def forecast_figure():
     assert all(ax.get_yscale()=="linear" for ax in (a,b,cax))
     for artist in a.collections:artist.set_clip_on(False)
     for ax in (a,b,cax):style_axes(ax)
-    b.spines["bottom"].set_visible(False)
+    for ax in (b, cax):
+        ax.spines["bottom"].set_visible(False)
     save(fig,"linear_forecast")
 def main():
     OUT.mkdir(exist_ok=False)
