@@ -2,6 +2,8 @@
 \usepackage[a4paper,margin=26mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,stix,hyperref}
 \input{sections/cross_references}
+% In the 11 pt supplement, footnotesize matches the main paper's 9 pt floats.
+\usepackage[font=footnotesize,labelfont=bf]{caption}
 \newtheorem{proposition}{Proposition}
 \title{Supplementary material\\Spectral Methods for Smoothing Parameter Selection in Finite-Difference Penalized Least Squares}
 \author{Heriberto Espino-Montelongo and Daniela Cort\'es-Toto}
@@ -102,7 +104,7 @@ S_1(\lambda)=\frac{\lambda(10\lambda^3+30\lambda^2+21\lambda+4)}{2(\lambda^2+3\l
 \]
 Table~\ref{tab:cv-multiple-minima} gives numerical approximations to the stationary penalties, normalized smoothness and root mean squared error.
 \begin{table}[!htbp]
-\centering
+\centering\footnotesize
 \caption{Stationary points of the five-observation ordinary CV score.}
 \label{tab:cv-multiple-minima}
 \begin{tabular}{lrrr}
@@ -140,7 +142,7 @@ Write $r=n-d$, $M$ for the number of candidates, $R$ for the number of series, a
 The following table reports median and maximum profile and trend discrepancies over the 1,302 searches per backend and order relative to two-sided SVD. Every paired grid minimizer agrees.
 
 \begin{table}[!hbp]
-\centering\small
+\centering\footnotesize
 \caption{Order-specific numerical discrepancies.}
 \begin{tabular}{r l rrrr}
 \toprule
@@ -219,7 +221,7 @@ The holdout plays no role in either choice.
 For the forecasting illustration, we consider $f(x)=4x$ evaluated at 128 equally spaced points on $[0,1]$, with independent Gaussian noise of standard deviation $0.5$ and random seed 32. The first 89 observations constitute the training sample, and the remaining 39 constitute the holdout. For each order $d=1,2,3$, the criterion is evaluated on 6,001 equally spaced log-penalties in $[-25,35]$, detected local minima are refined, and the endpoint limits are included. Continuation is reference-consistent: on the final eight fitted values, subtract $\widehat\mu_d u^d/d!$ in endpoint-centered sample-step coordinates $u$, fit an anchored polynomial of degree at most $d-1$ to the remainder, and add the particular polynomial back in the forecast. The reference, selection and continuation use training observations exclusively. \FigureRef{fig:data-reference-forecast}(a) shows the CV-selected fits for $d=1,2,3$. \FigureRef{fig:data-reference-forecast}(b) and \FigureRef{fig:data-reference-forecast}(c) compare historical and future RMSE, respectively, under CV, GCV and SURE.
 
 \begin{table}[!htbp]
-\centering\small
+\centering\footnotesize
 \caption{Selected order, smoothness and signal RMSE for the linear example. The zero-reference fits serve as controls.}
 \label{tab:data-reference-linear}
 \begin{tabular}{@{}lrrrr@{}}
