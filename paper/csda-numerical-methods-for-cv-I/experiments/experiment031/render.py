@@ -21,10 +21,10 @@ COLORS=()
 ALPHAS=()
 def configure_palette():
     global COLORS,ALPHAS
-    cc.set_style("heri",font="Arial",rasterize=True,use_tex=False)
+    cc.set_style("heri",font="STIXGeneral",rasterize=True,use_tex=False)
     # Retain explicit data markers; avoid the style cycle adding markers to connecting lines.
     plt.rcParams.update({"axes.prop_cycle":matplotlib.cycler(color=plt.rcParams["axes.prop_cycle"].by_key()["color"]),
-        "axes.grid":False,"font.size":9,"savefig.bbox":None,"mathtext.fontset":"stix"})
+        "axes.grid":False,"font.size":9,"savefig.bbox":None,"mathtext.fontset":"stix","font.family":"STIXGeneral","pdf.fonttype":42,"ps.fonttype":42})
     cc.register_palette("paper_palette",hues=list(HUES),ratio=1.4,start_luminance=.48,
         chroma=.23,markers=list(MARKERS[:4]),linestyles=["-"]*4,overwrite=True)
     scheme=list(cc.plot_scheme("paper_palette",alpha=.8,background="#ffffff",preserve_apparent=True))
@@ -32,10 +32,10 @@ def configure_palette():
     COLORS=tuple(s["color"] if "color" in s else s["c"] for s in scheme)+("#555555",)
     ALPHAS=tuple(s.get("alpha",None) for s in scheme)+(.8,)
     assert tuple(s.get("marker",m) for s,m in zip(scheme,MARKERS))==MARKERS[:4]
-    font_manager.findfont(font_manager.FontProperties(family="Arial"),fallback_to_default=False)
+    font_manager.findfont(font_manager.FontProperties(family="STIXGeneral"),fallback_to_default=False)
     try:version=importlib.metadata.version("awesomefigures")
     except importlib.metadata.PackageNotFoundError:version=getattr(cc,"__version__","unpackaged")
-    return {"package":"awesomefigures","version":str(version),"source_repository":"https://github.com/awesomefigures/awesomefigures","source_commit":"a9760351c1f72ccf7a1a2ef2ff14136d6e280d88","font":"Arial","hues":list(HUES),"ratio":1.4,
+    return {"package":"awesomefigures","version":str(version),"source_repository":"https://github.com/awesomefigures/awesomefigures","source_commit":"a9760351c1f72ccf7a1a2ef2ff14136d6e280d88","font":"STIXGeneral","hues":list(HUES),"ratio":1.4,
             "start_luminance":.48,"chroma":.23,"alpha":.8,"background":"#ffffff",
             "preserve_apparent":True,"styles":[dict(method=m,color=matplotlib.colors.to_hex(c,keep_alpha=True),alpha=a,marker=k) for m,c,a,k in zip(METHODS,COLORS,ALPHAS,MARKERS)]}
 def read(p):
