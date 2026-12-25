@@ -55,10 +55,10 @@ Here $a$ collects the leverage complements. In this section we suppress the subs
 \CV(\lambda)=\frac1n\sum_i\left(\frac{e_i}{1-h_i}\right)^2
 =\frac1n\|V(w\odot z)\oslash(Bw)\|^2.
 \end{equation}
-Computing $Bw$ directly avoids subtracting nearly equal quantities near interpolation. The score requires $O(nr)$ operations after projection. These deletions assess retrospective smoothing. Forecast assessment requires chronological validation adapted to temporal dependence \citep{hart1994,burman1994,bergmeir2018,tashman2000}.
+Computing $Bw$ directly avoids subtracting nearly equal quantities near interpolation. The score requires $O(nr)$ operations after projection. These deletions assess retrospective smoothing. \citet{hart1994} and \citet{burman1994} discuss validation for dependent observations. Forecast assessment requires a chronological design appropriate to the series, as discussed by \citet{tashman2000} and \citet{bergmeir2018}.
 
 \subsection{Trace-based selection criteria}\label{sec:sure}
-Replacing individual leverages by their mean gives the generalized cross-validation criterion \citep{craven1979,golub1979}
+Replacing individual leverages by their mean gives the generalized cross-validation criterion of \citet{craven1979} and \citet{golub1979}
 \begin{equation}\label{eq:cvgcv}
 \GCV(\lambda)=\frac{\RSS_\lambda/n}{(1-\nu/n)^2}
 =\frac{n\sum_j w_j^2 z_j^2}{(\sum_jw_j)^2}.
@@ -74,7 +74,7 @@ Following \citet{cortes2017}, we consider residual-based corrected Akaike (AICc)
  &=\log(\RSS_\lambda/n)+\frac{\nu\log n}{n}.
 \end{aligned}
 \end{equation}
-These residual-based conventions use the trace as the complexity measure. Smoothing-specific AICc formulations are developed by \citet{hurvich1998aicc}; related comparisons for penalized spline Cox models use partial likelihood \citep{malloy2009csda}. AICc requires a positive denominator and RSS.
+These residual-based conventions use the trace as the complexity measure. \citet{hurvich1998aicc} develop smoothing-specific AICc formulations. \citet{malloy2009csda} use partial likelihood for related comparisons in penalized spline Cox models. AICc requires a positive denominator and RSS.
 
 \paragraph{Known-variance risk estimation.}
 For risk estimation with known variance, suppose $y=\tau+\varepsilon$
@@ -90,7 +90,7 @@ $\|y-\widehat\tau\|^2$,
 =\frac{\mathbb E\RSS_\lambda}{n}
 +\frac{2\sigma^2\nu}{n}-\sigma^2.
 \end{equation}
-We use Stein's unbiased risk estimate (SURE) \citep{stein1981risk,li1985sure,efron2004covariance} as a selector for fixed-reference PLS. Its spectral form estimates latent-trend squared-error risk:
+Following \citet{stein1981risk}, we use Stein's unbiased risk estimate (SURE) to select the penalty for fixed-reference PLS. \citet{li1985sure} and \citet{efron2004covariance} discuss its connections to cross-validation and covariance penalties. Its spectral form estimates latent-trend squared-error risk:
 \begin{equation}\label{eq:sure}
 \begin{aligned}
 \mathrm{SURE}(\lambda)
