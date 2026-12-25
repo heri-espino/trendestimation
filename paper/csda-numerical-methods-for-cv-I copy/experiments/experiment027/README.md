@@ -1,0 +1,7 @@
+# Experiment027 — completed extension through n=2048
+
+The author stopped the original 4096 campaign after all 12 n=1024/2048 shards completed on PCAG103A-08 in run 49772166211. All 1,860 additional searches and 465,000 candidate scores completed, as recorded in the 12 shard manifests. The six 4096 jobs were cancelled and excluded from the paper. Preserve original source commit c228e64a2587d562df5e8dfc0202b05653e2d03e and each immutable archive branch results/csda-I-experiment027-49772166211-n{n}-{criterion}-M{M}.
+
+Combined with Experiment026's 4,650 completed searches and 1,162,500 scores: seven sizes (32,64,128,256,512,1024,2048), 6,510 searches, 1,627,500 candidate scores, 210 cells, 31 seeds each. Same empirical-reference beta mixture, Gaussian SD .5, d=3, M=100/400, CV/GCV/SURE, all five backends, one BLAS thread. Separate timing sessions disclosed. No residual/parity acceptance cutoffs, no new benchmark execution.
+
+The compile-only workflow restores the exact 12 archived shard directories, checks source and counts, verifies hashes, candidate minima, series equality, fit RMSE and seed coverage, renders combined medians, quartiles, full-range linear and log dashboards, and compiles the manuscript. It also includes both editorial revisions from PR #195. Reproduce with python experiments/experiment027/render.py from manuscript directory after restoring archived shards. Preserve all previous archives. No automatic merge or submission. Original run.py remains for reproducing the historical protocol, not for this build.

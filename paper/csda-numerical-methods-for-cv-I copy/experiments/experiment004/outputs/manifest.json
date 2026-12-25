@@ -1,0 +1,119 @@
+{
+  "source": "85994636d8722ec046b911156eef65a43c465106",
+  "platform": "Windows-10-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "python": "3.11.17 | packaged by conda-forge | (main, Oct 13 2026, 16:36:10) [MSC v.1944 64 bit (AMD64)]",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "threadpools": [
+    {
+      "user_api": "blas",
+      "internal_api": "mkl",
+      "num_threads": 1,
+      "prefix": "mkl_rt",
+      "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\trendestimation\\Library\\bin\\mkl_rt.3.dll",
+      "version": "2026.1-Product",
+      "threading_layer": "intel"
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "vcomp",
+      "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\trendestimation\\vcomp140.dll",
+      "version": null
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "libiomp",
+      "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\trendestimation\\Library\\bin\\libiomp5md.dll",
+      "version": null
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "libomp",
+      "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\trendestimation\\Library\\bin\\libomp.dll",
+      "version": null
+    }
+  ],
+  "cases": [
+    [
+      64,
+      2
+    ],
+    [
+      256,
+      2
+    ],
+    [
+      256,
+      3
+    ],
+    [
+      1024,
+      2
+    ]
+  ],
+  "seeds": [
+    101,
+    102,
+    103
+  ],
+  "penalties": [
+    0.01,
+    0.013433993325989001,
+    0.018047217668271703,
+    0.024244620170823284,
+    0.03257020655659783,
+    0.043754793750741844,
+    0.05878016072274912,
+    0.07896522868499725,
+    0.10608183551394483,
+    0.1425102670302998,
+    0.19144819761699575,
+    0.25719138090593446,
+    0.34551072945922184,
+    0.46415888336127775,
+    0.6235507341273913,
+    0.8376776400682916,
+    1.1253355826007645,
+    1.5117750706156616,
+    2.030917620904735,
+    2.7283333764867668,
+    3.665241237079626,
+    4.923882631706737,
+    6.614740641230146,
+    8.886238162743398,
+    11.937766417144358,
+    16.037187437513293,
+    21.54434690031882,
+    28.94266124716749,
+    38.88155180308085,
+    52.23345074266838,
+    70.17038286703823,
+    94.26684551178845,
+    126.63801734674021,
+    170.12542798525857,
+    228.54638641349885,
+    307.029062975785,
+    412.4626382901348,
+    554.102033000948,
+    744.3803013251681,
+    1000.0
+  ],
+  "mu": 0.0,
+  "parity_tolerance": 2e-06,
+  "valid": 72,
+  "attempted": 72,
+  "hashes": {
+    "benchmark_table.tex": "2dded622272deb8e317c064be4a6e8b8d6bb2d999be05927f33bcc92af82c801",
+    "candidate_scores.csv": "c2a84960f364dc90c7466118cfce5b75a0ea510faa70ee3f821e355ef6552afb",
+    "findings.tex": "e63508e24d539a729f44573c08751e3bb97700f8cbcde6719e103b8e2a0b11eb",
+    "raw_timings.csv": "8af1798f7a5583de59c574348e7a4d2153acdb43c0583817de4ea4027095cb92",
+    "reference_checks.json": "5136e968da6331935c34ac7a505a9fee1a5ba3dfbd66cb8e7fd9c6d1d1973868"
+  }
+}

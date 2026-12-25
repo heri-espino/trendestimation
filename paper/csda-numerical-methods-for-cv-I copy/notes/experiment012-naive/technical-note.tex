@@ -1,0 +1,69 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{stix}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor}
+\usepackage[colorlinks=true,urlcolor=blue!55!black,linkcolor=blue!55!black]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\CV}{\operatorname{CV}}
+\newcommand{\GCV}{\operatorname{GCV}}
+\newcommand{\pubdir}{../../experiments/experiment012/publication}
+\begin{document}
+{\color{blue!55!black}\small RESEARCH NOTE \hfill EXPERIMENT012 \quad | \quad 11 DECEMBER 2026}\par
+\vspace{4mm}
+{\LARGE\bfseries A naive dense-inversion baseline\\for spectral penalized least squares\par}
+{\large Technical note and numerical appendix}\par
+\textit{Prepared for academic discussion}\par
+Heriberto Espino-Montelongo\par
+Universidad de las Am\'ericas Puebla
+\section*{Purpose and main finding}
+The literal computation of the smoother provides a reference for the spectral pointwise formulation in \textit{Spectral Methods for Smoothing Parameter Selection in Penalized Least Squares}. At $n=512$, right-only SVD takes 46.79 ms for a complete 100-candidate CV search and 38.97 ms for GCV, versus 595.08 and 592.12 ms for naive dense inversion (12.7 and 15.2 times faster, respectively). All 24 dense searches pass the prescribed numerical parity checks.
+\section*{Mathematical equivalence}
+Let $D_d\in\mathbb R^{r\times n}$ denote the forward difference matrix, $r=n-d$, and $Q_d=D_d^\top D_d$. For unweighted observations and $\mu=0$,
+\[
+ H_\lambda=(I_n+\lambda Q_d)^{-1},\quad
+ \widehat\tau=H_\lambda y,\quad S_d(\lambda)=\frac{n-\tr H_\lambda}{r}.
+\]
+For the reduced SVD $D_d=U\Sigma V^\top$, define $\rho_j=\sigma_j^2>0$, $w_j=\lambda\rho_j/(1+\lambda\rho_j)$, $z=V^\top y$, and $B=V\odot V$. Then
+\[
+ H_\lambda=I_n-V\operatorname{diag}(w)V^\top,\qquad
+ S_d(\lambda)=r^{-1}\sum_jw_j .
+\]
+The residuals are $e=V(w\odot z)$, leverage complements are $a=Bw$, and the criteria are
+\[
+ \CV(\lambda)=n^{-1}\sum_i(e_i/a_i)^2,\qquad
+ \GCV(\lambda)=\frac{n\sum_jw_j^2z_j^2}{(\sum_jw_j)^2}.
+\]
+Dense inversion explicitly constructs $H_\lambda$ at every candidate. Spectral scoring does not require constructing that matrix. After preparation the costs are $O(n^3)$ for dense inversion, $O(r)$ for spectral smoothness and GCV, and $O(nr)$ for spectral CV. Structured banded selected inversion costs $O(nd^2)$ and remains a meaningful competing method. The measured rankings are implementation-specific.
+\clearpage
+\appendix
+\section{Matched criterion benchmark}
+The primary design uses $n=64,128,256,512$, $d=3$, $\mu=0$, seeds 101--103, the beta-mixture signal with Gaussian errors of SD 0.5, and 100 interior smoothness targets $s_j=j/101$. All five backends receive identical penalties; one BLAS thread and rotated order. The common inversion is timed separately.
+\input{\pubdir/timing_table.tex}
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{\pubdir/timing.pdf}
+\caption{Archived first-score and complete-search timings. Stars denote partial elapsed times, not completed searches.}
+\end{figure}
+\clearpage
+\section{Separate smoothness-inversion benchmark}
+Both algorithms use Brent root-finding in $u=\log\lambda$ with identical padded spectral brackets, absolute root tolerance $10^{-12}$ and relative tolerance $10^{-14}$. The spectral evaluator uses
+\[
+ S_d(e^u)=r^{-1}\sum_j\operatorname{sigmoid}(u+\log\rho_j).
+\]
+Shared singular-value preparation is charged separately, and the dense evaluator additionally forms its Gram matrix. All 1200 targets per method satisfy the $10^{-8}$ spectral-reference recovery tolerance. The maximum recovery errors are $2.6313\times10^{-14}$ (spectral) and $1.390\times10^{-9}$ (dense). This numerical reference is not an exact-arithmetic certificate.
+\input{\pubdir/mapping_table.tex}
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=.65\textwidth]{\pubdir/mapping.pdf}
+\caption{Archived inverse-map elapsed times excluding the common bracket preparation.}
+\end{figure}
+At $n=512$, the ratio of displayed median stage times is $7323.68/6.62\approx1106.3$. Including common preparation once yields $(7323.68+14.35)/(6.62+14.35)\approx350$, an illustrative ratio of sums of medians, not a measured end-to-end median.
+\section{Numerical validation and provenance}
+\input{\pubdir/findings.tex}
+Dense maximum scaled score discrepancy $1.6181\times10^{-8}$ and selected-fit discrepancy $9.861\times10^{-9}$ satisfy the $2\times10^{-6}$ tolerance; every dense minimum index agrees with SVD. Banded failures occur at candidate 100 under the strict $10^{-7}$ scaled KKT cutoff. Earlier Experiment010 passed independent parity for all Banded searches at $10^{-6}$. No prior experiment was rerun to prepare this note.
+
+\small Source: \href{https://github.com/heri-espino/trendestimation/actions/runs/48930036678}{PC08 run 48930036678}; \href{https://github.com/heri-espino/trendestimation/tree/5413258a42c832435b1d893a16a28a95f451868c/paper/csda-numerical-methods-for-cv-I/experiments/experiment012/publication}{immutable numerical archive 5413258a}. Python 3.11.17, NumPy 2.4.6, SciPy 1.17.1, MKL, one BLAS thread.
+\end{document}

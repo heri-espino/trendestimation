@@ -1,0 +1,41 @@
+\subsection{Retained-SVD selection algorithm}
+\label{sec:spectral-pseudocode}
+The complete finite-grid calculation can be expressed
+compactly as follows. The geometry and penalty map
+are shared across series, while $z$ depends on the data.
+Let $\mathcal S$ be the declared candidate set.
+\par\smallskip\hrule\smallskip
+\noindent\textbf{Algorithm 1. Smoothness-indexed selection}
+\label{alg:retained-svd}
+\begin{enumerate}[leftmargin=*,itemsep=2pt,topsep=3pt]
+\item Factor $D_d=U\Sigma V^\top$ once;
+set $\rho=\sigma\odot\sigma$ and $B=V\odot V$
+if CV is requested.
+\item Project $z=V^\top y-\mu(U^\top\mathbf1_r)\oslash\sigma$.
+\item For each $s\in\mathcal S$:
+\begin{enumerate}[leftmargin=*,label=\alph*.,itemsep=1pt,topsep=2pt]
+\item Solve $\lambda=\Lambda_{n,d}(s)$ using
+\eqref{eq:bracket}; obtain $w$ and check the mapping.
+Use the analytic endpoint values at $s=0,1$.
+\item Compute $\RSS=\|w\odot z\|^2$ and $\nu=n-rS_d(\lambda)$.
+For CV/GCV use $v=w$ if $s>0$ and $v=\rho$ at $s=0$ (right limit).
+\item Evaluate the requested criteria via
+\eqref{eq:cv-spectrum} with $v$ in place of $w$ for CV/GCV,
+and \eqref{eq:ic} with the actual $\RSS,\nu$;
+and, if the noise variance is supplied, \eqref{eq:sure};
+retain the best admissible candidate of each criterion.
+Flag mapping and diagnostic failures.
+\end{enumerate}
+\item Return each selected $(s^\star,\lambda^\star)$
+and reconstruct $\widehat\tau=y-V(w^\star\odot z)$
+using the actual, unrescaled weights.
+\end{enumerate}
+\hrule\smallskip
+This algorithm minimizes over the declared grid, not
+necessarily the continuous domain. It realizes
+Theorem~\ref{thm:svdwork}; ordinary CV requires
+$O(nr)$ work per candidate-series pair, versus $O(r)$
+for projected scalar scores. The endpoint convention
+for CV/GCV is not an unpenalized deletion fit, and
+the residual-BIC restriction is not a global repair
+of Proposition~\ref{prop:bic}.

@@ -1,0 +1,130 @@
+"""Render only (no new searches): validated three-order results, Experiment031 style."""
+import argparse
+import csv
+import hashlib
+import importlib.util
+import itertools
+import json
+from pathlib import Path
+import numpy as np
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
+
+HERE = Path(__file__).resolve().parent
+OUT = HERE / "outputs"
+PREVIOUS = HERE.parent / "experiment031"
+SOURCE_BLOB = "a0f94c5e4fedaa9b47edbe36f8d5ba49eeec87b0"
+spec = importlib.util.spec_from_file_location("previous_style", PREVIOUS / "render.py")
+prev = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(prev)
+
+def read(path):
+    with path.open(newline="", encoding="utf-8") as stream:
+        return list(csv.DictReader(stream))
+
+def blob(data):
+    return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+
+def verify(source):
+    raw = source / "results/full/matched_timing_benchmark/new_timings.csv"
+    data = raw.read_bytes()
+    lf = data.replace(b"\r\n", b"\n")
+    assert SOURCE_BLOB in {blob(data), blob(lf), blob(lf.replace(b"\n", b"\r\n"))}, "Unexpected source timing blob"
+    rows = read(raw)
+    expected = set(itertools.product((1,2,3), prev.NS, prev.MS, prev.CS, range(31), prev.METHODS))
+    seen = set()
+    groups = {}
+    for row in rows:
+        key = (int(row["d"]), int(row["n"]), int(row["M"]), row["criterion"], int(row["seed"]), row["method"])
+        assert key in expected and key not in seen
+        seen.add(key)
+        assert row["status"] == "complete" and int(row["completed"]) == int(row["planned"]) == key[2]
+        assert row["same_minimum"] == "1" and float(row["regret"]) == 0
+        groups.setdefault(key[:4] + key[5:], []).append(row)
+    assert seen == expected
+    summary = read(OUT / "cell_summary.csv")
+    index = {}
+    for row in summary:
+        key = (int(row["d"]), int(row["n"]), int(row["M"]), row["criterion"], row["method"])
+        assert key not in index and len(groups[key]) == int(row["count"]) == 31
+        for metric in ("first_ms", "total_ms"):
+            vals = [float(x[metric]) for x in groups[key]]
+            assert all(np.isfinite(v) and v > 0 for v in vals)
+            np.testing.assert_allclose(float(row[metric+"_median"]), np.median(vals), rtol=1e-12, atol=0)
+        index[key] = row
+    assert set(index) == set(groups)
+    # Verify the unchanged beta and forecast illustrations against the new data.
+    new = source / "results/full/reference_and_forecasting"
+    old = HERE.parent / "experiment021/outputs"
+    new_series = read(new / "forecast_series.csv")
+    old_series = read(old / "linear_forecast_series.csv")
+    assert len(new_series) == len(old_series) == 128
+    fields = ("x", "signal", "observation") + tuple(f"d{d}_{c}" for d in (1,2,3) for c in prev.CS)
+    for k in fields:
+        np.testing.assert_allclose([float(r[k]) for r in new_series], [float(r[k]) for r in old_series], rtol=2e-5, atol=2e-7, err_msg=k)
+    assert [r["region"] for r in new_series] == [r["region"] for r in old_series]
+    roots = read(source / "results/full/cv_nonconvexity/stationary_points.csv")
+    old_roots = read(HERE.parent / "experiment005/outputs/stationary.csv")
+    assert len(roots) == len(old_roots) == 3
+    for k in ("log_lambda", "smoothness", "cv_rmse"):
+        np.testing.assert_allclose(sorted(float(r[k]) for r in roots), sorted(float(r[k]) for r in old_roots), rtol=2e-5, atol=2e-7)
+    return index
+
+def render(index):
+    # Reuse the exact style implementation, including the palette, detached
+    # spines, markers, 600-dpi saving and Arial font verification.
+    palette = prev.configure_palette()
+    old = json.loads((PREVIOUS / "outputs/manifest.json").read_text(encoding="utf-8"))
+    assert palette["styles"] == old["palette"]["styles"], "Original palette did not reproduce"
+    prev.OUT = OUT
+    for metric, name in (("first_ms", "first_score"), ("total_ms", "total_elapsed")):
+        values = [float(r[metric+"_median"]) for r in index.values()]
+        for log in (True, False):
+            name2 = name + ("_log" if log else "")
+            sc = old["scales"][name2]
+            low, high = sc["limits"]
+            assert max(values) <= high and (not log or min(values) >= low), "Original scale would clip data"
+            for d in (1, 2, 3):
+                fig, axes = plt.subplots(2, 3, figsize=(7.15, 3.85), sharex=True, sharey=True)
+                fig.subplots_adjust(left=.16, right=.98, bottom=.17, top=.83, hspace=.35, wspace=.30)
+                for i, M in enumerate(prev.MS):
+                    for j, c in enumerate(prev.CS):
+                        ax = axes[i,j]
+                        for m, col, mk, alpha in zip(prev.METHODS, prev.COLORS, prev.MARKERS, prev.ALPHAS):
+                            rr = [index[d,n,M,c,m] for n in prev.NS]
+                            v = [float(r[metric+"_median"]) for r in rr]
+                            ax.plot(range(len(prev.NS)), v, color=col, lw=1.2, alpha=alpha, marker="None", linestyle="-")
+                            ax.plot(range(len(prev.NS)), v, color=col, marker=mk, ls="none", ms=4.2,
+                                    markerfacecolor=col, markeredgewidth=.65, alpha=alpha, zorder=5, clip_on=False)
+                        if log:
+                            ax.set_yscale("log")
+                        else:
+                            ax.set_yticks(sc["ticks"])
+                            ax.ticklabel_format(axis="y", style="sci", scilimits=(-2,4))
+                        ax.set_xticks(range(len(prev.NS)), labels=[str(x) for x in prev.NS])
+                        ax.set_xlim(-.35, len(prev.NS)-1+.35)
+                        ax.set_ylim(*( (low/1.18,high*1.04) if log else (low-.055*(high-low),high+.015*(high-low)) ))
+                        prev.style_axes(ax, xbounds=(0,len(prev.NS)-1), ybounds=(low,high))
+                        ax.tick_params(axis="x", bottom=True, labelbottom=i==1, labelsize=7, rotation=0)
+                        ax.tick_params(axis="y", left=True, labelleft=j==0, labelsize=8)
+                        if i==0: ax.set_title(c.upper(), fontsize=10, pad=6)
+                        if j==0: ax.set_ylabel(f"$M={M}$\nTime (ms)", labelpad=6)
+                        if i==1: ax.set_xlabel("$n$", labelpad=2)
+                handles = [Line2D([0],[0],color=col,alpha=alpha,lw=1.2,marker=mk,ms=4.2,label=label)
+                           for col,mk,label,alpha in zip(prev.COLORS,prev.MARKERS,prev.LABELS,prev.ALPHAS)]
+                fig.legend(handles=handles,loc="upper center",bbox_to_anchor=(.5,.995),ncol=5,frameon=False,fontsize=8,columnspacing=1.3,handlelength=1.7)
+                prev.save(fig, f"{name2}_d{d}")
+    (OUT / "render_manifest.json").write_text(json.dumps({
+        "source_blob": SOURCE_BLOB, "cells": len(index), "figures": 12,
+        "palette": palette, "same_plot_scales": True, "old_beta_and_forecast_parity": True,
+        "hashes": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(OUT.iterdir()) if p.is_file() and p.name != "render_manifest.json"}
+    }, indent=2)+"\n", encoding="utf-8")
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--source", type=Path, required=True, help="Local spectral-pls-reproducibility checkout")
+    args = parser.parse_args()
+    render(verify(args.source.resolve()))
+    print("Verified 19,530 records and 630 medians; rendered 12 dashboards without benchmarking.")

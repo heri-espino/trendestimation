@@ -1,0 +1,139 @@
+\subsection{Curvature of ordinary CV}
+\label{sec:cv-nonconvex}
+Let $q=e\oslash a$ be the vector of deletion residuals
+from \eqref{eq:score-reductions}, and write
+$C(\lambda)=n^{-1}q^\top q$.
+Primes below denote differentiation in $\lambda$.
+Since $e=V(w\odot z)$ and $a=Bw$,
+\begin{equation}\label{eq:weight-curvature}
+w_j'=\frac{\rho_j}{(1+\lambda\rho_j)^2},
+\qquad
+w_j''=-\frac{2\rho_j^2}{(1+\lambda\rho_j)^3}.
+\end{equation}
+The first and second derivatives of $e$ and $a$
+are obtained by replacing $w$ by $w'$ and $w''$.
+Differentiating the identity $a\odot q=e$ gives
+\begin{equation}\label{eq:deletion-curvature}
+\begin{aligned}
+q'&=(e'-a'\odot q)\oslash a,\\
+q''&=(e''-a''\odot q-2a'\odot q')\oslash a.
+\end{aligned}
+\end{equation}
+Thus the exact derivatives of ordinary CV are
+\begin{equation}\label{eq:cv-curvature}
+\begin{aligned}
+C'&=\frac2n q^\top q',\\
+C''&=\frac2n\bigl(\|q'\|^2+q^\top q''\bigr).
+\end{aligned}
+\end{equation}
+All these expressions use the retained spectrum and
+matrix-vector products, with the same $O(nr)$
+arithmetic order as the CV score.
+
+Let $F(s)=C(\Lambda_{n,d}(s))$ and
+$G(s)=\sqrt{F(s)}$. The smoothness map satisfies
+$S_d'>0$ and $S_d''<0$ on the interior.
+By the inverse-function and chain rules,
+\begin{equation}\label{eq:s-cv-curvature}
+\begin{aligned}
+F'(s)&=\frac{C'}{S_d'},\\
+F''(s)&=\frac{C''S_d'-C'S_d''}{(S_d')^3},\\
+G'(s)&=\frac{F'}{2\sqrt F},\\
+G''(s)&=\frac{2FF''-(F')^2}{4F^{3/2}},
+\end{aligned}
+\end{equation}
+where the $\lambda$-dependent terms are evaluated at
+$\lambda=\Lambda_{n,d}(s)$ and the formulas for $G$
+apply wherever $F>0$. In particular,
+\begin{equation}\label{eq:rmse-convexity-condition}
+\begin{aligned}
+G''(s)\geq0\quad\Longleftrightarrow\quad
+&2C(C''S_d'-C'S_d'')\\
+&\geq (C')^2S_d'.
+\end{aligned}
+\end{equation}
+This is a pointwise necessary and sufficient curvature
+condition for positive CV. Its sign is data-dependent:
+the term $q^\top q''$ in \eqref{eq:cv-curvature}
+need not be nonnegative, and the change of coordinate
+introduces another term involving $C'$. Even strict
+concavity of $S_d$ therefore supplies no general
+convexity guarantee for either $F$ or $G$.
+
+\begin{proposition}[CV is not generally convex in $S$]
+\label{prop:cv-nonconvex}
+There exist finite-difference PLS problems with fixed
+numeric reference for which both $F$ and $G$ have
+strictly negative curvature on a nonempty open interval
+of $(0,1)$.
+\end{proposition}
+\begin{proof}
+Appendix~\ref{app:cv-witness} gives an exact rational
+witness with $F''(0^+)<0$ and $F(0)>0$.
+Continuity and \eqref{eq:s-cv-curvature} imply
+$F''<0$ and $G''<0$ on an interior neighborhood.
+\end{proof}
+
+Nonconvexity is not universal: for $r=1$ the common
+spectral weight cancels and CV is constant. Nor does
+nonconvexity alone imply multiple minima. Strict
+monotonicity of $S_d$ preserves local and global minima;
+taking a square root also preserves minimizers. The
+noisy-sine illustration in Section~\ref{sec:cv-sine}
+shows why local refinement may require several starts.
+
+\subsection{Rational stationarity}
+\label{sec:cv-sturm}
+The exact CV objective admits an additional algebraic
+description without numerical singular vectors. Let
+$u=Q_dy-\mu D_d^\top\mathbf1_r$ and
+$A_x=I+xQ_d$. The normal equation implies
+$e_x=xA_x^{-1}u$ and
+$I-H_x=xA_x^{-1}Q_d$.
+Writing $\operatorname{adj}$ for the classical adjugate,
+define the polynomials
+\begin{equation}\label{eq:cv-polynomials}
+\begin{aligned}
+p_i(x)&=[\operatorname{adj}(A_x)u]_i,\\
+b_i(x)&=[\operatorname{adj}(A_x)Q_d]_{ii}.
+\end{aligned}
+\end{equation}
+Then $q_i(x)=p_i(x)/b_i(x)$ for $x>0$.
+By Proposition~\ref{prop:deletion},
+$b_i(x)>0$ because
+$b_i(x)=\det(A_x)(1-h_i)/x$.
+Hence
+\begin{equation}\label{eq:rational-gradient}
+C'(x)=\frac2n\sum_i
+\frac{p_i(p_i'b_i-p_ib_i')}{b_i^3}.
+\end{equation}
+Multiplying by the positive polynomial
+$\prod_i b_i^3$ gives a polynomial numerator
+$N(x)$ with the same sign as $C'(x)$ on $(0,\infty)$.
+The strict monotonicity of $S_d$ implies that the
+interior stationary points and their classifications are
+preserved by $s=S_d(x)$. Where $C>0$ the RMSE
+derivative has the same zeros; minima of the two scores
+coincide even at $C=0$.
+
+For rational $y$ and $\mu$ the polynomial coefficients
+are rational, so exact Sturm root isolation is possible
+\citep[Ch.~10]{basupollackroy2006}. If $N\equiv0$,
+$C$ is constant; otherwise first use its square-free part
+to count distinct positive real roots. A Sturm sequence
+starts with that part and its derivative, followed by
+negative polynomial remainders until a nonzero constant
+is reached. The difference of sign variations at
+$0^+$ and $+\infty$ is the number of positive roots.
+Classify each isolated root by the sign of the original
+$N$ on either side: a negative-to-positive change gives
+a strict local minimum, a positive-to-negative change a
+strict maximum, and an unchanged sign neither. Include
+both endpoints when seeking a global minimum. Exact
+root isolation and comparison of the corresponding
+algebraic objective values can certify the global
+solution; Sturm counts roots, not global optima by itself.
+For arbitrary floating-point input an exact certificate
+pertains to the chosen rational encoding; coefficient
+growth and root separation may make this expensive.
+

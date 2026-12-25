@@ -1,0 +1,1 @@
+Formal Sections 5 and 6: PC08 run 49866659372, source 5b7ed2bc4e7a6be1be66320eff3aeee8d679683c; figures and numerical results unchanged; reproducibility and data/code availability pending. PDF SHA256 BA35A67D72252092DC32A1B981FF2258915BE2862B94D9AE67D09E388434024E. Automated layout, font and reference checks passed; human visual review outstanding.

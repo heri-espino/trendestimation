@@ -1,0 +1,3 @@
+# Experiment024 — final 1000 ms timing display
+
+Render-only visual correction to Experiment023: separate the two off-scale labels within each lower panel, and locate the arrows at the actual line crossings. Keep all 300 medians and 240 connecting segments unchanged. Figure 2 stays at its original Experiment022 path. Figure 3 uses 0–1000 ms with ticks every 250 ms. Experiment023 is preserved as an intermediate render. Reproduce with `python paper/csda-numerical-methods-for-cv-I/experiments/experiment024/run.py`. No timing rerun or merge.

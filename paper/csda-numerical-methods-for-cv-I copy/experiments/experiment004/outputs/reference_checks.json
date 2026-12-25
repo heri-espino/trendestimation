@@ -1,0 +1,128 @@
+[
+  {
+    "method": "SVD",
+    "criterion": "cv",
+    "lambda_": 0.02,
+    "value": 2.6965333095262807,
+    "reference": 2.6965333095262856
+  },
+  {
+    "method": "SVD",
+    "criterion": "gcv",
+    "lambda_": 0.02,
+    "value": 3.6033483367414902,
+    "reference": 3.6033483367415
+  },
+  {
+    "method": "Gram",
+    "criterion": "cv",
+    "lambda_": 0.02,
+    "value": 2.6965333095262847,
+    "reference": 2.6965333095262856
+  },
+  {
+    "method": "Gram",
+    "criterion": "gcv",
+    "lambda_": 0.02,
+    "value": 3.6033483367414956,
+    "reference": 3.6033483367415
+  },
+  {
+    "method": "Banded",
+    "criterion": "cv",
+    "lambda_": 0.02,
+    "value": 2.696533309526286,
+    "reference": 2.6965333095262856
+  },
+  {
+    "method": "Banded",
+    "criterion": "gcv",
+    "lambda_": 0.02,
+    "value": 3.6033483367414805,
+    "reference": 3.6033483367415
+  },
+  {
+    "method": "SVD",
+    "criterion": "cv",
+    "lambda_": 1.0,
+    "value": 1.5429320788434362,
+    "reference": 1.542932078843437
+  },
+  {
+    "method": "SVD",
+    "criterion": "gcv",
+    "lambda_": 1.0,
+    "value": 1.917985053618441,
+    "reference": 1.917985053618441
+  },
+  {
+    "method": "Gram",
+    "criterion": "cv",
+    "lambda_": 1.0,
+    "value": 1.5429320788434373,
+    "reference": 1.542932078843437
+  },
+  {
+    "method": "Gram",
+    "criterion": "gcv",
+    "lambda_": 1.0,
+    "value": 1.917985053618441,
+    "reference": 1.917985053618441
+  },
+  {
+    "method": "Banded",
+    "criterion": "cv",
+    "lambda_": 1.0,
+    "value": 1.5429320788434373,
+    "reference": 1.542932078843437
+  },
+  {
+    "method": "Banded",
+    "criterion": "gcv",
+    "lambda_": 1.0,
+    "value": 1.917985053618441,
+    "reference": 1.917985053618441
+  },
+  {
+    "method": "SVD",
+    "criterion": "cv",
+    "lambda_": 100.0,
+    "value": 1.114093817005913,
+    "reference": 1.1140938170059165
+  },
+  {
+    "method": "SVD",
+    "criterion": "gcv",
+    "lambda_": 100.0,
+    "value": 1.2481594783203784,
+    "reference": 1.2481594783203773
+  },
+  {
+    "method": "Gram",
+    "criterion": "cv",
+    "lambda_": 100.0,
+    "value": 1.1140938170059156,
+    "reference": 1.1140938170059165
+  },
+  {
+    "method": "Gram",
+    "criterion": "gcv",
+    "lambda_": 100.0,
+    "value": 1.2481594783203793,
+    "reference": 1.2481594783203773
+  },
+  {
+    "method": "Banded",
+    "criterion": "cv",
+    "lambda_": 100.0,
+    "value": 1.1140938170059147,
+    "reference": 1.1140938170059165
+  },
+  {
+    "method": "Banded",
+    "criterion": "gcv",
+    "lambda_": 100.0,
+    "value": 1.2481594783203804,
+    "reference": 1.2481594783203773
+  }
+]

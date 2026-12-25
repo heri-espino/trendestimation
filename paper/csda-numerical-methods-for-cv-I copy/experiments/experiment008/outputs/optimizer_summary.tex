@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\centering\small
+\caption{CV selector comparison over 12 publication series. One-shot time includes shared SVD setup; evaluation counts are unique cached penalties, not iterations.}
+\label{tab:optimizer-comparison}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Method & Coordinate & Valid & Selection ms & One-shot ms & Evaluations & CV RMSE & Gap (\%)\\
+\midrule
+Grid-100 & $\lambda$ & 12/12 & 3.51 & 6.77 & 100 & 0.536893 & 0.004219\\
+Grid-100 & $S$ & 12/12 & 13.32 & 16.57 & 100 & 0.537186 & 0.04211\\
+Brent & $\lambda$ & 12/12 & 3.39 & 6.61 & 105 & 0.536880 & -5.24e-05\\
+Brent & $S$ & 12/12 & 30.66 & 33.88 & 199 & 0.536880 & -5.24e-05\\
+Newton & $\lambda$ & 12/12 & 6.59 & 10.75 & 138 & 0.536880 & -5.24e-05\\
+Newton & $S$ & 12/12 & 42.49 & 46.89 & 230 & 0.536880 & -5.24e-05\\
+Secant & $\lambda$ & 12/12 & 5.01 & 8.43 & 137 & 0.536880 & -5.24e-05\\
+Secant & $S$ & 12/12 & 38.71 & 41.98 & 230 & 0.536880 & -5.24e-05\\
+Bisection & $\lambda$ & 12/12 & 4.94 & 8.27 & 136 & 0.536880 & -5.24e-05\\
+Bisection & $S$ & 12/12 & 38.31 & 41.64 & 227 & 0.536880 & -5.24e-05\\
+L-BFGS-B & $\lambda$ & 12/12 & 4.20 & 7.47 & 105 & 0.536880 & -5.24e-05\\
+L-BFGS-B & $S$ & 12/12 & 30.99 & 34.21 & 201 & 0.536880 & -5.24e-05\\
+\bottomrule
+\end{tabular}
+\end{table*}

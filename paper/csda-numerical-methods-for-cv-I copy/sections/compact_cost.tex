@@ -1,0 +1,15 @@
+\subsection{Cost and numerical qualifications}\label{sec:complexity}
+For $M$ interior candidate smoothness values, $R$ series of the same length and order, $c$ criteria, and at most $I$ spectral-sum evaluations per smoothness inversion, the complete retained-SVD grid has work
+\begin{equation}\label{eq:svdwork}
+\begin{aligned}
+O(&nr^2+MIr+Rnr\\
+  &+MRcr+\chi_{\mathrm{CV}}MRnr),
+\end{aligned}
+\end{equation}
+where $\chi_{\mathrm{CV}}$ indicates ordinary CV. The terms account respectively for the factorization, mapping, series projections, scalar criteria and exact CV diagnostics. Working storage is $O(nr+M+Rn)$ when inputs and best-score summaries are retained; leverages can be shared across series. Each additional CV refinement evaluation requires $O(nr)$ work after preparation, plus inversion if evaluated in $s$.
+
+The banded normal system has half-bandwidth $d$. Banded Cholesky and selected inversion supply a fit and leverage diagonal with $O(nd^2)$ factor/diagnostic work, $O(nd)$ storage and $O(nd)$ work per right-hand side \citep{weinert2007,golubvanloan2013,erisman1975}. For fixed small $d$ and large $n$ this is a strong alternative, in particular for ordinary CV. The retained SVD avoids repeated dense factorization and supplies inexpensive scalar spectral scores and smoothness mapping, but does not imply universal superiority over banded methods. A detailed structured-method comparison is retained in the accompanying source archive.
+
+For the primal system, the positive spectrum gives
+$\kappa_2(A_\lambda)=1+\lambda\rho_{\max}\le 1+\lambda4^d$,
+since $\|D_d\|_1,\|D_d\|_\infty\le 2^d$. Direct SVD avoids explicit Gram formation but does not eliminate finite-precision errors. Use stable logistic weights in $\log\lambda$, evaluate leverage complements directly and check inversion convergence; the exact endpoint fits are given by Corollary~\ref{cor:endfits}. No measured runtime or general accuracy ranking is claimed.

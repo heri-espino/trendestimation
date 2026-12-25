@@ -1,0 +1,25 @@
+\subsection{Beta-mixture test signal and CV stationary points}
+\label{sec:cv-beta}
+Following the nonlinear test function in \citet[Eq.~(24)]{cortes2017}, also attributed there to \citet{wahba1985} and \citet{krivobokova2013}, define
+\begin{equation}\label{eq:beta-trend}
+f(x)=0.6\beta_{30,17}(x)+0.4\beta_{3,11}(x),
+\quad 0\le x\le1,
+\end{equation}
+where
+\[
+\beta_{a,b}(x)=
+\frac{\Gamma(a+b)}{\Gamma(a)\Gamma(b)}
+x^{a-1}(1-x)^{b-1}.
+\]
+Both experiments use $x_i=(i-1)/(n-1)$ and $y_i=f(x_i)+0.5\varepsilon_i$, with independent standard-normal errors and no seasonality, corresponding to the low-noise setting of \citet{cortes2017}. The stationary-point example uses $\mu=0$; the timing study uses the observed-difference reference (Section~\ref{sec:selector-comparison}).
+
+To illustrate multiple CV minima in a longer series, we consider a selected realization with $n=64$, $d=3$ and $\mu=0$, generated using random seed 32. The analytic derivative is evaluated on a uniform grid of 6,001 log-penalties in $[-15,35]$. Sign-changing brackets are refined numerically, and the interior stationary points with $0.001<s<0.99999$ are retained. The detected minima are independently evaluated by explicit leave-one-out refitting.
+
+Two distinct local minima occur at $s=0.3164$ and $s=0.8597$, with corresponding CV root mean squared errors of $0.5666$ and $0.5629$. Figure~\ref{fig:beta-minima} displays the fitted trends and criterion profile. Reconstruction RMSE, computed as $\{n^{-1}\sum_i[\widehat\tau_i-f(x_i)]^2\}^{1/2}$, is $0.3857$ at the first minimum and $0.1704$ at the second. In this deliberately selected realization, a $0.65\%$ reduction in CV RMSE accompanies a $55.8\%$ reduction in reconstruction RMSE. Thus similar validation scores can accompany substantially different fits to the generating signal. Estimating the prevalence of this behavior would require a separate simulation study.
+\begin{figure}[pos=!tbp]
+\centering
+\includegraphics[width=.95\textwidth]{experiments/experiment031/outputs/beta_illustration.pdf}
+\caption{Selected beta-mixture realization: observed series and competing local-minimum fits (left), and CV RMSE versus normalized smoothness (right). Markers indicate numerically detected stationary points.}
+\label{fig:beta-minima}
+\end{figure}
+

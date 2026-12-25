@@ -1,0 +1,20 @@
+\section{Spectral computation and smoothing-parameter search}\label{sec:algorithms}
+\subsection{Spectral preparation}
+The positive right singular vectors and squared singular values determine the smoother, leverage complements and smoothness. A nonzero reference additionally requires $g$, which follows from $D_dV=U\Sigma$:
+\begin{equation}\label{eq:right-reference}
+g=\diag(\rho)^{-1}V^\top D_d^\top\mathbf1_r.
+\end{equation}
+For $\mu=0$, the reference projection is unnecessary; smoothness inversion alone requires only the positive eigenvalues. The two-sided reduced SVD retains all positive modes and obtains $g$ through the left singular coordinates, avoiding the potentially sensitive division by small $\rho_j$ in \eqref{eq:right-reference}.
+
+\paragraph{Right-only preparation.}
+Since $D_d^\top D_d=V\diag(\rho)V^\top$, the identity
+\[
+H_\lambda=I-V\diag(w)V^\top
+\]
+requires only the positive eigenpairs $(\rho_j,v_j)$ of $Q_d$, equivalently the positive singular values and right singular vectors of $D_d$. LAPACK \texttt{DGESVD} (\texttt{JOBU=N}, \texttt{JOBVT=S}) computes the complete right singular basis \citep{lapack_dgesvd_docs}. Compared with a two-sided reduced SVD, singular-vector output storage decreases from $r^2+nr$ to $nr$ entries, a reduction factor $1+r/n=2-d/n$. Both dense SVD variants retain $O(nr^2)$ preparation complexity. For $\mu\ne0$, the reference projection in \eqref{eq:right-reference} incurs additional work and sensitivity to small eigenvalues.
+
+The positive eigenpairs of the symmetric banded $Q_d$ yield the same exact smoother and criteria. With $\kappa_+$ denoting the ratio of largest to smallest positive singular values,
+\begin{equation}\label{eq:gram-conditioning}
+\kappa_+(Q_d)=\kappa_+(D_d)^2.
+\end{equation}
+An eigensolver on explicitly formed $Q_d$ may therefore lose relative accuracy in small positive eigenvalues \citep{golubreinsch1970,golubvanloan2013}. Direct SVD avoids the squared condition number of the explicit Gram matrix. Both formulations retain all positive modes, with the nullspace represented implicitly.

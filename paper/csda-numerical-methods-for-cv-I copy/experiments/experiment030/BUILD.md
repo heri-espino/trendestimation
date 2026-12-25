@@ -1,0 +1,1 @@
+Experiment030: PC08 run 49861412224, source 160e44782c06e843002b5a4b005f1229d55a7f8b; 840 timing values and scales unchanged, detached axes, single-column CAS, nine archived forecast paths verified. PDF SHA256 EAC0AE93CAF6D25D80AE99336ABC94905B5639251F5FB9E206B74EB0AFE19291. Automated layout, font and reference checks passed; human visual review outstanding. No benchmark rerun.

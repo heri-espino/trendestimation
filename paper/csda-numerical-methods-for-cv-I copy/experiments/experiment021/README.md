@@ -1,0 +1,5 @@
+# Experiment021 — final linear forecast presentation
+
+Author-requested figure-only revision. Reuse nine linear-signal paths (d=1,2,3; CV/GCV/SURE) verbatim from Experiment020, verify its manifest, empirical reference, continuation constraint and RMSE. All axes linear. Keep the original three-panel layout with signal-range zoom in the CV panel; include uncropped RMSE bars and numeric future RMSE labels. Export full-range and zoomed three-selector plots on linear axes, PDF/PNG/SVG, the nine selected-order records and 1152 pointwise values. No numerical reoptimization. Preserve all earlier experiments, including quadratic, beta and zero-order results. Remove the quadratic figure and zero-order discussion from the manuscript only, retain the short high-order caution. Author authorized integration into main after a successful PC08 build and verification.
+
+Reproduce: `python paper/csda-numerical-methods-for-cv-I/experiments/experiment021/run.py` in the trendestimation environment, clean output directory.

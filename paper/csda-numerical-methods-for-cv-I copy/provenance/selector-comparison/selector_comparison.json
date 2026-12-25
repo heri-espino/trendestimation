@@ -1,0 +1,186 @@
+{
+  "n": 64,
+  "d": 3,
+  "mu": 0,
+  "seed": 32,
+  "noise_sd": 0.4,
+  "log_penalty_scan": [
+    -25,
+    35,
+    6001
+  ],
+  "numpy_version": "2.4.6",
+  "results": {
+    "CV": {
+      "selected": {
+        "log_lambda": 10.16018024485801,
+        "penalty": 25852.956502275938,
+        "S": 0.9602277100678699,
+        "df": 5.4261096858599345,
+        "CV_RMSE": 0.4240420451119998,
+        "GCV_RMSE": 0.42884783316671,
+        "trend_RMSE": 0.0684983980216999,
+        "objective": 0.17981165602276727
+      },
+      "local_minima": [
+        {
+          "log_lambda": -3.1202412485513653,
+          "penalty": 0.04414651685166856,
+          "S": 0.3214462480655086,
+          "df": 44.391778868003975,
+          "CV_RMSE": 0.4537767534481276,
+          "GCV_RMSE": 0.4698085093791884,
+          "trend_RMSE": 0.3070170074738463,
+          "objective": 0.20591334196992278
+        },
+        {
+          "log_lambda": 10.16018024485801,
+          "penalty": 25852.956502275938,
+          "S": 0.9602277100678699,
+          "df": 5.4261096858599345,
+          "CV_RMSE": 0.4240420451119998,
+          "GCV_RMSE": 0.42884783316671,
+          "trend_RMSE": 0.0684983980216999,
+          "objective": 0.17981165602276727
+        }
+      ],
+      "status": "best_detected_candidate_and_endpoints"
+    },
+    "GCV": {
+      "selected": {
+        "log_lambda": 10.428728355166266,
+        "penalty": 33817.31928662499,
+        "S": 0.9630505077260008,
+        "df": 5.253919028713952,
+        "CV_RMSE": 0.4240862260929516,
+        "GCV_RMSE": 0.42878714842936316,
+        "trend_RMSE": 0.06946386634729827,
+        "objective": 0.1838584186581847
+      },
+      "local_minima": [
+        {
+          "log_lambda": -3.223027802189244,
+          "penalty": 0.03983426520879607,
+          "S": 0.30768963708689456,
+          "df": 45.23093213769943,
+          "CV_RMSE": 0.4538421349707766,
+          "GCV_RMSE": 0.4697566813314613,
+          "trend_RMSE": 0.31129139244784254,
+          "objective": 0.2206713396555481
+        },
+        {
+          "log_lambda": 10.428728355166266,
+          "penalty": 33817.31928662499,
+          "S": 0.9630505077260008,
+          "df": 5.253919028713952,
+          "CV_RMSE": 0.4240862260929516,
+          "GCV_RMSE": 0.42878714842936316,
+          "trend_RMSE": 0.06946386634729827,
+          "objective": 0.1838584186581847
+        }
+      ],
+      "status": "best_detected_candidate_and_endpoints"
+    },
+    "AICc_RSS": {
+      "selected": {
+        "log_lambda": 10.785560969894354,
+        "penalty": 48318.07387203354,
+        "S": 0.9666103880895488,
+        "df": 5.036766326537524,
+        "CV_RMSE": 0.4242650186997993,
+        "GCV_RMSE": 0.4288901507943739,
+        "trend_RMSE": 0.07219164121805205,
+        "objective": -1.6626489928921724
+      },
+      "local_minima": [
+        {
+          "log_lambda": 10.785560969894354,
+          "penalty": 48318.07387203354,
+          "S": 0.9666103880895488,
+          "df": 5.036766326537524,
+          "CV_RMSE": 0.4242650186997993,
+          "GCV_RMSE": 0.4288901507943739,
+          "trend_RMSE": 0.07219164121805205,
+          "objective": -1.6626489928921724
+        }
+      ],
+      "status": "best_detected_candidate_and_endpoints"
+    },
+    "BIC_RSS": {
+      "selected": {
+        "log_lambda": null,
+        "penalty": 0.0,
+        "S": 0.0,
+        "df": 64.0,
+        "CV_RMSE": 0.47431922869561155,
+        "GCV_RMSE": 0.48333912728749595,
+        "trend_RMSE": 0.39756746568085477,
+        "objective": null
+      },
+      "local_minima": [
+        {
+          "log_lambda": 11.659041931489117,
+          "penalty": 115733.09705111594,
+          "S": 0.974469882994618,
+          "df": 4.557337137328304,
+          "CV_RMSE": 0.4256448641805144,
+          "GCV_RMSE": 0.43037528781543444,
+          "trend_RMSE": 0.08832062880841475,
+          "objective": -1.5377897666168265
+        }
+      ],
+      "status": "unattained_infimum_at_zero"
+    },
+    "SURE_known_sigma": {
+      "selected": {
+        "log_lambda": 10.286592427628433,
+        "penalty": 29336.63712256607,
+        "S": 0.9615723526148183,
+        "df": 5.344086490496082,
+        "CV_RMSE": 0.42405224663040997,
+        "GCV_RMSE": 0.42880386463627307,
+        "trend_RMSE": 0.0688441174468961,
+        "objective": 0.02116798813966883
+      },
+      "local_minima": [
+        {
+          "log_lambda": 10.286592427628433,
+          "penalty": 29336.63712256607,
+          "S": 0.9615723526148183,
+          "df": 5.344086490496082,
+          "CV_RMSE": 0.42405224663040997,
+          "GCV_RMSE": 0.42880386463627307,
+          "trend_RMSE": 0.0688441174468961,
+          "objective": 0.02116798813966883
+        }
+      ],
+      "status": "best_detected_candidate_and_endpoints"
+    },
+    "realized_oracle": {
+      "selected": {
+        "log_lambda": 9.981059365886937,
+        "penalty": 21613.196709518605,
+        "S": 0.9582725778036212,
+        "df": 5.545372753979109,
+        "CV_RMSE": 0.4240645674259213,
+        "GCV_RMSE": 0.4289604010760848,
+        "trend_RMSE": 0.06832200729088655,
+        "objective": 0.004667896680255956
+      },
+      "local_minima": [
+        {
+          "log_lambda": 9.981059365886937,
+          "penalty": 21613.196709518605,
+          "S": 0.9582725778036212,
+          "df": 5.545372753979109,
+          "CV_RMSE": 0.4240645674259213,
+          "GCV_RMSE": 0.4289604010760848,
+          "trend_RMSE": 0.06832200729088655,
+          "objective": 0.004667896680255956
+        }
+      ],
+      "status": "best_detected_candidate_and_endpoints"
+    }
+  },
+  "caveat": "Selected illustrative realization. Finite scan is not a global certificate. BIC at zero denotes limit, not an admissible optimum. SURE uses known generating noise variance; realized oracle uses unavailable true signal."
+}

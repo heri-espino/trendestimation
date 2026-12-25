@@ -1,0 +1,77 @@
+{
+  "kind": "selected deterministic noisy-sine illustration",
+  "n": 64,
+  "d": 3,
+  "mu": 0,
+  "seed": 32,
+  "noise_sd": 0.4,
+  "numpy_version": "2.4.6",
+  "stationary_points": [
+    {
+      "kind": "minimum",
+      "log_lambda": -3.1202412766660257,
+      "penalty": 0.04414651561050425,
+      "smoothness": 0.3214462443049696,
+      "cv_rmse": 0.45377675344812723,
+      "direct_deletion_rmse": 0.4537767534481275,
+      "bracket": [
+        -3.129999999999999,
+        -3.120000000000001
+      ],
+      "bracket_gradient": [
+        -0.00011095024058179392,
+        2.7481479747380484e-06
+      ]
+    },
+    {
+      "kind": "maximum",
+      "log_lambda": 0.0019016533500407328,
+      "penalty": 1.0019034626394712,
+      "smoothness": 0.6500915726254758,
+      "cv_rmse": 0.47810876056375684,
+      "direct_deletion_rmse": 0.47810876056375645,
+      "bracket": [
+        0.0,
+        0.010000000000001563
+      ],
+      "bracket_gradient": [
+        1.8162317014337043e-05,
+        -7.72298849814996e-05
+      ]
+    },
+    {
+      "kind": "minimum",
+      "log_lambda": 10.160180447200892,
+      "penalty": 25852.961733438195,
+      "smoothness": 0.9602277122432019,
+      "cv_rmse": 0.4240420451120083,
+      "direct_deletion_rmse": 0.42404204511234994,
+      "bracket": [
+        10.160000000000004,
+        10.170000000000002
+      ],
+      "bracket_gradient": [
+        -2.0319444762016692e-07,
+        1.1005625289438846e-05
+      ]
+    }
+  ],
+  "scan": {
+    "log_lambda_min": -25,
+    "log_lambda_max": 35,
+    "points": 6001
+  },
+  "endpoint_rmse": [
+    0.47431922869561044,
+    0.613927305826568
+  ],
+  "relative_rmse_reduction": 0.06552717412289821,
+  "limitation": "Sign-changing roots detected on a finite scan; no exact global certificate or prevalence claim.",
+  "file_sha256": {
+    "cv_noisy_sine.pdf": "eec1b0755ddfbfa6e84d696c90da069841ad4c219cd4e40755baf99da4ee54df",
+    "cv_noisy_sine.png": "d2feb8d998c4158a2af3f77456afe17cdbcaa7c98f4cdd52711c5cf032ef0ac1",
+    "cv_noisy_sine.svg": "39c1a7358d4aed2573503ef0bd85284b30118a6161a0b2699b60485fe08d273d",
+    "cv_profile.csv": "538dcf9285978c5df9d8e228cdb9bb4c6ee308cef4fc57a33b880e86410f4594",
+    "cv_series.csv": "60c2b8afd2ef5f95c96873cc435d983c2b0e1081c00b38c825bb749c1a2367af"
+  }
+}

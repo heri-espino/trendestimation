@@ -1,0 +1,26 @@
+\begin{table}[htbp]
+\centering\small
+\caption{CV 100-candidate stage medians (ms). Missing score-stage time indicates KKT termination.}
+\begin{tabular}{@{}rllllll@{}}
+\toprule
+$n$ & Method & Matrix & Gram & Decomp. & Project & Score\\
+\midrule
+64 & SVD & 0.01 & 0.00 & 0.43 & 0.00 & 0.72\\
+64 & Right & 0.01 & 0.00 & 0.32 & 0.00 & 0.67\\
+64 & Gram & 0.01 & 0.01 & 0.89 & 0.01 & 0.67\\
+64 & Banded & 0.29 & 0.00 & 0.00 & 0.00 & 40.15\\
+128 & SVD & 0.01 & 0.00 & 1.95 & 0.01 & 0.87\\
+128 & Right & 0.01 & 0.00 & 1.20 & 0.01 & 0.86\\
+128 & Gram & 0.01 & 0.05 & 3.52 & 0.02 & 0.87\\
+128 & Banded & 0.43 & 0.00 & 0.00 & 0.00 & 74.53\\
+256 & SVD & 0.03 & 0.00 & 7.24 & 0.03 & 1.54\\
+256 & Right & 0.02 & 0.00 & 5.34 & 0.02 & 1.44\\
+256 & Gram & 0.02 & 0.30 & 14.94 & 0.05 & 1.44\\
+256 & Banded$^{*}$ & 0.73 & 0.00 & 0.00 & 0.00 & --\\
+512 & SVD & 0.22 & 0.00 & 50.82 & 0.33 & 5.16\\
+512 & Right & 0.23 & 0.00 & 38.06 & 0.32 & 6.02\\
+512 & Gram & 0.22 & 2.28 & 66.60 & 0.74 & 5.15\\
+512 & Banded$^{*}$ & 1.33 & 0.00 & 0.00 & 0.00 & --\\
+\bottomrule
+\end{tabular}
+\end{table}

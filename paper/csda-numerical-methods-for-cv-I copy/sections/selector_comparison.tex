@@ -1,0 +1,87 @@
+\subsection{Comparison of smoothing-parameter selectors}
+\label{sec:selector-comparison}
+The same realization permits a comparison of the criteria
+without introducing another example. Following the residual
+information-score conventions of \citet{cortes2017}, we
+compare CV, GCV, AICc and BIC; we also include
+\eqref{eq:sure} with the known generating variance
+$\sigma^2=0.16$. The earlier study compares attained
+smoothness; here the known signal allows a common
+accuracy diagnostic,
+\begin{equation}\label{eq:trend-rmse}
+R_{\mathrm{obs}}(\lambda)=
+\sqrt{\frac1n\|\widehat\tau_{\lambda,0}-\tau\|^2},
+\qquad \tau_i=\sin(x_i).
+\end{equation}
+This realized trend RMSE is distinct from deletion RMSE
+and from expected risk. An oracle minimizing
+\eqref{eq:trend-rmse} on this realization provides a
+reference, not a practical data-only selector.
+
+For each criterion we scan 6001 equally spaced log-penalties
+on $[-25,35]$, refine the detected local minima by bounded
+scalar minimization, and compare with admissible endpoint
+limits. The reported choices are the best detected
+candidates, not certified global minima.
+Table~\ref{tab:selector-comparison} summarizes the results.
+For residual BIC, Proposition~\ref{prop:bic} precludes
+a finite unrestricted minimizer; we distinguish its
+interior local minimum from its interpolation limit.
+
+\begin{table*}[t]
+\centering\small
+\caption{Selection on the same noisy-sine realization.
+Trend RMSE is evaluated against the known generating signal.
+BIC's interior local minimum is not its global solution;
+the interpolation row reports the limiting fit rather than
+an admissible BIC minimizer. SURE uses known variance
+and the oracle uses the true trend. All finite selections
+are numerically detected candidates.}
+\label{tab:selector-comparison}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Criterion & $S$ & $\lambda$ & CV RMSE & Trend RMSE\\
+\midrule
+CV & 0.960228 & 25852.96 & 0.424042 & 0.068498\\
+GCV & 0.963051 & 33817.32 & 0.424086 & 0.069464\\
+$\mathrm{AICc}_{\RSS}$ & 0.966610 & 48318.07 & 0.424265 & 0.072192\\
+$\mathrm{BIC}_{\RSS}$ (local) & 0.974470 & 115733.10 & 0.425645 & 0.088321\\
+$\mathrm{BIC}_{\RSS}$ (limit) & 0 & $0^+$ & 0.474319 & 0.397567\\
+SURE (known variance) & 0.961572 & 29336.64 & 0.424052 & 0.068844\\
+Realized oracle & 0.958273 & 21613.20 & 0.424065 & 0.068322\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/selector_comparison/selector_comparison.pdf}
+\caption{Selection comparison on the same noisy sine wave.
+(a) Fitted trends for the finite selected candidates and
+the oracle, with the underlying signal and observations.
+(b) Realized trend RMSE near the lower-error basin,
+with each selected candidate marked. The BIC
+interpolation limit is represented by the observations in
+(a) and is outside the displayed smoothness range in (b).
+The BIC curve label denotes its interior local minimum.}
+\label{fig:selector-comparison}
+\end{figure*}
+
+CV and GCV both have two detected local minima; their
+lower-error candidates differ by about 31\% in penalty
+but only 0.00282 in normalized smoothness.
+CV attains slightly lower realized trend RMSE than GCV
+and AICc on this sample, and is close to the oracle.
+Figure~\ref{fig:selector-comparison} illustrates the
+similarity of the selected fits despite differing penalties.
+The comparison does not establish a general statistical
+advantage for ordinary CV: the seed was selected to
+illustrate multimodality, and ranking by deletion RMSE
+would additionally favor CV's own objective.
+The practical benefit of retaining the spectrum is
+that several distinct criteria can be evaluated from the
+same preparation, allowing their selection behavior
+to be compared without changing the underlying estimator.
+A predeclared paired simulation across independent
+realizations and signal/noise structures would be needed
+to compare expected trend risk.

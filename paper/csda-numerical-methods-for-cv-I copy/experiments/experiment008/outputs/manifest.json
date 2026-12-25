@@ -1,0 +1,183 @@
+{
+  "experiment": "Experiment008",
+  "purpose": "100-point grid and CV optimizer comparison",
+  "source_commit": "0d26c65269333da8aee5a162501f15c3f5caf809",
+  "source_branch": "research/csda-I-beta-experiment005",
+  "runner_name": "PCAG103A-08",
+  "platform": "Windows-10-10.0.26100-SP0",
+  "python": "3.11.17 | packaged by conda-forge | (main, Oct 13 2026, 16:36:10) [MSC v.1944 64 bit (AMD64)]",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "threadpools": [
+    {
+      "user_api": "blas",
+      "internal_api": "mkl",
+      "num_threads": 24,
+      "prefix": "mkl_rt",
+      "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\trendestimation\\Library\\bin\\mkl_rt.3.dll",
+      "version": "2026.1-Product",
+      "threading_layer": "intel"
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 32,
+      "prefix": "vcomp",
+      "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\trendestimation\\vcomp140.dll",
+      "version": null
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 32,
+      "prefix": "libiomp",
+      "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\trendestimation\\Library\\bin\\libiomp5md.dll",
+      "version": null
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 32,
+      "prefix": "libomp",
+      "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\trendestimation\\Library\\bin\\libomp.dll",
+      "version": null
+    }
+  ],
+  "selected_difference_order": 3,
+  "pilot_selected_d": 3,
+  "sample_sizes": [
+    64,
+    128,
+    256,
+    512,
+    1024,
+    2048
+  ],
+  "publication_sample_sizes": [
+    64,
+    128,
+    256,
+    512
+  ],
+  "seeds": [
+    101,
+    102,
+    103
+  ],
+  "criteria": [
+    "cv",
+    "gcv"
+  ],
+  "backends": [
+    "SVD",
+    "Right",
+    "Gram",
+    "Banded"
+  ],
+  "candidate_count": 100,
+  "penalty_grid": "same Experiment005/006 endpoints; 100 log-spaced finite penalties",
+  "kkt_backward_error_tolerance": 1e-07,
+  "grid_searches": 144,
+  "grid_candidate_evaluations_planned": 14400,
+  "optimizer_searches": 216,
+  "optimizer_cases": [
+    {
+      "label": "Grid-100",
+      "method": "grid",
+      "search_space": "lambda"
+    },
+    {
+      "label": "Grid-100",
+      "method": "grid",
+      "search_space": "smoothness"
+    },
+    {
+      "label": "Brent",
+      "method": "brentq",
+      "search_space": "lambda"
+    },
+    {
+      "label": "Brent",
+      "method": "brentq",
+      "search_space": "smoothness"
+    },
+    {
+      "label": "Newton",
+      "method": "newton",
+      "search_space": "lambda"
+    },
+    {
+      "label": "Newton",
+      "method": "newton",
+      "search_space": "smoothness"
+    },
+    {
+      "label": "Secant",
+      "method": "secant",
+      "search_space": "lambda"
+    },
+    {
+      "label": "Secant",
+      "method": "secant",
+      "search_space": "smoothness"
+    },
+    {
+      "label": "Bisection",
+      "method": "bisect",
+      "search_space": "lambda"
+    },
+    {
+      "label": "Bisection",
+      "method": "bisect",
+      "search_space": "smoothness"
+    },
+    {
+      "label": "L-BFGS-B",
+      "method": "lbfgsb",
+      "search_space": "lambda"
+    },
+    {
+      "label": "L-BFGS-B",
+      "method": "lbfgsb",
+      "search_space": "smoothness"
+    }
+  ],
+  "optimizer_criterion": "fixed-reference ordinary CV",
+  "optimizer_reference": "frozen Experiment006 SVD 1000-point grid; diagnostic only",
+  "input_hashes": {
+    "experiment005_manifest.json": "b3ae261d04a355bda379efbd56600dec4306fbadc0e64994b8acf99e5e0be3c4",
+    "experiment005_raw_timings.csv": "854f08c9403d43221e0d9c2be12ebc0036d267f462b5612a4b018f4df1d78d90",
+    "experiment005_pilot.json": "fefa36bc0d35088372766cc8b80e02e4594917edede2cd5ab1dcc16b7e60925a",
+    "experiment006_manifest.json": "39ba231904bb548fc55966780614a25ae9d792251801a25c78aa54508f33c395",
+    "experiment006_raw_timings.csv": "077f48ad8e7f04082ab104fb1ba16c07aa368e97b2e222f1745a409ed5cb5a7f",
+    "experiment006_candidate_scores.csv": "82fc5bcaa93631151b85acab6087d234b97b105b3a1d1aceec15d66c518da49f"
+  },
+  "hashes": {
+    "candidate_scores.csv": "6de089cd5e82ed378349abf829e5d3e920feabd7dde4b9bf9adccb105ca4c070",
+    "counts100.tex": "5bce1fbfa241dbce94976d09b8015c6fefa607abbe7b62441e2425bfd20421b1",
+    "findings100.tex": "75112c5d15d8563c781cb94aa014fe330bb1d6747400e4627fbe0e3f503a0649",
+    "grid_resolution.csv": "1677aeb1d991842208a4cc24d6bef190a70e2fafba031bb7a9bee3410a164949",
+    "grid_resolution.tex": "eb0115700edadb5c3f3890557c1f889eae80de7e8108a2ca49d84971ef5fe930",
+    "kkt_failures100.tex": "7a54f5f110500ac4fe57cab8c149059e3aa9ed38e7da6f2d1c5d887feac56f2c",
+    "optimizer_candidates.csv": "50af8246a90abfd9002603dbd591669ad7f1108a951e541ae575baaaf20e8d03",
+    "optimizer_findings.tex": "226f0745d88d0643f5c768cea8d03ad3d33b344d2e58b2a64bd1505de71ec3c4",
+    "optimizer_gap.pdf": "e8cfcf9b62c29f24f50721f565e09fc16fc95c3ded36dd30a41294bee257797a",
+    "optimizer_gap.png": "855e848c677316f79dc6b79ae0ea27a747fc14007ae3fd6111cb396cc835ab0f",
+    "optimizer_gap.svg": "44495c5d9ab21e82537e80346d650f044d539af4ad68fa68c313265835e6f576",
+    "optimizer_raw.csv": "f78d70ec317216dfcd3664e427abb5e451ae90208281f30f55aa9cb649d14005",
+    "optimizer_runtime.pdf": "01e4432f07ecffcefc98ed36128a75375d11028403ddc4ce1b245d5f33174195",
+    "optimizer_runtime.png": "e0952771c77b1fbf8e191bd0749afccd8169973d187d8d1c604ef6c65b823d88",
+    "optimizer_runtime.svg": "98c531677b3762cecba3072f5bfdb70bc6f862cf4f6c0b7315908ee330668e9b",
+    "optimizer_summary.tex": "56d8ab9a5fe1fc03e24cec967d2532f3f18790c3417a35ef12ad181a4ce456ff",
+    "raw_timings.csv": "74e513903feb794f6dc843e05b383d6d0303a6c306ac490462ae79e8d7ef8b1a",
+    "stages_cv.tex": "9401dbd1e5f542b7fe13cdd9c850f441350384e0d967e1ab54316ab1864b589b",
+    "stages_gcv.tex": "c7ba6f7ac0348b08dc930cea6a2fdb3637a362e53ed2c5871ab0e63aab11541b",
+    "table100.tex": "0fff0d2e284881d8dc587a7bd972f23a66609291c3ecc713b97c9fcf6ea462ee",
+    "timing100.pdf": "c88314e16d73c963eea7d797ca3be9f769bf452b912f002896b0adf984fc3845",
+    "timing100.png": "8587c465d100a1d00905339b1a0c24b8636b8edd1d6509898f90949d8a3faf7c",
+    "timing100.svg": "0cf8a85512a8142a17b5c318b2582d9d473f0d7e2a78dec4aacef5a1846d4d2e",
+    "timing100_violin_boxplot.pdf": "438d95ac67bed99c39431fb2b719082856a44a9f687af13a6f316644a4b556df",
+    "timing100_violin_boxplot.png": "affb5abd146b9af9b081c8444245610e2a4f4a4dec355173d5bc6231cf5aa8f2",
+    "timing100_violin_boxplot.svg": "00c85eb5fa45d45c106774ae4ccb73eb20ec46cb2e101c607099f2d0bed99e14"
+  }
+}

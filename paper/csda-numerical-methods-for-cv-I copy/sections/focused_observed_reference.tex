@@ -1,0 +1,57 @@
+\subsection{Selection with an observed-difference reference}
+\label{sec:selector-comparison}
+Estimating the reference from the observations affects both the effective degrees of freedom and the leave-one-out fit. We consider the training-sample mean of the observed differences.
+
+\begin{proposition}[Trace and deletion with an observed-difference reference]
+\label{prop:observed-reference}
+For $1\leq d<n$ and $0<\lambda<\infty$, let
+$\widehat\mu_d=a_\mu^\top y$, with $a_\mu=D_d^\top\mathbf1_r/r$, and put
+$k_\lambda=(I-H_\lambda)p_1=V(w\odot g)$, where $D_dp_1=\mathbf1_r$.
+The full-data estimator is $T_\lambda y$ with effective degrees of freedom
+\begin{equation}\label{eq:observed-reference-trace}
+T_\lambda=H_\lambda+k_\lambda a_\mu^\top,\qquad
+\tr T_\lambda=\tr H_\lambda+a_\mu^\top k_\lambda.
+\end{equation}
+For deletion at $i$, retain the original grid and $\lambda$, and let
+$\widehat\mu_{-i}$ be the mean of the observed differences with complete
+stencils that exclude $i$. With $e=y-T_\lambda y$, the held-out residual is
+\begin{equation}\label{eq:observed-reference-deletion}
+q_i=\frac{e_i+(\widehat\mu_d-\widehat\mu_{-i})k_{\lambda,i}}
+{1-(H_\lambda)_{ii}}.
+\end{equation}
+This protocol is defined for every deletion fold if and only if $n\geq2d+2$.
+\end{proposition}
+\begin{proof}
+The affine fixed-reference fit is $H_\lambda y+\mu k_\lambda$. Setting
+$\mu=a_\mu^\top y$ gives \eqref{eq:observed-reference-trace} by the trace of a
+rank-one matrix. Substituting the fold reference into the affine full-data fit
+changes its residual to $e+(\widehat\mu_d-\widehat\mu_{-i})k_\lambda$.
+Proposition~\ref{prop:deletion} then gives \eqref{eq:observed-reference-deletion}.
+
+If $n\geq2d+2$, the first and last stencils are disjoint, so at least one
+survives any single deletion. If $n\leq2d+1$, every index in the intersection
+of the first and last stencils belongs to all stencils. Deleting one of
+those indices leaves the fold reference undefined.
+\end{proof}
+
+From $D_dV=U\Sigma$ and the definition of $g$, the spectral trace complement is
+$n-\tr T_\lambda=\sum_j(1-\gamma_j)w_j$, where
+$\gamma_j=(U^\top\mathbf1_r)_j^2/r$. Candidate penalties retain the
+structural coordinate $S_d(\lambda)$. Known-variance SURE uses
+$\tr T_\lambda$ and the residual of $T_\lambda y$ in the risk identity of
+Section~\ref{sec:sure}. The corrected generalized smoother criterion is
+\[
+\GCV_{\mathrm{obs}}(\lambda)
+=\frac{\|y-T_\lambda y\|^2/n}{\{1-\tr(T_\lambda)/n\}^2}.
+\]
+Its denominator uses the average residual leverage of the full-data smoother.
+Establishing its accuracy as an approximation to the stencil-deletion score
+would require accounting for the fold-specific changes in
+\eqref{eq:observed-reference-deletion}.
+
+For $r\geq2$, the trace complement is positive for every $\lambda>0$ because
+$0\leq\gamma_j\leq1$, $\sum_j\gamma_j=1$ and all $w_j>0$. For $d=n-1$ there
+is a single difference, whose observed value equals $\widehat\mu_d$.
+The choice $\tau=y$ then gives zero loss in both terms of the objective
+and satisfies the limiting constraint. Thus $T_\lambda=I$ for all
+penalties, including the constrained limit, and corrected GCV is undefined.

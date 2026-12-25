@@ -1,0 +1,116 @@
+\subsection{Curvature of ordinary CV}
+\label{sec:cv-nonconvex}
+Let $q=e\oslash a$ be the vector of deletion residuals
+from \eqref{eq:score-reductions}, and write
+$C(\lambda)=n^{-1}q^\top q$.
+Primes below denote differentiation in $\lambda$.
+Since $e=V(w\odot z)$ and $a=Bw$,
+\begin{equation}\label{eq:weight-curvature}
+w_j'=\frac{\rho_j}{(1+\lambda\rho_j)^2},
+\qquad
+w_j''=-\frac{2\rho_j^2}{(1+\lambda\rho_j)^3}.
+\end{equation}
+The first and second derivatives of $e$ and $a$
+are obtained by replacing $w$ by $w'$ and $w''$.
+Differentiating the identity $a\odot q=e$ gives
+\begin{equation}\label{eq:deletion-curvature}
+\begin{aligned}
+q'&=(e'-a'\odot q)\oslash a,\\
+q''&=(e''-a''\odot q-2a'\odot q')\oslash a.
+\end{aligned}
+\end{equation}
+Thus the exact derivatives of ordinary CV are
+\begin{equation}\label{eq:cv-curvature}
+\begin{aligned}
+C'&=\frac2n q^\top q',\\
+C''&=\frac2n\bigl(\|q'\|^2+q^\top q''\bigr).
+\end{aligned}
+\end{equation}
+All these expressions use the retained spectrum and
+matrix-vector products, with the same $O(nr)$
+arithmetic order as the CV score.
+
+Let $F(s)=C(\Lambda_{n,d}(s))$ and
+$G(s)=\sqrt{F(s)}$, the cross-validation root mean squared error (RMSE). The smoothness map satisfies
+$S_d'>0$ and $S_d''<0$ on the interior.
+By the inverse-function and chain rules,
+\begin{equation}\label{eq:s-cv-curvature}
+\begin{aligned}
+F'(s)&=\frac{C'}{S_d'},\\
+F''(s)&=\frac{C''S_d'-C'S_d''}{(S_d')^3},\\
+G'(s)&=\frac{F'}{2\sqrt F},\\
+G''(s)&=\frac{2FF''-(F')^2}{4F^{3/2}},
+\end{aligned}
+\end{equation}
+where the $\lambda$-dependent terms are evaluated at
+$\lambda=\Lambda_{n,d}(s)$ and the formulas for $G$
+apply wherever $F>0$. In particular,
+\begin{equation}\label{eq:rmse-convexity-condition}
+\begin{aligned}
+G''(s)\geq0\quad\Longleftrightarrow\quad
+&2C(C''S_d'-C'S_d'')\\
+&\geq (C')^2S_d'.
+\end{aligned}
+\end{equation}
+Equation~\eqref{eq:rmse-convexity-condition} gives a data-dependent curvature condition. Both $q^\top q''$ and the coordinate-change term involving $C'$ can contribute negative curvature.
+
+\begin{proposition}[CV is not generally convex in $S$]
+\label{prop:cv-nonconvex}
+There exist finite-difference PLS problems with a fixed
+reference value for which both $F$ and $G$ have
+strictly negative curvature on a nonempty open interval
+of $(0,1)$.
+\end{proposition}
+\begin{proof}
+For $n=4$, $d=1$, $\mu=0$ and $y=(0,-3,0,2)^\top$, write $x=\lambda$. Rational inversion of $I+xQ_1$ gives
+\[
+\begin{aligned}
+q_1&=\frac{x^2+9x+3}{(x+1)(3x+1)},&
+q_2&=-\frac{11x^2+20x+6}{3x^2+6x+2},\\
+q_3&=\frac{x^2+1}{3x^2+6x+2},&
+q_4&=\frac{9x+2}{3x+1}.
+\end{aligned}
+\]
+The positive eigenvalues are $2-\sqrt2,2,2+\sqrt2$.
+Expanding $C(x)=\sum_iq_i^2/4$ and \eqref{eq:S} yields
+\[
+\begin{aligned}
+C(\lambda)&=\frac{89}{16}-\frac38\lambda+\frac38\lambda^2+O(\lambda^3),\\
+S_1(\lambda)&=2\lambda-\frac{16}{3}\lambda^2+O(\lambda^3).
+\end{aligned}
+\]
+Equation~\eqref{eq:s-cv-curvature} then gives $F''(0^+)=-5/16$ and $F(0)=89/16>0$. Continuity implies $F''<0$ and $G''<0$ on an interior neighborhood. The derivative numerator after clearing positive denominators has degree ten and exactly one descending coefficient sign change. Its signs at zero and positive infinity are opposite, so Descartes' rule gives exactly one positive stationary root, a minimum ($\lambda\simeq1.234203$, $S\simeq0.646499$, RMSE $\simeq2.320496$). An independent Sturm certificate gives the same root count.
+\end{proof}
+
+For $r=1$, the common weight cancels and fixed-reference CV is constant. Proposition~\ref{prop:cv-multiple-minima} gives a separate example with multiple minima.
+
+
+\subsection{Algebraic characterization of stationary points}\label{sec:cv-sturm}
+Let $u=Q_dy-\mu D_d^\top\mathbf1_r$ and $A_x=I+xQ_d$. Since $e=xA_x^{-1}u$ and $I-H_x=xA_x^{-1}Q_d$, define
+\[
+p_i(x)=[\operatorname{adj}(A_x)u]_i,\qquad
+b_i(x)=[\operatorname{adj}(A_x)Q_d]_{ii}.
+\]
+The deletion residual is $p_i/b_i$, and $b_i>0$ for $x>0$ by Proposition~\ref{prop:deletion}. Thus
+\begin{equation}\label{eq:rational-gradient}
+C'(x)=\frac2n\sum_i
+\frac{p_i(p_i'b_i-p_ib_i')}{b_i^3}.
+\end{equation}
+Multiplication by $\prod_i b_i^3$ produces a polynomial $N$ with the sign of $C'$ on $(0,\infty)$. If $N\equiv0$, CV is constant. Otherwise, for rational data and reference, a Sturm sequence for the square-free part of $N$ counts and isolates distinct positive roots \citep{basupollackroy2006}. Classify them using the sign of the original $N$ on either side (negative to positive for a minimum). Comparing the associated algebraic objective values and endpoint limits can certify a global optimum. Coefficient growth and root separation limit the scalability of exact certification.
+
+\citet{stephenson2021quasiconvexity} show that leave-one-out CV for ridge regression can fail to be quasiconvex and can exhibit multiple local minima. The following proposition establishes this behavior for the structured penalty $D_1^\top D_1$ with an exact stationary-point count for a five-observation series.
+
+\begin{proposition}[Two strict local CV minima]
+\label{prop:cv-multiple-minima}
+For $n=5$, $d=1$, $\mu=0$ and $y=(2,-5,-2,1,5)^\top$, ordinary deletion CV has exactly three interior stationary points: two strict local minima separated by a strict local maximum. These extrema are preserved in normalized smoothness and log penalty. The existence of two strict local minima also persists under sufficiently small perturbations of $y$.
+\end{proposition}
+\begin{proof}
+For this series, simplifying \eqref{eq:rational-gradient} gives a positive denominator for $x>0$ and a numerator of degree 16. Exact substitution gives
+\[
+\begin{array}{c|rrrrrr}
+x & 1/20 & 1/10 & 1/2 & 1 & 3 & 4\\ \hline
+\operatorname{sgn} C'(x) & - & + & + & - & - & +
+\end{array}
+\]
+The descending numerator coefficients have three sign variations, so Descartes' rule bounds the number of positive roots, counted with multiplicity, by three. The sign reversals give one root in each of $(1/20,1/10)$, $(1/2,1)$ and $(3,4)$. All are simple, with the stated classifications. The supplementary material gives the rational residuals, the numerator and an independent Sturm count. The monotone maps $S_1(\lambda)$ and $\log\lambda$ preserve the extrema, as does taking the square root of the score. At the six fixed penalties, $C'$ is continuous in $y$ and the inequalities are strict. They therefore hold in a neighborhood of the stated series. The perturbed score is analytic on $(0,\infty)$, so these reversals still give strict local extrema in the three intervals.
+\end{proof}

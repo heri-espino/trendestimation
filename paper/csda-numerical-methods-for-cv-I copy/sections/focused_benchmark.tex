@@ -1,0 +1,68 @@
+\subsection{Numerical agreement and computational performance}
+\label{sec:matched-benchmark}
+The computational assessment compares five implementations of the PLS estimator and its selection criteria under matched finite-grid workloads. Observations are generated according to Section~\ref{sec:cv-beta} at sample sizes $n\in\{32,64,128,256,512,1024,2048\}$. At each size, 31 Gaussian noise realizations are generated using seeds 0--30, with identical observations supplied to every method, criterion and grid. The same seeds are reused across sample sizes; the comparisons are paired within each size. The difference order varies over $d=1,2,3$, and the reference is estimated as $\widehat\mu_d=\operatorname{mean}(D_dy)$. We apply the trace and deletion formulas of Proposition~\ref{prop:observed-reference}.
+
+The implementations considered are the two-sided reduced SVD (LAPACK DGESVD), right-only SVD (JOBU=N, JOBVT=S), dense Gram eigendecomposition, banded Cholesky with selected inversion, and explicit dense inversion (Naive). The latter forms $Q_d$ once but computes the complete smoothing matrix at every candidate penalty. The selected-inverse recurrence is implemented in Python, whereas the dense factorizations use compiled numerical kernels. Measurements were collected on a Windows workstation with an Intel processor. Logged sessions used Python 3.11.18, NumPy 2.4.6, SciPy 1.17.1 and one Intel MKL BLAS thread. Session-specific environment metadata are missing for 6,045 searches, which limits assessment of between-session variability in comparisons across cells.
+
+For each series, candidate penalties are specified through the normalized smoothness coordinate,
+\[
+s_j=\frac{j}{M+1},\qquad
+\lambda_j=\Lambda_{n,d}(s_j),\quad j=1,\ldots,M,
+\]
+with $M\in\{100,400\}$. The inverse map is evaluated by bracketed scalar inversion using the singular spectrum. Its cost is excluded from the comparison because the same ordered penalties are supplied to all five implementations. Each search begins with independent method-specific preparation, evaluates the criterion at every candidate, and reconstructs the fit corresponding to the minimum grid score. CV, GCV and SURE are evaluated in separate searches; for SURE, the generating variance $\sigma^2=0.25$ is assumed known. The grids are interior and nonnested; reported minimizers are grid-specific.
+
+The design comprises $3\times7\times31\times2\times3\times5=19,530$ searches and 4,882,500 criterion evaluations. Execution order is rotated across noise realizations, criteria and grid sizes. Two timing measures are recorded: first-score latency, including method-specific preparation, and total elapsed time, including evaluation of the complete grid and reconstruction of the selected trend. The median over the 31 realizations is used to summarize each combination of difference order, sample size, grid resolution, criterion and method. Table~\ref{tab:timing-cv} reports the two timing measures for CV at $d=3$, with the lowest median for each measure indicated in bold. Completion requires finite scores, admissible denominators and successful execution, independently of discrepancy magnitude.
+
+\input{experiments/experiment033/outputs/timing_d3_cv}
+
+\paragraph{Numerical agreement.}
+An independent check of the observed-reference criteria and fitted values at orders 1--3 and penalties $0.02,1,100$ yielded 27 criterion comparisons and 162 explicit deletion refits. The maximum absolute score and fit discrepancies were $8.33\times10^{-13}$ and $1.37\times10^{-13}$, respectively.
+
+All 19,530 searches completed successfully, yielding all 4,882,500 criterion evaluations. To assess agreement between implementations, let $C_j^{(0)}$ and $\widehat\tau^{(0)}$ denote the criterion profile and selected trend obtained from the two-sided SVD. For each alternative implementation, with corresponding $C_j$ and $\widehat\tau$, define
+\[
+\begin{aligned}
+E_C&=\max_{1\le j\le M}
+\frac{|C_j-C_j^{(0)}|}{\max\{1,|C_j^{(0)}|\}},\\
+E_\tau&=\frac{\|\widehat\tau-\widehat\tau^{(0)}\|_2}
+{\max\{1,\|\widehat\tau^{(0)}\|_2\}}.
+\end{aligned}
+\]
+The selected grid index agrees with the two-sided SVD in all 15,624 paired nonreference searches. Consequently, the selected smoothness difference and reference-grid objective regret are zero in every comparison.
+
+Table~\ref{tab:profile-discrepancies} reports the maximum $E_C$ for each alternative implementation and difference order over all sample sizes, grids, criteria and realizations. These maxima increase with difference order for all four alternatives. Right-only SVD has the smallest maximum at every order, and the larger discrepancies for Gram eigendecomposition at higher orders are consistent with the squared condition number in \eqref{eq:gram-conditioning}. Agreement with banded Cholesky and explicit inversion supports the spectral implementation through distinct solution strategies. The two-sided SVD is a finite-precision reference, so these comparisons quantify agreement between implementations.
+
+\begin{table}[pos=!tbp]
+\centering
+\caption{Maximum normalized criterion-profile discrepancy $E_C$ relative to two-sided SVD across all benchmark configurations at each difference order.}
+\label{tab:profile-discrepancies}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Implementation & $d=1$ & $d=2$ & $d=3$\\
+\midrule
+Right-only SVD          & $3.77\times10^{-15}$ & $7.06\times10^{-12}$ & $1.31\times10^{-9}$\\
+Gram eigendecomposition & $3.92\times10^{-13}$ & $1.38\times10^{-6}$  & $9.81\times10^{-3}$\\
+Banded Cholesky         & $1.60\times10^{-13}$ & $1.46\times10^{-7}$  & $1.60\times10^{-3}$\\
+Explicit inversion      & $3.12\times10^{-13}$ & $1.60\times10^{-7}$  & $1.59\times10^{-3}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For $d=3$, the maximum trend discrepancies $E_\tau$ are $3.80\times10^{-12}$ (right-only), $4.96\times10^{-5}$ (Gram), $4.26\times10^{-7}$ (banded) and $1.25\times10^{-6}$ (explicit inversion). The supplementary material gives order-specific medians and maxima for both discrepancy measures.
+
+\paragraph{Computational performance.}
+Figures~\ref{fig:timing-first} and~\ref{fig:timing-total} compare latencies and total search times for all three criteria at $d=3$. The supplementary material gives the remaining detailed timing tables and the dashboards for $d=1,2$, using the same axis scales and symbols.
+
+Across the 126 combinations of difference order, sample size, grid resolution and criterion, right-only SVD attains the lowest median total time in 89 cases, banded Cholesky in 19, Gram eigendecomposition in 17 and two-sided SVD in one. The fastest first-score latency is attained by banded Cholesky in 66 cases and explicit inversion in 60. At $n=2048$, banded Cholesky has the lowest median total time for all three criteria at both grid sizes for $d=1,2$. For $d=3$, banded Cholesky is fastest at $M=100$ and Gram eigendecomposition is fastest at $M=400$. For CV at the latter configuration, the median times of two-sided SVD, right-only SVD, Gram eigendecomposition and banded Cholesky are approximately 5.76, 4.40, 3.99 and 4.57 seconds, compared with 152.72 seconds for explicit inversion. These results reflect method-specific preparation and per-candidate costs and are conditional on the implementation and computing environment; see Section~\ref{sec:complexity}.
+
+\begin{figure}[pos=!tbp]
+\centering
+\includegraphics[width=.98\textwidth]{experiments/experiment033/outputs/first_score_log_d3.pdf}
+\caption{Median first-score latency for $d=3$, including backend preparation. Rows distinguish the two smoothness grids and columns distinguish CV, GCV and known-variance SURE. All six panels share a base-10 logarithmic vertical scale in milliseconds; the seven sampled sizes are equally spaced on the horizontal axis. Colors and marker shapes identify the five backends; each cell contains 31 complete measurements. Criteria are timed in separate searches; common inverse-map costs are excluded.}
+\label{fig:timing-first}
+\end{figure}
+\begin{figure}[pos=!tbp]
+\centering
+\includegraphics[width=.98\textwidth]{experiments/experiment033/outputs/total_elapsed_log_d3.pdf}
+\caption{Median total elapsed time for $d=3$, using the same layout and backend symbols as Fig.~\ref{fig:timing-first}. All six panels share a base-10 logarithmic vertical scale in milliseconds and display the full range of medians for all five implementations. Sample-size categories are equally spaced and each cell contains 31 complete measurements.}
+\label{fig:timing-total}
+\end{figure}

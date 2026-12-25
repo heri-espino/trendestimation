@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering\small
+\caption{100-point versus frozen 1,000-point SVD grid minima. The dense grid is a diagnostic reference, not a global certificate.}
+\label{tab:grid-resolution}
+\begin{tabular}{@{}rrrll@{}}
+\toprule
+$n$ & Criterion & $k$ & Median relative score gap (\%) & Maximum (\%)\\
+\midrule
+64 & CV & 3 & 0.004941 & 0.01785\\
+64 & GCV & 3 & 0.001168 & 0.002621\\
+128 & CV & 3 & 0.01 & 0.01357\\
+128 & GCV & 3 & 0.01006 & 0.02009\\
+256 & CV & 3 & 0.004641 & 0.005118\\
+256 & GCV & 3 & 0.002261 & 0.006408\\
+512 & CV & 3 & 0.002022 & 0.003245\\
+512 & GCV & 3 & 0.0008941 & 0.001786\\
+\bottomrule
+\end{tabular}
+\end{table}
