@@ -153,7 +153,7 @@ def beta_figure():
     a.set(xlabel="$x$",ylabel="Value",ylim=(-1, 5),yticks=range(-1, 5),title="(a) Competing trend fits");a.legend(frameon=False,fontsize=7)
     b.plot(w.mean(axis=0),np.sqrt(np.mean(Q*Q,axis=0)),color="#222222")
     for r in roots:b.scatter(float(r["smoothness"]),float(r["cv_rmse"]),s=22,color=COLORS[0] if r["type"]=="min" else "#777777",clip_on=False,rasterized=True)
-    b.set(xlabel="Normalized smoothness",ylabel="CV RMSE",ylim=(0.50, 1.0),title="(b) Detected stationary points")
+    b.set(xlabel="Normalized smoothness",ylabel="CV RMSE",ylim=(0.50, 1.10),yticks=np.linspace(0.50, 1.00, 6),title="(b) Detected stationary points")
     b.yaxis.set_major_formatter("{x:.2f}")
     # Clip observations to the specified value window, keeping all data in the fits.
     for artist in a.collections:
