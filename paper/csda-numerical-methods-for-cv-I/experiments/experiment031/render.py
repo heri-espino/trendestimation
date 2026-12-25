@@ -146,13 +146,26 @@ def beta_figure():
     fig,(a,b)=plt.subplots(1,2,figsize=(7.15,3.50),layout="constrained")
     a.scatter(x,y,s=12,color="#999999",label="Observations");a.plot(x,f,"k--",label="Signal")
     mins=[r for r in roots if r["type"]=="min"]
+    def mark_stationary_point(row, name, color, marker, alpha=1.0):
+        smoothness = float(row["smoothness"])
+        penalty = float(row["lambda_"])
+        label = rf"{name} ($s={smoothness:.4f}$, $\lambda={penalty:.4f}$)"
+        b.scatter(smoothness, float(row["cv_rmse"]), s=22, color=color,
+                  marker=marker, alpha=alpha, label=label, zorder=3, clip_on=False)
+
     for j,r in enumerate(mins):
         wr=expit(np.log(rho)+float(r["log_lambda"]));q=(V@(wr*z))/(B@wr)
         np.testing.assert_allclose([wr.mean(),np.sqrt(np.mean(q*q))],[float(r["smoothness"]),float(r["cv_rmse"])],rtol=1e-8,atol=1e-10)
-        a.plot(x,y-V@(wr*z),color=COLORS[j%4],alpha=ALPHAS[j%4],label=f"Minimum {j+1}",marker="None",linestyle="-")
+        name = f"Minimum {j+1}"
+        color, alpha = COLORS[j%4], ALPHAS[j%4]
+        a.plot(x,y-V@(wr*z),color=color,alpha=alpha,label=name,marker="None",linestyle="-")
+        mark_stationary_point(r, name, color, ("o", "^")[j], alpha)
     a.set(xlabel="$x$",ylabel="Value",ylim=(-1, 5),yticks=range(-1, 5),title="(a) Competing trend fits");a.legend(frameon=False,fontsize=7)
     b.plot(w.mean(axis=0),np.sqrt(np.mean(Q*Q,axis=0)),color="#222222")
-    for r in roots:b.scatter(float(r["smoothness"]),float(r["cv_rmse"]),s=22,color=COLORS[0] if r["type"]=="min" else "#777777",clip_on=False,rasterized=True)
+    for r in roots:
+        if r["type"] == "max":
+            mark_stationary_point(r, "Maximum", "#777777", "s")
+    b.legend(loc="upper left", frameon=False, fontsize=7)
     b.set(xlabel="Normalized smoothness",ylabel="CV RMSE",ylim=(0.50, 1.10),yticks=np.linspace(0.50, 1.00, 6),title="(b) Detected stationary points")
     b.yaxis.set_major_formatter("{x:.2f}")
     # Clip observations to the specified value window, keeping all data in the fits.
