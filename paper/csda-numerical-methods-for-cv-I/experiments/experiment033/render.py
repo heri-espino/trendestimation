@@ -75,6 +75,9 @@ def verify(source):
         np.testing.assert_allclose(sorted(float(r[k]) for r in roots), sorted(float(r[k]) for r in old_roots), rtol=2e-5, atol=2e-7)
     return index
 
+TOTAL_LOG_LIMITS = (1e-2, 1e6)
+
+
 def render(index, *, log_only=False):
     # Reuse the exact style implementation, including the palette, detached
     # spines, markers, 600-dpi saving and STIX font verification.
@@ -87,18 +90,16 @@ def render(index, *, log_only=False):
         for log in ((True,) if log_only else (True, False)):
             name2 = name + ("_log" if log else "")
             sc = old["scales"][name2]
-            low, high = sc["limits"]
-            assert max(values) <= high and (not log or min(values) >= low), "Original scale would clip data"
+            total_log = log and metric == "total_ms"
+            low, high = TOTAL_LOG_LIMITS if total_log else sc["limits"]
+            assert max(values) <= high and (not log or min(values) >= low), "Scale would clip data"
+            if total_log:
+                ylim = TOTAL_LOG_LIMITS
+            elif log:
+                ylim = (low / 1.18, high * 1.04)
+            else:
+                ylim = (low - .055 * (high - low), high + .015 * (high - low))
             for d in (1, 2, 3):
-                # Figure 3 uses the exact archived limits, without viewport padding.
-                figure3 = metric == "total_ms" and log and d == 3
-                if figure3:
-                    ylim = (1e-1, 1e6)
-                    assert (low, high) == ylim
-                elif log:
-                    ylim = (low / 1.18, high * 1.04)
-                else:
-                    ylim = (low - .055 * (high - low), high + .015 * (high - low))
                 fig, axes = plt.subplots(2, 3, figsize=(7.15, 3.85), sharex=True, sharey=True)
                 fig.subplots_adjust(left=.16, right=.98, bottom=.17, top=.83, hspace=.35, wspace=.30)
                 for i, M in enumerate(prev.MS):
@@ -124,8 +125,8 @@ def render(index, *, log_only=False):
                         if i==0: ax.set_title(c.upper(), fontsize=10, pad=6)
                         if j==0: ax.set_ylabel(f"$M={M}$\nTime (ms)", labelpad=6)
                         if i==1: ax.set_xlabel("$n$", labelpad=2)
-                if figure3:
-                    axes[0, 0].set_yticks([1e-1, 1, 1e2, 1e4, 1e6])
+                if total_log:
+                    axes[0, 0].set_yticks([1e-2, 1, 1e2, 1e4, 1e6])
                     assert all(ax.get_ylim() == ylim for ax in axes.flat)
                 handles = [Line2D([0],[0],color=col,alpha=alpha,lw=1.2,marker=mk,ms=4.2,label=label)
                            for col,mk,label,alpha in zip(prev.COLORS,prev.MARKERS,prev.LABELS,prev.ALPHAS)]
@@ -133,7 +134,7 @@ def render(index, *, log_only=False):
                 prev.save(fig, f"{name2}_d{d}")
     (OUT / "render_manifest.json").write_text(json.dumps({
         "source_blob": SOURCE_BLOB, "cells": len(index), "figures": 6 if log_only else 12,
-        "palette": palette, "same_plot_scales": True, "old_beta_and_forecast_parity": True,
+        "palette": palette, "same_plot_scales": False, "total_elapsed_log_limits_ms": TOTAL_LOG_LIMITS, "old_beta_and_forecast_parity": True,
         "hashes": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(OUT.iterdir()) if p.is_file() and p.name != "render_manifest.json"}
     }, indent=2)+"\n", encoding="utf-8")
 

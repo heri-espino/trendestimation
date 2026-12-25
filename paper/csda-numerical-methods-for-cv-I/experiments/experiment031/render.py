@@ -150,12 +150,14 @@ def beta_figure():
         wr=expit(np.log(rho)+float(r["log_lambda"]));q=(V@(wr*z))/(B@wr)
         np.testing.assert_allclose([wr.mean(),np.sqrt(np.mean(q*q))],[float(r["smoothness"]),float(r["cv_rmse"])],rtol=1e-8,atol=1e-10)
         a.plot(x,y-V@(wr*z),color=COLORS[j%4],alpha=ALPHAS[j%4],label=f"Minimum {j+1}",marker="None",linestyle="-")
-    a.set(xlabel="$x$",ylabel="Value",title="(a) Competing trend fits");a.legend(frameon=False,fontsize=7)
+    a.set(xlabel="$x$",ylabel="Value",ylim=(-1, 4),title="(a) Competing trend fits");a.legend(frameon=False,fontsize=7)
     b.plot(w.mean(axis=0),np.sqrt(np.mean(Q*Q,axis=0)),color="#222222")
     for r in roots:b.scatter(float(r["smoothness"]),float(r["cv_rmse"]),s=22,color=COLORS[0] if r["type"]=="min" else "#777777",clip_on=False,rasterized=True)
     b.set(xlabel="Normalized smoothness",ylabel="CV RMSE",title="(b) Detected stationary points")
+    # Clip observations to the specified value window, keeping all data in the fits.
+    for artist in a.collections:
+        artist.set_clip_on(True)
     for ax in (a,b):
-        for artist in ax.collections:artist.set_clip_on(False)
         style_axes(ax)
     save(fig,"beta_illustration")
 def forecast_figure():
