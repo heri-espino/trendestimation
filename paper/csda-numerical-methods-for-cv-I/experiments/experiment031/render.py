@@ -143,7 +143,7 @@ def beta_figure():
     D=np.diff(np.eye(len(y)),n=3,axis=0)
     _,s,vt=svd(D,full_matrices=False,lapack_driver="gesvd");rho=s*s;V=vt.T;B=V**2;z=V.T@y
     ts=np.linspace(-15,35,6001);w=expit(np.log(rho)[:,None]+ts);Q=(V@(w*z[:,None]))/(B@w)
-    fig,(a,b)=plt.subplots(1,2,figsize=(7.15,3.25),layout="constrained")
+    fig,(a,b)=plt.subplots(1,2,figsize=(7.15,3.50),layout="constrained")
     a.scatter(x,y,s=12,color="#999999",label="Observations");a.plot(x,f,"k--",label="Signal")
     mins=[r for r in roots if r["type"]=="min"]
     for j,r in enumerate(mins):
