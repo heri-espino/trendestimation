@@ -76,7 +76,8 @@ def verify(source):
     return index
 
 TOTAL_LOG_LIMITS = (1e-2, 1e6)
-TIMING_MARKERS = {"Right": "o", "SVD": "s", "Gram": "^", "Banded": "X", "Naive": "*"}
+TIMING_MARKERS = {"SVD": "s", "Right": "o", "Gram": "^", "Banded": "X", "Naive": "*"}
+TIMING_ALPHA = 0.8
 
 
 def render(index, *, log_only=False):
@@ -86,11 +87,12 @@ def render(index, *, log_only=False):
     assert palette["styles"] == old["palette"]["styles"], "Original palette did not reproduce"
     assert set(TIMING_MARKERS) == set(prev.METHODS)
     original = {style["method"]: style for style in palette["styles"]}
-    palette["styles"] = [dict(original[m], marker=mk) for m, mk in TIMING_MARKERS.items()]
+    palette["styles"] = [dict(original[m], marker=mk, alpha=TIMING_ALPHA)
+                         for m, mk in TIMING_MARKERS.items()]
     styles = {}
     for method, marker in TIMING_MARKERS.items():
         k = prev.METHODS.index(method)
-        styles[method] = dict(color=prev.COLORS[k], alpha=prev.ALPHAS[k],
+        styles[method] = dict(color=matplotlib.colors.to_rgb(prev.COLORS[k]), alpha=TIMING_ALPHA,
                               marker=marker, ms=3.2, label=prev.LABELS[k])
     prev.OUT = OUT
     for metric, name in (("first_ms", "first_score"), ("total_ms", "total_elapsed")):
