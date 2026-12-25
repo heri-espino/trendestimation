@@ -1,0 +1,63 @@
+name: CSDA Part I STIX preview on PC08
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: manuscript-compile-pc08
+  cancel-in-progress: false
+jobs:
+  preview:
+    runs-on: [self-hosted, Windows, X64]
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: powershell
+    env:
+      PAPER: paper/csda-numerical-methods-for-cv-I
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONHASHSEED: '0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare a temporary figure environment
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:RUNNER_NAME -ne 'PCAG103A-08') { throw 'PC08 is required' }
+          $conda = 'C:\Users\175199\AppData\Local\miniconda3\Scripts\conda.exe'
+          $archive = 'C:\Users\175199\spectral-pls-reproducibility'
+          if (!(Test-Path "$archive\results\published")) { throw 'Missing published archive' }
+          Get-Command pdflatex, bibtex, git
+          $work = Join-Path $env:RUNNER_TEMP "stix-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          & $conda run -n trendestimation python -m venv "$work\venv"
+          if ($LASTEXITCODE) { throw 'Cannot create preview environment' }
+          & "$work\venv\Scripts\python.exe" -m pip install -r "$env:PAPER\requirements-stix.txt"
+          if ($LASTEXITCODE) { throw 'Cannot install preview dependencies' }
+          "WORK=$work" | Out-File $env:GITHUB_ENV -Encoding utf8 -Append
+          "ARCHIVE=$archive" | Out-File $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Render frozen inputs and compile both documents
+        run: |
+          & "$env:WORK\venv\Scripts\python.exe" -B "$env:PAPER\build_stix.py" --source "$env:ARCHIVE" --output "$env:WORK\preview"
+          if ($LASTEXITCODE) { throw 'Preview failed, see build diagnostics' }
+          git diff --exit-code HEAD
+          if ($LASTEXITCODE) { throw 'Build changed tracked files' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: csda-I-stix-preview-${{ github.sha }}
+          path: |
+            ${{ env.WORK }}/preview/*.pdf
+            ${{ env.WORK }}/preview/verified.json
+            ${{ env.WORK }}/preview/experiments/**/outputs/*.pdf
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always() && env.WORK != ''
+        with:
+          name: csda-I-stix-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ env.WORK }}/preview/*.log
+            ${{ env.WORK }}/preview/*.blg
+            ${{ env.WORK }}/preview/*-build.txt
+          if-no-files-found: ignore

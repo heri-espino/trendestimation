@@ -28,7 +28,10 @@ def blob(data):
     return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
 
 def verify(source):
-    raw = source / "results/full/matched_timing_benchmark/new_timings.csv"
+    results = source / "results/published"
+    if not results.is_dir():
+        results = source / "results/full"  # Earlier archive layout
+    raw = results / "matched_timing_benchmark/new_timings.csv"
     data = raw.read_bytes()
     lf = data.replace(b"\r\n", b"\n")
     assert SOURCE_BLOB in {blob(data), blob(lf), blob(lf.replace(b"\n", b"\r\n"))}, "Unexpected source timing blob"
@@ -56,7 +59,7 @@ def verify(source):
         index[key] = row
     assert set(index) == set(groups)
     # Verify the unchanged beta and forecast illustrations against the new data.
-    new = source / "results/full/reference_and_forecasting"
+    new = results / "reference_and_forecasting"
     old = HERE.parent / "experiment021/outputs"
     new_series = read(new / "forecast_series.csv")
     old_series = read(old / "linear_forecast_series.csv")
@@ -65,14 +68,14 @@ def verify(source):
     for k in fields:
         np.testing.assert_allclose([float(r[k]) for r in new_series], [float(r[k]) for r in old_series], rtol=2e-5, atol=2e-7, err_msg=k)
     assert [r["region"] for r in new_series] == [r["region"] for r in old_series]
-    roots = read(source / "results/full/cv_nonconvexity/stationary_points.csv")
+    roots = read(results / "cv_nonconvexity/stationary_points.csv")
     old_roots = read(HERE.parent / "experiment005/outputs/stationary.csv")
     assert len(roots) == len(old_roots) == 3
     for k in ("log_lambda", "smoothness", "cv_rmse"):
         np.testing.assert_allclose(sorted(float(r[k]) for r in roots), sorted(float(r[k]) for r in old_roots), rtol=2e-5, atol=2e-7)
     return index
 
-def render(index):
+def render(index, *, log_only=False):
     # Reuse the exact style implementation, including the palette, detached
     # spines, markers, 600-dpi saving and STIX font verification.
     palette = prev.configure_palette()
@@ -81,7 +84,7 @@ def render(index):
     prev.OUT = OUT
     for metric, name in (("first_ms", "first_score"), ("total_ms", "total_elapsed")):
         values = [float(r[metric+"_median"]) for r in index.values()]
-        for log in (True, False):
+        for log in ((True,) if log_only else (True, False)):
             name2 = name + ("_log" if log else "")
             sc = old["scales"][name2]
             low, high = sc["limits"]
@@ -117,7 +120,7 @@ def render(index):
                 fig.legend(handles=handles,loc="upper center",bbox_to_anchor=(.5,.995),ncol=5,frameon=False,fontsize=8,columnspacing=1.3,handlelength=1.7)
                 prev.save(fig, f"{name2}_d{d}")
     (OUT / "render_manifest.json").write_text(json.dumps({
-        "source_blob": SOURCE_BLOB, "cells": len(index), "figures": 12,
+        "source_blob": SOURCE_BLOB, "cells": len(index), "figures": 6 if log_only else 12,
         "palette": palette, "same_plot_scales": True, "old_beta_and_forecast_parity": True,
         "hashes": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(OUT.iterdir()) if p.is_file() and p.name != "render_manifest.json"}
     }, indent=2)+"\n", encoding="utf-8")

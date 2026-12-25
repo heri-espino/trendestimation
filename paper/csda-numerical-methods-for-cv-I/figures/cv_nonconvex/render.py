@@ -159,7 +159,7 @@ def render():
     assert rmse < rmses[0] and rmse < rmses[-1]
     # Style follows the former two-panel code-and-figure example;
     # add a third magnified panel for the convexity witness.
-    plt.rcParams.update({"font.family":"DejaVu Sans","font.size":8,
+    plt.rcParams.update({"font.family":"STIXGeneral","mathtext.fontset":"stix","font.size":8,
         "axes.labelsize":8,"xtick.labelsize":7,"ytick.labelsize":7,
         "legend.fontsize":7,"axes.spines.top":False,"axes.spines.right":False,
         "pdf.fonttype":42,"ps.fonttype":42,"figure.facecolor":"white"})
