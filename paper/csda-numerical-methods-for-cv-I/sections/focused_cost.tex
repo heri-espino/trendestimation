@@ -46,3 +46,8 @@ For $d=1$ the positive spectrum is known explicitly,
 \rho_j=2-2\cos(\pi j/n),\quad j=1,\ldots,n-1.
 \]
 This closed form enables scalar inversion without spectral factorization for $d=1$. Spectral mapping can also be combined with structured fitting.
+
+\subsection{Software implementation}
+For equally spaced observations, \texttt{trendestimation} v1.0.0 prepares the singular vectors and values of $D_d$ once for a given series length and difference order. The smoother reuses these factors across penalties and can invert the normalized smoothness map. For every order $1\le d<n$ studied here, fits allow a fixed reference, including nonzero values, or the mean observed difference.
+
+The CV, GCV, AICc and BIC selectors require a fixed numerical reference. They support grid search, and CV also allows derivative-guided refinement. The separate implementation archived for the benchmark in Section~\ref{sec:matched-benchmark} re-estimates the reference after each CV deletion and uses the corrected trace for GCV and known-variance SURE (Proposition~\ref{prop:observed-reference}).

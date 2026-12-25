@@ -7,7 +7,7 @@
 \date{}
 \begin{document}
 \maketitle
-\noindent The software, exact certificates and numerical results are available in the version 1.0.0 archive at \url{https://doi.org/10.5281/zenodo.25615000}.
+\noindent The study implementations, exact certificates and numerical results are available in the version 1.0.0 archive at \url{https://doi.org/10.5281/zenodo.25615000}.
 \section{Derivatives of the deletion score}
 For fixed reference, let $V$ contain the positive right singular modes of the difference operator, $\rho_j$ the squared singular values, $z$ the reference-adjusted coordinates and $B_{ij}=V_{ij}^2$. With $w_j=\lambda\rho_j/(1+\lambda\rho_j)$, define $e=V(w\odot z)$, $a=Bw$ and $q=e\oslash a$, using componentwise multiplication and division. Differentiation in $\lambda$ gives
 \[
@@ -248,4 +248,20 @@ Telescoping the differences and summing squared endpoint binomial coefficients g
 \caption{Linear trend and reference-consistent continuation using $\widehat\mu_d=\operatorname{mean}(D_dy_{\rm train})$. Left: CV-selected paths for orders 1--3, zoomed to the signal range; higher-order forecasts extend beyond the displayed limits. Shading marks the held-out region; open circles are held-out observations. Right: historical and future signal RMSE for CV, GCV and SURE. All axes are linear; future RMSE values are labeled to retain readability at small errors.}
 \label{fig:data-reference-forecast}
 \end{figure}
+\newpage
+\section{Using the \texttt{trendestimation} Python library}
+This example uses \href{https://doi.org/10.5281/zenodo.25619707}{\texttt{trendestimation} v1.0.0} to fit a second-order smoother to equally spaced observations. With the reference fixed at zero, GCV selects a point on a normalized smoothness grid. The final fit uses the corresponding penalty. The benchmark uses the separate study archive cited on the first page.
+\begin{verbatim}
+import numpy as np
+from trendestimation import TrendSmoother, select_lambda
+
+t = np.arange(64)
+y = np.sin(t / 8) + 0.1 * np.cos(2 * t)
+model = TrendSmoother(len(y), order=2)
+choice = select_lambda(model, y, criterion="gcv", mu=0.0,
+                       search_space="smoothness", method="grid")
+fit = model.fit(y, lambda_=choice.lambda_, mu=0.0)
+trend = fit.trend
+print(choice.lambda_, fit.smoothness)
+\end{verbatim}
 \end{document}
