@@ -160,8 +160,6 @@ def beta_figure():
         artist.set_clip_on(True)
     for ax in (a,b):
         style_axes(ax)
-    # Match the printed lengths of the x (0 to 1) and y (-1 to 4) spines.
-    a.set_aspect(1 / 5, adjustable="box")
     save(fig,"beta_illustration")
 def forecast_figure():
     folder=HERE.parent/"experiment021"/"outputs";verify(folder)
