@@ -2,38 +2,56 @@
 \usepackage[a4paper,margin=26mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,stix,hyperref}
 \newtheorem{proposition}{Proposition}
-\title{Supplementary material\\Spectral Methods for Smoothing Parameter Selection in Penalized Least Squares}
+\title{Supplementary material\\Spectral Methods for Smoothing Parameter Selection in Finite-Difference Penalized Least Squares}
 \author{Heriberto Espino-Montelongo and Daniela Cort\'es-Toto}
 \date{}
 \begin{document}
 \maketitle
 \noindent The software, exact certificates and numerical results are available in the version 1.0.0 archive at \url{https://doi.org/10.5281/zenodo.25615000}.
-\section{Exact nonconvexity witness}
-For $n=4,d=1,\mu=0$ and $y=(0,-3,0,2)^\top$, put $x=\lambda$.
-The four conditional deletion residuals are
+\section{Derivatives of the deletion score}
+For fixed reference, let $V$ contain the positive right singular modes of the difference operator, $\rho_j$ the squared singular values, $z$ the reference-adjusted coordinates and $B_{ij}=V_{ij}^2$. With $w_j=\lambda\rho_j/(1+\lambda\rho_j)$, define $e=V(w\odot z)$, $a=Bw$ and $q=e\oslash a$, using componentwise multiplication and division. Differentiation in $\lambda$ gives
 \[
-q_1=\frac{x^2+9x+3}{(x+1)(3x+1)},\quad
-q_2=-\frac{11x^2+20x+6}{3x^2+6x+2},\quad
-q_3=\frac{x^2+1}{3x^2+6x+2},\quad q_4=\frac{9x+2}{3x+1}.
+w_j'=\frac{\rho_j}{(1+\lambda\rho_j)^2},\qquad
+w_j''=-\frac{2\rho_j^2}{(1+\lambda\rho_j)^3}.
 \]
+Replace $w$ by its derivatives in $e$ and $a$. Differentiating $a\odot q=e$ twice yields
+\[
+q'=(e'-a'\odot q)\oslash a,\qquad
+q''=(e''-a''\odot q-2a'\odot q')\oslash a.
+\]
+For $C=q^\top q/n$ this gives
+\[
+C'=2q^\top q'/n,\qquad C''=2(\|q'\|^2+q^\top q'')/n.
+\]
+Both derivatives cost $O(nr)$ for $r$ positive modes. For normalized smoothness $s=S_d(\lambda)$, the second derivative of $\widetilde C=C\circ S_d^{-1}$ is $(C''S_d'-C'S_d'')/(S_d')^3$. Where $\widetilde C>0$, the second derivative of its square root is
+$(2\widetilde C\widetilde C''-(\widetilde C')^2)/(4\widetilde C^{3/2})$.
+
+\section{Exact nonconvexity witness}
+For $n=4,d=1,\mu=0$ and $y=(0,-3,0,2)^\top$.
+The four conditional deletion residuals are
+\begin{gather*}
+q_1=\frac{\lambda^2+9\lambda+3}{(\lambda+1)(3\lambda+1)},\quad
+q_2=-\frac{11\lambda^2+20\lambda+6}{3\lambda^2+6\lambda+2},\\
+q_3=\frac{\lambda^2+1}{3\lambda^2+6\lambda+2},\quad q_4=\frac{9\lambda+2}{3\lambda+1}.
+\end{gather*}
 The normalized trace reduction is
 \[
-S_1(x)=\frac{2x(6x^2+10x+3)}{3(2x+1)(2x^2+4x+1)}.
+S_1(\lambda)=\frac{2\lambda(6\lambda^2+10\lambda+3)}{3(2\lambda+1)(2\lambda^2+4\lambda+1)}.
 \]
-With $C=\sum_i q_i^2/4$ and $F(s)=C(S_1^{-1}(s))$, expanding the rational expressions gives
+With $C=\sum_i q_i^2/4$ and $\widetilde C(s)=C(S_1^{-1}(s))$, expanding the rational expressions gives
 \[
-C=\frac{89}{16}-\frac38x+\frac38x^2+O(x^3),\qquad
-S_1=2x-\frac{16}{3}x^2+O(x^3).
+C=\frac{89}{16}-\frac38\lambda+\frac38\lambda^2+O(\lambda^3),\qquad
+S_1=2\lambda-\frac{16}{3}\lambda^2+O(\lambda^3).
 \]
-Hence $F''(0^+)=[(3/4)2-(-3/8)(-32/3)]/2^3=-5/16$.
-Continuity gives negative curvature on an interior interval; $\sqrt F$ also has negative curvature there because $F>0$.
+Hence $\widetilde C''(0^+)=[(3/4)2-(-3/8)(-32/3)]/2^3=-5/16$.
+Continuity gives negative curvature on an interior interval; $\sqrt{\widetilde C}$ also has negative curvature there because $\widetilde C>0$.
 Direct differentiation and clearing denominators gives
 \[
-C'(x)=\frac{P(x)}{2(x+1)^3(3x+1)^3(3x^2+6x+2)^3},
+C'(\lambda)=\frac{P(\lambda)}{2(\lambda+1)^3(3\lambda+1)^3(3\lambda^2+6\lambda+2)^3},
 \]
 \begin{align*}
-P(x)={}&2052x^{10}+10314x^9+17361x^8+4896x^7\\
- &-19657x^6-27618x^5-16900x^4-5652x^3-1074x^2-114x-6.
+P(\lambda)={}&2052\lambda^{10}+10314\lambda^9+17361\lambda^8+4896\lambda^7\\
+ &-19657\lambda^6-27618\lambda^5-16900\lambda^4-5652\lambda^3-1074\lambda^2-114\lambda-6.
 \end{align*}
 The denominator is positive; the descending coefficients have exactly one sign variation. Descartes' rule and opposite endpoint signs prove a unique positive stationary root, a minimum. Independent Sturm remainder signs (ordered by degrees 10 through 0) are
 \[
@@ -45,28 +63,28 @@ The denominator is positive; the descending coefficients have exactly one sign v
 with four and three variations respectively. The root is bracketed by the rational decimals 1.23420283 and 1.23420285. The next section gives a separate exact example with multiple minima.
 
 \section{Exact example with two strict local CV minima}
-For $n=5$, $d=1$, $\mu=0$ and $y=(2,-5,-2,1,5)^\top$, write $x=\lambda$ and let
+For $n=5$, $d=1$, $\mu=0$ and $y=(2,-5,-2,1,5)^\top$, let
 \[
-A=(2x+1)(2x^2+4x+1),\qquad B=4x^3+13x^2+10x+2.
+A=(2\lambda+1)(2\lambda^2+4\lambda+1),\qquad B=4\lambda^3+13\lambda^2+10\lambda+2.
 \]
 Inverting $I+xD_1^\top D_1$ gives the ordinary deletion residuals
 \[
 \begin{aligned}
-q_1&=(9x^3+55x^2+39x+7)/A,&
-q_2&=-(x+2)(26x^2+24x+5)/B,\\
-q_3&=-11x/\{2(2x+1)\},&
-q_4&=(x-1)(4x^2+3x+1)/B,\\
-q_5&=(24x^3+55x^2+27x+4)/A.
+q_1&=(9\lambda^3+55\lambda^2+39\lambda+7)/A,&
+q_2&=-(\lambda+2)(26\lambda^2+24\lambda+5)/B,\\
+q_3&=-11\lambda/\{2(2\lambda+1)\},&
+q_4&=(\lambda-1)(4\lambda^2+3\lambda+1)/B,\\
+q_5&=(24\lambda^3+55\lambda^2+27\lambda+4)/A.
 \end{aligned}
 \]
-The derivative of $C(x)=\sum_i q_i^2/5$ is $P(x)/(10A^3B^3)$, with
+The derivative of $C(\lambda)=\sum_i q_i^2/5$ is $P(\lambda)/(10A^3B^3)$, with
 \begin{align*}
-P(x)={}&168960x^{16}+1188864x^{15}+1843584x^{14}-7279328x^{13}\\
-&-36714600x^{12}-71231424x^{11}-74084452x^{10}-37878002x^9\\
-&+2260248x^8+17549649x^7+12964282x^6+5167386x^5\\
-&+1236592x^4+166776x^3+8424x^2-600x-72.
+P(\lambda)={}&168960\lambda^{16}+1188864\lambda^{15}+1843584\lambda^{14}-7279328\lambda^{13}\\
+&-36714600\lambda^{12}-71231424\lambda^{11}-74084452\lambda^{10}-37878002\lambda^9\\
+&+2260248\lambda^8+17549649\lambda^7+12964282\lambda^6+5167386\lambda^5\\
+&+1236592\lambda^4+166776\lambda^3+8424\lambda^2-600\lambda-72.
 \end{align*}
-The denominator is positive on $(0,\infty)$. Exact substitution at $x=1/20,1/10,1/2,1,3,4$ gives the signs $-,+,+,-,-,+$. In descending degree, the coefficient signs have three variations. For an independent count, start the Sturm sequence with $P,P'$ and take successive negative remainders over the rationals. The degrees decrease from 16 to 0 and the signs are
+The denominator is positive on $(0,\infty)$. Exact substitution at $\lambda=1/20,1/10,1/2,1,3,4$ gives the signs $-,+,+,-,-,+$. In descending degree, the coefficient signs have three variations. For an independent count, start the Sturm sequence with $P,P'$ and take successive negative remainders over the rationals. The degrees decrease from 16 to 0 and the signs are
 \[
 \begin{array}{c|*{17}{r}}
 0^+    &-&-&+&-&-&+&-&-&-&-&+&-&-&-&-&+&+\\
@@ -75,11 +93,11 @@ The denominator is positive on $(0,\infty)$. Exact substitution at $x=1/20,1/10,
 \]
 The variation counts are 7 and 4, giving three distinct positive roots. The brackets $(1/20,1/10)$, $(1/2,1)$ and $(3,4)$ each contain a single root, with signs giving a minimum, a maximum and a minimum, respectively.
 
-The derivative signs leave only the two local minima as candidates for the global minimum, including when the endpoint limits are admitted. Exact substitution narrows the first root to $(l,u)=(0.06510,0.06511)$. On this rational interval, lower bounds for $|q_i|$ follow by evaluating each numerator factor at its minimum and each denominator at $u$. The minimum of $1-x$ in $|q_4|$ is $1-u$ and the other positive numerator factors attain their minima at $l$. These bounds give $C(x)>901/50$ on the interval, whereas $C(17/5)<901/50$ by direct substitution. The second local minimum is therefore the unique global minimum.
+The derivative signs leave only the two local minima as candidates for the global minimum, including when the endpoint limits are admitted. Exact substitution narrows the first root to $(l,u)=(0.06510,0.06511)$. On this rational interval, lower bounds for $|q_i|$ follow by evaluating each numerator factor at its minimum and each denominator at $u$. The minimum of $1-\lambda$ in $|q_4|$ is $1-u$ and the other positive numerator factors attain their minima at $l$. These bounds give $C(\lambda)>901/50$ on the interval, whereas $C(17/5)<901/50$ by direct substitution. The second local minimum is therefore the unique global minimum.
 
 The corresponding smoothness is
 \[
-S_1(x)=\frac{x(10x^3+30x^2+21x+4)}{2(x^2+3x+1)(5x^2+5x+1)}.
+S_1(\lambda)=\frac{\lambda(10\lambda^3+30\lambda^2+21\lambda+4)}{2(\lambda^2+3\lambda+1)(5\lambda^2+5\lambda+1)}.
 \]
 Table~\ref{tab:cv-multiple-minima} gives numerical approximations to the stationary penalties, normalized smoothness and root mean squared error.
 \begin{table}[!htbp]
@@ -143,6 +161,8 @@ $d$ & Backend & Median $E_C$ & Max $E_C$ & Median $E_\tau$ & Max $E_\tau$\\
 \end{tabular}
 \end{table}
 \section{Timing tables and dashboards}
+Measurements were collected on a Windows workstation with an Intel processor. Logged sessions used Python 3.11.18, NumPy 2.4.6, SciPy 1.17.1 and one Intel MKL BLAS thread. Session-specific metadata are unavailable for 6,045 searches.
+
 All cells contain 31 completed searches. The main article reports the third-order CV table and timing dashboards. The tables below give the detailed results for orders 1 and 2 and the remaining criteria at order 3. The dashboards for orders 1 and 2 use the same logarithmic scales as the main article.
 % Keep the archived tables intact, adapting their float options to article
 % and keeping each order heading ahead of the associated tables.
@@ -187,6 +207,14 @@ All cells contain 31 completed searches. The main article reports the third-orde
 \clearpage
 \endgroup
 \section{Training-only selection and polynomial continuation}
+For candidate orders $\mathcal D$ and order-specific smoothness grids $\mathcal S_d$, write $\widehat R_{\rm valid}$ for the training validation score. Joint selection takes the form
+\[
+(\widehat d,\widehat s)\in
+\arg\min_{d\in\mathcal D,\ s\in\mathcal S_d}
+\widehat R_{\rm valid}(d,s).
+\]
+The holdout plays no role in either choice.
+
 For the forecasting illustration, we consider $f(x)=4x$ evaluated at 128 equally spaced points on $[0,1]$, with independent Gaussian noise of standard deviation $0.5$ and random seed 32. The first 89 observations constitute the training sample, and the remaining 39 constitute the holdout. For each order $d=1,2,3$, the criterion is evaluated on 6,001 equally spaced log-penalties in $[-25,35]$, detected local minima are refined, and the endpoint limits are included. Continuation is reference-consistent: on the final eight fitted values, subtract $\widehat\mu_d u^d/d!$ in endpoint-centered sample-step coordinates $u$, fit an anchored polynomial of degree at most $d-1$ to the remainder, and add the particular polynomial back in the forecast. The reference, selection and continuation use training observations exclusively. Figure~\ref{fig:data-reference-forecast} compares orders $d=1,2,3$ under CV, GCV and SURE.
 
 \begin{table}[!htbp]

@@ -1,4 +1,4 @@
-\subsection{Selection with an observed-difference reference}
+\subsection{Data-dependent difference references}
 \label{sec:selector-comparison}
 Estimating the reference from the observations affects both the effective degrees of freedom and the leave-one-out fit. We consider the training-sample mean of the observed differences.
 
@@ -26,7 +26,7 @@ The affine fixed-reference fit is $H_\lambda y+\mu k_\lambda$. Setting
 $\mu=a_\mu^\top y$ gives \eqref{eq:observed-reference-trace} by the trace of a
 rank-one matrix. Substituting the fold reference into the affine full-data fit
 changes its residual to $e+(\widehat\mu_d-\widehat\mu_{-i})k_\lambda$.
-Proposition~\ref{prop:deletion} then gives \eqref{eq:observed-reference-deletion}.
+Lemma~\ref{prop:deletion} then gives \eqref{eq:observed-reference-deletion}.
 
 If $n\geq2d+2$, the first and last stencils are disjoint, so at least one
 survives any single deletion. If $n\leq2d+1$, every index in the intersection

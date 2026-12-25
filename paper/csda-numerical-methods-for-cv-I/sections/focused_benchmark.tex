@@ -1,13 +1,13 @@
-\subsection{Numerical agreement and computational performance}
+\subsection{Benchmark design}
 \label{sec:matched-benchmark}
 The computational assessment compares five implementations of the PLS estimator and its selection criteria under matched finite-grid workloads. Observations are generated according to Section~\ref{sec:cv-beta} at sample sizes $n\in\{32,64,128,256,512,1024,2048\}$. At each size, 31 Gaussian noise realizations are generated using seeds 0--30, with identical observations supplied to every method, criterion and grid. The same seeds are reused across sample sizes; the comparisons are paired within each size. The difference order varies over $d=1,2,3$, and the reference is estimated as $\widehat\mu_d=\operatorname{mean}(D_dy)$. We apply the trace and deletion formulas of Proposition~\ref{prop:observed-reference}.
 
-The implementations considered are the two-sided reduced SVD (LAPACK DGESVD), right-only SVD (JOBU=N, JOBVT=S), dense Gram eigendecomposition, banded Cholesky with selected inversion, and explicit dense inversion (Naive). The latter forms $Q_d$ once but computes the complete smoothing matrix at every candidate penalty. The selected-inverse recurrence is implemented in Python, whereas the dense factorizations use compiled numerical kernels. Measurements were collected on a Windows workstation with an Intel processor. Logged sessions used Python 3.11.18, NumPy 2.4.6, SciPy 1.17.1 and one Intel MKL BLAS thread. Session-specific environment metadata are missing for 6,045 searches, which limits assessment of between-session variability in comparisons across cells.
+The implementations considered are the two-sided reduced SVD (LAPACK DGESVD), right-only SVD (JOBU=N, JOBVT=S), dense Gram eigendecomposition, banded Cholesky with selected inversion, and explicit dense inversion (Naive). The latter forms $Q_d$ once but computes the complete smoothing matrix at every candidate penalty. The selected-inverse recurrence is implemented in Python, whereas the dense factorizations use compiled numerical kernels. The supplement gives the recorded computing environment. Session-specific environment metadata are missing for 6,045 searches, which limits assessment of between-session variability in comparisons across cells.
 
 For each series, candidate penalties are specified through the normalized smoothness coordinate,
 \[
 s_j=\frac{j}{M+1},\qquad
-\lambda_j=\Lambda_{n,d}(s_j),\quad j=1,\ldots,M,
+\lambda_j=\Lambda_d(s_j),\quad j=1,\ldots,M,
 \]
 with $M\in\{100,400\}$. The inverse map is evaluated by bracketed scalar inversion using the singular spectrum. Its cost is excluded from the comparison because the same ordered penalties are supplied to all five implementations. Each search begins with independent method-specific preparation, evaluates the criterion at every candidate, and reconstructs the fit corresponding to the minimum grid score. CV, GCV and SURE are evaluated in separate searches; for SURE, the generating variance $\sigma^2=0.25$ is assumed known. The grids are interior and nonnested; reported minimizers are grid-specific.
 
@@ -15,7 +15,7 @@ The design comprises $3\times7\times31\times2\times3\times5=19,530$ searches and
 
 \input{experiments/experiment033/outputs/timing_d3_cv}
 
-\paragraph{Numerical agreement.}
+\subsection{Numerical agreement}
 An independent check of the observed-reference criteria and fitted values at orders 1--3 and penalties $0.02,1,100$ yielded 27 criterion comparisons and 162 explicit deletion refits. The maximum absolute score and fit discrepancies were $8.33\times10^{-13}$ and $1.37\times10^{-13}$, respectively.
 
 All 19,530 searches completed successfully, yielding all 4,882,500 criterion evaluations. To assess agreement between implementations, let $C_j^{(0)}$ and $\widehat\tau^{(0)}$ denote the criterion profile and selected trend obtained from the two-sided SVD. For each alternative implementation, with corresponding $C_j$ and $\widehat\tau$, define
@@ -49,7 +49,7 @@ Explicit inversion      & $3.12\times10^{-13}$ & $1.60\times10^{-7}$  & $1.59\ti
 
 For $d=3$, the maximum trend discrepancies $E_\tau$ are $3.80\times10^{-12}$ (right-only), $4.96\times10^{-5}$ (Gram), $4.26\times10^{-7}$ (banded) and $1.25\times10^{-6}$ (explicit inversion). The supplementary material gives order-specific medians and maxima for both discrepancy measures.
 
-\paragraph{Computational performance.}
+\subsection{Computational performance}
 Figures~\ref{fig:timing-first} and~\ref{fig:timing-total} compare latencies and total search times for all three criteria at $d=3$. The supplementary material gives the remaining detailed timing tables and the dashboards for $d=1,2$, using the same axis scales and symbols.
 
 Across the 126 combinations of difference order, sample size, grid resolution and criterion, right-only SVD attains the lowest median total time in 89 cases, banded Cholesky in 19, Gram eigendecomposition in 17 and two-sided SVD in one. The fastest first-score latency is attained by banded Cholesky in 66 cases and explicit inversion in 60. At $n=2048$, banded Cholesky has the lowest median total time for all three criteria at both grid sizes for $d=1,2$. For $d=3$, banded Cholesky is fastest at $M=100$ and Gram eigendecomposition is fastest at $M=400$. For CV at the latter configuration, the median times of two-sided SVD, right-only SVD, Gram eigendecomposition and banded Cholesky are approximately 5.76, 4.40, 3.99 and 4.57 seconds, compared with 152.72 seconds for explicit inversion. These results reflect method-specific preparation and per-candidate costs and are conditional on the implementation and computing environment; see Section~\ref{sec:complexity}.
