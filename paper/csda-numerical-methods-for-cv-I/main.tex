@@ -21,9 +21,11 @@
 \usepackage[scaled=0.95]{helvet}
 \usepackage{dsfont}
 \usepackage[expansion=false]{microtype}
-% Use the manuscript typeface in CAS captions and table cells.
+% Match the manuscript STIX typeface and 9 pt caption size in CAS figures.
+% CAS defines its figure caption using \small; use a local alias in each
+% figure environment rather than editing the journal's vendor class.
 % The archived timing tables request footnotesize explicitly.
-\AddToHook{env/figure/begin}{\let\sffamily\rmfamily}
+\AddToHook{env/figure/begin}{\let\sffamily\rmfamily\let\small\footnotesize}
 \AddToHook{env/table/begin}{\let\sffamily\rmfamily\let\footnotesize\small}
 
 % CAS v2.4 natively selects STIX for both text and mathematics when
