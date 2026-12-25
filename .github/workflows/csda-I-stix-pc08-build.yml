@@ -1,4 +1,4 @@
-name: CSDA Part I STIX render and compile on PC08
+name: CSDA Part I STIX figures only on PC08
 on:
   push:
     branches: [paper/csda-I-stix-pc08-build]
@@ -11,7 +11,7 @@ concurrency:
   group: manuscript-compile-pc08
   cancel-in-progress: false
 jobs:
-  render_compile:
+  render_figures:
     runs-on: [self-hosted, Windows, X64]
     timeout-minutes: 90
     defaults:
@@ -48,7 +48,7 @@ jobs:
           "FROZEN_SOURCE=$source" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
           & $env:CONDA_EXE run --no-capture-output -n trendestimation python --version
           if ($LASTEXITCODE -ne 0) { throw 'Existing conda environment missing' }
-          foreach($cmd in @('pdflatex','bibtex','pdffonts','pdfinfo')) {
+          foreach($cmd in @('pdffonts')) {
             if (-not (Get-Command $cmd -ErrorAction SilentlyContinue)) { throw "Missing tool: $cmd" }
           }
       - name: Install pinned figure styling library and check STIX
@@ -67,7 +67,7 @@ jobs:
           foreach($exp in @('experiment031','experiment033')) {
             $out="$p/experiments/$exp/outputs"
             if (-not (Test-Path $out)) { throw "Expected committed output directory missing: $out" }
-            Copy-Item -LiteralPath $out -Destination "$env:RUNNER_TEMP/$exp-original" -Recurse -Force
+            Copy-Item -LiteralPath $out -Destination "$env:RUNNER_TEMP/$exp-original-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT" -Recurse -Force
           }
           # Experiment031's renderer creates an output directory from scratch;
           # Experiment033 instead reads its pre-existing frozen CSV summary.
@@ -78,63 +78,76 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Experiment033 rendering failed' }
           git diff --exit-code -- "$p/experiments/experiment027" "$p/experiments/experiment021" "$p/experiments/experiment005"
           if ($LASTEXITCODE -ne 0) { throw 'Frozen numerical inputs changed' }
-      - name: Compile main manuscript and supplement
-        run: |
-          $ErrorActionPreference='Stop'
-          Push-Location 'paper/csda-numerical-methods-for-cv-I'
-          try {
-            foreach($target in @('main','supplement')) {
-              foreach($ext in @('pdf','aux','bbl','blg','log','out')) { Remove-Item "$target.$ext" -ErrorAction SilentlyContinue }
-              & pdflatex -interaction=nonstopmode -file-line-error -halt-on-error "$target.tex"
-              if ($LASTEXITCODE -ne 0) { throw "$target first LaTeX pass failed" }
-              if ($target -eq 'main') {
-                & bibtex main
-                if ($LASTEXITCODE -ne 0) { throw 'BibTeX failed' }
-              }
-              foreach($pass in @(2,3,4)) {
-                & pdflatex -interaction=nonstopmode -file-line-error -halt-on-error "$target.tex"
-                if ($LASTEXITCODE -ne 0) { throw "$target LaTeX pass $pass failed" }
-              }
-              & pdffonts "$target.pdf" | Out-File "$target-stix-fonts.txt" -Encoding utf8
-              if ($LASTEXITCODE -ne 0) { throw 'pdffonts failed' }
-              if (-not (Select-String -Path "$target-stix-fonts.txt" -Pattern 'STIX')) { throw "$target STIX fonts missing" }
-              & pdfinfo "$target.pdf" | Out-File "$target-stix-pdfinfo.txt" -Encoding utf8
-              if ($LASTEXITCODE -ne 0) { throw 'pdfinfo failed' }
-              Get-FileHash "$target.pdf" -Algorithm SHA256 | Format-List | Out-File "$target-stix-sha256.txt" -Encoding ascii
-              if (Select-String -Path "$target.log" -Pattern 'There were undefined references|There were undefined citations|Citation .* undefined|Reference .* undefined') { throw "$target unresolved references" }
-            }
-            & $env:CONDA_EXE run --no-capture-output -n trendestimation python verify_layout.py main.log
-            if ($LASTEXITCODE -ne 0) { throw 'Main layout validation failed' }
-          } finally { Pop-Location }
-      - name: Upload source-matched figures and PDFs
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: csda-I-stix-pc08-${{ github.run_id }}-a${{ github.run_attempt }}
-          path: |
-            paper/csda-numerical-methods-for-cv-I/experiments/experiment031/outputs/
-            paper/csda-numerical-methods-for-cv-I/experiments/experiment033/outputs/
-            paper/csda-numerical-methods-for-cv-I/main.pdf
-            paper/csda-numerical-methods-for-cv-I/supplement.pdf
-            paper/csda-numerical-methods-for-cv-I/main.log
-            paper/csda-numerical-methods-for-cv-I/supplement.log
-            paper/csda-numerical-methods-for-cv-I/*-stix-*.txt
-          if-no-files-found: warn
-          retention-days: 90
-      - name: Archive verified outputs in immutable branch
-        if: success()
+      - name: Verify generated figures and unchanged numerical records
         run: |
           $ErrorActionPreference='Stop'
           $p='paper/csda-numerical-methods-for-cv-I'
-          $archive="results/csda-I-stix-pc08-$env:GITHUB_RUN_ID-a$env:GITHUB_RUN_ATTEMPT"
+          # The only permitted content changes are the figure files and their
+          # render manifests. Compare all other tracked files with the checkout.
+          $changed=@(git diff --name-only)
+          if ($LASTEXITCODE -ne 0) { throw 'Cannot inspect changed files' }
+          foreach($file in $changed) {
+            if ($file -notmatch '^paper/csda-numerical-methods-for-cv-I/experiments/experiment0(31|33)/outputs/([^/]+\.(pdf|png|svg)|manifest\.json|render_manifest\.json)$') {
+              throw "Unexpected tracked change: $file"
+            }
+          }
+          foreach($exp in @('experiment031','experiment033')) {
+            $out="$p/experiments/$exp/outputs"
+            $manifestName=if ($exp -eq 'experiment031') { 'manifest.json' } else { 'render_manifest.json' }
+            $manifest=Get-Content -Raw "$out/$manifestName" | ConvertFrom-Json
+            if ($manifest.palette.font -ne 'STIXGeneral') { throw "Wrong font in $exp manifest" }
+            foreach($entry in $manifest.hashes.PSObject.Properties) {
+              $file=Join-Path $out $entry.Name
+              if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { throw "Missing manifest file: $file" }
+              if ((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -ne $entry.Value) { throw "Manifest hash mismatch: $file" }
+            }
+            $expected=if ($exp -eq 'experiment031') { 6 } else { 12 }
+            foreach($ext in @('pdf','png','svg')) {
+              $files=@(Get-ChildItem -LiteralPath $out -File -Filter "*.$ext")
+              if ($files.Count -ne $expected) { throw "Unexpected $exp $ext figure count: $($files.Count)" }
+            }
+            foreach($pdf in (Get-ChildItem -LiteralPath $out -File -Filter '*.pdf')) {
+              $fonts=& pdffonts $pdf.FullName
+              if ($LASTEXITCODE -ne 0) { throw "Cannot inspect $($pdf.Name)" }
+              if (-not ($fonts -match 'STIX')) { throw "STIX missing: $($pdf.Name)" }
+              if ($fonts -match 'Arial|DejaVuSans') { throw "Unexpected fallback font: $($pdf.Name)" }
+              Write-Host "$exp/$($pdf.Name): STIX verified"
+            }
+          }
+      - name: Upload verified figures only
+        uses: actions/upload-artifact@v4
+        with:
+          name: csda-I-stix-figures-${{ github.run_id }}-a${{ github.run_attempt }}
+          path: |
+            paper/csda-numerical-methods-for-cv-I/experiments/experiment031/outputs/
+            paper/csda-numerical-methods-for-cv-I/experiments/experiment033/outputs/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Commit and push figures to the existing draft PR branch
+        run: |
+          $ErrorActionPreference='Stop'
+          $p='paper/csda-numerical-methods-for-cv-I'
+          $branch='paper/csda-I-stix-pc08-build'
+          if ($env:GITHUB_REF -ne "refs/heads/$branch") { throw 'Refusing to push from another branch' }
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git switch -c $archive
-          if ($LASTEXITCODE -ne 0) { throw 'Could not create archive branch' }
-          git add -f -- "$p/experiments/experiment031/outputs" "$p/experiments/experiment033/outputs" "$p/main.pdf" "$p/supplement.pdf" "$p/main.log" "$p/supplement.log" "$p/main-stix-fonts.txt" "$p/supplement-stix-fonts.txt" "$p/main-stix-sha256.txt" "$p/supplement-stix-sha256.txt" "$p/main-stix-pdfinfo.txt" "$p/supplement-stix-pdfinfo.txt"
-          if ($LASTEXITCODE -ne 0) { throw 'Could not stage build artifacts' }
-          git commit -m 'paper: archive source-matched STIX figures and compiled PDFs'
-          if ($LASTEXITCODE -ne 0) { throw 'Archive commit failed' }
-          git push origin "HEAD:refs/heads/$archive"
-          if ($LASTEXITCODE -ne 0) { throw 'Archive push failed' }
-          Write-Host "Immutable artifact branch: $archive"
+          foreach($exp in @('experiment031','experiment033')) {
+            $out="$p/experiments/$exp/outputs"
+            $manifestName=if ($exp -eq 'experiment031') { 'manifest.json' } else { 'render_manifest.json' }
+            foreach($file in (Get-ChildItem -LiteralPath $out -File | Where-Object { $_.Extension -in @('.pdf','.png','.svg') -or $_.Name -eq $manifestName })) {
+              git add -f -- "$out/$($file.Name)"
+              if ($LASTEXITCODE -ne 0) { throw "Could not stage $($file.Name)" }
+            }
+          }
+          $staged=@(git diff --cached --name-only)
+          if ($LASTEXITCODE -ne 0) { throw 'Cannot inspect staged files' }
+          foreach($file in $staged) {
+            if ($file -notmatch '^paper/csda-numerical-methods-for-cv-I/experiments/experiment0(31|33)/outputs/([^/]+\.(pdf|png|svg)|manifest\.json|render_manifest\.json)$') { throw "Unexpected staged file: $file" }
+          }
+          if ($staged.Count -eq 0) { Write-Host 'Figures already current'; exit 0 }
+          git commit -m 'paper: archive verified STIX figure assets without LaTeX compilation'
+          if ($LASTEXITCODE -ne 0) { throw 'Figure commit failed' }
+          # Normal (non-force) push: concurrent branch updates cause failure.
+          git push origin "HEAD:refs/heads/$branch"
+          if ($LASTEXITCODE -ne 0) { throw 'Figure push failed' }
+          git rev-parse HEAD
