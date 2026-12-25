@@ -28,7 +28,7 @@ def blob(data):
     return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
 
 def verify(source):
-    raw = source / "results/full/matched_timing_benchmark/new_timings.csv"
+    raw = source / "results/published/matched_timing_benchmark/new_timings.csv"
     data = raw.read_bytes()
     lf = data.replace(b"\r\n", b"\n")
     assert SOURCE_BLOB in {blob(data), blob(lf), blob(lf.replace(b"\n", b"\r\n"))}, "Unexpected source timing blob"
@@ -56,7 +56,7 @@ def verify(source):
         index[key] = row
     assert set(index) == set(groups)
     # Verify the unchanged beta and forecast illustrations against the new data.
-    new = source / "results/full/reference_and_forecasting"
+    new = source / "results/published/reference_and_forecasting"
     old = HERE.parent / "experiment021/outputs"
     new_series = read(new / "forecast_series.csv")
     old_series = read(old / "linear_forecast_series.csv")
@@ -65,7 +65,7 @@ def verify(source):
     for k in fields:
         np.testing.assert_allclose([float(r[k]) for r in new_series], [float(r[k]) for r in old_series], rtol=2e-5, atol=2e-7, err_msg=k)
     assert [r["region"] for r in new_series] == [r["region"] for r in old_series]
-    roots = read(source / "results/full/cv_nonconvexity/stationary_points.csv")
+    roots = read(source / "results/published/cv_nonconvexity/stationary_points.csv")
     old_roots = read(HERE.parent / "experiment005/outputs/stationary.csv")
     assert len(roots) == len(old_roots) == 3
     for k in ("log_lambda", "smoothness", "cv_rmse"):
