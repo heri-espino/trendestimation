@@ -153,6 +153,7 @@ def beta_figure():
         b.scatter(smoothness, float(row["cv_rmse"]), s=22, color=color,
                   marker=marker, alpha=alpha, label=label, zorder=3, clip_on=False)
 
+    b.plot(w.mean(axis=0),np.sqrt(np.mean(Q*Q,axis=0)),color="#222222",label="CV RMSE")
     for j,r in enumerate(mins):
         wr=expit(np.log(rho)+float(r["log_lambda"]));q=(V@(wr*z))/(B@wr)
         np.testing.assert_allclose([wr.mean(),np.sqrt(np.mean(q*q))],[float(r["smoothness"]),float(r["cv_rmse"])],rtol=1e-8,atol=1e-10)
@@ -161,13 +162,12 @@ def beta_figure():
         a.plot(x,y-V@(wr*z),color=color,alpha=alpha,label=name,marker="None",linestyle="-")
         mark_stationary_point(r, name, color, ("o", "^")[j], alpha)
     a.set(xlabel="$x$",ylabel="Value",ylim=(-1, 5),yticks=range(-1, 5),title="(a) Competing trend fits")
-    b.plot(w.mean(axis=0),np.sqrt(np.mean(Q*Q,axis=0)),color="#222222")
     for r in roots:
         if r["type"] == "max":
             mark_stationary_point(r, "Maximum", "#777777", "s")
-    for ax, columns in ((a, 4), (b, 3)):
-        ax.legend(loc="upper center", ncols=columns, frameon=False, fontsize=7,
-                  handlelength=1.6, handletextpad=0.4, columnspacing=1.0,
+    for ax in (a, b):
+        ax.legend(loc="upper center", ncols=4, frameon=False, fontsize=7,
+                  handlelength=1.6, handletextpad=0.4, columnspacing=1.0 if ax is a else 0.7,
                   borderaxespad=0.2, borderpad=0.2)
     b.set(xlabel="Normalized smoothness",ylabel="CV RMSE",ylim=(0.50, 1.10),yticks=np.linspace(0.50, 1.00, 6),title="(b) Detected stationary points")
     b.yaxis.set_major_formatter("{x:.2f}")
