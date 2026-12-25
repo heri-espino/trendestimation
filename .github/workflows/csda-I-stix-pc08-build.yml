@@ -35,18 +35,23 @@ jobs:
           if ((git rev-parse HEAD).Trim() -ne $env:GITHUB_SHA) { throw 'Source SHA mismatch' }
           if (-not (Test-Path $env:CONDA_EXE)) { throw 'Conda not found' }
           $p='paper/csda-numerical-methods-for-cv-I'
-          $source=Join-Path $env:RUNNER_WORKSPACE 'spectral-pls-reproducibility'
-          $candidates=@(
-            (Join-Path $env:RUNNER_WORKSPACE 'spectral-pls-reproducibility'),
-            (Join-Path (Split-Path $env:GITHUB_WORKSPACE -Parent) 'spectral-pls-reproducibility'),
-            'C:\Users\175199\spectral-pls-reproducibility'
-          )
-          $resolved=$null
-          foreach ($path in $candidates) {
-            if (Test-Path (Join-Path $path 'results/full/matched_timing_benchmark/new_timings.csv')) { $resolved=$path; break }
-          }
-          if (-not $resolved) { throw 'Frozen spectral-pls-reproducibility dataset missing; no benchmark will be rerun' }
-          "FROZEN_SOURCE=$resolved" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          # GitHub actions/checkout only clones trendestimation, not its sibling
+          # reproducibility repository. Clone that repository at the exact
+          # publication commit into runner temp; never depend on PC08's home.
+          $source=Join-Path $env:RUNNER_TEMP 'spectral-pls-reproducibility'
+          git clone --quiet --no-checkout https://github.com/heri-espino/spectral-pls-reproducibility.git $source
+          if ($LASTEXITCODE -ne 0) { throw 'Could not clone frozen reproducibility archive' }
+          Push-Location $source
+          try {
+            git checkout --detach --quiet 6017ba4a9e73e6533df243343cf9a4048a0cd558
+            if ($LASTEXITCODE -ne 0) { throw 'Could not check out pinned reproducibility commit' }
+          } finally { Pop-Location }
+          $timing=Join-Path $source 'results/published/matched_timing_benchmark/new_timings.csv'
+          if (-not (Test-Path $timing)) { throw "Published frozen timing data absent: $timing" }
+          # Git blob SHA as recorded by Experiment033, not a mutable file checksum.
+          $actualBlob=(git -C $source hash-object $timing).Trim()
+          if ($actualBlob -ne 'a0f94c5e4fedaa9b47edbe36f8d5ba49eeec87b0') { throw "Unexpected timing blob $actualBlob" }
+          "FROZEN_SOURCE=$source" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
           & $env:CONDA_EXE run --no-capture-output -n trendestimation python --version
           if ($LASTEXITCODE -ne 0) { throw 'Existing conda environment missing' }
           foreach($cmd in @('pdflatex','bibtex','pdffonts','pdfinfo')) {
@@ -63,12 +68,16 @@ jobs:
         run: |
           $ErrorActionPreference='Stop'
           $p='paper/csda-numerical-methods-for-cv-I'
+          # Preserve frozen CSV/TeX metadata while regenerating only visual
+          # figure files; Experiment033 verifies committed cell_summary.csv.
           foreach($exp in @('experiment031','experiment033')) {
             $out="$p/experiments/$exp/outputs"
             if (-not (Test-Path $out)) { throw "Expected committed output directory missing: $out" }
             Copy-Item -LiteralPath $out -Destination "$env:RUNNER_TEMP/$exp-original" -Recurse -Force
-            Remove-Item -LiteralPath $out -Recurse -Force
           }
+          # Experiment031's renderer creates an output directory from scratch;
+          # Experiment033 instead reads its pre-existing frozen CSV summary.
+          Remove-Item -LiteralPath "$p/experiments/experiment031/outputs" -Recurse -Force
           & $env:CONDA_EXE run --no-capture-output -n trendestimation python "$p/experiments/experiment031/render.py"
           if ($LASTEXITCODE -ne 0) { throw 'Experiment031 rendering failed' }
           & $env:CONDA_EXE run --no-capture-output -n trendestimation python "$p/experiments/experiment033/render.py" --source "$env:FROZEN_SOURCE"
