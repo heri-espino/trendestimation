@@ -74,7 +74,7 @@ def verify(source):
 
 def render(index):
     # Reuse the exact style implementation, including the palette, detached
-    # spines, markers, 600-dpi saving and Arial font verification.
+    # spines, markers, 600-dpi saving and STIX font verification.
     palette = prev.configure_palette()
     old = json.loads((PREVIOUS / "outputs/manifest.json").read_text(encoding="utf-8"))
     assert palette["styles"] == old["palette"]["styles"], "Original palette did not reproduce"
