@@ -1,0 +1,137 @@
+name: CSDA Part I STIX render and compile on PC08
+on:
+  push:
+    branches: [paper/csda-I-stix-pc08-build]
+    paths:
+      - '.github/workflows/csda-I-stix-pc08-build.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: manuscript-compile-pc08
+  cancel-in-progress: false
+jobs:
+  render_compile:
+    runs-on: [self-hosted, Windows, X64]
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: powershell
+    env:
+      CONDA_EXE: 'C:\Users\175199\AppData\Local\miniconda3\Scripts\conda.exe'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONHASHSEED: '0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+          fetch-depth: 1
+      - name: Verify PC08, source, and frozen data
+        run: |
+          $ErrorActionPreference='Stop'
+          if ($env:RUNNER_NAME -ne 'PCAG103A-08') { throw 'Wrong runner' }
+          if ((git rev-parse HEAD).Trim() -ne $env:GITHUB_SHA) { throw 'Source SHA mismatch' }
+          if (-not (Test-Path $env:CONDA_EXE)) { throw 'Conda not found' }
+          $p='paper/csda-numerical-methods-for-cv-I'
+          $source=Join-Path $env:RUNNER_WORKSPACE 'spectral-pls-reproducibility'
+          $candidates=@(
+            (Join-Path $env:RUNNER_WORKSPACE 'spectral-pls-reproducibility'),
+            (Join-Path (Split-Path $env:GITHUB_WORKSPACE -Parent) 'spectral-pls-reproducibility'),
+            'C:\Users\175199\spectral-pls-reproducibility'
+          )
+          $resolved=$null
+          foreach ($path in $candidates) {
+            if (Test-Path (Join-Path $path 'results/full/matched_timing_benchmark/new_timings.csv')) { $resolved=$path; break }
+          }
+          if (-not $resolved) { throw 'Frozen spectral-pls-reproducibility dataset missing; no benchmark will be rerun' }
+          "FROZEN_SOURCE=$resolved" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          & $env:CONDA_EXE run --no-capture-output -n trendestimation python --version
+          if ($LASTEXITCODE -ne 0) { throw 'Existing conda environment missing' }
+          foreach($cmd in @('pdflatex','bibtex','pdffonts','pdfinfo')) {
+            if (-not (Get-Command $cmd -ErrorAction SilentlyContinue)) { throw "Missing tool: $cmd" }
+          }
+      - name: Install pinned figure styling library and check STIX
+        run: |
+          $ErrorActionPreference='Stop'
+          & $env:CONDA_EXE run --no-capture-output -n trendestimation python -m pip install "awesomefigures @ git+https://github.com/awesomefigures/awesomefigures.git@a9760351c1f72ccf7a1a2ef2ff14136d6e280d88"
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned AwesomeFigures install failed' }
+          & $env:CONDA_EXE run --no-capture-output -n trendestimation python -c "from matplotlib.font_manager import FontProperties,findfont; print(findfont(FontProperties(family='STIXGeneral'),fallback_to_default=False))"
+          if ($LASTEXITCODE -ne 0) { throw 'Missing STIXGeneral' }
+      - name: Regenerate figures only from frozen records
+        run: |
+          $ErrorActionPreference='Stop'
+          $p='paper/csda-numerical-methods-for-cv-I'
+          foreach($exp in @('experiment031','experiment033')) {
+            $out="$p/experiments/$exp/outputs"
+            if (-not (Test-Path $out)) { throw "Expected committed output directory missing: $out" }
+            Copy-Item -LiteralPath $out -Destination "$env:RUNNER_TEMP/$exp-original" -Recurse -Force
+            Remove-Item -LiteralPath $out -Recurse -Force
+          }
+          & $env:CONDA_EXE run --no-capture-output -n trendestimation python "$p/experiments/experiment031/render.py"
+          if ($LASTEXITCODE -ne 0) { throw 'Experiment031 rendering failed' }
+          & $env:CONDA_EXE run --no-capture-output -n trendestimation python "$p/experiments/experiment033/render.py" --source "$env:FROZEN_SOURCE"
+          if ($LASTEXITCODE -ne 0) { throw 'Experiment033 rendering failed' }
+          git diff --exit-code -- "$p/experiments/experiment027" "$p/experiments/experiment021" "$p/experiments/experiment005"
+          if ($LASTEXITCODE -ne 0) { throw 'Frozen numerical inputs changed' }
+      - name: Compile main manuscript and supplement
+        run: |
+          $ErrorActionPreference='Stop'
+          Push-Location 'paper/csda-numerical-methods-for-cv-I'
+          try {
+            foreach($target in @('main','supplement')) {
+              foreach($ext in @('pdf','aux','bbl','blg','log','out')) { Remove-Item "$target.$ext" -ErrorAction SilentlyContinue }
+              & pdflatex -interaction=nonstopmode -file-line-error -halt-on-error "$target.tex"
+              if ($LASTEXITCODE -ne 0) { throw "$target first LaTeX pass failed" }
+              if ($target -eq 'main') {
+                & bibtex main
+                if ($LASTEXITCODE -ne 0) { throw 'BibTeX failed' }
+              }
+              foreach($pass in @(2,3,4)) {
+                & pdflatex -interaction=nonstopmode -file-line-error -halt-on-error "$target.tex"
+                if ($LASTEXITCODE -ne 0) { throw "$target LaTeX pass $pass failed" }
+              }
+              & pdffonts "$target.pdf" | Out-File "$target-stix-fonts.txt" -Encoding utf8
+              if ($LASTEXITCODE -ne 0) { throw 'pdffonts failed' }
+              if (-not (Select-String -Path "$target-stix-fonts.txt" -Pattern 'STIX')) { throw "$target STIX fonts missing" }
+              & pdfinfo "$target.pdf" | Out-File "$target-stix-pdfinfo.txt" -Encoding utf8
+              if ($LASTEXITCODE -ne 0) { throw 'pdfinfo failed' }
+              Get-FileHash "$target.pdf" -Algorithm SHA256 | Format-List | Out-File "$target-stix-sha256.txt" -Encoding ascii
+              if (Select-String -Path "$target.log" -Pattern 'There were undefined references|There were undefined citations|Citation .* undefined|Reference .* undefined') { throw "$target unresolved references" }
+            }
+            & $env:CONDA_EXE run --no-capture-output -n trendestimation python verify_layout.py main.log
+            if ($LASTEXITCODE -ne 0) { throw 'Main layout validation failed' }
+          } finally { Pop-Location }
+      - name: Upload source-matched figures and PDFs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: csda-I-stix-pc08-${{ github.run_id }}-a${{ github.run_attempt }}
+          path: |
+            paper/csda-numerical-methods-for-cv-I/experiments/experiment031/outputs/
+            paper/csda-numerical-methods-for-cv-I/experiments/experiment033/outputs/
+            paper/csda-numerical-methods-for-cv-I/main.pdf
+            paper/csda-numerical-methods-for-cv-I/supplement.pdf
+            paper/csda-numerical-methods-for-cv-I/main.log
+            paper/csda-numerical-methods-for-cv-I/supplement.log
+            paper/csda-numerical-methods-for-cv-I/*-stix-*.txt
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Archive verified outputs in immutable branch
+        if: success()
+        run: |
+          $ErrorActionPreference='Stop'
+          $p='paper/csda-numerical-methods-for-cv-I'
+          $archive="results/csda-I-stix-pc08-$env:GITHUB_RUN_ID-a$env:GITHUB_RUN_ATTEMPT"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c $archive
+          if ($LASTEXITCODE -ne 0) { throw 'Could not create archive branch' }
+          git add -f -- "$p/experiments/experiment031/outputs" "$p/experiments/experiment033/outputs" "$p/main.pdf" "$p/supplement.pdf" "$p/main.log" "$p/supplement.log" "$p/main-stix-fonts.txt" "$p/supplement-stix-fonts.txt" "$p/main-stix-sha256.txt" "$p/supplement-stix-sha256.txt" "$p/main-stix-pdfinfo.txt" "$p/supplement-stix-pdfinfo.txt"
+          if ($LASTEXITCODE -ne 0) { throw 'Could not stage build artifacts' }
+          git commit -m 'paper: archive source-matched STIX figures and compiled PDFs'
+          if ($LASTEXITCODE -ne 0) { throw 'Archive commit failed' }
+          git push origin "HEAD:refs/heads/$archive"
+          if ($LASTEXITCODE -ne 0) { throw 'Archive push failed' }
+          Write-Host "Immutable artifact branch: $archive"
