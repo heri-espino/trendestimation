@@ -1,0 +1,5 @@
+% Prevent the default 1 pt link padding from overlapping an adjacent panel suffix.
+\hypersetup{pdflinkmargin=0pt}
+% Keep the label and number in one link. Panel suffixes follow outside it.
+\DeclareRobustCommand{\SectionRef}[1]{\hyperref[#1]{Section~\ref*{#1}}}
+\DeclareRobustCommand{\FigureRef}[1]{\hyperref[#1]{Fig.~\ref*{#1}}}
