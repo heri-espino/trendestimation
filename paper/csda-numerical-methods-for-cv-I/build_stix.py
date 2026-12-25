@@ -100,6 +100,11 @@ def main():
     stage(dest)
     render(dest, args.source.resolve())
     files = verify_figures(dest)
+    # Compile against this run's figures at the same paths used by the paper.
+    published = dest / "figures/stix"
+    published.mkdir(parents=True)
+    for figure in files:
+        shutil.copyfile(figure, published / figure.name)
     for name in ("main", "supplement"):
         files.append(compile_paper(dest, name))
     hashes = {p.relative_to(dest).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
