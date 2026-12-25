@@ -76,14 +76,22 @@ def verify(source):
     return index
 
 TOTAL_LOG_LIMITS = (1e-2, 1e6)
+TIMING_MARKERS = {"Right": "o", "SVD": "s", "Gram": "^", "Banded": "X", "Naive": "*"}
 
 
 def render(index, *, log_only=False):
-    # Reuse the exact style implementation, including the palette, detached
-    # spines, markers, 600-dpi saving and STIX font verification.
+    # Preserve the archived colors by method, independently of legend order.
     palette = prev.configure_palette()
     old = json.loads((PREVIOUS / "outputs/manifest.json").read_text(encoding="utf-8"))
     assert palette["styles"] == old["palette"]["styles"], "Original palette did not reproduce"
+    assert set(TIMING_MARKERS) == set(prev.METHODS)
+    original = {style["method"]: style for style in palette["styles"]}
+    palette["styles"] = [dict(original[m], marker=mk) for m, mk in TIMING_MARKERS.items()]
+    styles = {}
+    for method, marker in TIMING_MARKERS.items():
+        k = prev.METHODS.index(method)
+        styles[method] = dict(color=prev.COLORS[k], alpha=prev.ALPHAS[k],
+                              marker=marker, label=prev.LABELS[k])
     prev.OUT = OUT
     for metric, name in (("first_ms", "first_score"), ("total_ms", "total_elapsed")):
         values = [float(r[metric+"_median"]) for r in index.values()]
@@ -105,12 +113,13 @@ def render(index, *, log_only=False):
                 for i, M in enumerate(prev.MS):
                     for j, c in enumerate(prev.CS):
                         ax = axes[i,j]
-                        for m, col, mk, alpha in zip(prev.METHODS, prev.COLORS, prev.MARKERS, prev.ALPHAS):
+                        for m, style in styles.items():
                             rr = [index[d,n,M,c,m] for n in prev.NS]
                             v = [float(r[metric+"_median"]) for r in rr]
-                            ax.plot(range(len(prev.NS)), v, color=col, lw=1.2, alpha=alpha, marker="None", linestyle="-")
-                            ax.plot(range(len(prev.NS)), v, color=col, marker=mk, ls="none", ms=4.2,
-                                    markerfacecolor=col, markeredgewidth=.65, alpha=alpha, zorder=5, clip_on=False)
+                            ax.plot(range(len(prev.NS)), v, color=style["color"], lw=1.2,
+                                    alpha=style["alpha"], marker="None", linestyle="-")
+                            ax.plot(range(len(prev.NS)), v, **style, ls="none", ms=4.2,
+                                    markeredgewidth=.65, zorder=5, clip_on=False)
                         if log:
                             ax.set_yscale("log")
                         else:
@@ -128,8 +137,7 @@ def render(index, *, log_only=False):
                 if total_log:
                     axes[0, 0].set_yticks([1e-2, 1, 1e2, 1e4, 1e6])
                     assert all(ax.get_ylim() == ylim for ax in axes.flat)
-                handles = [Line2D([0],[0],color=col,alpha=alpha,lw=1.2,marker=mk,ms=4.2,label=label)
-                           for col,mk,label,alpha in zip(prev.COLORS,prev.MARKERS,prev.LABELS,prev.ALPHAS)]
+                handles = [Line2D([0], [0], **style, lw=1.2, ms=4.2) for style in styles.values()]
                 fig.legend(handles=handles,loc="upper center",bbox_to_anchor=(.5,.995),ncol=5,frameon=False,fontsize=8,columnspacing=1.3,handlelength=1.7)
                 prev.save(fig, f"{name2}_d{d}")
     (OUT / "render_manifest.json").write_text(json.dumps({
