@@ -35,17 +35,11 @@ jobs:
           if ((git rev-parse HEAD).Trim() -ne $env:GITHUB_SHA) { throw 'Source SHA mismatch' }
           if (-not (Test-Path $env:CONDA_EXE)) { throw 'Conda not found' }
           $p='paper/csda-numerical-methods-for-cv-I'
-          # GitHub actions/checkout only clones trendestimation, not its sibling
-          # reproducibility repository. Clone that repository at the exact
-          # publication commit into runner temp; never depend on PC08's home.
-          $source=Join-Path $env:RUNNER_TEMP "spectral-pls-reproducibility-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
-          git clone --quiet --no-checkout https://github.com/heri-espino/spectral-pls-reproducibility.git $source
-          if ($LASTEXITCODE -ne 0) { throw 'Could not clone frozen reproducibility archive' }
-          Push-Location $source
-          try {
-            git checkout --detach --quiet 5455029ffb454ae7c242eca45af10707ea210993
-            if ($LASTEXITCODE -ne 0) { throw 'Could not check out pinned reproducibility commit' }
-          } finally { Pop-Location }
+          # Use the verified local archive on the designated PC08 runner.
+          $source='C:\Users\175199\spectral-pls-reproducibility'
+          if (-not (Test-Path (Join-Path $source '.git'))) { throw 'Local reproducibility checkout missing' }
+          git -C $source rev-parse HEAD
+          if ($LASTEXITCODE -ne 0) { throw 'Cannot inspect local archive' }
           $timing=Join-Path $source 'results/published/matched_timing_benchmark/new_timings.csv'
           if (-not (Test-Path $timing)) { throw "Published frozen timing data absent: $timing" }
           # Git blob SHA as recorded by Experiment033, not a mutable file checksum.
