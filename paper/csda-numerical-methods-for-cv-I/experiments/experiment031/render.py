@@ -182,12 +182,6 @@ def plot_beta(x, f, y, smoothness, rmse, roots):
     if rmse.max() > b.get_ylim()[1]:
         # Reserve the area above the last tick for the horizontal legend.
         curve.set_clip_path(plt.Rectangle((0, .5), 1, .5, transform=b.transData))
-        inset = b.inset_axes([.22, .43, .47, .24])
-        inset.plot(smoothness, rmse, color="#222222", lw=1, marker="None")
-        inset.set(xlim=(0, 1.03), ylim=(0, 20), xticks=[0, .5, 1], yticks=[0, 10, 20])
-        inset.set_title("Full CV RMSE profile", fontsize=7, pad=2)
-        style_axes(inset, offset=2)
-        inset.tick_params(labelsize=7, length=2, pad=2)
     # Clip observations to the specified value window, keeping all data in the fits.
     for artist in a.collections:
         artist.set_clip_on(True)
