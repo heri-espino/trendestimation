@@ -2,7 +2,11 @@
 \label{sec:matched-benchmark}
 The computational assessment compares five implementations of the PLS estimator and its selection criteria under matched finite-grid workloads. Observations are generated according to \SectionRef{sec:cv-beta} at sample sizes $n\in\{32,64,128,256,512,1024,2048\}$. At each size, 31 Gaussian noise realizations are generated using seeds 0--30, with identical observations supplied to every method, criterion and grid. The same seeds are reused across sample sizes; the comparisons are paired within each size. The difference order varies over $d=1,2,3$, and the reference is estimated as $\widehat\mu_d=\operatorname{mean}(D_dy)$. We apply the trace and deletion formulas of Proposition~\ref{prop:observed-reference}.
 
-The implementations considered are the two-sided reduced SVD (LAPACK DGESVD), right-only SVD (JOBU=N, JOBVT=S), dense Gram eigendecomposition, banded Cholesky with selected inversion, and explicit dense inversion (Naive). The latter forms $Q_d$ once but computes the complete smoothing matrix at every candidate penalty. The selected-inverse recurrence is implemented in Python, whereas the dense factorizations use compiled numerical kernels. Measurements were collected on a Windows workstation with an Intel processor. Logged sessions used Python 3.11.18, NumPy 2.4.6, SciPy 1.17.1 and one Intel MKL BLAS thread. Session-specific environment metadata are missing for 6,045 searches, which limits assessment of between-session variability in comparisons across cells.
+We compared two-sided reduced SVD, right-only SVD, dense Gram eigendecomposition, banded Cholesky with selected inversion and explicit dense inversion (Naive). The Naive method forms $Q_d$ once and computes the full smoothing matrix at each candidate penalty.
+
+We implemented all five methods in Python using NumPy and SciPy. LAPACK routines performed the dense and banded factorizations. The spectral methods evaluated the criteria using vectorized array operations. The banded method used a selected-inverse recurrence written in Python.
+
+We measured execution times on a Windows workstation with an Intel processor. Documented sessions used Python 3.11.18, NumPy 2.4.6, SciPy 1.17.1 and a single Intel MKL BLAS thread. Session metadata are unavailable for the first 6,045 searches, limiting comparisons across sessions.
 
 For each series, candidate penalties are specified through the normalized smoothness coordinate,
 \[
