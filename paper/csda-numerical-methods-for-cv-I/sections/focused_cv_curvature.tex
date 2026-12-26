@@ -27,7 +27,7 @@ An increasing continuous bijection preserves local and global minima on correspo
 \widetilde C''(s)=\frac{C''(\lambda)}{S_d'(\lambda)^2}
 -\frac{C'(\lambda)S_d''(\lambda)}{S_d'(\lambda)^3}.
 \end{equation}
-At a stationary point the second term vanishes, preserving the sign of the second derivative. Elsewhere this term can change the curvature. The supplement derives the score derivatives and gives a four-observation example in which $\widetilde C$ has negative curvature near interpolation yet decreases to a unique minimum and then increases. This profile is quasiconvex. To determine whether competing minima can occur, we count stationary points directly.
+At a stationary point the second term vanishes, preserving the sign of the second derivative. Elsewhere this term can change the curvature. Sections~1 and~2 of the Supplementary Material derive the score derivatives and give a four-observation example in which $\widetilde C$ has negative curvature near interpolation yet decreases to a unique minimum and then increases. This profile is quasiconvex. To determine whether competing minima can occur, we count stationary points directly.
 
 \subsection{Algebraic characterization of stationary points}\label{sec:cv-sturm}
 Rational validation losses also arise in regularized regression. For example, \citet[Theorem~2.2]{balcan2022elasticnet} analyze their form within regions of fixed active set and signs for the elastic net. Here the fixed difference operator and positive deletion denominators allow one polynomial to characterize stationarity on the entire positive penalty axis.
@@ -52,14 +52,14 @@ Multiplication by $\prod_i B_i^3$ produces a polynomial $N$ with the sign of $C'
 For $n=5$, $d=1$, $\mu=0$ and $y=(2,-5,-2,1,5)^\top$, ordinary deletion CV has exactly three interior stationary points: two strict local minima separated by a strict local maximum. In particular, the score is not quasiconvex. These extrema are preserved in normalized smoothness and log penalty. The existence of two strict local minima also persists under sufficiently small perturbations of $y$.
 \end{theorem}
 \begin{proof}
-For this series, simplifying \eqref{eq:rational-gradient} gives a positive denominator for $\lambda>0$ and a numerator of degree 16. Exact substitution gives
+For this series, simplifying \eqref{eq:rational-gradient} gives a positive denominator for $\lambda>0$ and a numerator $N$ of degree 16. Exact substitution gives
 \[
 \begin{array}{c|rrrrrr}
 \lambda & 1/20 & 1/10 & 1/2 & 1 & 3 & 4\\ \hline
-\operatorname{sgn} C'(\lambda) & - & + & + & - & - & +
+\operatorname{sgn}(N) & - & + & + & - & - & +
 \end{array}
 \]
-The descending numerator coefficients have three sign variations, so Descartes' rule bounds the number of positive roots, counted with multiplicity, by three. The sign reversals give one root in each of $(1/20,1/10)$, $(1/2,1)$ and $(3,4)$. All are simple, with the stated classifications. The supplementary material gives the rational residuals, the numerator and an independent Sturm count. Write $\lambda_1<\lambda_2<\lambda_3$ for the roots. For any $\alpha$ with
+The descending numerator coefficients have three sign variations, so Descartes' rule bounds the number of positive roots, counted with multiplicity, by three. The sign reversals give one root in each of $(1/20,1/10)$, $(1/2,1)$ and $(3,4)$. All are simple, with the stated classifications. Section~3 of the Supplementary Material gives the rational residuals, the numerator and an independent Sturm count. Write $\lambda_1<\lambda_2<\lambda_3$ for the roots. For any $\alpha$ with
 \[
 \max\{C(\lambda_1),C(\lambda_3)\}<\alpha<C(\lambda_2),
 \]
@@ -69,4 +69,4 @@ The monotone maps $S_1(\lambda)$ and $\log\lambda$ preserve the extrema, as does
 \end{proof}
 
 \subsection{Implications for numerical search}
-A change of coordinate redistributes grid points but cannot remove a competing minimum. A search confined to one bracket can therefore miss the better fit. The five-point example illustrates the cost of stopping at the first minimum encountered from interpolation. The supplement proves that the second minimum is global. For larger problems we use the derivative to identify candidate intervals and compare their scores with each other and with admissible boundary values. When $r=1$, the single weight cancels from every deletion residual, so fixed-reference CV is constant.
+A change of coordinate redistributes grid points but cannot remove a competing minimum. A search confined to one bracket can therefore miss the better fit. The five-point example illustrates the cost of stopping at the first minimum encountered from interpolation. Section~3 of the Supplementary Material proves that the second minimum is global. For larger problems we use the derivative to identify candidate intervals and compare their scores with each other and with admissible boundary values. When $r=1$, the single weight cancels from every deletion residual, so fixed-reference CV is constant.

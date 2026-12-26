@@ -47,6 +47,7 @@ ENTRY
     volume
     year
     url
+    urldate
     doi
     eprint
     pubmed
@@ -935,6 +936,10 @@ FUNCTION {print.url}
    { pop$ "" }
    { new.sentence
      urlprefix "\url{" * swap$  * "}" *
+     urldate empty$
+       'skip$
+       { " (accessed " * urldate * ")" * }
+     if$
    }
    if$
  }
