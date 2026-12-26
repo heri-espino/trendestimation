@@ -10,7 +10,7 @@
 \date{}
 \begin{document}
 \maketitle
-\noindent The study implementations, exact certificates and numerical results are available in the version 1.0.0 archive at \url{https://doi.org/10.5281/zenodo.25615000}.
+\noindent The \href{https://github.com/heri-espino/spectral-pls-reproducibility/tree/aa8c68c3990dfc895be96c308c505de657d7246e}{reproducibility package (v1.0.1 candidate)} contains the study implementations, exact certificates and numerical results.
 \section{Derivatives of the deletion score}
 For fixed reference, let $V$ contain the positive right singular modes of the difference operator, $\rho_j$ the squared singular values, $z$ the reference-adjusted coordinates and $B_{ij}=V_{ij}^2$. With $w_j=\lambda\rho_j/(1+\lambda\rho_j)$, define $e=V(w\odot z)$, $a=Bw$ and $q=e\oslash a$, using componentwise multiplication and division. Differentiation in $\lambda$ gives
 \[
@@ -151,7 +151,7 @@ The following table reports median and maximum profile and trend discrepancies o
 $d$ & Backend & Median $E_C$ & Max $E_C$ & Median $E_\tau$ & Max $E_\tau$\\
 \midrule
 1 & Right & $2.14\times10^{-16}$ & $3.77\times10^{-15}$ & $4.65\times10^{-17}$ & $1.11\times10^{-16}$\\
-1 & Gram & $1.46\times10^{-14}$ & $3.92\times10^{-13}$ & $4.47\times10^{-15}$ & $9.95\times10^{-14}$\\
+1 & Gram & $1.46\times10^{-14}$ & $3.91\times10^{-13}$ & $4.47\times10^{-15}$ & $9.95\times10^{-14}$\\
 1 & Banded & $9.64\times10^{-15}$ & $1.60\times10^{-13}$ & $2.24\times10^{-15}$ & $1.47\times10^{-14}$\\
 1 & Naive & $1.20\times10^{-14}$ & $3.12\times10^{-13}$ & $2.95\times10^{-15}$ & $2.49\times10^{-13}$\\
 2 & Right & $4.32\times10^{-14}$ & $7.06\times10^{-12}$ & $1.01\times10^{-15}$ & $1.18\times10^{-13}$\\
@@ -166,7 +166,7 @@ $d$ & Backend & Median $E_C$ & Max $E_C$ & Median $E_\tau$ & Max $E_\tau$\\
 \end{tabular}
 \end{table}
 \section{Timing tables and dashboards}
-Measurements were collected on a Windows workstation with an Intel processor. Logged sessions used Python 3.11.18, NumPy 2.4.6, SciPy 1.17.1 and one Intel MKL BLAS thread. Session-specific metadata are unavailable for the first 6,045 searches.
+All 19,530 searches ran under Windows on Intel processors with Python 3.11.18, NumPy 2.4.6, SciPy 1.17.1 and a single Intel MKL BLAS thread. The session logs identify the records contributed by each execution.
 
 All cells contain 31 completed searches. The main article reports the third-order CV table and timing dashboards. The tables below give the detailed results for orders 1 and 2 and the remaining criteria at order 3. The layout, symbols and logarithmic scales follow Figs.~2--3 of the main article.
 % Keep the archived tables intact, adapting their float options to article
