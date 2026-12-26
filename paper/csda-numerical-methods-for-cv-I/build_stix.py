@@ -36,8 +36,10 @@ def render(dest, source):
     dashboards.render(index, log_only=True)
     plots = dashboards.prev
     plots.OUT = dest / ILLUSTRATIONS
-    from figure1 import profile
-    plots.plot_beta(*profile())
+    beta = source / "results/published/cv_nonconvexity/beta_illustration.pdf"
+    if hashlib.sha256(beta.read_bytes()).hexdigest() != "72a5510bb9abfbb7e05c36b3c80ab98f7fd0d3f8bee3b37eb98b1cef2f13b999":
+        raise ValueError("Unexpected observed-reference Figure 1")
+    shutil.copyfile(beta, plots.OUT / beta.name)
     plots.forecast_figure()
     print(f"Validated {len(index)} timing cells and archived illustration inputs.")
 

@@ -23,12 +23,18 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: heri-espino/spectral-pls-reproducibility
+          ref: aa8c68c3990dfc895be96c308c505de657d7246e
+          path: publication-source
+          persist-credentials: false
       - name: Prepare a temporary figure environment
         run: |
           $ErrorActionPreference = 'Stop'
           if ($env:RUNNER_NAME -ne 'PCAG103A-08') { throw 'PC08 is required' }
           $conda = 'C:\Users\175199\AppData\Local\miniconda3\Scripts\conda.exe'
-          $archive = 'C:\Users\175199\spectral-pls-reproducibility'
+          $archive = Join-Path $env:GITHUB_WORKSPACE 'publication-source'
           if (!(Test-Path "$archive\results\published")) { throw 'Missing published archive' }
           Get-Command pdflatex, bibtex, git
           $work = Join-Path $env:RUNNER_TEMP "stix-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"

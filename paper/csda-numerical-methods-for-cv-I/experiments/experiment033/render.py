@@ -15,7 +15,7 @@ from matplotlib.lines import Line2D
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "outputs"
 PREVIOUS = HERE.parent / "experiment031"
-SOURCE_BLOB = "a0f94c5e4fedaa9b47edbe36f8d5ba49eeec87b0"
+SOURCE_BLOB = "0484a6fd300623e4fd2152ed92cb1ba3af5dc825"
 spec = importlib.util.spec_from_file_location("previous_style", PREVIOUS / "render.py")
 prev = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(prev)
