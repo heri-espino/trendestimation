@@ -143,6 +143,16 @@ def beta_figure():
     D=np.diff(np.eye(len(y)),n=3,axis=0)
     _,s,vt=svd(D,full_matrices=False,lapack_driver="gesvd");rho=s*s;V=vt.T;B=V**2;z=V.T@y
     ts=np.linspace(-15,35,6001);w=expit(np.log(rho)[:,None]+ts);Q=(V@(w*z[:,None]))/(B@w)
+    for r in roots:
+        if r["type"] != "min":
+            continue
+        wr=expit(np.log(rho)+float(r["log_lambda"]));q=(V@(wr*z))/(B@wr)
+        np.testing.assert_allclose([wr.mean(),np.sqrt(np.mean(q*q))],[float(r["smoothness"]),float(r["cv_rmse"])],rtol=1e-8,atol=1e-10)
+        r["fit"] = y-V@(wr*z)
+    plot_beta(x, f, y, w.mean(axis=0), np.sqrt(np.mean(Q*Q, axis=0)), roots)
+
+
+def plot_beta(x, f, y, smoothness, rmse, roots):
     fig,(a,b)=plt.subplots(1,2,figsize=(7.15,3.50),layout="constrained")
     a.scatter(x,y,s=12,color="#999999",label="Observations");a.plot(x,f,"k--",label="Signal")
     mins=[r for r in roots if r["type"]=="min"]
@@ -153,13 +163,11 @@ def beta_figure():
         b.scatter(smoothness, float(row["cv_rmse"]), s=22, color=color,
                   marker=marker, alpha=alpha, label=label, zorder=3, clip_on=False)
 
-    b.plot(w.mean(axis=0),np.sqrt(np.mean(Q*Q,axis=0)),color="#222222",label="CV RMSE")
+    curve, = b.plot(smoothness,rmse,color="#222222",label="CV RMSE")
     for j,r in enumerate(mins):
-        wr=expit(np.log(rho)+float(r["log_lambda"]));q=(V@(wr*z))/(B@wr)
-        np.testing.assert_allclose([wr.mean(),np.sqrt(np.mean(q*q))],[float(r["smoothness"]),float(r["cv_rmse"])],rtol=1e-8,atol=1e-10)
         name = f"Minimum {j+1}"
         color, alpha = COLORS[j%4], ALPHAS[j%4]
-        a.plot(x,y-V@(wr*z),color=color,alpha=alpha,label=name,marker="None",linestyle="-")
+        a.plot(x,r["fit"],color=color,alpha=alpha,label=name,marker="None",linestyle="-")
         mark_stationary_point(r, name, color, ("o", "^")[j], alpha)
     a.set(xlabel="$x$",ylabel="Value",ylim=(-1, 5),yticks=range(-1, 5),title="(a) Competing trend fits")
     for r in roots:
@@ -171,6 +179,15 @@ def beta_figure():
                   borderaxespad=0.2, borderpad=0.2)
     b.set(xlabel="Normalized smoothness",ylabel="CV RMSE",ylim=(0.50, 1.10),yticks=np.linspace(0.50, 1.00, 6),title="(b) Detected stationary points")
     b.yaxis.set_major_formatter("{x:.2f}")
+    if rmse.max() > b.get_ylim()[1]:
+        # Reserve the area above the last tick for the horizontal legend.
+        curve.set_clip_path(plt.Rectangle((0, .5), 1, .5, transform=b.transData))
+        inset = b.inset_axes([.22, .43, .47, .24])
+        inset.plot(smoothness, rmse, color="#222222", lw=1, marker="None")
+        inset.set(xlim=(0, 1.03), ylim=(0, 20), xticks=[0, .5, 1], yticks=[0, 10, 20])
+        inset.set_title("Full CV RMSE profile", fontsize=7, pad=2)
+        style_axes(inset, offset=2)
+        inset.tick_params(labelsize=7, length=2, pad=2)
     # Clip observations to the specified value window, keeping all data in the fits.
     for artist in a.collections:
         artist.set_clip_on(True)

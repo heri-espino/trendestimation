@@ -36,7 +36,8 @@ def render(dest, source):
     dashboards.render(index, log_only=True)
     plots = dashboards.prev
     plots.OUT = dest / ILLUSTRATIONS
-    plots.beta_figure()
+    from figure1 import profile
+    plots.plot_beta(*profile())
     plots.forecast_figure()
     print(f"Validated {len(index)} timing cells and archived illustration inputs.")
 
