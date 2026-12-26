@@ -59,7 +59,7 @@ P(\lambda)={}&2052\lambda^{10}+10314\lambda^9+17361\lambda^8+4896\lambda^7\\
 The denominator is positive; the descending coefficients have exactly one sign variation. Descartes' rule and opposite endpoint signs prove a unique positive stationary root, a minimum. Independent Sturm remainder signs (ordered by degrees 10 through 0) are
 \[
 \begin{array}{c|rrrrrrrrrrr}
-0^+&-&-&+&+&-&+&-&+&+&-&-\\
+0^+&-&-&+&+&-&+&+&+&+&-&-\\
 +\infty&+&+&+&+&-&-&-&+&+&-&-
 \end{array}
 \]
@@ -70,7 +70,7 @@ For $n=5$, $d=1$, $\mu=0$ and $y=(2,-5,-2,1,5)^\top$, let
 \[
 A=(2\lambda+1)(2\lambda^2+4\lambda+1),\qquad B=4\lambda^3+13\lambda^2+10\lambda+2.
 \]
-Inverting $I+xD_1^\top D_1$ gives the ordinary deletion residuals
+Inverting $I+\lambda D_1^\top D_1$ gives the ordinary deletion residuals
 \[
 \begin{aligned}
 q_1&=(9\lambda^3+55\lambda^2+39\lambda+7)/A,&
@@ -125,7 +125,7 @@ Let $A=LL^\top$ be symmetric positive definite with lower Cholesky half-bandwidt
 \begin{proof}
 Let $Z=A^{-1}$; then $L^\top Z=L^{-1}$. For $j>i$ the right-hand side is zero, so
 \[
-Z_{ij}=-\sum_{k=i+1}^{\min(n,i+d)}L_{ki}Z_{kj}/L_{ii},\quad i<j\le i+d.
+Z_{ij}=-\sum_{k=i+1}^{\min(n,i+d)}L_{ki}Z_{kj}/L_{ii},\quad i<j\le\min(n,i+d).
 \]
 For $j=i$ the right-hand side is $1/L_{ii}$, and
 \[
@@ -135,7 +135,9 @@ Proceed in descending $i$, evaluating off-diagonals before the diagonal, using s
 \end{proof}
 
 \section{Workload accounting}
-Write $r=n-d$, $M$ for the number of candidates, $R$ for the number of series, and $I$ for the number of inverse-map evaluations per candidate. Spectral setup costs $O(nr^2)$; projections cost $O(Rnr)$. Inverse smoothness mapping costs $O(MIr)$, scalar score evaluation $O(MRr)$, and ordinary CV $O(MRnr)$. Banded assembly costs at most $O(nd^2)$; selected inversion during mapping costs $O(MInd^2)$. At each accepted penalty, banded factorization and selected inversion cost $O(nd^2)$, and each series solve costs $O(nd)$. If penalties are prescribed, set $I=0$. Exact discrete endpoint conventions are described in the main article.
+Write $r=n-d$. For $R$ series and $c$ criteria on a shared grid of $M$ penalties, let $I$ bound the number of evaluations per inverse-map solve. Set $I=0$ for prescribed penalties. As in Section~5.4 of the main article, spectral setup, projection and mapping cost $O(nr^2)$, $O(Rnr)$ and $O(MIr)$, respectively. Sharing the residual sum of squares and trace across criteria gives $O(MR(r+c))$ work. Ordinary CV adds $O(MRnr)$.
+
+Banded assembly costs at most $O(nd^2)$. Factorization and selected inversion during mapping cost $O(MInd^2)$. At accepted penalties these operations cost $O(nd^2)$ per penalty and $O(Mnd^2)$ in total. Solves cost $O(MRnd)$ and scoring costs at most $O(MRcn)$.
 
 \clearpage
 \section{Numerical agreement by difference order}
@@ -164,9 +166,9 @@ $d$ & Backend & Median $E_C$ & Max $E_C$ & Median $E_\tau$ & Max $E_\tau$\\
 \end{tabular}
 \end{table}
 \section{Timing tables and dashboards}
-Measurements were collected on a Windows workstation with an Intel processor. Logged sessions used Python 3.11.18, NumPy 2.4.6, SciPy 1.17.1 and one Intel MKL BLAS thread. Session-specific metadata are unavailable for 6,045 searches.
+Measurements were collected on a Windows workstation with an Intel processor. Logged sessions used Python 3.11.18, NumPy 2.4.6, SciPy 1.17.1 and one Intel MKL BLAS thread. Session-specific metadata are unavailable for the first 6,045 searches.
 
-All cells contain 31 completed searches. The main article reports the third-order CV table and timing dashboards. The tables below give the detailed results for orders 1 and 2 and the remaining criteria at order 3. The dashboards for orders 1 and 2 use the same logarithmic scales as the main article.
+All cells contain 31 completed searches. The main article reports the third-order CV table and timing dashboards. The tables below give the detailed results for orders 1 and 2 and the remaining criteria at order 3. The layout, symbols and logarithmic scales follow Figs.~2--3 of the main article.
 % Keep the archived tables intact, adapting their float options to article
 % and keeping each order heading ahead of the associated tables.
 \begingroup
@@ -222,17 +224,17 @@ For the forecasting illustration, we consider $f(x)=4x$ evaluated at 128 equally
 
 \begin{table}[!htbp]
 \centering\footnotesize
-\caption{Selected order, smoothness and signal RMSE for the linear example. The zero-reference fits serve as controls.}
+\caption{Selected order, smoothness and signal RMSE for the linear example. The zero-reference experiment evaluated only CV and GCV, so no zero-reference SURE result is available.}
 \label{tab:data-reference-linear}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
 Criterion & $d$ & $s$ & History RMSE & Future RMSE\\
 \midrule
-CV, zero & 2 & 1.0000 & .06070 & .16455\\
-GCV, zero & 2 & 1.0000 & .06070 & .16455\\
-CV, data & 1 & .9669 & .06325 & .06280\\
-GCV, data & 1 & .9841 & .03977 & .04856\\
-SURE, data & 1 & .9850 & .03822 & .04656\\
+CV, zero & 2 & 1.0000 & 0.06070 & 0.16455\\
+GCV, zero & 2 & 1.0000 & 0.06070 & 0.16455\\
+CV, data & 1 & 0.9669 & 0.06325 & 0.06280\\
+GCV, data & 1 & 0.9841 & 0.03977 & 0.04856\\
+SURE, data & 1 & 0.9850 & 0.03822 & 0.04656\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -248,12 +250,16 @@ Telescoping the differences and summing squared endpoint binomial coefficients g
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=.98\textwidth]{figures/stix/linear_forecast.pdf}
-\caption{Linear trend and reference-consistent continuation using $\widehat\mu_d=\operatorname{mean}(D_dy_{\rm train})$. Left: CV-selected paths for orders 1--3, zoomed to the signal range; higher-order forecasts extend beyond the displayed limits. Shading marks the held-out region; open circles are held-out observations. Right: historical and future signal RMSE for CV, GCV and SURE. All axes are linear; future RMSE values are labeled to retain readability at small errors.}
+\caption{Linear trend and reference-consistent continuation using $\widehat\mu_d=\operatorname{mean}(D_dy_{\rm train})$. Panel (a) shows CV-selected paths for orders 1--3. Filled gray circles mark training observations and open squares mark held-out observations in the shaded region. Higher-order forecasts extend beyond the displayed range. Panels (b) and (c) show historical and future signal RMSE, respectively, for CV, GCV and SURE on linear scales. Labels give the future RMSE values.}
 \label{fig:data-reference-forecast}
 \end{figure}
 \newpage
 \section{Using the \texttt{trendestimation} Python library}
-This example uses \href{https://doi.org/10.5281/zenodo.25619707}{\texttt{trendestimation} v1.0.0} to fit a second-order smoother to equally spaced observations. With the reference fixed at zero, GCV selects a point on a normalized smoothness grid. The final fit uses the corresponding penalty. The benchmark uses the separate study archive cited on the first page.
+Install \texttt{trendestimation} v1.0.0 (\url{https://doi.org/10.5281/zenodo.25619707}) with
+\begin{verbatim}
+python -m pip install trendestimation==1.0.0
+\end{verbatim}
+For equally spaced observations and a zero reference, GCV selects the penalty for a second-order smoother on a normalized smoothness grid. The benchmark uses the separate study archive cited on the first page.
 \begin{verbatim}
 import numpy as np
 from trendestimation import TrendSmoother, select_lambda
