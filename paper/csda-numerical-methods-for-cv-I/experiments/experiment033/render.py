@@ -58,7 +58,7 @@ def verify(source):
             np.testing.assert_allclose(float(row[metric+"_median"]), np.median(vals), rtol=1e-12, atol=0)
         index[key] = row
     assert set(index) == set(groups)
-    # Verify the unchanged beta and forecast illustrations against the new data.
+    # Verify the archived forecast series and the corresponding version of Figure 1.
     new = results / "reference_and_forecasting"
     old = HERE.parent / "experiment021/outputs"
     new_series = read(new / "forecast_series.csv")
@@ -69,10 +69,25 @@ def verify(source):
         np.testing.assert_allclose([float(r[k]) for r in new_series], [float(r[k]) for r in old_series], rtol=2e-5, atol=2e-7, err_msg=k)
     assert [r["region"] for r in new_series] == [r["region"] for r in old_series]
     roots = read(results / "cv_nonconvexity/stationary_points.csv")
-    old_roots = read(HERE.parent / "experiment005/outputs/stationary.csv")
-    assert len(roots) == len(old_roots) == 3
-    for k in ("log_lambda", "smoothness", "cv_rmse"):
-        np.testing.assert_allclose(sorted(float(r[k]) for r in roots), sorted(float(r[k]) for r in old_roots), rtol=2e-5, atol=2e-7)
+    assert len(roots) == 3
+    if "mu" in roots[0]:
+        # Figure 1 with complete-stencil deletion and the observed mean third difference.
+        assert [row["type"] for row in roots] == ["minimum", "maximum", "minimum"]
+        expected = {
+            "mu": [0.0005865443814] * 3,
+            "log_lambda": [-3.1472419841, -0.0128951240, 4.1871396981],
+            "smoothness": [0.3178338356, 0.6490184740, 0.8483171840],
+            "cv_rmse": [0.5667053105, 0.5970305101, 0.5686051251],
+            "reconstruction_rmse": [0.3851836986, 0.2352511006, 0.1670363072],
+        }
+    else:
+        # The original Zenodo v1.0.0 deposit used a fixed zero reference.
+        archived = read(HERE.parent / "experiment005/outputs/stationary.csv")
+        expected = {k: [float(r[k]) for r in archived]
+                    for k in ("log_lambda", "smoothness", "cv_rmse")}
+    for key, values in expected.items():
+        np.testing.assert_allclose([float(r[key]) for r in roots], values,
+                                   rtol=2e-5, atol=2e-7, err_msg=key)
     return index
 
 TOTAL_LOG_LIMITS = (1e-2, 1e6)
@@ -144,7 +159,7 @@ def render(index, *, log_only=False):
                 prev.save(fig, f"{name2}_d{d}")
     (OUT / "render_manifest.json").write_text(json.dumps({
         "source_blob": SOURCE_BLOB, "cells": len(index), "figures": 6 if log_only else 12,
-        "palette": palette, "same_plot_scales": False, "total_elapsed_log_limits_ms": TOTAL_LOG_LIMITS, "old_beta_and_forecast_parity": True,
+        "palette": palette, "same_plot_scales": False, "total_elapsed_log_limits_ms": TOTAL_LOG_LIMITS, "beta_and_forecast_verified": True,
         "hashes": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(OUT.iterdir()) if p.is_file() and p.name != "render_manifest.json"}
     }, indent=2)+"\n", encoding="utf-8")
 
